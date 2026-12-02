@@ -12,7 +12,7 @@
 //                                daily puzzle changes made in the admin dashboard
 //   FLG_DAILY_PLAN_REQUIRED      1 to stop the build when no plan can be read
 //                                (the publish workflow), so past days never change
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -765,6 +765,15 @@ ${playBtn(up)}`,
       const meta = existsSync(join(media, 'educators.json')) ? JSON.parse(readFileSync(join(media, 'educators.json'), 'utf8')) : {};
       video = { minutes: meta.minutes || 3, transcript: meta.transcript || [], seconds: meta.seconds || 180 };
     }
+    // The free sample pack (media/sample-pack/tools/make-sample-pack.mjs), when it has been made.
+    const sampleDir = join(root, 'media', 'sample-pack', 'site');
+    let sample = null;
+    if (existsSync(join(sampleDir, 'free-sample-pack-puzzles.pdf'))) {
+      mkdirSync(join(site, 'educators', 'sample'), { recursive: true });
+      for (const f of ['free-sample-pack-puzzles.pdf', 'free-sample-pack-answer-keys.pdf']) cpSync(join(sampleDir, f), join(site, 'educators', 'sample', f));
+      const kb = (f) => Math.round(statSync(join(sampleDir, f)).size / 1024);
+      sample = { puzzlesKb: kb('free-sample-pack-puzzles.pdf'), keysKb: kb('free-sample-pack-answer-keys.pdf') };
+    }
     const videoSchema = video ? [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: 'How to request a free puzzle package for your class', description: 'From filling in the request form and confirming your school email to the printable PDFs arriving by email.',
       thumbnailUrl: url('educators/educators-poster.jpg'), uploadDate: updated, contentUrl: url('educators/educators.mp4'), embedUrl: url('educators/'), duration: `PT${Math.floor(video.seconds / 60)}M${Math.round(video.seconds % 60)}S`, inLanguage: 'en' }] : [];
     page({
@@ -773,7 +782,7 @@ ${playBtn(up)}`,
       description: 'Teachers can request free printable logic grid puzzle packages for their grade: choose difficulty, themes or your own theme, and how many puzzles. PDFs with answer keys, by email.',
       crumbs: [['educators/', 'For educators']],
       schema: videoSchema,
-      body: (up) => educatorsBody(up, { options: classroomOptions(), api: cloud, video }),
+      body: (up) => educatorsBody(up, { options: classroomOptions(), api: cloud, video, sample }),
     });
     // The private ideas, problems and feedback section, opened by the link in
     // the package email. Not listed in search.

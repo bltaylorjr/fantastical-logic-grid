@@ -1,17 +1,20 @@
-// Builds the Teachers Pay Teachers (TpT) upload kit for the free sample pack
-// (campaign tpt-2026 in server/src/marketing-seed.js):
-//   free-sample-pack-puzzles.pdf      cover, terms of use, 8 puzzles, "want more?" page
-//   free-sample-pack-answer-keys.pdf  answers + worked solutions
-//   free-sample-pack.zip              both PDFs, the file to upload to TpT
-//   thumbnail-1..4-*.png              the four 1080x1080 listing pictures
-//   store-logo-500.png, store-banner-1600x400.png   the store's profile picture and banner
-//   story-ids.json                    the stories used, so no later puzzle reuses them
+// Builds the free sample pack (grades 3-5) and its listing pictures, for
+// free teacher sites and our own Educators page (campaign sample-pack-2026 in
+// server/src/marketing-seed.js). One pack, three copies that differ only in
+// their links:
+//   site/  for thelogicgrid.com/educators/ (plain links back to the site)
+//   oer/   for OER Commons (the sample-pack-2026 ads' tracked links)
+//   tes/   for Tes, whose rules don't allow links that promote a site inside
+//          the files, so it has no links page (the shop profile carries the link)
+// Each folder holds free-sample-pack-puzzles.pdf (cover, terms of use, 8
+// puzzles, links page), free-sample-pack-answer-keys.pdf (answers and worked
+// solutions) and free-sample-pack.zip (both). Shared: thumbnail-1..4-*.png
+// (1080x1080 listing pictures), store-logo-500.png, store-banner-1600x400.png,
+// story-ids.json (the stories used, so no later puzzle reuses them).
 // The puzzles come from the same engine and page layout as the Educators
-// page packages (scripts/educator-package.mjs). Links in the PDFs are the
-// tpt-2026 ads' tracked links, so visits and educator requests from TpT show
-// in admin Marketing.
+// page packages (scripts/educator-package.mjs).
 // Run from the repo root after `npm ci` and `pip install segno` (free QR maker):
-//   node media/tpt/tools/make-tpt-kit.mjs
+//   node media/sample-pack/tools/make-sample-pack.mjs
 // Pass a different SEED (env) only to make a brand-new pack: a new seed means new
 // stories, and the old pack's stories stay in story-ids.json as used.
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -22,7 +25,7 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const OUT = join(ROOT, 'media', 'tpt');
+const OUT = join(ROOT, 'media', 'sample-pack');
 const imp = (p) => import(pathToFileURL(join(ROOT, p)).href);
 const { css, puzzlePage, keyPage } = await imp('scripts/educator-package.mjs');
 const { esc } = await imp('scripts/worksheet.mjs');
@@ -32,17 +35,23 @@ const { packagePlan } = await imp('engine/src/classroom-build.js');
 const { SEEDS } = await imp('server/src/marketing-seed.js');
 const { trackedLink } = await imp('server/src/marketing.js');
 
+// The first pack's seed (made for TpT before its $29 seller fee ruled it out).
 const SEED = process.env.SEED || 'tpt-sample-2026-12';
 const SITE = 'https://thelogicgrid.com';
-const seed = SEEDS.find((s) => s.id === 'tpt-2026');
-const link = (content) => trackedLink(SITE, seed.ads.find((a) => a.content === content), seed.campaign.code);
-const LINKS = { pack: link('sample-pack'), keys: link('answer-key'), play: link('play-online') };
+const seed = SEEDS.find((s) => s.id === 'sample-pack-2026');
+const link = (content) => trackedLink(SITE, seed.ads.find((a) => a.channel === 'oercommons' && a.content === content), seed.campaign.code);
+// The links page in each copy (null: no links page).
+const VARIANTS = {
+  site: { pack: `${SITE}/educators/#edu-form`, keys: `${SITE}/educators/#edu-form`, play: `${SITE}/?play=now` },
+  oer: { pack: link('sample-pack'), keys: link('answer-key'), play: link('play-online') },
+  tes: null,
+};
 const TITLE = 'Logic Grid Puzzles with Stories: Free Sample Pack (Grades 3-5)';
 const YEAR = new Date().getFullYear();
 
 // ------------------------------------------------------------------ puzzles
 const checked = checkRequest({
-  educator: { name: 'TpT', email: 'sample@example.com', school: 'TpT sample', role: 'Other' },
+  educator: { name: 'Sample', email: 'sample@example.com', school: 'Sample pack', role: 'Other' },
   grade: '4', count: 8, difficulty: 'progressive', paper: 'letter', keys: 'separate', solutions: true, largePrint: true,
   themes: ['pets/any', 'science/any', 'sports/any', 'farm/any', 'astronomy/any', 'cooking/any', 'adventure/any', 'mystery/any'],
   agree: true,
@@ -118,7 +127,7 @@ const terms = `<section class="page">
 <p>Email support@thelogicgrid.com. If a puzzle gives you trouble, tell us which one and we will look at it.</p>
 </section>`;
 
-const more = `<section class="page">
+const more = (LINKS) => `<section class="page">
 <h1>Want more puzzles like these?</h1>
 <div class="two"><div>
 <p class="lead"><strong>Get a free package made for your class.</strong></p>
@@ -132,10 +141,10 @@ const more = `<section class="page">
 <p><a href="${esc(LINKS.play)}">thelogicgrid.com</a></p>
 <p class="url">${esc(LINKS.play)}</p>
 </div><div class="qrbox">${qr(LINKS.play)}</div></div>
-<p class="small" style="margin-top:2em">If you enjoyed this pack, a quick rating on Teachers Pay Teachers helps other teachers find it. Thank you!</p>
+<p class="small" style="margin-top:2em">If you enjoyed this pack, a quick rating where you downloaded it helps other teachers find it. Thank you!</p>
 </section>`;
 
-const keysEnd = `<section class="page">
+const keysEnd = (LINKS) => `<section class="page">
 <h1>More puzzles, made for your grade</h1>
 <p>Free printable packages for schools: choose the grade, level and themes and get up to 30 story puzzles with answer keys.</p>
 <p><a href="${esc(LINKS.keys)}">thelogicgrid.com/educators</a></p>
@@ -143,31 +152,34 @@ const keysEnd = `<section class="page">
 <p class="url">${esc(LINKS.keys)}</p>
 </section>`;
 
-const files = [
-  { name: 'free-sample-pack-puzzles', title: TITLE, html: doc(TITLE, cover + terms + puzzles.map((p, i) => puzzlePage(p, i, req, band)).join('\n') + more) },
-  { name: 'free-sample-pack-answer-keys', title: `${TITLE}: answer keys`, html: doc(`${TITLE}: answer keys`, puzzles.map((p, i) => keyPage(p, i, req)).join('\n') + keysEnd) },
-];
+const puzzlePages = puzzles.map((p, i) => puzzlePage(p, i, req, band)).join('\n');
+const keyPages = puzzles.map((p, i) => keyPage(p, i, req)).join('\n');
+const files = Object.entries(VARIANTS).flatMap(([v, L]) => [
+  { dir: v, name: 'free-sample-pack-puzzles', title: TITLE, html: doc(TITLE, cover + terms + puzzlePages + (L ? more(L) : '')) },
+  { dir: v, name: 'free-sample-pack-answer-keys', title: `${TITLE}: answer keys`, html: doc(`${TITLE}: answer keys`, keyPages + (L ? keysEnd(L) : '')) },
+]);
 
 mkdirSync(OUT, { recursive: true });
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const browser = await chromium.launch();
-const tmp = join(os.tmpdir(), `flg-tpt-${process.pid}`);
+const tmp = join(os.tmpdir(), `flg-sample-${process.pid}`);
 mkdirSync(tmp, { recursive: true });
 try {
   const page = await browser.newPage();
   for (const f of files) {
     await page.setContent(f.html, { waitUntil: 'load' });
-    await page.pdf({ path: join(OUT, `${f.name}.pdf`), format: 'Letter', margin: { top: '14mm', bottom: '16mm', left: '14mm', right: '14mm' }, printBackground: true,
+    mkdirSync(join(OUT, f.dir), { recursive: true });
+    await page.pdf({ path: join(OUT, f.dir, `${f.name}.pdf`), format: 'Letter', margin: { top: '14mm', bottom: '16mm', left: '14mm', right: '14mm' }, printBackground: true,
       displayHeaderFooter: true, headerTemplate: '<span></span>',
       footerTemplate: `<div style="font-size:8px;width:100%;text-align:center;color:#555;font-family:Arial,sans-serif">© ${YEAR} The Fantastical Logic Grid · thelogicgrid.com · page <span class="pageNumber"></span> of <span class="totalPages"></span></div>` });
   }
 
   // Page pictures for the thumbnails.
-  const shot = (pdf, n, name) => { execFileSync('pdftoppm', ['-f', String(n), '-l', String(n), '-r', '110', '-png', '-singlefile', join(OUT, pdf), join(tmp, name)]); return `data:image/png;base64,${readFileSync(join(tmp, `${name}.png`)).toString('base64')}`; };
+  const shot = (pdf, n, name) => { execFileSync('pdftoppm', ['-f', String(n), '-l', String(n), '-r', '110', '-png', '-singlefile', join(OUT, 'site', pdf), join(tmp, name)]); return `data:image/png;base64,${readFileSync(join(tmp, `${name}.png`)).toString('base64')}`; };
   const pCover = shot('free-sample-pack-puzzles.pdf', 1, 'cover');
   // The page where a puzzle starts, found by its heading line.
-  const startOf = (n) => { for (let i = 1; i < 99; i++) { const t = execFileSync('pdftotext', ['-f', String(i), '-l', String(i), join(OUT, 'free-sample-pack-puzzles.pdf'), '-'], { encoding: 'utf8' }); if (t.startsWith(`Puzzle ${n} ·`)) return i; } throw new Error(`Puzzle ${n} not found`); };
+  const startOf = (n) => { for (let i = 1; i < 99; i++) { const t = execFileSync('pdftotext', ['-f', String(i), '-l', String(i), join(OUT, 'site', 'free-sample-pack-puzzles.pdf'), '-'], { encoding: 'utf8' }); if (t.startsWith(`Puzzle ${n} ·`)) return i; } throw new Error(`Puzzle ${n} not found`); };
   const pPuzzle = shot('free-sample-pack-puzzles.pdf', startOf(1), 'puzzle1');
   const pPuzzle2 = shot('free-sample-pack-puzzles.pdf', startOf(puzzles.length), 'puzzleN');
   const pKey = shot('free-sample-pack-answer-keys.pdf', 1, 'key1');
@@ -212,9 +224,12 @@ h1{font-family:Cinzel,serif;font-weight:700;line-height:1.05}h1 em{font-style:no
 <div style="text-align:right"><p style="font-size:46px;font-weight:700">Story logic puzzles for every grade</p><p style="font-size:34px;color:#f5c451;margin-top:10px">Critical thinking · Close reading · Exactly one answer</p></div></div>`);
 } finally { await browser.close(); rmSync(tmp, { recursive: true, force: true }); }
 
-// The upload: TpT takes one file, so both PDFs go in a zip.
-rmSync(join(OUT, 'free-sample-pack.zip'), { force: true });
-execFileSync('zip', ['-j', '-q', join(OUT, 'free-sample-pack.zip'), join(OUT, 'free-sample-pack-puzzles.pdf'), join(OUT, 'free-sample-pack-answer-keys.pdf')]);
+// One file with both PDFs, for sites that take a single upload.
+for (const v of Object.keys(VARIANTS)) {
+  const d = join(OUT, v);
+  rmSync(join(d, 'free-sample-pack.zip'), { force: true });
+  execFileSync('zip', ['-j', '-q', '-X', join(d, 'free-sample-pack.zip'), join(d, 'free-sample-pack-puzzles.pdf'), join(d, 'free-sample-pack-answer-keys.pdf')]);
+}
 
 if (!mine) prior.packs.push({ seed: SEED, made: new Date().toISOString().slice(0, 10), title: TITLE, storyIds, titles: puzzles.map((p) => p.title) });
 writeFileSync(idsFile, `${JSON.stringify(prior, null, 2)}\n`);
