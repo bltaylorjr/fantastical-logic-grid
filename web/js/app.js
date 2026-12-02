@@ -1987,6 +1987,7 @@ async function renderSolvedExtras(save) {
     sent = dailyResults.finished(save.daily, save.elapsedMs, save.revealed);
   }
   if (save.daily) showDailyNumbers(save, sent);
+  renderQuickNext(save);
   if (!save.daily || save.revealed) return;
   const st = daily.streak(await stats.solveLog().catch(() => []), save.daily);
   if (!S || S.save !== save) return;
@@ -1995,6 +1996,25 @@ async function renderSolvedExtras(save) {
     ? (st.current > 1 ? `Daily streak: ${st.current} days in a row. Come back tomorrow for the next one.` : 'Your daily streak has started. Come back tomorrow for the next puzzle.')
     : 'This daily puzzle was finished after its day, so it does not add to your streak.';
 }
+// "One more quick puzzle?": after a solve, one of the other games (a
+// different one each day) is offered, so a player who finished the case has
+// a short next step. Only games that are switched on are offered.
+function quickNextGame(day = daily.puzzleDay()) {
+  const on = games.GAMES.filter((g) => g.id !== 'logic-grid' && !g.soon && (g.id === 'ninetimesnine' ? numberPlace.enabled() : kitGames.KIT_GAMES[g.id] ? kitGames.enabled(g.id) : false));
+  if (!on.length) return null;
+  const n = Math.floor(Date.parse(`${day}T00:00:00Z`) / 86400_000);
+  return on.at(((n % on.length) + on.length) % on.length);
+}
+function renderQuickNext(save) {
+  const box = $('#quick-next');
+  const g = save.race || isPreview ? null : quickNextGame();
+  box.hidden = !g;
+  if (!g) return;
+  $('#quick-next-name').textContent = g.name;
+  $('#quick-next-blurb').textContent = g.blurb;
+  $('#quick-next-go').onclick = () => openFromCard(g.id);
+}
+
 // A gentle support ask on the solved panel (support.js), right after a fresh
 // solve: never after a revealed answer or in a race, at most once a week.
 async function renderSupportAsk(save) {
@@ -2059,9 +2079,11 @@ $('#share-result').onclick = async () => {
   if (save.daily) { try { streakNow = daily.streak(await stats.solveLog(), save.daily).current; } catch (e) { /* no streak */ } }
   const info = {
     title: save.name, tier: p.difficulty.name, theme: p.theme.name, size: `${p.categories.length} × ${p.categories[0].items.length}`,
-    time: fmtTime(save.elapsedMs), hints: save.hintsUsed || 0, daily: save.daily ? daily.longDate(save.daily) : null, streak: streakNow,
+    time: fmtTime(save.elapsedMs), hints: save.hintsUsed || 0, mistakes: save.mistakes || 0, daily: save.daily ? daily.longDate(save.daily) : null, streak: streakNow,
   };
   const res = await shareResult(info);
+  // Counted once per daily puzzle, so the admin sees how often players share.
+  if (save.daily && res.done !== 'cancelled' && !save.dailyShared) { save.dailyShared = true; scheduleSave(); dailyResults.shared(save.daily); }
   if (res.done === 'shared') $('#share-note').textContent = 'Shared.';
   else if (res.done === 'cancelled') $('#share-note').textContent = '';
   else openShareDialog(res, info);

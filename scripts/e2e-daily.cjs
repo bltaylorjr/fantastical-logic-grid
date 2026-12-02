@@ -54,6 +54,9 @@ const SITE = path.join(__dirname, '..', 'dist', 'site');
     assert(shared.files === 1 && shared.text.includes(latest.title) && /daily\//.test(shared.text), 'Share my result sends a picture and a message with a link');
     const answers = await page.evaluate(() => window.__flg.state.puzzle.answerKey.questions.map((q) => q.answer));
     assert(!answers.some((a) => shared.text.includes(a)), 'the shared message gives no answers away');
+    assert(/^🔍 \d+:\d{2} [🟩🟨🟥]{5}/u.test(shared.text), 'the message starts with the spoiler-free score line');
+    assert(await page.evaluate(() => !!(document.querySelector('.share-row').compareDocumentPosition(document.querySelector('#solved-streak')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'Share my result comes before the streak on the solved panel');
+    assert(await page.locator('#quick-next').isVisible() && (await page.textContent('#quick-next-name')).length > 2, 'one more quick puzzle from another game is offered');
 
     // Without a share sheet the message is shown to copy.
     await page.evaluate(() => { navigator.share = undefined; });
