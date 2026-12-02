@@ -17,7 +17,10 @@ const AUTH_PORT = 8141;
 const API_PORT = 8142;
 const APP_PORT = 8143;
 const APP = `http://localhost:${APP_PORT}`;
-const IDLE_MINUTES = 0.15; // 9 seconds; the warning shows halfway
+// 30 seconds; the warning shows halfway. (9 seconds was too short on the
+// slower build server: signing up and making the passkey could take longer
+// than that with no taps, so the game signed out in the middle of it.)
+const IDLE_MINUTES = 0.5;
 
 // ------------------------------------------------ stand-in for Firebase Auth
 function startAuth(signer) {
@@ -136,7 +139,10 @@ function startAuth(signer) {
 
     // ---- Turn it on: the device makes a passkey.
     await page.check('#acct-bio-on');
-    await page.waitForFunction(() => /is on for this device/.test(document.querySelector('#acct-bio-msg').textContent));
+    await page.waitForFunction(() => /is on for this device/.test(document.querySelector('#acct-bio-msg').textContent), null, { timeout: 60000 }).catch(async (e) => {
+      console.log('passkey message while waiting:', JSON.stringify(await page.textContent('#acct-bio-msg')));
+      throw e;
+    });
     const bio = await page.evaluate(() => JSON.parse(localStorage.getItem('flg.bio')));
     assert(bio && bio.id && bio.key && bio.email === 'player@example.com', 'a passkey for this account is saved on the device');
     const { credentials } = await cdp.send('WebAuthn.getCredentials', { authenticatorId });
@@ -150,7 +156,7 @@ function startAuth(signer) {
     const title = await page.textContent('#p-title');
     await page.locator('td.c').nth(0).click();
     await page.locator('td.c').nth(5).click();
-    await page.waitForSelector('#dlg-idle[open]', { timeout: 20000 }).catch(async (e) => {
+    await page.waitForSelector('#dlg-idle[open]', { timeout: 60000 }).catch(async (e) => {
       // Say what kept the game awake, so a failure here can be read from the log.
       const busy = await page.evaluate(() => ({ speaking: !!(window.speechSynthesis && speechSynthesis.speaking),
         playing: [...document.querySelectorAll('video, audio')].filter((m) => !m.paused && !m.ended).map((m) => m.currentSrc || m.id || m.tagName) }));
@@ -162,7 +168,7 @@ function startAuth(signer) {
     await page.waitForSelector('#dlg-idle[open]', { state: 'detached' });
     assert(await signedInAs() === 'player@example.com', 'Keep playing keeps the player signed in');
 
-    await page.waitForSelector('#dlg-account[open] [data-view=signin]:not([hidden])', { timeout: 30000 });
+    await page.waitForSelector('#dlg-account[open] [data-view=signin]:not([hidden])', { timeout: 60000 });
     assert(await signedInAs() === null, 'the player is signed out after the idle time');
     assert(await page.isVisible('#screen-home'), 'the game goes back to the home screen');
     assert(/without any activity/.test(await page.textContent('#si-idle')), 'the sign-in window says why');

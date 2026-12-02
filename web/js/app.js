@@ -70,10 +70,14 @@ const $ = (s, el = document) => el.querySelector(s);
 // code expects are missing: "Cannot set properties of null"). That happens
 // when the browser kept a stale page next to newer code. Clear the game's
 // offline copy and load fresh files once; saves live elsewhere and are kept.
-// The page halts here instead of half-working.
+// The page halts here instead of half-working. The same goes for code files
+// from different versions (an old compete.js next to a new compete-ui.js gave
+// "c.onName is not a function"): cloud-config.js carries its version too.
 {
   const codeVersion = '__FLG_VERSION__'; // filled in by the build, like the page's stamp
-  const pageVersion = document.querySelector('meta[name="flg-version"]')?.content;
+  const metaVersion = document.querySelector('meta[name="flg-version"]')?.content;
+  const configVersion = /^\d+\.\d+\.\d+$/.test(CLOUD.appVersion || '') ? CLOUD.appVersion : codeVersion;
+  const pageVersion = metaVersion === codeVersion && configVersion !== codeVersion ? configVersion : metaVersion;
   const flag = 'flg-fresh-copy';
   let tried = false;
   try { tried = sessionStorage.getItem(flag) === codeVersion; } catch (e) { /* storage blocked: try once anyway */ }

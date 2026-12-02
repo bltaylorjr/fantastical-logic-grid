@@ -80,7 +80,9 @@ async function epubToHTML(f) {
 }
 async function pdfLoad(f) {
   await loadLibs('pdfworker', 'pdfjs');
-  return pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
+  // isEvalSupported: false is pdf.js's fix for CVE-2024-4367 (a crafted PDF
+  // could run script while its fonts are drawn) in this 3.x version.
+  return pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false }).promise;
 }
 async function pdfToText(f) {
   const pdf = await pdfLoad(f); let html = '';

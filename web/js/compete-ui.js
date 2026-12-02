@@ -50,7 +50,8 @@ export function initCompete(hooks) {
   $('#help-compete').hidden = false;
   name = compete.cachedName();
   // A name saved elsewhere (the Create an account form) shows straight away.
-  compete.onName((n) => { if (account.current() && n !== name) { name = n; renderCard(); } });
+  // A copy mixing old and new files may have a compete.js without onName.
+  if (typeof compete.onName === 'function') compete.onName((n) => { if (account.current() && n !== name) { name = n; renderCard(); } });
   wireName();
   wireRace();
   wireBoard();
