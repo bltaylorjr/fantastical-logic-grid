@@ -71,7 +71,7 @@ ol li{margin:0 0 .3em}
 
 const orderNames = (p) => p.categories.slice(1).map((c) => c.name).join(', ');
 
-function puzzlePage(p, i, req, band) {
+export function puzzlePage(p, i, req, band) {
   const level = TIERS[p.difficulty.id].name;
   const story = gradeStory(p, band);
   return `<section class="page">
@@ -89,7 +89,7 @@ ${gridTable(p)}</div>
 </section>`;
 }
 
-function keyPage(p, i, req) {
+export function keyPage(p, i, req) {
   const steps = req.solutions ? `<h2>Worked solution</h2>
 <ol class="steps">${p.solvePath.map((s) => `<li>${esc(s.explanation)}</li>`).join('')}</ol>` : '';
   return `<section class="page key">
