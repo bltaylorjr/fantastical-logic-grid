@@ -1,10 +1,13 @@
 // The Fantastical Logic Grid Mystery Casebook: a print-on-demand paperback for
 // Amazon KDP, made from the game's own puzzle engine.
 //
-//   node media/casebook/make-casebook.mjs [volume]      (default: 1)
+//   node media/casebook/make-casebook.mjs [volume] [ink]   (defaults: 1 black)
+//   ink: black (black & white, the default) or standard (KDP standard color accents)
+// The interior has no pictures (Bobby, 2026-12-02): story, clues, the grid,
+// a blank record table with the category headings, and room for notes.
 //
-// Writes media/casebook/out/vol-<n>/:
-//   interior.pdf         8.5 x 11 in, no bleed, black ink, KDP margins
+// Writes media/casebook/out/vol-<n>-<ink>/:
+//   interior.pdf         8.5 x 11 in, no bleed, KDP margins
 //   cover.pdf            full wrap (back, spine, front) with 0.125 in bleed,
 //                        sized from the interior's page count on white paper
 //   cover-front.png      the front panel, for ads and the website
@@ -24,6 +27,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { gridTable, esc } from '../../scripts/worksheet.mjs';
+import { scene } from './scenes.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
@@ -40,10 +44,17 @@ const VOLUMES = {
     seed: 'casebook-vol1-2026-12',
     year: 2026,
     // The rank ladder: [tier, rank name, how many cases]
-    ranks: [['easy', 'Rookie', 10], ['medium', 'Detective', 12], ['hard', 'Inspector', 12], ['expert', 'Chief Inspector', 10], ['mensa', 'Cold Case', 4]],
+    ranks: [['easy', 'Rookie', 20], ['medium', 'Detective', 25], ['hard', 'Inspector', 25], ['expert', 'Chief Inspector', 20], ['mensa', 'Cold Case', 10]],
   },
 };
 const vol = Number(process.argv[2] || 1);
+const INK = process.argv[3] || 'black';
+if (!['standard', 'black'].includes(INK)) throw new Error('Ink is standard or black.');
+const BW = INK === 'black';
+// KDP list prices we suggest: 60% royalty from $9.99 up.
+const PRICE = { standard: 16.99, black: 12.99 }[INK];
+// Spine thickness per page (KDP): white paper, black or standard color.
+const PAPER_IN = 0.002252;
 const V = VOLUMES[vol];
 if (!V) throw new Error(`No volume ${vol} in VOLUMES.`);
 
@@ -56,6 +67,8 @@ export const BOOK = {
   trim: [8.5, 11],
   paper: 'white',
 };
+// One accent color per scene, for headers in the color edition.
+const ACCENT = { whodunit: '#5b3b7a', heist: '#1f5e74', missing: '#c0603a', cozy: '#4f9e46', haunted: '#2f6b57', noir: '#2c3e5c', liner: '#2d6c8f', school: '#c8483c', circus: '#b52a3a', theater: '#a3172c', camp: '#2d4f7c' };
 const RANK_DOTS = { easy: 1, medium: 2, hard: 3, expert: 4, mensa: 5 };
 
 // ---------------------------------------------------------------- used stories
@@ -115,7 +128,7 @@ for (const [tier, rank, count] of V.ranks) {
     if (!p) throw new Error(`Could not find a new story for case ${k + 1}.`);
     if (best < 6) console.warn(`\nCase ${k + 1}: best story found scores ${best} of 7 (${p.title}).`);
     // Missing person titles: "The Empty Bride" reads better as "The Vanished Bride".
-    if (topic.id === 'missing' && /^The (Empty|Last) /.test(p.title) && !titles.has(p.title.replace(/^The \w+/, 'The Vanished'))) p.title = p.title.replace(/^The \w+/, 'The Vanished');
+    { const fix = topic.id === 'missing' ? p.title.replace(/^The (Empty|Last|Moonless Lost|Moonless) /, 'The Vanished ') : p.title.replace(/^The Moonless Lost /, 'The Lost '); if (fix !== p.title && !titles.has(fix)) p.title = fix; }
     for (const x of ['o', 'i', 'm']) parts.add(`${topic.id}|${x}${p.story.parts[x]}`);
     if (used.has(p.story.id)) throw new Error(`Could not find a new story for case ${k + 1}.`);
     used.add(p.story.id);
@@ -126,7 +139,7 @@ for (const [tier, rank, count] of V.ranks) {
     const keep = lines.filter((x, i) => i < 2 || !asides.has(x));
     lines.forEach((x) => asides.add(x));
     paras[0] = keep.join(' ');
-    cases.push({ n: k + 1, tier, rank, topic: topic.name, p, paras });
+    cases.push({ n: k + 1, tier, rank, topic: topic.name, topicId: topic.id, p, paras });
     process.stdout.write(`\rCase ${k + 1}: ${p.title.padEnd(40)}`);
   }
 }
@@ -177,12 +190,14 @@ body{margin:0}
 .folio .run{font-family:Cinzel,serif;font-size:7.5pt;letter-spacing:.12em;margin:0 .6em}
 h1,h2,h3,.cz{font-family:Cinzel,Georgia,serif}
 h1{font-size:20pt;line-height:1.15;margin:.1em 0 .35em}
-h2{font-size:11pt;letter-spacing:.08em;margin:.9em 0 .35em;padding-bottom:2px;border-bottom:1.2px solid #111}
+h2{font-size:11pt;letter-spacing:.08em;margin:.9em 0 .35em;padding-bottom:2px;border-bottom:1.2px solid var(--acc,#111);color:var(--acc,#111)}
 h3{font-size:10.5pt;margin:.8em 0 .2em}
 p{margin:0 0 .55em}
-.filehead{display:flex;justify-content:space-between;align-items:baseline;border-top:3px double #111;border-bottom:1px solid #111;padding:4px 0 3px;font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase}
-.filehead b{font-family:Cinzel,serif;font-size:10.5pt;letter-spacing:.14em}
-.dots{letter-spacing:.12em;font-size:9pt}
+.filehead{display:flex;justify-content:space-between;align-items:baseline;border-top:3px double var(--acc,#111);border-bottom:1px solid var(--acc,#111);padding:4px 0 3px;font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase}
+.filehead b{font-family:Cinzel,serif;font-size:10.5pt;letter-spacing:.14em;color:var(--acc,#111)}
+.scene{display:block;width:100%;height:1.05in;margin:.1in 0 .06in;border-radius:.1in;flex:none}
+.title .scene,.divider .scene{height:1.6in;margin:.3in 0}
+.dots{letter-spacing:.12em;font-size:9pt;color:${BW ? '#111' : '#b8860b'}}
 .stamp{float:right;margin:.06in .05in .05in .25in;line-height:1.3;transform:rotate(-7deg);border:2.5px solid #9a9a9a;color:#8a8a8a;font-family:Cinzel,serif;font-weight:700;letter-spacing:.2em;padding:2px 10px;font-size:10pt;border-radius:3px}
 .story p:first-child::first-letter{font-family:Cinzel,serif;font-size:2.6em;float:left;line-height:.9;margin:.06em .08em 0 0}
 .goal{font-weight:700}
@@ -194,7 +209,7 @@ ol{margin:0;padding-left:1.7em}
 .lgrid th,.lgrid td{padding:0;text-align:center;vertical-align:middle}
 .lgrid td{width:.27in;height:.27in;border:.9px solid #444}
 .lgrid .corner{border:0}
-.lgrid .cat{padding:3px 4px;font-family:Cinzel,serif;font-weight:700;font-size:8pt;letter-spacing:.06em;background:#e6e6e6;border:.9px solid #444}
+.lgrid .cat{padding:3px 4px;font-family:Cinzel,serif;font-weight:700;font-size:8pt;letter-spacing:.06em;background:var(--tint,#e6e6e6);border:.9px solid #444}
 .lgrid thead .item{height:1.25in;vertical-align:bottom;padding:4px 1px;border:.9px solid #444}
 .lgrid thead .item span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
 .lgrid .side span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
@@ -205,6 +220,12 @@ ol{margin:0;padding-left:1.7em}
 .notes{flex:1;margin-top:.15in;border:1px solid #777;border-radius:4px;padding:.08in .15in;min-height:1in;
   background:repeating-linear-gradient(to bottom,transparent 0,transparent .3in,#9a9a9a .3in,#9a9a9a calc(.3in + .7px));background-origin:content-box;background-clip:content-box}
 .notes .lab{font-family:Cinzel,serif;font-size:8.5pt;letter-spacing:.12em;background:#fff;display:inline-block;padding-right:6px}
+.rec{border-collapse:collapse;width:100%;font-size:9pt;flex:none;table-layout:fixed}
+.rec th,.rec td{border:.9px solid #444;height:.25in;overflow:hidden;white-space:nowrap;padding:0 6px;text-align:left}
+.rec thead th{background:var(--tint,#e6e6e6);font-family:Cinzel,serif;font-size:8pt;letter-spacing:.06em;height:.24in}
+.rec tbody th{font-weight:700;width:1.35in}
+.casel .notes{min-height:.7in}
+.caser .notes{min-height:.5in}
 .closed{display:flex;gap:.3in;justify-content:space-between;margin-top:.12in;font-size:9pt}
 .closed span{white-space:nowrap}
 .help{font-size:8.5pt;color:#333;text-align:center;margin:.12in 0 0}
@@ -240,7 +261,7 @@ dl.types dd i{color:#333}
 .key h3 .kn{letter-spacing:.1em;margin-right:.5em}
 .key table{border-collapse:collapse;font-size:8.3pt;width:100%}
 .key th,.key td{border:.6px solid #888;padding:1.5px 4px;text-align:left}
-.key thead th{background:#e6e6e6;font-family:Cinzel,serif;font-size:7.5pt;letter-spacing:.05em}
+.key thead th{background:var(--tint,#e6e6e6);font-family:Cinzel,serif;font-size:7.5pt;letter-spacing:.05em}
 .key .qa{font-size:8.5pt;margin:.05in 0 0}
 .key .end{font-size:8.5pt;font-style:italic;margin:.03in 0 0}
 .measure{position:absolute;left:-20in;top:0;width:7.25in}
@@ -272,7 +293,7 @@ function front() {
 <ol>
 <li><b>The story</b> sets the scene and tells you who is involved.</li>
 <li><b>The clues</b> are the facts. Every one of them is true, and together they lead to one answer.</li>
-<li><b>The evidence grid</b> is on the facing page, so the clues and the grid sit side by side.</li>
+<li><b>The evidence grid</b> is on the facing page, so the clues and the grid sit side by side. Under it, a blank record table has a column for each category: write in each match as you find it.</li>
 <li><b>The questions</b> tell you what the chief wants to know. The first question is always the big one.</li>
 </ol>
 <h2>Your rank</h2>
@@ -320,14 +341,19 @@ function front() {
 <dt>If / then</dt><dd>A fact that only applies in one case. <i>“If Juno took the map, then Theo was in the study.”</i> If you ever learn Theo was not in the study, Juno did not take the map.</dd>
 </dl>
 <div class="box"><b>Order matters.</b> When a clue says higher, lower, earlier or later, the story tells you which end of the list is which. Read the story notes carefully.</div>`, 'Handbook'));
-  // Contents and the case log are filled with page numbers after layout.
-  out.push(page('', `<div class="filehead"><b>Contents</b><span>${cases.length} case files</span></div>
+  // Contents and the case log are filled with page numbers after layout,
+  // 34 cases to a page. Front matter stays an odd page count, so every case
+  // opens on a left page with its grid on the facing right page.
+  const chunks = [];
+  for (let i = 0; i < cases.length; i += 34) chunks.push(cases.slice(i, i + 34));
+  chunks.forEach((part, j) => out.push(page('', `<div class="filehead"><b>Contents</b><span>${j ? 'continued' : `${cases.length} case files`}</span></div>
 <table class="list"><thead><tr><th>File</th><th>Case</th><th>Scene</th><th>Rank</th><th class="r">Page</th></tr></thead><tbody>
-${cases.map((c) => `<tr><td>No. ${no(c.n)}</td><td>${esc(c.p.title)}</td><td>${esc(c.topic)}</td><td>${esc(c.rank)}</td><td class="r" data-pageof="case-${c.n}"></td></tr>`).join('')}
-<tr><td></td><td><b>Case Solutions</b></td><td></td><td></td><td class="r" data-pageof="solutions"></td></tr></tbody></table>`, 'Contents'));
-  out.push(page('', `<div class="filehead"><b>Case log</b><span>Record every case you close</span></div>
+${part.map((c) => `<tr><td>No. ${no(c.n)}</td><td>${esc(c.p.title)}</td><td>${esc(c.topic)}</td><td>${esc(c.rank)}</td><td class="r" data-pageof="case-${c.n}"></td></tr>`).join('')}
+${j === chunks.length - 1 ? '<tr><td></td><td><b>Case Solutions</b></td><td></td><td></td><td class="r" data-pageof="solutions"></td></tr>' : ''}</tbody></table>`, 'Contents')));
+  chunks.forEach((part, j) => out.push(page('', `<div class="filehead"><b>Case log</b><span>${j ? 'continued' : 'Record every case you close'}</span></div>
 <table class="list log"><thead><tr><th>File</th><th>Case</th><th>Date closed</th><th>Time taken</th><th>Peeked?</th></tr></thead><tbody>
-${cases.map((c) => `<tr><td>No. ${no(c.n)}</td><td>${esc(c.p.title)}</td><td></td><td></td><td></td></tr>`).join('')}</tbody></table>`, 'Case log'));
+${part.map((c) => `<tr><td>No. ${no(c.n)}</td><td>${esc(c.p.title)}</td><td></td><td></td><td></td></tr>`).join('')}</tbody></table>`, 'Case log')));
+  if (out.length % 2 === 0) out.push(page('', `<div class="filehead"><b>Notes</b><span>&nbsp;</span></div><div class="notes" style="margin-top:.2in"><span class="lab">DETECTIVE’S NOTES</span></div>`, 'Notes'));
   return out;
 }
 
@@ -340,14 +366,19 @@ function casePages(c) {
 <h1><span class="stamp">CONFIDENTIAL</span>${esc(p.title)}</h1>
 <div class="story">${story}</div>
 <h2>The clues</h2><ol class="clues">${p.clues.map((x) => `<li>${esc(x.text)}</li>`).join('')}</ol>
-<h2>Questions for the chief</h2><ol class="qs">${p.questions.map((q) => `<li>${esc(q.text)}<span class="ans"></span></li>`).join('')}</ol>`, `Case ${no(c.n)} · ${p.title}`);
+<h2>Questions for the chief</h2><ol class="qs">${p.questions.map((q) => `<li>${esc(q.text)}<span class="ans"></span></li>`).join('')}</ol>
+<div class="notes"><span class="lab">DETECTIVE’S NOTES</span></div>`, `Case ${no(c.n)} · ${p.title}`);
   const right = page('caser', `${head}
 <h2 style="margin-top:.12in">Evidence grid</h2>
 <div class="gridbox">${gridTable(p)}</div>
 <p class="help">X: these two do not go together. O: they do. One O in each row and column of every block.</p>
+<h2>Record your matches</h2>
+<table class="rec"><thead><tr>${p.categories.map((x) => `<th>${esc(x.name)}</th>`).join('')}</tr></thead>
+<tbody>${p.categories[0].items.map((it) => `<tr><th>${esc(it.label)}</th>${p.categories.slice(1).map(() => '<td></td>').join('')}</tr>`).join('')}</tbody></table>
 <div class="notes"><span class="lab">DETECTIVE’S NOTES</span></div>
 <div class="closed"><span>Case opened: ______________</span><span>Case closed: ______________</span><span>☐ Solved without peeking</span></div>`, `Case ${no(c.n)} · ${p.title}`);
-  return [left.replace('class="page casel"', `class="page casel" id="case-${c.n}"`), right];
+  const style = BW ? '' : ` style="--acc:${ACCENT[c.topicId]};--tint:${ACCENT[c.topicId]}22"`;
+  return [left.replace('class="page casel"', `class="page casel" id="case-${c.n}"${style}`), right.replace('class="page caser"', `class="page caser"${style}`)];
 }
 
 const keyBlock = (c) => `<div class="key"><h3><span class="kn">No. ${no(c.n)}</span>${esc(c.p.title)}</h3>
@@ -431,9 +462,12 @@ const LAYOUT = `
     const t = box.querySelector('table');
     const page = box.closest('.page');
     const room = page.clientWidth - parseFloat(getComputedStyle(page).paddingLeft) - parseFloat(getComputedStyle(page).paddingRight);
-    const maxH = 6.6 * PAGE_IN;
-    const z = Math.min(1, room / t.offsetWidth, maxH / t.offsetHeight);
+    let z = Math.min(1, room / t.offsetWidth);
     if (z < 1) t.style.zoom = z.toFixed(3);
+    // Then smaller until the record table and notes fit below it.
+    const bottom = () => Math.max(...[...page.children].filter((el) => !el.classList.contains('folio')).map((el) => el.getBoundingClientRect().bottom)) - page.getBoundingClientRect().top;
+    const limit = 11 * PAGE_IN - 0.75 * PAGE_IN;
+    while (bottom() > limit && z > 0.5) { z *= 0.96; t.style.zoom = z.toFixed(3); }
   }
   // Text pages that run long: smaller type, never under 8.5 pt.
   const problems = [];
@@ -451,7 +485,7 @@ const interiorHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"
 <body>${pages.join('\n')}</body></html>`;
 
 // ---------------------------------------------------------------- print
-const out = join(here, 'out', `vol-${vol}`);
+const out = join(here, 'out', `vol-${vol}-${INK}`);
 mkdirSync(out, { recursive: true });
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch();
@@ -473,13 +507,14 @@ console.log(`Interior: ${pageCount} pages.`);
 // (white paper), spine text only from 80 pages, 0.0625 in clear of the spine
 // folds, barcode box 2 x 1.2 in at the back's lower right left clear.
 const BLEED = 0.125;
-const spine = Math.round(pageCount * 0.002252 * 10000) / 10000;
+const spine = Math.round(pageCount * PAPER_IN * 10000) / 10000;
 const [TW, TH] = BOOK.trim;
 const W = Math.round((BLEED * 2 + TW * 2 + spine) * 10000) / 10000;
 const H = TH + BLEED * 2;
 const spineText = pageCount >= 80;
-const cost = printingCost({ format: 'paperback', ink: 'black', trim: '8.5x11', pages: pageCount });
-const price = 9.99;
+const cost = printingCost({ format: 'paperback', ink: INK, trim: '8.5x11', pages: pageCount });
+if (cost.error) throw new Error(cost.error);
+const price = PRICE;
 const roy = royalty({ price, cost: cost.cost });
 const royEx = royalty({ price, cost: cost.cost, expanded: true });
 
@@ -504,16 +539,17 @@ h1{font-family:Cinzel,serif;font-weight:700;color:#f3d27a;font-size:62pt;line-he
 .sub{font-size:16pt;line-height:1.3;max-width:6.4in;margin:0 auto}
 .art{margin:.32in auto .1in;position:relative;width:4.3in;height:4.3in}
 .stamp{position:absolute;right:-.15in;top:.25in;transform:rotate(12deg);border:4px solid #c2473d;color:#e2584c;font-family:Cinzel,serif;font-weight:700;letter-spacing:.18em;font-size:20pt;padding:4px 14px;border-radius:4px;background:#0f132099}
+.front>*:not(.skyline):not(.author){position:relative;z-index:1}
 .badges{display:flex;justify-content:center;gap:.18in;margin-top:.12in;font-size:12pt;letter-spacing:.04em}
 .badges span{border:1.5px solid #d9b45a;border-radius:99px;padding:4px 14px;color:#f3d27a}
-.author{position:absolute;left:0;right:0;bottom:${BLEED + 0.5}in;font-family:Cinzel,serif;font-size:17pt;letter-spacing:.22em;color:#efe6cf}
+.author{position:absolute;left:0;right:0;bottom:${BLEED + 1.75}in;text-shadow:0 2px 6px #000;z-index:2;font-family:Cinzel,serif;font-size:17pt;letter-spacing:.22em;color:#efe6cf}
 .back h2{font-family:Cinzel,serif;color:#f3d27a;font-size:22pt;line-height:1.15;margin:0 0 .14in}
 .back p{font-size:12pt;line-height:1.45;margin:0 0 .12in}
 .back ul{font-size:11.5pt;line-height:1.45;margin:.05in 0 .15in;padding-left:1.2em}
 .back li{margin:0 0 .05in}
 .back li::marker{color:#d9b45a}
-.mini{display:flex;gap:.35in;align-items:center;margin:.3in 0 0 .1in}
-.mini .sheet{background:#fbf7ec;color:#111;border-radius:4px;padding:.12in;transform:rotate(-2deg);box-shadow:0 6px 18px #0008;zoom:.8;font-family:"Atkinson Hyperlegible",Arial,sans-serif}
+.mini{display:flex;gap:.35in;align-items:center;margin:.2in 0 0 .1in}
+.mini .sheet{background:#fbf7ec;color:#111;border-radius:4px;padding:.12in;transform:rotate(-2deg);box-shadow:0 6px 18px #0008;zoom:.68;font-family:"Atkinson Hyperlegible",Arial,sans-serif}
 .lgrid{border-collapse:collapse;font-size:8.5pt}
 .lgrid th,.lgrid td{padding:0;text-align:center;vertical-align:middle}
 .lgrid td{width:.27in;height:.27in;border:.9px solid #444}
@@ -523,6 +559,13 @@ h1{font-family:Cinzel,serif;font-weight:700;color:#f3d27a;font-size:62pt;line-he
 .lgrid thead .item span,.lgrid .side span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
 .lgrid tbody .item{text-align:right;padding:0 6px;white-space:nowrap;border:.9px solid #444}
 .lgrid td.l{border-left:2.2px solid #111}.lgrid tr.t>*{border-top:2.2px solid #111}
+.photos{display:flex;gap:.28in;margin:.3in 0 0 .05in}
+.photo{background:#fbf7ec;padding:.08in .08in .3in;box-shadow:0 6px 16px #000a;width:1.85in}
+.photo:nth-child(1){transform:rotate(-4deg)}.photo:nth-child(2){transform:rotate(3deg) translateY(.12in)}.photo:nth-child(3){transform:rotate(-2deg)}
+.photo .scene{display:block;width:100%;height:1.15in}
+.photo span{display:block;font-family:Cinzel,serif;color:#333;font-size:9pt;text-align:center;margin-top:.06in;letter-spacing:.08em}
+.skyline{position:absolute;left:0;right:0;bottom:0;height:2.1in;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 45%);mask-image:linear-gradient(to bottom,transparent 0,#000 45%)}
+.skyline .scene{display:block;width:100%;height:100%}
 .mini .cap{font-size:13pt;line-height:1.4;color:#d8cfb8}
 .site{font-family:Cinzel,serif;color:#d9b45a;font-size:12pt;letter-spacing:.1em;position:absolute;left:${BLEED + 0.55}in;bottom:${BLEED + 0.5}in}
 .barcode{position:absolute;right:.25in;bottom:${BLEED + 0.25}in;width:2in;height:1.2in;background:#fff}
@@ -535,19 +578,20 @@ const coverBody = (guide) => `<body${guide ? ' class="guide"' : ''}><div class="
 <p>A jewel vanishes from a locked museum case. A ghost light flickers in the old theater. A ring goes missing on a ship far out at sea. Somebody knows what happened, and the clues are all here.</p>
 <p>Every case in this book is a story-driven logic grid puzzle with a cast of suspects, a list of true clues and an evidence grid set right beside them. Work through the facts, fill the grid and name the culprit.</p>
 <ul>
-<li><b>${cases.length} case files</b>, from Rookie warm-ups to four fiendish Cold Cases</li>
+<li><b>${cases.length} case files</b>, from Rookie warm-ups to ${V.ranks.at(-1)[2]} fiendish Cold Cases</li>
 <li><b>Brand-new stories</b> written for this book, never used anywhere else</li>
 <li>Every puzzle has <b>exactly one answer</b>, reachable by logic alone</li>
-<li>Clues and grid on <b>facing pages</b>, with room for notes</li>
+<li>Clues and grid on <b>facing pages</b>, with a record table and room for notes</li>
 <li>A how-to-solve guide, a clue handbook and a <b>full answer key</b> with each case's ending</li>
 <li>Large 8.5 × 11 inch pages, easy on the eyes</li>
 </ul>
 <div class="mini"><div class="sheet">${gridTable(sample)}</div><div class="cap">For ages 10 to adult.<br>Perfect for puzzle fans,<br>mystery lovers and<br>curious minds.</div></div>
+<div class="photos">${[['heist', 'Museum heist'], ['haunted', 'Haunted house'], ['liner', 'Ocean liner']].map(([t, l]) => `<div class="photo">${scene(t, { id: `ph-${t}`, bw: false })}<span>${l}</span></div>`).join('')}</div>
 <div class="site">PLAY A FREE CASE DAILY AT ${BOOK.site.toUpperCase()}</div>
 <div class="barcode"></div>
 </div>
 <div class="panel spine">${spineText ? `<div class="t">MYSTERY CASEBOOK${vol > 1 ? ` · VOL. ${vol}` : ''}<span>${esc(BOOK.author.toUpperCase())}</span></div>` : ''}</div>
-<div class="panel front">
+<div class="panel front"><div class="skyline">${scene('whodunit', { id: 'sky', bw: false })}</div>
 <div class="brand">THE FANTASTICAL LOGIC GRID</div>
 <h1>MYSTERY<br>CASEBOOK</h1>${vol > 1 ? `<div class="brand" style="font-size:16pt">VOLUME ${vol}</div>` : ''}
 <hr class="rule">
@@ -588,7 +632,7 @@ await browser.close();
 // ---------------------------------------------------------------- record
 const book = {
   volume: vol, title: BOOK.title, made: new Date().toISOString().slice(0, 10), caseCount: cases.length,
-  interior: { pages: pageCount, trim: '8.5 x 11 in', bleed: false, ink: 'black', paper: 'white' },
+  interior: { pages: pageCount, trim: '8.5 x 11 in', bleed: false, ink: INK, paper: 'white' },
   cover: { widthIn: W, heightIn: H, spineIn: spine, spineText },
   print: { cost: cost.cost, listPrice: price, royalty: roy.amazon, rate: roy.rate, minimumPrice: minimumPrice(cost.cost), expandedRoyalty: royEx.expanded, expandedMinimum: minimumPrice(cost.cost, { expanded: true }) },
   layoutProblems: layout.problems,
