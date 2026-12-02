@@ -19,7 +19,7 @@ export function scoreLine(info) {
   const hints = Math.max(0, Number(info.hints) || 0), mistakes = Math.max(0, Number(info.mistakes) || 0);
   const y = Math.min(5, hints), r = Math.min(5 - y, mistakes);
   const squares = '🟨'.repeat(y) + '🟥'.repeat(r) + '🟩'.repeat(5 - y - r);
-  return [`🔍 ${info.time}`, squares, info.daily && info.streak > 1 ? `🔥${info.streak}` : ''].filter(Boolean).join(' ');
+  return [`🔍${info.caseNo ? ` Case #${info.caseNo}` : ''} ${info.time}`, squares, info.daily && info.streak > 1 ? `🔥${info.streak}` : ''].filter(Boolean).join(' ');
 }
 
 // info: { title, tier, theme, size, time, hints, mistakes, revealed, daily (a date label), streak }
@@ -28,7 +28,7 @@ function message(info) {
   const how = info.hints ? `with ${info.hints} hint${info.hints === 1 ? '' : 's'}` : 'with no hints';
   const parts = [
     `I solved “${info.title}” (${info.tier} · ${info.theme}) in ${info.time} ${how} on The Fantastical Logic Grid.`,
-    info.daily ? `Daily puzzle, ${info.daily}.${info.streak > 1 ? ` ${info.streak}-day streak!` : ''}` : '',
+    info.daily ? `Daily case${info.caseNo ? ` #${info.caseNo}` : ''}, ${info.daily}.${info.streak > 1 ? ` ${info.streak}-day streak!` : ''}` : '',
     'Can you crack it?',
   ];
   return parts.filter(Boolean).join(' ');

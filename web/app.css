@@ -1234,3 +1234,15 @@ html.still *, html.still *::before, html.still *::after { transition-duration: 0
 @media print { .speech-caption { display: none !important; } }
 
 .streak .freeze { white-space: nowrap; }
+
+/* Today's case at the top of the home screen (app.js renderHeroCase). */
+.hero-case { margin: 0 0 16px; padding: 14px 16px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--edge-hi); border-left: 4px solid var(--accent); max-width: 560px; box-sizing: border-box; }
+.hero-case p { margin: 0 0 6px; }
+.hero-case-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; align-items: baseline; }
+.hero-case-top .eyebrow { margin: 0; }
+.hero-case-streak { font-weight: 700; white-space: nowrap; }
+.hero-case-title { font-size: 1.15rem; overflow-wrap: anywhere; }
+.hero-case-title b { color: var(--accent); }
+.hero-case .btn { margin-top: 4px; }
+.case-no { display: block; font-size: .85rem; color: var(--muted); font-weight: 700; letter-spacing: .02em; }
+@media (max-width: 640px) { .hero-case .btn { width: 100%; } }

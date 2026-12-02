@@ -19,6 +19,9 @@ export const puzzleDay = (t = Date.now()) => EASTERN.format(new Date(t));
 // When a puzzle day starts: midnight Eastern (04:00 or 05:00 UTC).
 export const dayStart = (d) => { const est = Date.parse(`${d}T05:00:00Z`); return puzzleDay(est - 3600_000) === d ? est - 3600_000 : est; };
 export const addDays = (d, n) => { const x = new Date(`${d}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return isoDay(x.getTime()); };
+// The Daily Case number: the first daily puzzle (2026-10-25) is Case #1.
+export const CASE_START = '2026-10-25';
+export const caseNumber = (d) => Math.round((Date.parse(`${d}T00:00:00Z`) - Date.parse(`${CASE_START}T00:00:00Z`)) / 86400_000) + 1;
 export const longDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 // The website build marks its game page (meta flg-daily), so there the files

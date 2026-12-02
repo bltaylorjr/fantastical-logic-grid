@@ -32,6 +32,9 @@ const SITE = path.join(__dirname, '..', 'dist', 'site');
     await page.waitForSelector('#daily-today [data-daily]');
     assert((await page.textContent('#daily-today')).includes(latest.title), `the home screen shows today's daily puzzle ("${latest.title}")`);
     assert(await page.isHidden('#daily-streak'), 'no streak before the first daily solve');
+    await page.waitForSelector('#hero-case:not([hidden])');
+    const heroCase = await page.textContent('#hero-case');
+    assert(/Today's case/.test(heroCase) && /Case #\d+:/.test(heroCase) && heroCase.includes(latest.title), "today's case is at the top of the home screen, with its case number");
     await page.click('#daily-today [data-daily]');
     await page.waitForSelector('#screen-play:not([hidden])');
     assert((await page.textContent('#p-title')) === latest.title, 'the daily puzzle opens');
@@ -54,7 +57,7 @@ const SITE = path.join(__dirname, '..', 'dist', 'site');
     assert(shared.files === 1 && shared.text.includes(latest.title) && /daily\//.test(shared.text), 'Share my result sends a picture and a message with a link');
     const answers = await page.evaluate(() => window.__flg.state.puzzle.answerKey.questions.map((q) => q.answer));
     assert(!answers.some((a) => shared.text.includes(a)), 'the shared message gives no answers away');
-    assert(/^🔍 \d+:\d{2} [🟩🟨🟥]{5}/u.test(shared.text), 'the message starts with the spoiler-free score line');
+    assert(/^🔍 Case #\d+ \d+:\d{2} [🟩🟨🟥]{5}/u.test(shared.text), 'the message starts with the spoiler-free score line');
     assert(await page.evaluate(() => !!(document.querySelector('.share-row').compareDocumentPosition(document.querySelector('#solved-streak')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'Share my result comes before the streak on the solved panel');
     assert(await page.locator('#quick-next').isVisible() && (await page.textContent('#quick-next-name')).length > 2, 'one more quick puzzle from another game is offered');
 

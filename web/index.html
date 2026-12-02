@@ -113,6 +113,12 @@
       <p class="eyebrow">Story logic puzzles</p>
       <h1 class="hero-title" id="hero-h">The Fantastical Logic Grid<sup class="tm" aria-hidden="true">™</sup></h1>
       <p class="hero-tag">Every case is a brand new story. Read the clues, fill the grid, close the case.</p>
+      <div class="hero-case" id="hero-case" role="region" aria-labelledby="hero-case-h" hidden>
+        <p class="hero-case-top"><span class="eyebrow" id="hero-case-h">Today's case</span> <span class="hero-case-streak" id="hero-case-streak" hidden></span></p>
+        <p class="hero-case-title"><b id="hero-case-no"></b> <span id="hero-case-title"></span></p>
+        <p class="hero-case-meta muted" id="hero-case-meta"></p>
+        <button class="btn primary" type="button" id="hero-case-go">Open today's case</button>
+      </div>
       <div class="hero-actions">
         <button class="btn primary big" type="button" id="continue-btn" hidden><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg> <span>Continue <small id="continue-name"></small></span></button>
         <button class="btn big" type="button" id="quick-btn">Play a quick puzzle</button>
