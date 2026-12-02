@@ -520,6 +520,10 @@ for (const diff of ['easy', 'medium', 'expert']) {
   }
   const named = checkCustom({ theme: 'Class pets', names: ['Ann', 'Bo', 'Cy'], categories: [{ name: 'Pet', items: 'Fish, Frog, Hamster' }, { name: 'Food', items: ['Pellets', 'Flies', 'Seeds'] }] });
   check('custom theme with 3 names and 3 items makes a 3 x 3 puzzle', !named.errors && generatePuzzle({ custom: named.value, difficulty: 'basic', categories: 5, items: 6, seed: 'pets' }).categories.map((x) => x.items.length).join() === '3,3,3');
+  // A weight list set to "earliest to latest" reads lighter / heavier (player report: Birth Weight).
+  const pups = checkCustom({ theme: 'Puppies', names: ['Ann', 'Bo', 'Cy', 'Di'], categories: [{ name: 'Birth Weight', items: '5 oz, 6 oz, 7 oz, 8 oz', order: 'earlier' }, { name: 'Collar', items: 'Red, Blue, Green, Gold' }] });
+  const pupText = pups.errors ? '' : [0, 1, 2, 3].map((i) => { const p = generatePuzzle({ custom: pups.value, difficulty: 'hard', categories: 3, items: 4, seed: `pups-${i}` }); return `${p.story.paragraphs.join(' ')} ${p.clues.map((c) => c.text).join(' ')}`; }).join(' ');
+  check('a weight list compares as lighter and heavier, never earlier or later', !pups.errors && /lightest|lighter|heavier|heaviest/.test(pupText) && !/earlier|later\b|earliest|latest/.test(pupText), pupText.slice(0, 300));
   check('custom theme needs 2 categories of 3 items', !!checkCustom({ theme: 'X', categories: [{ name: 'A', items: ['1', '2'] }] }).errors);
   check('custom match words need the "not" words too', !!checkCustom({ theme: 'X', categories: [{ name: 'A', items: 'a,b,c', pos: 'likes' }, { name: 'B', items: 'd,e,f' }] }).errors);
   const ok = { educator: { name: 'Ms Lee', email: 'lee@springfield.k12.il.us', school: 'Springfield Elementary', role: 'Classroom teacher' }, agree: true };
