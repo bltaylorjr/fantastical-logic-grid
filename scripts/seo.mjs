@@ -524,6 +524,9 @@ ${playBtn(up, `Play a ${t.name.toLowerCase()} puzzle`, false)}
   // or a new story) come from the Worker; past days are locked there.
   const plan = await readDailyPlan(base);
   const used = new Set();
+  // Stories printed in the KDP mystery casebooks (media/casebook) stay in the books only.
+  const casebookIds = join(dirname(fileURLToPath(import.meta.url)), '..', 'media', 'casebook', 'story-ids.json');
+  if (existsSync(casebookIds)) for (const v of Object.values(JSON.parse(readFileSync(casebookIds, 'utf8')).volumes || {})) for (const id of v.storyIds || []) used.add(id);
   const dailyStories = []; // [date, story id], in date order, for the printables below
   const daily = new Map();
   const allPast = new Map(); // every daily puzzle up to today, for the Hand-picked collection
