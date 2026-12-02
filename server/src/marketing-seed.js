@@ -442,7 +442,7 @@ export const SEEDS = [{
     {
       channel: 'instagram', medium: 'social', content: 'case-launch', postOn: '2026-12-08', media: ['square'], where: 'Instagram account for the game',
       title: "Instagram: Today's case",
-      body: "A new numbered case every day 🔍 One logic puzzle, the same for everyone, with a spoiler-free score to share when you crack it. Free to play, link in bio.\n\n#logicpuzzle #puzzleoftheday #dailypuzzle #braingames #brainteaser #mystery #logicgrid",
+      body: "A new numbered case every day 🔍 One logic puzzle, the same for everyone, with a spoiler-free score to share when you crack it. Free to play, link in bio.\n\n#logicpuzzle #puzzleoftheday #dailypuzzle #braingames #mystery",
       notes: 'The profile bio links to thelogicgrid.com/links/, which lists this post with its tracked link ({link}) once it is posted.',
     },
     {
