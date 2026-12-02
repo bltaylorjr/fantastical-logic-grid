@@ -1,6 +1,6 @@
 // Story beats: short moments of story that appear while the player solves,
 // one after another as grid sections are finished. They move the story along
-// between the opening (shown at the start) and the ending (shown on solve).
+// after the opening (shown at the start).
 //
 // The game shows beats unless the admin dashboard switches them off
 // (web/js/director.js). Generated puzzles do not change: beats are
@@ -46,6 +46,25 @@ export const BEATS = {
   mystery: { early: [], middle: [], late: [] },
 };
 
+// Words the narrator whispers when a beat ends with them: the rest of the
+// beat is read softly, then a pause, then these words as a slow, hushed
+// whisper. A leading "and" is whispered with them. None for now: the whisper
+// near the end of a puzzle sounded creepy (Bobby, 2026-11-16), so every beat
+// is read in the narrator's clear, normal voice.
+export const WHISPERS = [];
+
+// The whispered end of a beat ("and everyone goes quiet."), or null.
+export function whisperPart(text) {
+  const low = String(text || '').toLowerCase();
+  for (const w of WHISPERS) {
+    let at = low.lastIndexOf(w);
+    if (at < 0) continue;
+    if (low.slice(0, at).endsWith('and ')) at -= 4;
+    return text.slice(at).trim();
+  }
+  return null;
+}
+
 const STAGES = ['early', 'middle', 'late'];
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -76,6 +95,8 @@ export function storyBeats(puzzle, beats = BEATS) {
     }
     // Beats spread evenly over the sections before the last one.
     const after = Math.max(1, Math.round(((i + 1) * (sections - 1)) / count));
-    return { stage, after, text: text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) };
+    const filled = text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+    const whisper = whisperPart(filled);
+    return whisper ? { stage, after, text: filled, whisper } : { stage, after, text: filled };
   });
 }

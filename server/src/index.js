@@ -36,6 +36,7 @@
 // old data, database tidy-up, Google and Bing search numbers) and the weekly
 // archive email (archive.js), on the crons in wrangler.toml.
 
+import { nameNamelessAccounts } from './auto-names.js';
 import { handlePuzzles } from './puzzles.js';
 import { handleLearn } from './learn.js';
 import { handleCompete } from './compete.js';
@@ -73,7 +74,7 @@ import { publicConfig } from './settings.js';
 import { deepHealth } from './upkeep.js';
 import { runArchive } from './archive.js';
 import { sendWaiting, alert } from './alerts.js';
-import { handleSync, handleDeleteAccount, isDeleted } from './sync.js';
+import { handleSync, handleDeleteAccount, isDeleted, recordSignIn } from './sync.js';
 import { verifyIdToken, AuthError } from './auth.js';
 import { json, corsHeaders, secured } from './http.js';
 
@@ -213,6 +214,7 @@ async function route(req, env, ctx) {
   }
   if (env.LIMIT_SYNC && !(await env.LIMIT_SYNC.limit({ key: user.uid })).success) return json(req, env, { error: 'slow_down' }, 429, { 'Retry-After': '60' });
   if (await isDeleted(env, user.uid)) return json(req, env, { error: 'account_deleted' }, 401);
+  if (isSync) await recordSignIn(env, user.uid, Date.now(), req);
   return isSync ? handleSync(req, env, user) : handleDeleteAccount(req, env, user);
 }
 
@@ -231,6 +233,8 @@ export default {
       // numbers caught up if a night's fetch failed (search.js), so they keep
       // themselves current without anyone pressing Refresh.
       ctx.waitUntil(sendWaiting(env).then((r) => { if (r.sent) console.log('alerts', JSON.stringify(r)); }));
+      // Accounts that left without choosing a screen name get a suggested one (auto-names.js).
+      ctx.waitUntil(nameNamelessAccounts(env).then((r) => { if (r.length) console.log('auto names', r.length); }, (e) => console.error('auto names', e)));
       ctx.waitUntil(catchUpSearch(env).then((r) => { if (Object.values(r).some((v) => v === 'ok' || v === 'error')) console.log('search catch-up', JSON.stringify(r)); }, (e) => console.error('search catch-up', e)));
       return;
     }

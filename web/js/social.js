@@ -30,7 +30,10 @@ export const DEFAULT_LINKS = {
   facebook: 'https://www.facebook.com/share/19pDDj5Ppf/',
   instagram: 'https://www.instagram.com/fantastical_logic/',
   mastodon: 'https://mastodon.social/@thelogicgrid',
-  bluesky: 'https://bsky.app/profile/thelogicgrid.bsky.social',
+  // No Bluesky default: the guessed thelogicgrid.bsky.social is not the
+  // game's account (its page says the profile does not exist). With no
+  // default, the marketing autopilot fills in the real profile from the
+  // Bluesky posting keys on its next run, or the owner sets it in admin.
 };
 
 // [{ id, name, url }] for the networks with a usable link, in NETWORKS order.
