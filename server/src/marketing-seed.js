@@ -415,7 +415,7 @@ export const SEEDS = [{
   // on the home screen, with a spoiler-free score line to share, streak freezes,
   // Calm mode, captions and Reduce motion, and a free daily reminder. Guests get
   // today's case free, plus one new puzzle a day (PR #430). Drafts: nothing is
-  // posted until Bobby approves the ads in the dashboard.
+  // posted until its ad is approved; Bobby approved them all on 2026-12-02.
   id: 'daily-case-2026-12',
   media: {
     square: { title: 'Square post picture', kind: 'image', url: `${RAW}/media/marketing/square-1080.png`, preview: '/admin/marketing-square.png', size: '1080x1080', notes: 'Instagram and Facebook feed posts.' },
@@ -424,12 +424,14 @@ export const SEEDS = [{
   campaign: {
     code: 'daily-case',
     name: "Today's case and calm play (December update)",
-    status: 'draft',
+    status: 'active',
     starts: '2026-12-07',
     ends: '2026-12-31',
     goal: "Players who come for today's numbered case and come back the next day. Watch visits, daily solves and returns within a week per channel.",
-    notes: "Every link opens today's case, which guests can play free with no account. Approve each ad before its day; the autopilot only posts approved ads.",
+    notes: "Every link opens today's case, which guests can play free with no account. Bobby approved every ad on 2026-12-02; the autopilot posts each on its day.",
   },
+  // Bobby approved every ad on 2026-12-02 ("Approve all").
+  adStatus: 'approved',
   ads: [
     {
       channel: 'facebook', medium: 'social', content: 'case-launch', postOn: '2026-12-07', media: ['square'], where: "The game's Facebook Page",
