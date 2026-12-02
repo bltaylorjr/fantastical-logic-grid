@@ -73,12 +73,13 @@ const RANK_DOTS = { easy: 1, medium: 2, hard: 3, expert: 4, mensa: 5 };
 
 // ---------------------------------------------------------------- used stories
 const storyFile = join(here, 'story-ids.json');
-const record = existsSync(storyFile) ? JSON.parse(readFileSync(storyFile, 'utf8')) : { volumes: {} };
+// Read once; a missing file just means no earlier volumes.
+const readJson = (file, fallback) => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return fallback; throw e; } };
+const record = readJson(storyFile, { volumes: {} });
 const used = new Set();
 for (const [v, r] of Object.entries(record.volumes)) if (Number(v) !== vol) r.storyIds.forEach((id) => used.add(id));
 for (const f of [join(root, 'media', 'sample-pack', 'story-ids.json'), '/mnt/project-files/sample-pack/story-ids.json']) {
-  if (!existsSync(f)) continue;
-  for (const p of JSON.parse(readFileSync(f, 'utf8')).packs || []) (p.storyIds || []).forEach((id) => used.add(id));
+  for (const p of readJson(f, {}).packs || []) (p.storyIds || []).forEach((id) => used.add(id));
 }
 // The website's daily and weekly puzzles (scripts/seo.mjs), two years ahead.
 // Only mystery days matter here, so only those are built.
