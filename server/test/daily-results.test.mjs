@@ -51,6 +51,16 @@ test('starts, solves and reveals add up to the day\'s numbers', async () => {
   assert.deepEqual(body.minutes, [[4, 1], [9, 1]]);
 });
 
+test('shares are counted on their own and never as players', async () => {
+  const day = new Date(Date.now() - 86400_000).toISOString().slice(0, 10);
+  await call(`/v1/daily/${day}/start`, {});
+  await call(`/v1/daily/${day}/share`, {});
+  await call(`/v1/daily/${day}/share`, {});
+  const { body } = await call(`/v1/daily/${day}/stats`);
+  assert.equal(body.shared, 2);
+  assert.equal(body.started, 1);
+});
+
 test('old days, far-off days and bad times are refused', async () => {
   assert.equal((await call('/v1/daily/2020-01-01/start', {})).body.error, 'bad_day');
   assert.equal((await call(`/v1/daily/${today}/result`, { elapsedMs: 10 })).body.error, 'bad_time');
