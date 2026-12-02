@@ -101,6 +101,39 @@ const APP = `http://localhost:${APP_PORT}`;
     assert(!/play=/.test(linked.url()), 'and the link is tidied from the address bar');
     assert(await linked.evaluate(() => document.querySelector('#daily-email')?.hidden !== false), 'the email switch stays hidden without accounts');
     await fresh.close();
+
+    // Daily case reminders: not offered after the first daily solve; Settings
+    // turns one on (the browser's push service is faked) and off again.
+    assert(await page.locator('#reminder-ask').isHidden(), 'no reminder offer after the first daily solve');
+    const rem = await browser.newContext({ viewport: { width: 1200, height: 900 } });
+    await rem.route('**/js/cloud-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: config }));
+    await rem.addInitScript(() => {
+      localStorage.setItem('flg.settings', JSON.stringify({ introOffered: true, voiceProvider: 'device', silent: true, learn: false }));
+      const b64 = (n) => btoa(String.fromCharCode(...new Uint8Array(n).fill(7)));
+      const bytes = (n) => new Uint8Array(n).fill(7).buffer;
+      let sub = null;
+      const fakeSub = { endpoint: 'https://fcm.googleapis.com/fcm/send/e2e-reminder', getKey: (k) => bytes(k === 'p256dh' ? 65 : 16), unsubscribe: async () => { sub = null; return true; } };
+      const reg = { addEventListener() {}, update: async () => {}, pushManager: { getSubscription: async () => sub, subscribe: async () => { sub = fakeSub; return sub; } } };
+      Object.defineProperty(navigator, 'serviceWorker', { value: { ready: Promise.resolve(reg), register: async () => reg, addEventListener() {}, controller: null } });
+      window.PushManager = window.PushManager || function () {};
+      window.Notification = { requestPermission: async () => 'granted', permission: 'granted' };
+      void b64;
+    });
+    const rp = await rem.newPage();
+    rp.on('pageerror', (e) => errors.push(String(e)));
+    await rp.goto(`${APP}/fantastical/`);
+    await rp.waitForSelector('#screen-home:not([hidden])');
+    await rp.click('#menu-btn'); await rp.click('[data-cmd=settings]');
+    await rp.waitForSelector('#dlg-settings[open] #reminder-settings:not([hidden])');
+    await rp.selectOption('#reminder-set-hour', '18');
+    await rp.click('#reminder-set-toggle');
+    await rp.waitForFunction(() => /On: each day/.test(document.querySelector('#reminder-set-note').textContent));
+    const dev = await db.prepare("SELECT hour, tz FROM reminder_devices WHERE endpoint LIKE '%e2e-reminder'").first();
+    assert(dev && dev.hour === 18 && dev.tz, 'Settings turns the daily reminder on for the chosen hour');
+    await rp.click('#reminder-set-toggle');
+    await rp.waitForFunction(() => /is off/.test(document.querySelector('#reminder-set-note').textContent));
+    assert(!(await db.prepare("SELECT 1 FROM reminder_devices WHERE endpoint LIKE '%e2e-reminder'").first()), 'and Turn off removes it');
+    await rem.close();
     assert(!errors.length, `no page errors${errors.length ? `: ${errors.join(' | ')}` : ''}`);
   } finally {
     await browser.close();
