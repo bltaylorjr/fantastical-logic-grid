@@ -14,7 +14,7 @@
 //   node media/tpt/tools/make-tpt-kit.mjs
 // Pass a different SEED (env) only to make a brand-new pack: a new seed means new
 // stories, and the old pack's stories stay in story-ids.json as used.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -51,7 +51,9 @@ if (checked.errors) throw new Error(checked.errors.join(' '));
 const { educator, ...req } = checked.value;
 const band = bandOf(req.grade);
 const idsFile = join(OUT, 'story-ids.json');
-const prior = existsSync(idsFile) ? JSON.parse(readFileSync(idsFile, 'utf8')) : { packs: [] };
+// Read without checking first (no gap for the file to change in between).
+let prior = { packs: [] };
+try { prior = JSON.parse(readFileSync(idsFile, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
 const mine = prior.packs.find((p) => p.seed === SEED);
 // Stories from earlier packs (other seeds) are never used again.
 const used = prior.packs.filter((p) => p.seed !== SEED).flatMap((p) => p.storyIds);
