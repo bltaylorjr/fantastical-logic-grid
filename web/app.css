@@ -1220,3 +1220,9 @@ html[data-embed] dialog::backdrop { background: transparent; }
 .stars:disabled:hover label { color: var(--muted); }
 .stars:disabled:has(input:checked) label { color: var(--accent); }
 .stars:disabled label:has(input:checked) ~ label { color: var(--muted); }
+
+/* Calm mode (app.js calmOn): no clock, no races or scoreboard, softer look. */
+.calm-pick { margin: 4px 0 12px; }
+.calm-pick small { display: block; }
+.calm-note { margin: 0 0 6px; color: var(--muted); font-style: italic; }
+html.calm #timer, html.calm #compete-section, html.calm #challenge-btn, html.calm #miniboard { display: none !important; }

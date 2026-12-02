@@ -167,6 +167,8 @@ export const DEFAULT_SETTINGS = {
   sfxPlay: true, sfxFinish: true, speechStory: true, speechPlay: false, speechFinish: true,
   readAloud: true, aiPictures: 'scene', voiceProvider: 'server', kokoroReady: false, portraitStyle: 'notionists', confetti: true, celebrations: ['confetti'], celebrateRandom: false, introOffered: false,
   learn: true, shareNoticeShown: false, language: 'en-US', languageOffered: false,
+  // Calm mode (app.js calmOn): no clock, no races, softer sound, kinder hints.
+  calm: false,
 };
 
 // Chosen in the admin dashboard for every player (GET /v1/config, kept by

@@ -208,14 +208,23 @@ function openDialog(dlg, focusEl) {
 // solved, 'story' for the storyline. 'any' is the click that confirms sound is on.
 const PLACE_KEY = { sfx: { play: 'sfxPlay', finish: 'sfxFinish' }, speech: { story: 'speechStory', play: 'speechPlay', finish: 'speechFinish' } };
 const placeOn = (type, where) => { const k = PLACE_KEY[type][where]; return !k || settings[k] !== false; };
+// Calm mode: no clock, no races or scoreboard, softer sound and kinder hint
+// words. Solves still count for streaks and badges. The dashboard can switch
+// it off for everyone (calm_mode_enabled).
+const calmOn = () => !!settings.calm && remote.feature('calmMode');
+// Volumes for the sound engine; calm mode plays everything more softly.
+const volumes = () => { const k = calmOn() ? 0.5 : 1; return { sfx: (settings.volume / 100) * k, music: (settings.musicVolume / 100) * (calmOn() ? 0.7 : 1) }; };
 function sound(kind, where = 'play') {
   if (!settings.sound || settings.silent || !remote.feature('soundEffects') || !placeOn('sfx', where)) return;
-  try { sfx.setVolumes({ sfx: settings.volume / 100, music: settings.musicVolume / 100 }); sfx.play(kind); } catch (e) { /* sound is optional */ }
+  try { sfx.setVolumes(volumes()); sfx.play(kind); } catch (e) { /* sound is optional */ }
 }
 
 // Silent mode hides scenes, portraits, sound, music and animation.
 function applyMode() {
   document.documentElement.classList.toggle('silent', !!settings.silent);
+  document.documentElement.classList.toggle('calm', calmOn());
+  const calmPick = $('#calm-pick');
+  if (calmPick) { calmPick.checked = calmOn(); $('#calm-pick-row').hidden = !remote.feature('calmMode'); }
   applySpeechButtons();
   const btn = $('#sound-btn');
   btn.textContent = settings.sound ? 'Sound on' : 'Sound off';
@@ -226,9 +235,9 @@ function applyMode() {
 function updateMusic() {
   const want = !!(S && settings.music && settings.sound && !settings.silent && remote.feature('music') && !$('#screen-play').hidden && !$('#dlg-video').open);
   try {
-    if (want && !sfx.musicPlaying()) { sfx.setVolumes({ sfx: settings.volume / 100, music: settings.musicVolume / 100 }); sfx.startMusic(S.puzzle.theme.id); sfx.setMood((S.save.percent || 0) / 100); }
+    if (want && !sfx.musicPlaying()) { sfx.setVolumes(volumes()); sfx.startMusic(S.puzzle.theme.id); sfx.setMood((S.save.percent || 0) / 100); }
     else if (!want && sfx.musicPlaying()) sfx.stopMusic();
-    else if (want) sfx.setVolumes({ sfx: settings.volume / 100, music: settings.musicVolume / 100 });
+    else if (want) sfx.setVolumes(volumes());
   } catch (e) { /* music is optional */ }
 }
 $('#sound-btn').onclick = () => {
@@ -448,6 +457,7 @@ function renderSetup() {
   $('#mode-choices').onchange = () => { setup.mode = knownMode($('input[name=puzzle-mode]:checked').value); showModeChoices(); updatePreview(); };
   showModeChoices();
   $('#style-choices').onchange = () => { settings.silent = $('input[name=playstyle]:checked').value === 'silent'; store.saveSettings(settings); applyMode(); };
+  $('#calm-pick').onchange = (e) => { settings.calm = e.target.checked; store.saveSettings(settings); applyMode(); renderTimer(); };
   updatePreview();
 }
 
@@ -1654,7 +1664,8 @@ function renderHint() {
   const helper = level === 0 && res.kind !== 'done' && !settings.silent ? names[S.save.hintsUsed % names.length] : null;
   const told = teller && lineOf(teller, 'hint', S.save.hintsUsed);
   const [by, said] = told ? [teller.name, told] : helper ? [helper, lineOf(characterOf(S.puzzle, helper), 'hint', S.save.hintsUsed) || sayingOf(helper, 'hint', S.save.hintsUsed)] : [];
-  const lines = (said ? `<p class="char-line"><b>${esc(by)}:</b> “${esc(said)}”</p>` : '') + hintLines(res, level);
+  const calmWords = calmOn() && level === 0 && res.kind !== 'done' ? `<p class="calm-note">${res.kind === 'mistake' ? 'Easy to do. One mark needs another look.' : 'No rush. Here is a gentle nudge.'}</p>` : '';
+  const lines = calmWords + (said ? `<p class="char-line"><b>${esc(by)}:</b> “${esc(said)}”</p>` : '') + hintLines(res, level);
   const more = level < 2 ? `<button class="btn small" type="button" id="hint-more">${level === 0 ? 'Which cell?' : 'Explain why'}</button>` : '';
   const apply = level === 2 && res.kind !== 'done' ? `<button class="btn small" type="button" id="hint-apply">${res.kind === 'mistake' ? 'Fix it for me' : 'Mark it for me'}</button>` : '';
   box.innerHTML = `${lines}<div class="row">${more}${apply}<button class="btn quiet small" type="button" id="hint-close">Close hint</button></div>`;
@@ -1857,7 +1868,7 @@ function showSolved(celebrate) {
   $('#mode-table')?.remove();
   if (S.puzzle.mode === 'seating') $('#ending').insertAdjacentHTML('afterend', `<div id="mode-table">${tableSvg(S.puzzle)}</div>`);
   $('#solved-stats').innerHTML = [
-    ['Time', fmtTime(save.elapsedMs)], ['Hints used', Number(save.hintsUsed) || 0], ['Checks', Number(save.checksUsed) || 0],
+    ...(calmOn() ? [] : [['Time', fmtTime(save.elapsedMs)]]), ['Hints used', Number(save.hintsUsed) || 0], ['Checks', Number(save.checksUsed) || 0],
   ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   let next = tier;
   let tip;
@@ -2062,7 +2073,7 @@ async function showDailyNumbers(save, sent) {
   if (sent) await Promise.race([sent, new Promise((r) => setTimeout(r, 4000))]);
   const st = await dailyResults.statsFor(save.daily);
   if (!st || !st.started || !S || S.save !== save) return;
-  const quicker = save.revealed ? null : dailyResults.quickerThan(st, save.elapsedMs);
+  const quicker = save.revealed || calmOn() ? null : dailyResults.quickerThan(st, save.elapsedMs);
   const nums = $('#solved-daily-numbers');
   nums.textContent = `Everyone on this puzzle: ${dailyResults.summaryLine(st)}.${quicker !== null ? ` You were quicker than ${quicker}% of the other solvers.` : ''}`;
   nums.hidden = false;
@@ -2505,7 +2516,7 @@ function tickTimer() {
   competeUi.onTick(S.save);
 }
 function renderTimer() {
-  $('#timer').hidden = !settings.showTimer;
+  $('#timer').hidden = !settings.showTimer || calmOn();
   if (S) $('#timer').textContent = `Time ${fmtTime(S.save.elapsedMs)}`;
 }
 // Out of sight the clock stops ticking (it doesn't count that time anyway).
@@ -2945,6 +2956,8 @@ function applyFeatures() {
   renderSocial();
   for (const el of $$('.needs-cloud')) el.hidden = !share.available() || (!!el.dataset.feature && !remote.feature(el.dataset.feature));
   $('#music-settings').hidden = !remote.feature('music');
+  $('#calm-setting').hidden = !remote.feature('calmMode');
+  applyMode();
   // Ideas now go through Submit Puzzle Ideas (the Puzzle Wizard); the old box stays out of the menu.
   $('[data-cmd=feedback]').hidden = true;
   // The Suggest a storyline page (storyline/) sends to the same team as Share an idea.
