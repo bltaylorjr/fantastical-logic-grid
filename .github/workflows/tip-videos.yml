@@ -50,7 +50,7 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
           pip install -r video/requirements.txt scipy pillow
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: media/promo/.kokoro
           key: kokoro-v1.0
