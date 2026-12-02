@@ -208,6 +208,21 @@ function openDialog(dlg, focusEl) {
 // solved, 'story' for the storyline. 'any' is the click that confirms sound is on.
 const PLACE_KEY = { sfx: { play: 'sfxPlay', finish: 'sfxFinish' }, speech: { story: 'speechStory', play: 'speechPlay', finish: 'speechFinish' } };
 const placeOn = (type, where) => { const k = PLACE_KEY[type][where]; return !k || settings[k] !== false; };
+// Captions: the words of every spoken line at the bottom of the screen
+// (ai.js sends 'flg-caption'), on by default. Hidden from screen readers,
+// which read the same words from the page.
+let captionTimer = null;
+function showCaption(d) {
+  const box = $('#speech-caption');
+  if (!box) return;
+  clearTimeout(captionTimer);
+  if (!d || !settings.captions) { captionTimer = setTimeout(() => { box.hidden = true; }, d ? 0 : 600); return; }
+  const who = d.who === 'narrator' ? 'Narrator' : d.who;
+  box.innerHTML = `<b>${esc(who)}:</b> ${esc(d.text)}`;
+  box.hidden = false;
+}
+window.addEventListener('flg-caption', (e) => showCaption(e.detail));
+
 // Calm mode: no clock, no races or scoreboard, softer sound and kinder hint
 // words. Solves still count for streaks and badges. The dashboard can switch
 // it off for everyone (calm_mode_enabled).
@@ -223,6 +238,8 @@ function sound(kind, where = 'play') {
 function applyMode() {
   document.documentElement.classList.toggle('silent', !!settings.silent);
   document.documentElement.classList.toggle('calm', calmOn());
+  document.documentElement.classList.toggle('still', !!settings.stillMotion);
+  if (!settings.captions) showCaption(null);
   const calmPick = $('#calm-pick');
   if (calmPick) { calmPick.checked = calmOn(); $('#calm-pick-row').hidden = !remote.feature('calmMode'); }
   applySpeechButtons();
@@ -1011,7 +1028,7 @@ $('#continue-btn').onclick = async () => {
   const save = await store.getSave($('#continue-btn').dataset.id);
   if (save) openGame(save);
 };
-$('#hero-new').onclick = () => { $('#setup-h').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('#setup-h').tabIndex = -1; $('#setup-h').focus({ preventScroll: true }); };
+$('#hero-new').onclick = () => { $('#setup-h').scrollIntoView({ behavior: (document.documentElement.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth' }); $('#setup-h').tabIndex = -1; $('#setup-h').focus({ preventScroll: true }); };
 
 $('#saved-section').addEventListener('click', async (e) => {
   const b = e.target.closest('.saved-item button[data-do]');
@@ -1927,7 +1944,7 @@ function showSolved(celebrate) {
     sound('solve', 'finish');
     const shown = save.revealed ? null : celebrateSolve(settings.celebrations, { random: settings.celebrateRandom, theme: S.puzzle.theme.id, topic: S.puzzle.topic && S.puzzle.topic.id });
     $('#solved').dataset.effects = shown ? shown.join(' ') : '';
-    $('#solved').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    $('#solved').scrollIntoView({ behavior: (document.documentElement.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth', block: 'start' });
     $('#solved').focus({ preventScroll: true });
     announce(save.revealed ? 'Solution revealed.' : 'Solved!');
   }

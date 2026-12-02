@@ -387,6 +387,8 @@
   </section>
 </main>
 
+<p class="speech-caption" id="speech-caption" aria-hidden="true" hidden></p>
+
 <!-- ============ NINETIMESNINE: the numbers game (modules/number-place) ============ -->
 <main id="screen-np" class="screen" tabindex="-1" hidden>
   <p class="np-back"><button class="btn quiet small" type="button" id="np-back">All games</button></p>
@@ -637,6 +639,11 @@
         <div class="field"><label for="musicVolume">Music volume</label><input type="range" id="musicVolume" name="musicVolume" min="0" max="100" step="5"></div>
       </div>
       <p class="help">The Sound button at the top of a puzzle turns all sound off and on in one tap.</p>
+    </fieldset>
+    <fieldset id="access-settings"><legend>Easier to see and hear</legend>
+      <label class="check"><input type="checkbox" name="captions"> Captions: show the words on screen while voices speak</label>
+      <label class="check"><input type="checkbox" name="stillMotion"> Reduce motion: no animations or solve effects</label>
+      <p class="help">For the clearest screen, pick High contrast under Colors. Marks are always shapes (X, O and ?), never color alone.</p>
     </fieldset>
     <fieldset><legend>Colors</legend>
       <label class="radio"><input type="radio" name="colorTheme" value="system"> Match my device</label>

@@ -169,6 +169,8 @@ export const DEFAULT_SETTINGS = {
   learn: true, shareNoticeShown: false, language: 'en-US', languageOffered: false,
   // Calm mode (app.js calmOn): no clock, no races, softer sound, kinder hints.
   calm: false,
+  // Accessibility: words on screen while voices speak, and no movement.
+  captions: true, stillMotion: false,
 };
 
 // Chosen in the admin dashboard for every player (GET /v1/config, kept by

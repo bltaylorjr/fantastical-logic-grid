@@ -1226,3 +1226,9 @@ html[data-embed] dialog::backdrop { background: transparent; }
 .calm-pick small { display: block; }
 .calm-note { margin: 0 0 6px; color: var(--muted); font-style: italic; }
 html.calm #timer, html.calm #compete-section, html.calm #challenge-btn, html.calm #miniboard { display: none !important; }
+
+/* Captions for spoken lines (app.js showCaption) and Reduce motion (html.still). */
+.speech-caption { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; width: min(680px, calc(100% - 32px)); margin: 0; padding: 10px 14px; border-radius: 12px; background: rgb(0 0 0 / .82); color: #fff; font-size: 1.05rem; line-height: 1.4; text-align: center; pointer-events: none; box-sizing: border-box; }
+[data-theme="contrast"] .speech-caption { background: #000; color: #fff; border: 2px solid #fff; }
+html.still *, html.still *::before, html.still *::after { transition-duration: 0ms !important; animation: none !important; scroll-behavior: auto !important; }
+@media print { .speech-caption { display: none !important; } }
