@@ -113,6 +113,12 @@
       <p class="eyebrow">Story logic puzzles</p>
       <h1 class="hero-title" id="hero-h">The Fantastical Logic Grid<sup class="tm" aria-hidden="true">™</sup></h1>
       <p class="hero-tag">Every case is a brand new story. Read the clues, fill the grid, close the case.</p>
+      <div class="hero-case" id="hero-case" role="region" aria-labelledby="hero-case-h" hidden>
+        <p class="hero-case-top"><span class="eyebrow" id="hero-case-h">Today's case</span> <span class="hero-case-streak" id="hero-case-streak" hidden></span></p>
+        <p class="hero-case-title"><b id="hero-case-no"></b> <span id="hero-case-title"></span></p>
+        <p class="hero-case-meta muted" id="hero-case-meta"></p>
+        <button class="btn primary" type="button" id="hero-case-go">Open today's case</button>
+      </div>
       <div class="hero-actions">
         <button class="btn primary big" type="button" id="continue-btn" hidden><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg> <span>Continue <small id="continue-name"></small></span></button>
         <button class="btn big" type="button" id="quick-btn">Play a quick puzzle</button>
@@ -182,6 +188,7 @@
         </details>
         <p class="preview" id="preview" aria-live="polite"></p>
         <p class="warn" id="size-warning" hidden></p>
+        <p class="calm-pick" id="calm-pick-row"><label class="check"><input type="checkbox" id="calm-pick"> <span><b>Calm mode</b> <small class="help">No clock, no races, softer sound and gentle hints. Streaks and badges still count.</small></span></label></p>
         <div class="gen-row">
           <button class="btn primary big" type="submit" id="gen-btn">Generate puzzle</button>
           <p class="gen-status" id="gen-status" role="status" aria-live="polite"></p>
@@ -346,14 +353,25 @@
     <p class="char-line cheer media" id="solved-cheer" hidden></p>
     <p class="ending" id="ending"></p>
     <dl class="solved-stats" id="solved-stats"></dl>
+    <div class="row-inline share-row"><button class="btn primary" type="button" id="share-result"><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg> Share my result</button><button class="btn" type="button" id="challenge-btn" hidden>Challenge a friend</button><span class="help" id="share-note" role="status"></span></div>
     <p class="streak-line" id="solved-streak" hidden></p>
     <p class="streak-line" id="solved-daily-numbers" hidden></p>
     <div class="new-badges" id="solved-badges" hidden></div>
+    <div class="reminder-ask" id="reminder-ask" role="region" aria-labelledby="reminder-ask-h" hidden>
+      <h3 id="reminder-ask-h">Want a daily reminder?</h3>
+      <p id="reminder-ask-text">We'll let you know when each new case is ready, once a day at the time you pick. Free, and off again in one tap.</p>
+      <div class="row-inline" id="reminder-ask-controls"><label for="reminder-ask-hour" class="sr-only">Time</label><select id="reminder-ask-hour"></select><button class="btn primary" type="button" id="reminder-ask-go">Remind me</button><button class="btn quiet" type="button" id="reminder-ask-no">No thanks</button></div>
+      <p class="help" id="reminder-ask-note" role="status"></p>
+    </div>
+    <div class="quick-next" id="quick-next" role="region" aria-labelledby="quick-next-h" hidden>
+      <h3 id="quick-next-h">One more quick puzzle?</h3>
+      <p><b id="quick-next-name"></b> <span id="quick-next-blurb"></span></p>
+      <button class="btn" type="button" id="quick-next-go">Play it</button>
+    </div>
     <div class="support-ask" id="support-ask" role="region" aria-label="Support the game" hidden>
       <p id="support-ask-text"></p>
       <div class="row-inline"><a class="btn primary" id="support-ask-go" href="#" target="_blank" rel="noopener">Support the game</a><button class="btn primary" type="button" id="support-ask-how" hidden>See how</button><button class="btn" type="button" id="support-ask-later">Maybe later</button><button class="btn quiet" type="button" id="support-ask-never">Don't ask again</button></div>
     </div>
-    <div class="row-inline share-row"><button class="btn" type="button" id="share-result"><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg> Share my result</button><button class="btn" type="button" id="challenge-btn" hidden>Challenge a friend</button><span class="help" id="share-note" role="status"></span></div>
     <div class="compete-result" id="challenge-result" hidden></div>
     <div class="compete-result" id="compete-result" hidden></div>
     <div class="feedback" id="feedback">
@@ -380,6 +398,8 @@
     </div>
   </section>
 </main>
+
+<p class="speech-caption" id="speech-caption" aria-hidden="true" hidden></p>
 
 <!-- ============ NINETIMESNINE: the numbers game (modules/number-place) ============ -->
 <main id="screen-np" class="screen" tabindex="-1" hidden>
@@ -632,6 +652,16 @@
       </div>
       <p class="help">The Sound button at the top of a puzzle turns all sound off and on in one tap.</p>
     </fieldset>
+    <fieldset id="reminder-settings" hidden><legend>Daily case reminder</legend>
+      <p class="help" id="reminder-set-text">A free reminder once a day, at the time you pick, when the new case is ready.</p>
+      <div class="row-inline" id="reminder-set-controls"><label for="reminder-set-hour">Time</label><select id="reminder-set-hour"></select><button class="btn" type="button" id="reminder-set-toggle">Turn on</button></div>
+      <p class="help" id="reminder-set-note" role="status"></p>
+    </fieldset>
+    <fieldset id="access-settings"><legend>Easier to see and hear</legend>
+      <label class="check"><input type="checkbox" name="captions"> Captions: show the words on screen while voices speak</label>
+      <label class="check"><input type="checkbox" name="stillMotion"> Reduce motion: no animations or solve effects</label>
+      <p class="help">For the clearest screen, pick High contrast under Colors. Marks are always shapes (X, O and ?), never color alone.</p>
+    </fieldset>
     <fieldset><legend>Colors</legend>
       <label class="radio"><input type="radio" name="colorTheme" value="system"> Match my device</label>
       <label class="radio"><input type="radio" name="colorTheme" value="light"> Light</label>
@@ -640,6 +670,7 @@
     </fieldset>
     <fieldset><legend>Mode</legend>
       <label class="check"><input type="checkbox" name="silent"> Silent mode: only the story, grid, clues and answer key. No pictures, sound, music or animation.</label>
+      <label class="check" id="calm-setting"><input type="checkbox" name="calm"> Calm mode: no clock, no races or scoreboard, softer sound and gentle hints. Streaks and badges still count.</label>
     </fieldset>
     <fieldset id="language-settings"><legend>Language</legend>
       <div class="field"><label for="language">Game language</label><select id="language" name="language" translate="no" aria-describedby="language-help"></select></div>

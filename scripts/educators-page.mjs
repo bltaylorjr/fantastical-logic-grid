@@ -6,7 +6,7 @@
 import { esc } from './worksheet.mjs';
 import { contactLink } from './hub.mjs';
 
-export function educatorsBody(up, { options: o, api, video }) {
+export function educatorsBody(up, { options: o, api, video, sample }) {
   const sizeOpts = [];
   for (let k = o.printLimits.categories[0]; k <= o.printLimits.categories[1]; k++) {
     for (let n = o.printLimits.items[0]; n <= o.printLimits.items[1]; n++) sizeOpts.push(`<option value="${k}x${n}">${k} categories × ${n} items</option>`);
@@ -31,7 +31,16 @@ export function educatorsBody(up, { options: o, api, video }) {
 <li><strong>Our team reviews</strong> your request, usually within a day or two.</li>
 <li><strong>Your PDFs arrive by email</strong>, ready to print: the puzzles, and the answer keys in their own file.</li>
 </ol>
-${video ? `<h2 id="video-h">Watch how it works</h2>
+${sample ? `<section class="sample" aria-labelledby="sample-h">
+<h2 id="sample-h">Try a free sample pack first</h2>
+<p>Eight ready-to-print story logic puzzles for grades 3 to 5, from Basic to Medium, with a separate answer key that explains every step. No form, no email: just download and print.</p>
+<ul class="sample-files">
+<li><a href="sample/free-sample-pack-puzzles.pdf" download data-sample="puzzles">Download the puzzles</a> <span class="muted">(PDF, ${sample.puzzlesKb} KB)</span></li>
+<li><a href="sample/free-sample-pack-answer-keys.pdf" download data-sample="answer-keys">Download the answer keys</a> <span class="muted">(PDF, ${sample.keysKb} KB)</span></li>
+</ul>
+<p class="muted">Free for use with your own students. Like them? Ask for a package made for your class below.</p>
+</section>
+` : ''}${video ? `<h2 id="video-h">Watch how it works</h2>
 <p class="muted">${video.minutes}-minute narrated video, with captions: from filling in the form to the PDF in your inbox.</p>
 <video controls preload="none" playsinline poster="educators-poster.jpg" aria-labelledby="video-h"><source src="educators.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="educators.en.vtt" default></video>
 <details class="transcript"><summary>Read the video transcript</summary>${video.transcript.map((t) => `<p>${esc(t)}</p>`).join('')}</details>` : ''}
@@ -152,6 +161,10 @@ ${[0, 1, 2, 3].map(catBlock).join('\n')}
 
 // Styles for the form, added to the page's inlined stylesheet.
 export const EDUCATORS_CSS = `
+.sample{border:1px solid var(--edge);border-radius:14px;padding:4px 18px 10px;margin:18px 0;background:var(--bg)}
+.sample-files{padding-left:1.2em}
+.sample-files li{margin:8px 0}
+.sample-files a{font-weight:700;display:inline-block;min-height:44px;line-height:44px}
 .edu fieldset{border:1px solid var(--edge);border-radius:14px;padding:12px 18px 16px;margin:18px 0;background:var(--bg)}
 .edu legend{font-weight:700;padding:0 6px;font-size:1.1rem}
 .edu fieldset.choice,.edu fieldset.cat-block{background:transparent}

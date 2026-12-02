@@ -15,6 +15,8 @@ function post(date, what, body = {}) {
   } catch (e) { return Promise.resolve(); /* offline */ }
 }
 export const started = (date) => post(date, 'start');
+// A shared result, so the admin can see how often the share card is used.
+export const shared = (date) => post(date, 'share');
 export const finished = (date, elapsedMs, revealed) => post(date, 'result', { elapsedMs: Math.max(5000, Math.round(elapsedMs)), revealed: !!revealed });
 
 export async function statsFor(date) {

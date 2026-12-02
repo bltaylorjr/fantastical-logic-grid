@@ -482,4 +482,54 @@ export const SEEDS = [{
       notes: '',
     },
   ].map((a) => ({ landing: '/fantastical/?play=daily', ...a })),
+}, {
+  // A free sample pack (8 puzzles, grades 3-5) shared on free teacher sites
+  // (Tes, OER Commons) and as a free download on our Educators page, which
+  // leads teachers to the free made-to-order packages. Files and listing text:
+  // media/sample-pack (rebuilt by media/sample-pack/tools/make-sample-pack.mjs).
+  // The OER Commons copy prints these ads' links in the PDFs, so changing an
+  // ad's link name (content) means rebuilding the pack and uploading it again.
+  // Tes doesn't allow links that promote a site inside files, so its link
+  // lives in the Tes shop profile.
+  id: 'sample-pack-2026',
+  media: {
+    spPack: { title: 'Free sample pack: puzzles PDF (OER Commons copy)', kind: 'other', url: `${RAW}/media/sample-pack/oer/free-sample-pack-puzzles.pdf`, size: 'US Letter', notes: 'Copies for Tes and our site are in media/sample-pack/tes and /site.' },
+    spKeys: { title: 'Free sample pack: answer keys PDF (OER Commons copy)', kind: 'other', url: `${RAW}/media/sample-pack/oer/free-sample-pack-answer-keys.pdf`, size: 'US Letter', notes: '' },
+    spThumb: { title: 'Free sample pack: cover picture', kind: 'image', url: `${RAW}/media/sample-pack/thumbnail-1-cover-1080.png`, size: '1080x1080', notes: 'The first picture on each listing.' },
+  },
+  campaign: {
+    code: 'sample-pack-2026',
+    name: 'Free sample pack on teacher sites',
+    status: 'draft',
+    starts: '2026-12-08',
+    ends: '2027-06-30',
+    goal: 'Teachers who download the free sample pack from Tes or OER Commons, then visit the Educators page and ask for a free package made for their class. Watch visits and educator requests per link.',
+    notes: 'Free sites only (Teachers Pay Teachers was dropped: it charges a $29 seller fee). Set the campaign to Running once the listings are live.',
+  },
+  ads: [
+    {
+      channel: 'tes', medium: 'store', content: 'shop-profile', landing: '/educators/', postOn: '2026-12-08', media: ['spThumb'], where: 'Tes author shop details (website link)',
+      title: 'Tes shop: website link',
+      body: 'Put this link in the Tes shop details as the website: {link}',
+      notes: 'Tes rules: no links that promote a site inside the files, so this is the only link on Tes. Mark it Posted when the shop is live.',
+    },
+    {
+      channel: 'oercommons', medium: 'directory', content: 'sample-pack', landing: '/educators/', postOn: '2026-12-08', media: ['spPack', 'spThumb'], where: 'Last page of the sample pack puzzles PDF on OER Commons (clickable link and QR code)',
+      title: 'OER Commons sample pack: free packages page',
+      body: 'Printed on the last page of the sample pack, as a clickable link and a QR code:\n\nWant more? Get a free package of puzzles made for your class: pick the grade, level and themes, up to 30 puzzles with answer keys. {link}',
+      notes: 'Inside the PDF. Mark it Posted when the listing goes live.',
+    },
+    {
+      channel: 'oercommons', medium: 'directory', content: 'answer-key', landing: '/educators/', postOn: '2026-12-08', media: ['spKeys'], where: 'Last page of the sample pack answer keys PDF on OER Commons',
+      title: 'OER Commons answer keys: free packages page',
+      body: 'Printed at the end of the answer keys: More puzzles, made for your grade, free for schools: {link}',
+      notes: 'Inside the PDF. Mark it Posted when the listing goes live.',
+    },
+    {
+      channel: 'oercommons', medium: 'directory', content: 'play-online', landing: '/?play=now', postOn: '2026-12-08', media: ['spPack'], where: 'Last page of the sample pack puzzles PDF on OER Commons',
+      title: 'OER Commons sample pack: play online',
+      body: 'Printed on the last page of the sample pack: Students can also play logic grid puzzles free online, with a new daily case every day: {link}',
+      notes: 'Inside the PDF. Mark it Posted when the listing goes live.',
+    },
+  ],
 }];

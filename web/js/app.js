@@ -44,6 +44,7 @@ import * as stats from './stats.js';
 import { shareResult } from './share-result.js';
 import * as challenge from './challenge.js';
 import * as dailyResults from './daily-results.js';
+import * as reminders from './reminders.js';
 import * as dailyEmail from './daily-email.js';
 import * as printPack from './print-pack.js';
 import * as puzzleMail from './puzzle-mail.js';
@@ -212,14 +213,40 @@ function openDialog(dlg, focusEl) {
 // solved, 'story' for the storyline. 'any' is the click that confirms sound is on.
 const PLACE_KEY = { sfx: { play: 'sfxPlay', finish: 'sfxFinish' }, speech: { story: 'speechStory', play: 'speechPlay', finish: 'speechFinish' } };
 const placeOn = (type, where) => { const k = PLACE_KEY[type][where]; return !k || settings[k] !== false; };
+// Captions: the words of every spoken line at the bottom of the screen
+// (ai.js sends 'flg-caption'), on by default. Hidden from screen readers,
+// which read the same words from the page.
+let captionTimer = null;
+function showCaption(d) {
+  const box = $('#speech-caption');
+  if (!box) return;
+  clearTimeout(captionTimer);
+  if (!d || !settings.captions) { captionTimer = setTimeout(() => { box.hidden = true; }, d ? 0 : 600); return; }
+  const who = d.who === 'narrator' ? 'Narrator' : d.who;
+  box.innerHTML = `<b>${esc(who)}:</b> ${esc(d.text)}`;
+  box.hidden = false;
+}
+window.addEventListener('flg-caption', (e) => showCaption(e.detail));
+
+// Calm mode: no clock, no races or scoreboard, softer sound and kinder hint
+// words. Solves still count for streaks and badges. The dashboard can switch
+// it off for everyone (calm_mode_enabled).
+const calmOn = () => !!settings.calm && remote.feature('calmMode');
+// Volumes for the sound engine; calm mode plays everything more softly.
+const volumes = () => { const k = calmOn() ? 0.5 : 1; return { sfx: (settings.volume / 100) * k, music: (settings.musicVolume / 100) * (calmOn() ? 0.7 : 1) }; };
 function sound(kind, where = 'play') {
   if (!settings.sound || settings.silent || !remote.feature('soundEffects') || !placeOn('sfx', where)) return;
-  try { sfx.setVolumes({ sfx: settings.volume / 100, music: settings.musicVolume / 100 }); sfx.play(kind); } catch (e) { /* sound is optional */ }
+  try { sfx.setVolumes(volumes()); sfx.play(kind); } catch (e) { /* sound is optional */ }
 }
 
 // Silent mode hides scenes, portraits, sound, music and animation.
 function applyMode() {
   document.documentElement.classList.toggle('silent', !!settings.silent);
+  document.documentElement.classList.toggle('calm', calmOn());
+  document.documentElement.classList.toggle('still', !!settings.stillMotion);
+  if (!settings.captions) showCaption(null);
+  const calmPick = $('#calm-pick');
+  if (calmPick) { calmPick.checked = calmOn(); $('#calm-pick-row').hidden = !remote.feature('calmMode'); }
   applySpeechButtons();
   const btn = $('#sound-btn');
   btn.textContent = settings.sound ? 'Sound on' : 'Sound off';
@@ -230,9 +257,9 @@ function applyMode() {
 function updateMusic() {
   const want = !!(S && settings.music && settings.sound && !settings.silent && remote.feature('music') && !$('#screen-play').hidden && !$('#dlg-video').open);
   try {
-    if (want && !sfx.musicPlaying()) { sfx.setVolumes({ sfx: settings.volume / 100, music: settings.musicVolume / 100 }); sfx.startMusic(S.puzzle.theme.id); sfx.setMood((S.save.percent || 0) / 100); }
+    if (want && !sfx.musicPlaying()) { sfx.setVolumes(volumes()); sfx.startMusic(S.puzzle.theme.id); sfx.setMood((S.save.percent || 0) / 100); }
     else if (!want && sfx.musicPlaying()) sfx.stopMusic();
-    else if (want) sfx.setVolumes({ sfx: settings.volume / 100, music: settings.musicVolume / 100 });
+    else if (want) sfx.setVolumes(volumes());
   } catch (e) { /* music is optional */ }
 }
 $('#sound-btn').onclick = () => {
@@ -452,6 +479,7 @@ function renderSetup() {
   $('#mode-choices').onchange = () => { setup.mode = knownMode($('input[name=puzzle-mode]:checked').value); showModeChoices(); updatePreview(); };
   showModeChoices();
   $('#style-choices').onchange = () => { settings.silent = $('input[name=playstyle]:checked').value === 'silent'; store.saveSettings(settings); applyMode(); };
+  $('#calm-pick').onchange = (e) => { settings.calm = e.target.checked; store.saveSettings(settings); applyMode(); renderTimer(); };
   updatePreview();
 }
 
@@ -1005,7 +1033,7 @@ $('#continue-btn').onclick = async () => {
   const save = await store.getSave($('#continue-btn').dataset.id);
   if (save) openGame(save);
 };
-$('#hero-new').onclick = () => { $('#setup-h').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('#setup-h').tabIndex = -1; $('#setup-h').focus({ preventScroll: true }); };
+$('#hero-new').onclick = () => { $('#setup-h').scrollIntoView({ behavior: (document.documentElement.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth' }); $('#setup-h').tabIndex = -1; $('#setup-h').focus({ preventScroll: true }); };
 
 $('#saved-section').addEventListener('click', async (e) => {
   const b = e.target.closest('.saved-item button[data-do]');
@@ -1658,7 +1686,8 @@ function renderHint() {
   const helper = level === 0 && res.kind !== 'done' && !settings.silent ? names[S.save.hintsUsed % names.length] : null;
   const told = teller && lineOf(teller, 'hint', S.save.hintsUsed);
   const [by, said] = told ? [teller.name, told] : helper ? [helper, lineOf(characterOf(S.puzzle, helper), 'hint', S.save.hintsUsed) || sayingOf(helper, 'hint', S.save.hintsUsed)] : [];
-  const lines = (said ? `<p class="char-line"><b>${esc(by)}:</b> “${esc(said)}”</p>` : '') + hintLines(res, level);
+  const calmWords = calmOn() && level === 0 && res.kind !== 'done' ? `<p class="calm-note">${res.kind === 'mistake' ? 'Easy to do. One mark needs another look.' : 'No rush. Here is a gentle nudge.'}</p>` : '';
+  const lines = calmWords + (said ? `<p class="char-line"><b>${esc(by)}:</b> “${esc(said)}”</p>` : '') + hintLines(res, level);
   const more = level < 2 ? `<button class="btn small" type="button" id="hint-more">${level === 0 ? 'Which cell?' : 'Explain why'}</button>` : '';
   const apply = level === 2 && res.kind !== 'done' ? `<button class="btn small" type="button" id="hint-apply">${res.kind === 'mistake' ? 'Fix it for me' : 'Mark it for me'}</button>` : '';
   box.innerHTML = `${lines}<div class="row">${more}${apply}<button class="btn quiet small" type="button" id="hint-close">Close hint</button></div>`;
@@ -1861,7 +1890,7 @@ function showSolved(celebrate) {
   $('#mode-table')?.remove();
   if (S.puzzle.mode === 'seating') $('#ending').insertAdjacentHTML('afterend', `<div id="mode-table">${tableSvg(S.puzzle)}</div>`);
   $('#solved-stats').innerHTML = [
-    ['Time', fmtTime(save.elapsedMs)], ['Hints used', Number(save.hintsUsed) || 0], ['Checks', Number(save.checksUsed) || 0],
+    ...(calmOn() ? [] : [['Time', fmtTime(save.elapsedMs)]]), ['Hints used', Number(save.hintsUsed) || 0], ['Checks', Number(save.checksUsed) || 0],
   ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   let next = tier;
   let tip;
@@ -1920,7 +1949,7 @@ function showSolved(celebrate) {
     sound('solve', 'finish');
     const shown = save.revealed ? null : celebrateSolve(settings.celebrations, { random: settings.celebrateRandom, theme: S.puzzle.theme.id, topic: S.puzzle.topic && S.puzzle.topic.id });
     $('#solved').dataset.effects = shown ? shown.join(' ') : '';
-    $('#solved').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    $('#solved').scrollIntoView({ behavior: (document.documentElement.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth', block: 'start' });
     $('#solved').focus({ preventScroll: true });
     announce(save.revealed ? 'Solution revealed.' : 'Solved!');
   }
@@ -1991,14 +2020,96 @@ async function renderSolvedExtras(save) {
     sent = dailyResults.finished(save.daily, save.elapsedMs, save.revealed);
   }
   if (save.daily) showDailyNumbers(save, sent);
+  renderQuickNext(save);
   if (!save.daily || save.revealed) return;
   const st = daily.streak(await stats.solveLog().catch(() => []), save.daily);
   if (!S || S.save !== save) return;
+  renderReminderAsk(st);
   line.hidden = false;
-  line.textContent = st.days.has(save.daily)
+  const toNext = daily.FREEZE_EVERY - (st.current % daily.FREEZE_EVERY);
+  const freezeWords = !st.days.has(save.daily) ? ''
+    : st.freezes && st.current % daily.FREEZE_EVERY === 0 ? ` You earned a streak freeze: if you miss a day, it keeps your streak going (you have ${st.freezes}).`
+      : st.freezes ? ` You have ${st.freezes} streak freeze${st.freezes === 1 ? '' : 's'} to cover a missed day.`
+        : ` ${toNext} more day${toNext === 1 ? '' : 's'} in a row earns a streak freeze.`;
+  line.textContent = (st.days.has(save.daily)
     ? (st.current > 1 ? `Daily streak: ${st.current} days in a row. Come back tomorrow for the next one.` : 'Your daily streak has started. Come back tomorrow for the next puzzle.')
-    : 'This daily puzzle was finished after its day, so it does not add to your streak.';
+    : 'This daily puzzle was finished after its day, so it does not add to your streak.') + freezeWords;
 }
+// Daily case reminder (reminders.js): offered on the solved panel after a
+// player's second daily solve, never before, and not again after No thanks.
+function fillHours(sel, hour) {
+  if (!sel.options.length) sel.innerHTML = reminders.HOURS.map((h) => `<option value="${h}">${reminders.hourName(h)}</option>`).join('');
+  sel.value = String(hour);
+}
+const IOS_INSTALL = 'On iPhone and iPad, add the game to your Home Screen first (the Share button, then Add to Home Screen), open it from there, and turn the reminder on.';
+function renderReminderAsk(st) {
+  const box = $('#reminder-ask');
+  const how = reminders.status();
+  box.hidden = !how || reminders.isOn() || reminders.declined() || st.days.size < 2;
+  if (box.hidden) return;
+  $('#reminder-ask-note').textContent = '';
+  $('#reminder-ask-controls').hidden = how !== 'ok';
+  $('#reminder-ask-text').textContent = how === 'ok' ? "We'll let you know when each new case is ready, once a day at the time you pick. Free, and off again in one tap." : IOS_INSTALL;
+  fillHours($('#reminder-ask-hour'), reminders.DEFAULT_HOUR);
+}
+$('#reminder-ask-go').onclick = async () => {
+  const btn = $('#reminder-ask-go');
+  btn.disabled = true;
+  try {
+    const hour = Number($('#reminder-ask-hour').value);
+    await reminders.turnOn(hour);
+    $('#reminder-ask-controls').hidden = true;
+    $('#reminder-ask-note').textContent = `Done. You'll get a reminder each day at about ${reminders.hourName(hour)}. Change or stop it in Settings.`;
+  } catch (e) { $('#reminder-ask-note').textContent = e.message; }
+  finally { btn.disabled = false; }
+};
+$('#reminder-ask-no').onclick = () => { reminders.decline(); $('#reminder-ask').hidden = true; };
+function renderReminderSettings() {
+  const how = reminders.status();
+  $('#reminder-settings').hidden = !how;
+  if (!how) return;
+  $('#reminder-set-controls').hidden = how !== 'ok';
+  $('#reminder-set-text').textContent = how === 'ok' ? 'A free reminder once a day, at the time you pick, when the new case is ready.' : IOS_INSTALL;
+  const on = reminders.isOn();
+  fillHours($('#reminder-set-hour'), (reminders.saved() || {}).hour ?? reminders.DEFAULT_HOUR);
+  $('#reminder-set-toggle').textContent = on ? 'Turn off' : 'Turn on';
+  $('#reminder-set-toggle').setAttribute('aria-pressed', String(on));
+}
+$('#reminder-set-toggle').onclick = async () => {
+  const note = $('#reminder-set-note');
+  const btn = $('#reminder-set-toggle');
+  btn.disabled = true;
+  try {
+    if (reminders.isOn()) { await reminders.turnOff(); note.textContent = 'The daily reminder is off.'; }
+    else { const h = Number($('#reminder-set-hour').value); await reminders.turnOn(h); note.textContent = `On: each day at about ${reminders.hourName(h)}.`; }
+  } catch (e) { note.textContent = e.message; }
+  finally { btn.disabled = false; renderReminderSettings(); }
+};
+$('#reminder-set-hour').onchange = async () => {
+  if (!reminders.isOn()) return;
+  const h = Number($('#reminder-set-hour').value);
+  try { await reminders.turnOn(h); $('#reminder-set-note').textContent = `Changed: each day at about ${reminders.hourName(h)}.`; } catch (e) { $('#reminder-set-note').textContent = e.message; }
+};
+
+// "One more quick puzzle?": after a solve, one of the other games (a
+// different one each day) is offered, so a player who finished the case has
+// a short next step. Only games that are switched on are offered.
+function quickNextGame(day = daily.puzzleDay()) {
+  const on = games.GAMES.filter((g) => g.id !== 'logic-grid' && !g.soon && (g.id === 'ninetimesnine' ? numberPlace.enabled() : kitGames.KIT_GAMES[g.id] ? kitGames.enabled(g.id) : false));
+  if (!on.length) return null;
+  const n = Math.floor(Date.parse(`${day}T00:00:00Z`) / 86400_000);
+  return on.at(((n % on.length) + on.length) % on.length);
+}
+function renderQuickNext(save) {
+  const box = $('#quick-next');
+  const g = save.race || isPreview ? null : quickNextGame();
+  box.hidden = !g;
+  if (!g) return;
+  $('#quick-next-name').textContent = g.name;
+  $('#quick-next-blurb').textContent = g.blurb;
+  $('#quick-next-go').onclick = () => openFromCard(g.id);
+}
+
 // A gentle support ask on the solved panel (support.js), right after a fresh
 // solve: never after a revealed answer or in a race, at most once a week.
 async function renderSupportAsk(save) {
@@ -2046,7 +2157,7 @@ async function showDailyNumbers(save, sent) {
   if (sent) await Promise.race([sent, new Promise((r) => setTimeout(r, 4000))]);
   const st = await dailyResults.statsFor(save.daily);
   if (!st || !st.started || !S || S.save !== save) return;
-  const quicker = save.revealed ? null : dailyResults.quickerThan(st, save.elapsedMs);
+  const quicker = save.revealed || calmOn() ? null : dailyResults.quickerThan(st, save.elapsedMs);
   const nums = $('#solved-daily-numbers');
   nums.textContent = `Everyone on this puzzle: ${dailyResults.summaryLine(st)}.${quicker !== null ? ` You were quicker than ${quicker}% of the other solvers.` : ''}`;
   nums.hidden = false;
@@ -2063,9 +2174,11 @@ $('#share-result').onclick = async () => {
   if (save.daily) { try { streakNow = daily.streak(await stats.solveLog(), save.daily).current; } catch (e) { /* no streak */ } }
   const info = {
     title: save.name, tier: p.difficulty.name, theme: p.theme.name, size: `${p.categories.length} × ${p.categories[0].items.length}`,
-    time: fmtTime(save.elapsedMs), hints: save.hintsUsed || 0, daily: save.daily ? daily.longDate(save.daily) : null, streak: streakNow,
+    time: fmtTime(save.elapsedMs), hints: save.hintsUsed || 0, mistakes: save.mistakes || 0, daily: save.daily ? daily.longDate(save.daily) : null, caseNo: save.daily ? daily.caseNumber(save.daily) : null, streak: streakNow,
   };
   const res = await shareResult(info);
+  // Counted once per daily puzzle, so the admin sees how often players share.
+  if (save.daily && res.done !== 'cancelled' && !save.dailyShared) { save.dailyShared = true; scheduleSave(); dailyResults.shared(save.daily); }
   if (res.done === 'shared') $('#share-note').textContent = 'Shared.';
   else if (res.done === 'cancelled') $('#share-note').textContent = '';
   else openShareDialog(res, info);
@@ -2186,9 +2299,10 @@ async function renderDaily() {
   const todays = saves.find((x) => x.daily === l.date);
   const sl = $('#daily-streak');
   sl.hidden = !st.current && !st.best;
-  sl.innerHTML = `<b>${st.current}</b> day streak${st.best > st.current ? ` · best ${st.best}` : ''}`;
+  sl.innerHTML = `<b>${st.current}</b> day streak${st.best > st.current ? ` · best ${st.best}` : ''}${st.current && st.freezes ? ` · <span class="freeze" title="A streak freeze covers one missed day">❄ ${st.freezes} freeze${st.freezes === 1 ? '' : 's'}</span>` : ''}`;
   const state = todays ? (todays.solved ? (todays.revealed ? 'Solution revealed' : 'Solved today') : `${todays.percent || 0}% done`) : '';
-  box.innerHTML = `<p class="daily-title"><b>${esc(l.title)}</b></p>
+  renderHeroCase(l, st, todays, state);
+  box.innerHTML = `<p class="daily-title"><span class="case-no">Case #${daily.caseNumber(l.date)}</span> <b>${esc(l.title)}</b></p>
     <p class="daily-meta"><span class="pill">${esc(daily.longDate(l.date))}</span> <span class="pill">${esc(l.difficultyName)}</span> <span class="pill">${esc(l.themeName)}</span> <span class="pill">${l.categories} × ${l.items}</span>${state ? ` <span class="pill">${esc(state)}</span>` : ''}</p>
     ${l.offline ? '<p class="help">Offline: showing the last daily puzzle this device saw.</p>' : ''}
     <p class="daily-numbers muted" id="daily-numbers" hidden></p>
@@ -2362,6 +2476,23 @@ async function renderDailyEmail() {
 }
 onAccountChange(() => renderDailyEmail());
 
+// Today's case at the top of the home screen: the daily puzzle as the front
+// door, with its case number, the streak and one button.
+function renderHeroCase(l, st, todays, state) {
+  const box = $('#hero-case');
+  box.hidden = $('#daily-section').hidden;
+  if (box.hidden) return;
+  $('#hero-case-no').textContent = `Case #${daily.caseNumber(l.date)}:`;
+  $('#hero-case-title').textContent = l.title;
+  $('#hero-case-meta').textContent = [l.difficultyName, l.themeName, `${l.categories} × ${l.items}`, state].filter(Boolean).join(' · ');
+  const sk = $('#hero-case-streak');
+  sk.hidden = !st.current;
+  sk.textContent = st.current ? `🔥 ${st.current} day streak${st.freezes ? ` · ❄ ${st.freezes}` : ''}` : '';
+  const go = $('#hero-case-go');
+  go.textContent = todays ? (todays.solved ? "See today's case" : "Continue today's case") : "Open today's case";
+  go.onclick = () => openDaily(l.date, go);
+}
+
 $('#daily-section').addEventListener('click', (e) => {
   const b = e.target.closest('[data-daily]');
   if (b) openDaily(b.dataset.daily, b);
@@ -2487,7 +2618,7 @@ function tickTimer() {
   competeUi.onTick(S.save);
 }
 function renderTimer() {
-  $('#timer').hidden = !settings.showTimer;
+  $('#timer').hidden = !settings.showTimer || calmOn();
   if (S) $('#timer').textContent = `Time ${fmtTime(S.save.elapsedMs)}`;
 }
 // Out of sight the clock stops ticking (it doesn't count that time anyway).
@@ -2927,6 +3058,8 @@ function applyFeatures() {
   renderSocial();
   for (const el of $$('.needs-cloud')) el.hidden = !share.available() || (!!el.dataset.feature && !remote.feature(el.dataset.feature));
   $('#music-settings').hidden = !remote.feature('music');
+  $('#calm-setting').hidden = !remote.feature('calmMode');
+  applyMode();
   // Ideas now go through Submit Puzzle Ideas (the Puzzle Wizard); the old box stays out of the menu.
   $('[data-cmd=feedback]').hidden = true;
   // The Suggest a storyline page (storyline/) sends to the same team as Share an idea.
@@ -2960,6 +3093,7 @@ function openSettings() {
   }
   soundPlacesEnabled();
   fillLanguages();
+  renderReminderSettings();
   openDialog($('#dlg-settings'), f.querySelector('input:checked') || f.querySelector('input'));
 }
 $('#settings-form').addEventListener('change', (e) => {
