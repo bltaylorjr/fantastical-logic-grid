@@ -16,7 +16,7 @@
 
 const MAX_CATEGORIES = 4; // besides the cast (checkCustom keeps 4)
 // The order words engine/src/classroom.js knows (ORDER_WORDS).
-const ORDERED = { earlier: 1, lower: 1, smaller: 1, shorter: 1 };
+const ORDERED = { earlier: 1, lower: 1, smaller: 1, shorter: 1, lighter: 1 };
 const MAX_ITEMS = 8;
 const MAX_NAME = 24;
 const MAX_ITEM = 30;

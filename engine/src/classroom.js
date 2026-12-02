@@ -58,7 +58,17 @@ export const ORDER_WORDS = {
   lower: { less: 'lower', more: 'higher', least: 'lowest', most: 'highest' },
   smaller: { less: 'smaller', more: 'bigger', least: 'smallest', most: 'biggest' },
   shorter: { less: 'shorter', more: 'longer', least: 'shortest', most: 'longest' },
+  lighter: { less: 'lighter', more: 'heavier', least: 'lightest', most: 'heaviest' },
 };
+// A list of weights ("Birth Weight: 5 lb, 6 lb, 7 lb") always compares as
+// lighter and heavier: "earlier" or "shorter" made no sense in the story or
+// the clues ("Jade has an earlier birth weight than Max").
+const WEIGHT = /\bweigh|\b(lbs?|pounds?|oz|ounces?|kg|kilos?|kilograms?|grams?|tons?)\b/i;
+export function orderFor(order, name, items = []) {
+  if (!ORDER_WORDS[order]) return null;
+  if ((order === 'earlier' || order === 'shorter') && (WEIGHT.test(name || '') || (items.length && items.every((x) => WEIGHT.test(x))))) return 'lighter';
+  return order;
+}
 
 // Starting points for the custom theme form: the educator edits any of it.
 export const CUSTOM_STARTERS = [

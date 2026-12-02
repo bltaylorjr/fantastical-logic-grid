@@ -1,5 +1,5 @@
-// Guest puzzles (web/js/guest-limit.js): with accounts on, a guest can start 3
-// new puzzles a day across every game; the next one asks them to sign in or
+// Guest puzzles (web/js/guest-limit.js): with accounts on, a guest can start 1
+// new puzzle a day across every game (Grid Admin can set more); the next one asks them to sign in or
 // create a free account. Saved puzzles stay free, and a new day starts fresh.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -33,24 +33,25 @@ const PORT = 8193;
     await page.goto(`http://localhost:${PORT}/`);
     await toHome();
     await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
-    assert(/3 of 3 new puzzles left today/.test(await page.textContent('#guest-note')) && await page.isVisible('#guest-note'), 'a guest sees 3 of 3 new puzzles left today');
+    assert(/1 free new puzzle today/.test(await page.textContent('#guest-note')) && await page.isVisible('#guest-note'), 'a guest sees 1 free new puzzle today');
 
     await page.click('#quick-btn');
     await page.waitForSelector('#screen-play:not([hidden])', { timeout: 30000 });
     assert(await used() === 1, 'a quick puzzle counts as one guest puzzle');
     await page.click('#back-btn');
     await page.waitForSelector('#screen-home:not([hidden])');
-    assert(/2 of 3/.test(await page.textContent('#guest-note')), 'the home screen shows 2 left');
+    assert(/played today's free guest puzzle/.test(await page.textContent('#guest-note')), 'the home screen says today\'s free puzzle is played');
 
     // Used up: the next new puzzle asks for an account, and nothing starts.
-    await setUsed(3);
+    await setUsed(1);
     await page.reload();
     await toHome();
-    assert(/played today's 3 guest puzzles/.test(await page.textContent('#guest-note')), 'the home screen says today\'s guest puzzles are used');
+    assert(/played today's free guest puzzle/.test(await page.textContent('#guest-note')), 'after a reload it still says today\'s free puzzle is played');
     const saves0 = await page.evaluate(async () => (await (await import('./js/store.js')).listSaves()).length);
     await page.click('#quick-btn');
     await page.waitForSelector('#dlg-confirm[open]');
-    assert(/free account/i.test(await page.textContent('#confirm-h')), 'the 4th puzzle asks the guest to create a free account');
+    assert(/free account/i.test(await page.textContent('#confirm-h')), 'the 2nd puzzle asks the guest to create a free account');
+    assert(/one new puzzle a day/.test(await page.textContent('#dlg-confirm')), 'the ask says guests get one new puzzle a day');
     await page.click('#confirm-no');
     await page.waitForTimeout(300);
     const saves1 = await page.evaluate(async () => (await (await import('./js/store.js')).listSaves()).length);
@@ -66,7 +67,7 @@ const PORT = 8193;
     // Saved puzzles stay free.
     await page.click('#continue-btn');
     await page.waitForSelector('#screen-play:not([hidden])');
-    assert(await used() === 3, 'continuing a saved puzzle is free');
+    assert(await used() === 1, 'continuing a saved puzzle is free');
     await page.click('#back-btn');
     await page.waitForSelector('#screen-home:not([hidden])');
 
@@ -75,10 +76,10 @@ const PORT = 8193;
     await page.waitForSelector('#screen-games:not([hidden])');
     await page.click('#game-cards [data-game=ninetimesnine]');
     await page.waitForSelector('#screen-np:not([hidden]) #np-gen');
-    assert(/played today's 3/.test(await page.textContent('#np-guest')), 'NINETIMESNINE shows the guest line');
+    assert(/played today's free guest puzzle/.test(await page.textContent('#np-guest')), 'NINETIMESNINE shows the guest line');
     await page.click('#np-gen');
     await page.waitForSelector('#dlg-confirm[open]');
-    assert(true, 'NINETIMESNINE asks for an account after the shared 3');
+    assert(true, 'NINETIMESNINE asks for an account after the shared 1');
     await page.click('#confirm-no');
     await page.click('#np-back');
     await page.waitForSelector('#screen-games:not([hidden])');
@@ -86,16 +87,16 @@ const PORT = 8193;
     await page.waitForSelector('#cm-gen:visible', { timeout: 20000 });
     await page.click('#cm-gen');
     await page.waitForSelector('#dlg-confirm[open]');
-    assert(true, 'Cage Math asks for an account after the shared 3');
+    assert(true, 'Cage Math asks for an account after the shared 1');
     await page.click('#confirm-no');
 
     // A new day starts fresh, and the count is shared: a Cage Math puzzle uses one.
-    await setUsed(3, '2000-01-01');
+    await setUsed(1, '2000-01-01');
     await page.click('#cm-gen');
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('flg.guestPlays') || '{"n":0}').n === 1, null, { timeout: 30000 });
-    assert(true, 'a new day gives 3 new guest puzzles again, shared with every game');
+    assert(true, 'a new day gives a new free guest puzzle, shared with every game');
 
-    // With the game server reached, it keeps the count: clearing the browser
+    // With the game server reached (here Grid Admin set 3 a day), it keeps the count: clearing the browser
     // gives a new device id, but the connection's limit still holds.
     const plays = { dev: new Map(), net: 0 };
     const srv = await browser.newContext({ viewport: { width: 1200, height: 900 }, serviceWorkers: 'block' });
