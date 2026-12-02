@@ -322,8 +322,15 @@ export function speechChunks(text) {
   return out;
 }
 
+// Captions: every spoken line is also shown as words on screen (app.js
+// listens for 'flg-caption'; detail null clears it).
+function caption(who, text) {
+  try { window.dispatchEvent(new CustomEvent('flg-caption', { detail: who ? { who, text } : null })); } catch (e) { /* no window */ }
+}
+
 export function stopSpeaking() {
   speakToken++;
+  caption(null);
   if (current) { try { current.pause(); } catch (e) { /* ignore */ } current = null; }
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
 }
@@ -465,13 +472,14 @@ export async function speak(settings, puzzle, who, text, { volume = 1, whisper =
   stopSpeaking();
   const token = speakToken;
   const at = whisper ? String(text).lastIndexOf(whisper) : -1;
-  if (at < 0) { await say(settings, puzzle, who, text, volume, token); return; }
+  if (at < 0) { await say(settings, puzzle, who, text, volume, token); if (token === speakToken) caption(null); return; }
   const lead = text.slice(0, at).trim();
   if (lead) {
     if (!(await say(settings, puzzle, who, lead, volume * 0.85, token, 'soft'))) return;
     await new Promise((r) => setTimeout(r, 700));
   }
   if (token === speakToken) await say(settings, puzzle, who, whisper, volume * 0.75, token, 'whisper');
+  if (token === speakToken) caption(null);
 }
 
 // Several speakers in turn, for example every clue told by its witness.
@@ -486,6 +494,7 @@ export async function speakLines(settings, puzzle, lines, { volume = 1, onLine }
     if (!(await say(settings, puzzle, lines[i].who, lines[i].text, volume, token))) break;
   }
   const finished = token === speakToken;
+  if (finished) caption(null);
   if (onLine) onLine(-1);
   return finished;
 }
@@ -494,6 +503,7 @@ export async function speakLines(settings, puzzle, lines, { volume = 1, onLine }
 // is read by the next voice that works, so no words are skipped.
 // Resolves true when the whole text was spoken, false if stopped.
 async function say(settings, puzzle, who, text, volume, token, style = '') {
+  caption(who, text);
   let clean = speechText(text);
   if (!i18n.isEnglish()) {
     clean = speechText(await i18n.t(clean));
