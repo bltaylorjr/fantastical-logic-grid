@@ -94,9 +94,49 @@ def env(name):
 
 
 # Sites switched off by the owner (repository variable SOCIAL_SITES_OFF, e.g.
-# facebook,instagram,threads): nothing is posted there, automatically or as a
+# threads): nothing is posted there, automatically or as a
 # reminder to post by hand, until the site is taken off the list.
 SITES_OFF = {x.strip().lower() for x in os.environ.get('SOCIAL_SITES_OFF', '').split(',') if x.strip()}
+
+
+# Meta (Facebook Page, Instagram, Threads) locks Pages and accounts that post
+# like a bot: many posts in a burst, the same words again, or long lists of
+# hashtags. So on Meta's sites (Bobby, 2 Dec 2026: "stay within Meta posting
+# guidelines to prevent account lock"):
+# - the daily puzzle goes up for The Fantastical Logic Grid only (one post a
+#   day), not for every game (repository variable META_DAILY_GAMES adds games,
+#   e.g. np; at most META_DAILY_MAX a day in all);
+# - at most META_ADS_PER_DAY scheduled ads a day on each site (default 1), the
+#   rest wait for a later morning;
+# - an ad whose words are already on the Page or account is never posted again;
+# - Instagram captions keep at most IG_MAX_HASHTAGS hashtags (default 5).
+# With the daily puzzle at 8:41 am Eastern and ads at 10:07 am, that is at most
+# two posts a day on each site, over an hour apart.
+META_SITES = {'facebook', 'instagram', 'threads'}
+META_DAILY_GAMES = {''} | {g.strip() for g in os.environ.get('META_DAILY_GAMES', '').split(',') if g.strip()}
+META_DAILY_MAX = int(os.environ.get('META_DAILY_MAX') or 1)
+META_ADS_PER_DAY = int(os.environ.get('META_ADS_PER_DAY') or 1)
+IG_MAX_HASHTAGS = int(os.environ.get('IG_MAX_HASHTAGS') or 5)
+_meta_daily_count = 0
+
+
+def few_hashtags(text, most=IG_MAX_HASHTAGS):
+    """Keeps the first `most` hashtags and drops the rest (and any line left
+    empty by that), so an Instagram caption never looks like hashtag spam."""
+    seen = 0
+
+    def keep(m):
+        nonlocal seen
+        seen += 1
+        return m.group(0) if seen <= most else ''
+    out = re.sub(r'(?<![\w#/])#(?=\w*[A-Za-z])\w+', keep, text)
+    out = '\n'.join(re.sub(r'[ \t]{2,}', ' ', line).rstrip() for line in out.split('\n'))
+    return re.sub(r'\n{3,}', '\n\n', out).strip()
+
+
+def same_words(a, b):
+    norm = lambda t: re.sub(r'https?://\S+', '', re.sub(r'\s+', ' ', t or '')).strip().lower()[:200]
+    return bool(norm(a)) and norm(a) == norm(b)
 
 
 def has_keys(channel):
@@ -311,6 +351,10 @@ def page_key():
 
 def post_facebook(ad):
     page, token = page_key()
+    recent = meta(f'{GRAPH}/{page}/posts?fields=message,permalink_url&limit=50', token=token).get('data', [])
+    done = next((x for x in recent if same_words(x.get('message'), ad['words'])), None)
+    if done:
+        return done.get('permalink_url') or f"https://www.facebook.com/{done['id']}"
     videos, images = files(ad, 'video'), files(ad, 'image')
     if videos:
         r = meta(f'{GRAPH}/{page}/videos', 'POST', {'file_url': videos[0], 'description': ad['words']}, token)
@@ -361,12 +405,17 @@ def instagram_id():
 
 def post_instagram(ad):
     ig, token = instagram_id(), page_key()[1]
+    words = few_hashtags(ad['words'])
+    recent = meta(f'{GRAPH}/{ig}/media?fields=caption,permalink&limit=50', token=token).get('data', [])
+    done = next((x for x in recent if same_words(x.get('caption'), words)), None)
+    if done:
+        return done.get('permalink') or 'https://www.instagram.com/'
     videos, images = files(ad, 'video'), files(ad, 'image')
     if videos:
-        form = {'media_type': 'REELS', 'video_url': videos[0], 'caption': ad['words'], 'share_to_feed': 'true'}
+        form = {'media_type': 'REELS', 'video_url': videos[0], 'caption': words, 'share_to_feed': 'true'}
     elif images:
         # Instagram takes JPEG only; every picture has a .jpg twin (media/marketing).
-        form = {'image_url': re.sub(r'\.png$', '.jpg', images[0]), 'caption': ad['words']}
+        form = {'image_url': re.sub(r'\.png$', '.jpg', images[0]), 'caption': words}
     else:
         raise Failed('Instagram needs a picture or a video')
     c = meta(f'{GRAPH}/{ig}/media', 'POST', form, token)
@@ -815,6 +864,9 @@ def daily_more_sites(r, day, paths, image_urls, posted, failed, key=''):
         if site in SITES_OFF:
             print(f'::notice::{name}: switched off (SOCIAL_SITES_OFF), so not posted there.')
             return
+        if site in META_SITES and key.lstrip('-') not in META_DAILY_GAMES:
+            print(f'::notice::{name}: only The Fantastical Logic Grid\'s daily puzzle goes there (Meta posting rules).')
+            return
         if not has_keys(site):
             print(f"::notice::{name}: not set up yet ({', '.join(KEYS[site])}), so not posted there.")
             return
@@ -936,17 +988,23 @@ def daily_puzzle(game=''):
         email(f'Daily puzzle not posted ({label}), {when}', [f'<p>Today\'s daily {html.escape(label)} puzzle was <b>not</b> posted anywhere, because a check before posting found a problem:</p>',
               '<ul>' + ''.join(f'<li>{html.escape(m)}</li>' for m in r.get('problems', [])) + '</ul>', tail])
         return 1
+    global _meta_daily_count
     meta_on = has_keys('facebook')
-    if not meta_on and 'facebook' not in SITES_OFF:
+    if meta_on and (game not in META_DAILY_GAMES or _meta_daily_count >= META_DAILY_MAX):
+        print(f'::notice::{label}: not posted to Facebook or Instagram (one daily puzzle a day there, to keep within Meta\'s posting rules).')
+        meta_on = False
+    elif meta_on:
+        _meta_daily_count += 1
+    if not meta_on and 'facebook' not in SITES_OFF and not has_keys('facebook'):
         print('::error::The Facebook keys (META_PAGE_ID, META_PAGE_TOKEN) are not saved.')
         return 1
     marker = r['answerUrl']
     paths = r.get('images') or [r['image']]
     posted, failed = [], []
     photos = []
-    if not meta_on:
+    if not meta_on and 'facebook' in SITES_OFF:
         print('::notice::Facebook and Instagram are switched off (SOCIAL_SITES_OFF), so not posted there.')
-    else:
+    if meta_on:
         page, token = page_key()
         auth = {'Authorization': f'Bearer {token}'}
 
@@ -1002,7 +1060,7 @@ def daily_puzzle(game=''):
                     urls = [u for _, u in photos]
                     if not all(urls):
                         raise Failed('no web address for a slide to give Instagram')
-                    text = r.get('instagramCaption') or r['caption']
+                    text = few_hashtags(r.get('instagramCaption') or r['caption'])
                     if len(urls) == 1:
                         c = meta(f'{GRAPH}/{ig_id}/media', 'POST', {'image_url': urls[0], 'caption': text}, token)
                     else:
@@ -1153,7 +1211,14 @@ def main():
     dry = MODE == 'dry-run'
     print(f'{DAY}: {len(ads)} approved ads due (automatic posting {"on" if due.get("autopost") else "off"}).')
     posted, failed, by_hand = [], [], []
+    meta_today = {}
+    # Newest due first, so a backlog never goes out in a burst on Meta: older ones wait.
+    ads = sorted(ads, key=lambda a: a.get('postOn') or '', reverse=True)
     for ad in ads:
+        if ad['channel'] in META_SITES and not ONLY_ADS:
+            if meta_today.get(ad['channel'], 0) >= META_ADS_PER_DAY:
+                print(f"::notice::Ad {ad['id']} waits: {NAMES.get(ad['channel'], ad['channel'])} already has {META_ADS_PER_DAY} ad today (Meta posting rules).")
+                continue
         if ad['channel'] in SITES_OFF:
             print(f"::notice::Skipped ad {ad['id']}: {NAMES.get(ad['channel'], ad['channel'])} is switched off (SOCIAL_SITES_OFF).")
             continue
@@ -1173,6 +1238,8 @@ def main():
             continue
         try:
             url = POST[ad['channel']](ad)
+            if ad['channel'] in META_SITES:
+                meta_today[ad['channel']] = meta_today.get(ad['channel'], 0) + 1
             worker(f'marketing/ads/{ad["id"]}/auto', {'ok': True, 'postUrl': url, 'note': f'Posted automatically on {TODAY if ONLY else DAY}'})
             posted.append((ad, url))
             print(f'::notice::Posted ad {ad["id"]}: {ad["title"]} {url}')  # the live post's public link

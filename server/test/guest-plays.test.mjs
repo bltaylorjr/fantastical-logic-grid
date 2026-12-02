@@ -8,6 +8,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Miniflare } from 'miniflare';
 import { decide, localDay } from '../src/guest-plays.js';
+import { SETTINGS } from '../src/settings.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://thelogicgrid.com';
@@ -31,6 +32,10 @@ before(async () => {
   }
   // Set before the first request: the Worker keeps settings for 30 seconds.
   await db.prepare("INSERT INTO settings (key, value, updated_at, updated_by) VALUES ('guest_network_daily_limit', '4', 0, 'test')").run();
+  // The migrations set the guest limit to 1 a day only where a value was saved; none was.
+  assert.equal((await db.prepare("SELECT 1 FROM settings WHERE key = 'guest_daily_limit'").first()), null);
+  // These checks use 3 a day, set in Grid Admin, to show the counting.
+  await db.prepare("INSERT INTO settings (key, value, updated_at, updated_by) VALUES ('guest_daily_limit', '3', 0, 'test')").run();
 });
 after(() => mf.dispose());
 
@@ -68,6 +73,7 @@ test('a fresh browser on the same connection is held to the connection limit', a
 
 test('the game reads the limit from /v1/config, and bad ids are refused', async () => {
   const cfg = await (await mf.dispatchFetch('https://api.test/v1/config', { headers: { Origin: ORIGIN } })).json();
-  assert.equal(cfg.game.guestDailyLimit, 3, 'the game reads the limit from /v1/config');
+  assert.equal(cfg.game.guestDailyLimit, 3, 'the game reads the limit set in Grid Admin from /v1/config');
+  assert.equal(SETTINGS.guest_daily_limit.default, 1, 'guests get 1 new puzzle a day unless Grid Admin says otherwise');
   assert.equal((await play('bad id!', true)).status, 400);
 });
