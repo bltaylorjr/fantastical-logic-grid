@@ -1,9 +1,10 @@
-// Guest puzzles: a guest (not signed in) gets a few new puzzles a day across
+// Guest puzzles: a guest (not signed in) gets one new puzzle a day across
 // every game of The Logic Grid, one shared count; after that, starting a new
 // one asks them to sign in or create a free account.
 //
 // Bobby: "require an account after a set amount of guest plays per day to view
-// and play more puzzles". 3 a day, all games, one count. Always free: finishing
+// and play more puzzles" (3 a day), then on 2026-12-02: "1 free game per day
+// then account required for more games per day". 1 a day, all games, one count. Always free: finishing
 // saved puzzles, the daily puzzle (and the weekly and special edition puzzles
 // from the emails), and How to play. Only new free-play puzzles and races
 // against the computer count (races against players need an account already).
@@ -20,7 +21,7 @@ import * as account from './account.js';
 import * as remote from './remote-config.js';
 import { CLOUD, CLOUD_URL } from './cloud-config.js';
 
-export const DEFAULT_LIMIT = 3;
+export const DEFAULT_LIMIT = 1;
 const KEY = 'flg.guestPlays';
 const ID_KEY = 'flg.guestId';
 const TIMEOUT_MS = 6000;
@@ -117,7 +118,7 @@ export async function allowNew() {
   const n = limit();
   const go = await hooks.confirm({
     title: 'Create a free account to keep playing',
-    text: `Guests can start ${n} new puzzle${n === 1 ? '' : 's'} a day, and you've played today's. A free account gives you unlimited puzzles in every game, and keeps your progress on all your devices. Your saved puzzles, the daily puzzle and How to play are always free.`,
+    text: `Guests can start ${n === 1 ? 'one new puzzle' : `${n} new puzzles`} a day, and you've played today's. A free account gives you unlimited puzzles in every game, and keeps your progress on all your devices. Your saved puzzles, the daily puzzle and How to play are always free.`,
     yes: 'Sign in or create an account',
     no: 'Not now',
   });
@@ -135,6 +136,6 @@ export function note() {
   if (!applies()) return '';
   const l = left(), n = limit();
   return l > 0
-    ? `Guest: ${l} of ${n} new puzzle${n === 1 ? '' : 's'} left today. A free account gives you unlimited puzzles.`
-    : `You've played today's ${n} guest puzzle${n === 1 ? '' : 's'}. Sign in or create a free account for more.`;
+    ? (n === 1 ? 'Guest: 1 free new puzzle today. A free account gives you unlimited puzzles.' : `Guest: ${l} of ${n} new puzzles left today. A free account gives you unlimited puzzles.`)
+    : `You've played today's ${n === 1 ? 'free guest puzzle' : `${n} guest puzzles`}. Sign in or create a free account to play more today.`;
 }
