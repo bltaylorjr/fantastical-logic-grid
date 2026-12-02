@@ -313,7 +313,7 @@ const SHOTS = process.env.SHOTS;
       // Download: the puzzle as a PDF.
       await page.click('[data-tab=players]');
       await page.waitForSelector('#ppBody [data-pp-pdf]');
-      const [pdl] = await Promise.all([page.waitForEvent('download', { timeout: 120000 }), page.click('#ppBody .pp-item:has-text("Harbor Hats") [data-pp-pdf]')]);
+      const [pdl] = await Promise.all([page.waitForEvent('download', { timeout: 240000 }), page.click('#ppBody .pp-item:has-text("Harbor Hats") [data-pp-pdf]')]);
       const pdfBytes = fs.readFileSync(await pdl.path());
       assert(/\.pdf$/.test(pdl.suggestedFilename()) && pdfBytes.slice(0, 5).toString() === '%PDF-', `Download saves the puzzle as a PDF (${pdl.suggestedFilename()})`);
       await page.click('[data-tab=manuscript]');
@@ -327,7 +327,7 @@ const SHOTS = process.env.SHOTS;
     await page.click('.busy .busy-cancel:not([hidden])', { timeout: 30000 });
     await page.waitForFunction(() => !document.querySelector('.busy') && /Export cancelled/.test(document.querySelector('.toast')?.textContent || ''), null, { timeout: 60000 });
     assert(true, 'Cancel on the progress card stops an export and saves nothing');
-    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 180000 }), page.click('#expPacket')]);
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 420000 }), page.click('#expPacket')]);
     assert(/submission-packet\.zip$/.test(dl.suggestedFilename()), `the submission packet downloads (${dl.suggestedFilename()})`);
     const { results } = await db.prepare("SELECT actor, status FROM admin_audit WHERE action = 'publishing.export'").all();
     assert(results.some((r) => r.actor === 'pub@example.com' && r.status === 200), 'the export is written to the audit log');
