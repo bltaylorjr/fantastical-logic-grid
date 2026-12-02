@@ -598,16 +598,11 @@ def check_instagram():
     return r['username']
 
 
-def mastodon_base():
-    u = env('MASTODON_URL').rstrip('/')
-    return u if u.startswith('https://') else 'https://' + u
-
-
 # Each connected account's public profile, for the website footer's social
 # links. LinkedIn is left out: its key posts as Bobby's own profile, not a page.
 PROFILES = {
     'bluesky': lambda: f"https://bsky.app/profile/{bluesky_session()[2]}",
-    'mastodon': lambda: request(f'{mastodon_base()}/api/v1/accounts/verify_credentials',
+    'mastodon': lambda: request(f'{mastodon_base()[0]}/api/v1/accounts/verify_credentials',
                                 headers={'Authorization': f"Bearer {env('MASTODON_TOKEN')}"})['url'],
     'x': lambda: 'https://x.com/' + request('https://api.x.com/2/users/me', headers={'Authorization': oauth1('GET', 'https://api.x.com/2/users/me')})['data']['username'],
     'facebook': lambda: meta(f"{GRAPH}/{env('META_PAGE_ID')}?fields=link", token=env('META_PAGE_TOKEN'))['link'],
