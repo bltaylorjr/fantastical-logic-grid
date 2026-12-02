@@ -51,6 +51,11 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const longDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 export const answerUrl = (d) => `${SITE}/daily/${d}/`;
 export const playUrl = (d) => `${SITE}/fantastical/?play=daily&day=${d}`;
+// The game numbers each day's puzzle as a case (web/js/daily.js caseNumber,
+// shown as "Today's case" on the home screen and in the share line), so the
+// posts use the same number. 25 Oct 2026 was Case #1.
+export const CASE_START = '2026-10-25';
+export const caseNumber = (d) => Math.round((Date.parse(`${d}T00:00:00Z`) - Date.parse(`${CASE_START}T00:00:00Z`)) / 86400_000) + 1;
 
 // ---------- independent brute-force search (same method as engine/test/run-tests.js) ----------
 // Returns { count (0, 1, 2 = more than one, -1 = ran out of time), first: the first answer found }.
@@ -198,7 +203,7 @@ export async function yesterdayStats(day) {
 export function statsLine(s) {
   if (!s || Number(s.solved) < MIN_SOLVERS) return '';
   const mins = s.medianMs ? Math.max(1, Math.round(s.medianMs / 60000)) : 0;
-  return `📊 Yesterday ${Number(s.solved).toLocaleString('en-US')} players solved the daily puzzle${mins ? `, with a typical time of about ${mins} minute${mins === 1 ? '' : 's'}` : ''}. Can you beat that today?`;
+  return `📊 ${Number(s.solved).toLocaleString('en-US')} players solved yesterday's case${mins ? `, with a typical time of about ${mins} minute${mins === 1 ? '' : 's'}` : ''}. Can you beat that today?`;
 }
 
 // ---------- the caption ----------
@@ -206,17 +211,18 @@ export function caption(p, day, stats = null) {
   const K = p.categories.length, N = p.categories[0].items.length;
   const goal = p.story.paragraphs.at(-1);
   return [
-    `🧩 Daily logic puzzle for ${longDate(day)}`,
+    `🔍 Case #${caseNumber(day)}: the daily logic puzzle for ${longDate(day)}`,
     `"${p.title}" · ${p.difficulty.name} · ${p.theme.name} · ${K} categories × ${N} items`,
     '',
     goal,
     '',
-    'Every clue is on the first slide; swipe for a blank grid to solve on. It is the same puzzle everyone gets in the game today.',
-    '🔥 Solve it in the game each day to build your daily streak.',
-    '🏁 See how your time compares with everyone who played today, then race other players on the scoreboard.',
+    'Every clue is on the first slide; swipe for a blank grid to solve on. It is the same case everyone gets in the game today, and it is free with no account.',
+    '🔥 Solve one case a day to build your streak. Seven days in a row earns a streak freeze that covers a day you miss.',
+    '📋 Share your time and score with friends, never the answer.',
+    '🔔 Want a nudge? Turn on the free daily reminder in the game\'s Settings.',
     ...(statsLine(stats) ? [statsLine(stats)] : []),
     '',
-    `▶️ Play today's puzzle free: ${playUrl(day)}`,
+    `▶️ Play today's case free: ${playUrl(day)}`,
     '',
     `✅ Answer key (spoilers): ${answerUrl(day)}`,
     '',
@@ -230,9 +236,9 @@ export function caption(p, day, stats = null) {
 export const BLUESKY_LIMIT = 300;
 export function bluesky(p, day) {
   const play = 'thelogicgrid.com/fantastical', key = `thelogicgrid.com/daily/${day}/`;
-  const head = `🧩 Daily logic puzzle: "${p.title}" (${p.difficulty.name} · ${p.theme.name})`;
+  const head = `🔍 Case #${caseNumber(day)}: "${p.title}" (${p.difficulty.name} · ${p.theme.name})`;
   const tail = [`▶️ Play free: ${play}`, `✅ Answer key: ${key}`, '#logicpuzzle #puzzleoftheday'];
-  const middles = ['Clues on slide 1, blank grid on slide 2. Same puzzle as in the game today: solve it there to build your streak.', 'Clues on slide 1, grid on slide 2. Solve it in the game to build your streak.', ''];
+  const middles = ['Clues on slide 1, blank grid on slide 2. Same case as in the game today: solve it there to build your streak.', 'Clues on slide 1, grid on slide 2. Solve it in the game to build your streak.', ''];
   const len = (t) => [...new Intl.Segmenter().segment(t)].length;
   const text = middles.map((m) => [head, ...(m ? [m] : []), '', ...tail].join('\n')).find((t) => len(t) <= BLUESKY_LIMIT);
   if (!text) return null;
@@ -250,12 +256,13 @@ export function bluesky(p, day) {
 export const MASTODON_LIMIT = 500;
 export const mastodonLength = (t) => [...t.replace(/https?:\/\/\S+/g, 'x'.repeat(23))].length;
 export function mastodon(p, day) {
-  const head = [`🧩 Daily logic puzzle for ${longDate(day)}`, `"${p.title}" · ${p.difficulty.name} · ${p.theme.name}`];
-  const tail = ['', `▶️ Play today's puzzle free: ${playUrl(day)}`, `✅ Answer key (spoilers): ${answerUrl(day)}`, '', '#LogicPuzzle #PuzzleOfTheDay #Puzzles'];
+  const head = [`🔍 Case #${caseNumber(day)}: the daily logic puzzle for ${longDate(day)}`, `"${p.title}" · ${p.difficulty.name} · ${p.theme.name}`];
+  const tail = ['', `▶️ Play today's case free: ${playUrl(day)}`, `✅ Answer key (spoilers): ${answerUrl(day)}`, '', '#LogicPuzzle #PuzzleOfTheDay #Puzzles'];
   const goal = p.story.paragraphs.at(-1);
   const middles = [
-    ['', goal, '', 'Clues on slide 1, blank grid on slide 2. Same puzzle as in the game today: solve it there to build your daily streak.'],
-    ['', 'Clues on slide 1, blank grid on slide 2. Same puzzle as in the game today: solve it there to build your daily streak.'],
+    ['', goal, '', 'Clues on slide 1, blank grid on slide 2. Same case as in the game today: solve it there to build your streak. A week in a row earns a streak freeze.'],
+    ['', goal, '', 'Clues on slide 1, blank grid on slide 2. Same case as in the game today: solve it there to build your daily streak.'],
+    ['', 'Clues on slide 1, blank grid on slide 2. Same case as in the game today: solve it there to build your daily streak.'],
     ['', 'Clues on slide 1, grid on slide 2. Solve it in the game to build your streak.'],
     [],
   ];
@@ -270,14 +277,14 @@ export function mastodon(p, day) {
 export const X_LIMIT = 280;
 export const xLength = (t) => [...t.replace(/https?:\/\/\S+/g, 'x'.repeat(23))].reduce((n, c) => n + (c.codePointAt(0) > 0xffff ? 2 : 1), 0);
 export function xPost(p, day) {
-  const head = `🧩 Daily logic puzzle: "${p.title}" (${p.difficulty.name} · ${p.theme.name})`;
+  const head = `🔍 Case #${caseNumber(day)}: "${p.title}" (${p.difficulty.name} · ${p.theme.name})`;
   const tail = ['', `▶️ Play free: ${playUrl(day)}`, `✅ Answer key: ${answerUrl(day)}`];
-  const middles = [['', 'Same puzzle as in the game today: solve it there to build your daily streak.', '', '#LogicPuzzle #PuzzleOfTheDay'], ['', '#LogicPuzzle #PuzzleOfTheDay'], []];
+  const middles = [['', 'Same case as in the game today: solve it there to build your daily streak.', '', '#LogicPuzzle #PuzzleOfTheDay'], ['', '#LogicPuzzle #PuzzleOfTheDay'], []];
   for (const m of middles) {
     const text = [head, ...tail, ...m].join('\n');
     if (xLength(text) <= X_LIMIT) return text;
   }
-  const short = [`🧩 Daily logic puzzle (${p.difficulty.name})`, ...tail].join('\n');
+  const short = [`🔍 Case #${caseNumber(day)} (${p.difficulty.name})`, ...tail].join('\n');
   return xLength(short) <= X_LIMIT ? short : null;
 }
 
@@ -285,12 +292,13 @@ export function xPost(p, day) {
 // there is a web address for them.
 export const THREADS_LIMIT = 500;
 export function threads(p, day) {
-  const head = [`🧩 Daily logic puzzle for ${longDate(day)}`, `"${p.title}" · ${p.difficulty.name} · ${p.theme.name}`];
-  const tail = ['', `▶️ Play today's puzzle free: ${playUrl(day)}`, `✅ Answer key (spoilers): ${answerUrl(day)}`, '', '#LogicPuzzle'];
+  const head = [`🔍 Case #${caseNumber(day)}: the daily logic puzzle for ${longDate(day)}`, `"${p.title}" · ${p.difficulty.name} · ${p.theme.name}`];
+  const tail = ['', `▶️ Play today's case free: ${playUrl(day)}`, `✅ Answer key (spoilers): ${answerUrl(day)}`, '', '#LogicPuzzle'];
   const goal = p.story.paragraphs.at(-1);
   const middles = [
-    ['', goal, '', 'Same puzzle as in the game today: solve it there to build your daily streak.'],
-    ['', 'Same puzzle as in the game today: solve it there to build your daily streak.'],
+    ['', goal, '', 'Same case as in the game today: solve it there to build your daily streak. A week in a row earns a streak freeze.'],
+    ['', goal, '', 'Same case as in the game today: solve it there to build your daily streak.'],
+    ['', 'Same case as in the game today: solve it there to build your daily streak.'],
     [],
   ];
   return middles.map((m) => [...head, ...m, ...tail].join('\n')).find((t) => [...t].length <= THREADS_LIMIT) || null;
@@ -299,7 +307,7 @@ export function threads(p, day) {
 // Pinterest: one pin of the clue slide, linking to the game's play page. The
 // answer key link is in the description, which also marks the pin as posted.
 export function pin(p, day) {
-  const title = `Daily logic puzzle: ${p.title}`.slice(0, 100);
+  const title = `Case #${caseNumber(day)}, daily logic puzzle: ${p.title}`.slice(0, 100);
   const about = [`${p.difficulty.name} · ${p.theme.name} · ${longDate(day)}.`, p.story.paragraphs.at(-1),
     'Every clue is on the picture. Play it free in the game, or check your answer:', `Answer key: ${answerUrl(day)}`,
     '#logicpuzzle #printablepuzzle #brainteaser'].join(' ');

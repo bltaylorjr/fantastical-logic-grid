@@ -19,7 +19,7 @@ export const MAX_CATEGORIES = 4;
 export const MAX_ITEMS = 8;
 // An ordered category's items are listed from the first word to the second.
 export const ORDERS = [['', 'No order'], ['earlier', 'Earliest to latest (times, dates)'], ['lower', 'Lowest to highest (numbers, prices, ages)'],
-  ['smaller', 'Smallest to biggest'], ['shorter', 'Shortest to longest']];
+  ['smaller', 'Smallest to biggest'], ['shorter', 'Shortest to longest'], ['lighter', 'Lightest to heaviest (weights)']];
 export const LIMITS = {
   idea: 20, title: 40, pitch: 80, setting: 120, name: 30, trait: 30, goal: 160,
   catName: 30, item: 30, clues: 2000, beat: 2000, branch: 1000, alt: 1000, credit: 40,
