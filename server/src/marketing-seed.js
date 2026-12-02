@@ -410,4 +410,74 @@ export const SEEDS = [{
       },
     ]),
   ],
+}, {
+  // "Today's case" (1.21.0, PR #445): the daily puzzle is now a numbered case
+  // on the home screen, with a spoiler-free score line to share, streak freezes,
+  // Calm mode, captions and Reduce motion, and a free daily reminder. Guests get
+  // today's case free, plus one new puzzle a day (PR #430). Drafts: nothing is
+  // posted until Bobby approves the ads in the dashboard.
+  id: 'daily-case-2026-12',
+  media: {
+    square: { title: 'Square post picture', kind: 'image', url: `${RAW}/media/marketing/square-1080.png`, preview: '/admin/marketing-square.png', size: '1080x1080', notes: 'Instagram and Facebook feed posts.' },
+    wide: { title: 'Wide post picture', kind: 'image', url: `${RAW}/media/marketing/wide-1600x900.png`, preview: '/admin/marketing-wide.png', size: '1600x900', notes: 'X, Bluesky, Threads, Mastodon, LinkedIn, Reddit.' },
+  },
+  campaign: {
+    code: 'daily-case',
+    name: "Today's case and calm play (December update)",
+    status: 'draft',
+    starts: '2026-12-07',
+    ends: '2026-12-31',
+    goal: "Players who come for today's numbered case and come back the next day. Watch visits, daily solves and returns within a week per channel.",
+    notes: "Every link opens today's case, which guests can play free with no account. Approve each ad before its day; the autopilot only posts approved ads.",
+  },
+  ads: [
+    {
+      channel: 'facebook', medium: 'social', content: 'case-launch', postOn: '2026-12-07', media: ['square'], where: "The game's Facebook Page",
+      title: "Facebook Page: Today's case",
+      body: "New: a numbered case every day 🔍\n\nThe Fantastical Logic Grid now opens on Today's case: one logic puzzle with its own little mystery, the same for everyone, with a new case number each morning.\n\nSolve it, then share your time and a row of colored squares with friends. The answer stays secret, so nobody gets spoiled.\n\nFree to play, no account needed for the daily case: {link}",
+      notes: 'Ask in a comment which case number they started on. Reply to comments the same day.',
+    },
+    {
+      channel: 'instagram', medium: 'social', content: 'case-launch', postOn: '2026-12-08', media: ['square'], where: 'Instagram account for the game',
+      title: "Instagram: Today's case",
+      body: "A new numbered case every day 🔍 One logic puzzle, the same for everyone, with a spoiler-free score to share when you crack it. Free to play, link in bio.\n\n#logicpuzzle #puzzleoftheday #dailypuzzle #braingames #brainteaser #mystery #logicgrid",
+      notes: 'The profile bio links to thelogicgrid.com/links/, which lists this post with its tracked link ({link}) once it is posted.',
+    },
+    {
+      channel: 'bluesky', medium: 'social', content: 'case-launch', postOn: '2026-12-08', media: ['wide'], where: 'Bluesky account for the game',
+      title: "Bluesky: Today's case",
+      body: "The daily logic puzzle is now a numbered case 🔍 Same mystery for everyone, a share line with your time and no spoilers, and a streak freeze for every 7 days in a row.\n\n{link}",
+      notes: 'Bluesky holds 300 characters.',
+    },
+    {
+      channel: 'mastodon', medium: 'social', content: 'case-launch', postOn: '2026-12-08', media: ['wide'], where: 'Mastodon account for the game',
+      title: "Mastodon: Today's case",
+      body: "The daily logic puzzle in The Fantastical Logic Grid is now Today's case: a numbered mystery, the same for everyone.\n\nWhen you solve it you can share your time and a row of colored squares, never the answer. Seven days in a row earns a streak freeze for a day you miss.\n\nFree, no ads, no tracking: {link}\n\n#LogicPuzzle #PuzzleOfTheDay #Puzzles",
+      notes: '',
+    },
+    {
+      channel: 'x', medium: 'social', content: 'case-launch', postOn: '2026-12-09', media: ['wide'], where: 'X account for the game',
+      title: "X: Today's case",
+      body: "A new numbered logic case every day 🔍 Same mystery for everyone. Share your time, not the answer.\n\n{link}\n\n#LogicPuzzle #PuzzleOfTheDay",
+      notes: 'X counts each link as 23 characters.',
+    },
+    {
+      channel: 'threads', medium: 'social', content: 'case-launch', postOn: '2026-12-09', media: ['square'], where: 'Threads account for the game',
+      title: "Threads: Today's case",
+      body: "Our daily logic puzzle is now Today's case 🔍 A numbered mystery, the same for everyone, and a score line to share that never gives the answer away. Which case number are you starting on?\n\n{link}",
+      notes: '',
+    },
+    {
+      channel: 'facebook', medium: 'social', content: 'calm-mode', postOn: '2026-12-14', media: ['square'], where: "The game's Facebook Page",
+      title: 'Facebook Page: Calm mode, captions and reminders',
+      body: "Puzzles at your own pace 🌙\n\nTick Calm mode before you start and there is no clock and no racing, the sound is softer and the hints are gentle. Your streak and badges still count.\n\nIn Settings you can also turn on captions for every voice, Reduce motion, and a free daily reminder when each new case is ready, at the time you choose.\n\nTry today's case free: {link}",
+      notes: 'Good for parents, teachers and anyone who finds timers stressful. Reply to comments the same day.',
+    },
+    {
+      channel: 'linkedin', medium: 'social', content: 'case-launch', postOn: '2026-12-15', media: ['wide'], where: 'LinkedIn page or profile',
+      title: "LinkedIn: Today's case and calm play",
+      body: "A small update to The Fantastical Logic Grid, the free logic puzzle game I have been building.\n\nThe daily puzzle is now Today's case: a numbered mystery that is the same for everyone, with a spoiler-free score line to share. There is also a Calm mode with no clock, captions for every voice, Reduce motion, and an optional free daily reminder.\n\nIt is a good five-minute warm-up for the brain. Today's case is free with no account: {link}",
+      notes: '',
+    },
+  ].map((a) => ({ landing: '/fantastical/?play=daily', ...a })),
 }];
