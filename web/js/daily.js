@@ -114,19 +114,39 @@ export function streakDays(solves) {
   return days;
 }
 
-// { current, best, todayDone }. The current streak still counts while today's
-// puzzle is unsolved, as long as yesterday's was solved.
+// Streak freezes: every 7 daily puzzles solved in a row earn a freeze (at
+// most 2 kept). A missed day uses one up automatically, so one busy day does
+// not end a long streak. Worked out from the solve log alone, so it needs no
+// storage of its own and is the same on every device.
+export const FREEZE_EVERY = 7;
+export const FREEZE_MAX = 2;
+
+// { current, best, todayDone, days, freezes, frozen }. The current streak
+// still counts while today's puzzle is unsolved, as long as yesterday's was
+// solved (or covered by a freeze). `frozen` lists the days a freeze covered.
 export function streak(solves, today = puzzleDay()) {
   const days = streakDays(solves);
-  const sorted = [...days].sort();
-  let best = 0, run = 0, prev = null;
-  for (const d of sorted) {
-    run = prev && addDays(prev, 1) === d ? run + 1 : 1;
-    best = Math.max(best, run);
-    prev = d;
+  const sorted = [...days].filter((d) => d <= today).sort();
+  let best = 0, run = 0, freezes = 0, toward = 0;
+  const frozen = new Set();
+  if (sorted.length) {
+    for (let d = sorted[0]; d <= today; d = addDays(d, 1)) {
+      if (days.has(d)) {
+        run++;
+        toward++;
+        if (toward === FREEZE_EVERY) { toward = 0; freezes = Math.min(FREEZE_MAX, freezes + 1); }
+      } else if (d === today) {
+        // Today is still open: nothing is lost yet.
+      } else if (run > 0 && freezes > 0) {
+        freezes--;
+        frozen.add(d);
+      } else {
+        run = 0;
+        toward = 0;
+        freezes = 0;
+      }
+      best = Math.max(best, run);
+    }
   }
-  let current = 0;
-  let d = days.has(today) ? today : addDays(today, -1);
-  while (days.has(d)) { current++; d = addDays(d, -1); }
-  return { current, best, todayDone: days.has(today), days };
+  return { current: run, best, todayDone: days.has(today), days, freezes, frozen };
 }

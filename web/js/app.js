@@ -2020,9 +2020,14 @@ async function renderSolvedExtras(save) {
   const st = daily.streak(await stats.solveLog().catch(() => []), save.daily);
   if (!S || S.save !== save) return;
   line.hidden = false;
-  line.textContent = st.days.has(save.daily)
+  const toNext = daily.FREEZE_EVERY - (st.current % daily.FREEZE_EVERY);
+  const freezeWords = !st.days.has(save.daily) ? ''
+    : st.freezes && st.current % daily.FREEZE_EVERY === 0 ? ` You earned a streak freeze: if you miss a day, it keeps your streak going (you have ${st.freezes}).`
+      : st.freezes ? ` You have ${st.freezes} streak freeze${st.freezes === 1 ? '' : 's'} to cover a missed day.`
+        : ` ${toNext} more day${toNext === 1 ? '' : 's'} in a row earns a streak freeze.`;
+  line.textContent = (st.days.has(save.daily)
     ? (st.current > 1 ? `Daily streak: ${st.current} days in a row. Come back tomorrow for the next one.` : 'Your daily streak has started. Come back tomorrow for the next puzzle.')
-    : 'This daily puzzle was finished after its day, so it does not add to your streak.';
+    : 'This daily puzzle was finished after its day, so it does not add to your streak.') + freezeWords;
 }
 // "One more quick puzzle?": after a solve, one of the other games (a
 // different one each day) is offered, so a player who finished the case has
@@ -2232,7 +2237,7 @@ async function renderDaily() {
   const todays = saves.find((x) => x.daily === l.date);
   const sl = $('#daily-streak');
   sl.hidden = !st.current && !st.best;
-  sl.innerHTML = `<b>${st.current}</b> day streak${st.best > st.current ? ` · best ${st.best}` : ''}`;
+  sl.innerHTML = `<b>${st.current}</b> day streak${st.best > st.current ? ` · best ${st.best}` : ''}${st.current && st.freezes ? ` · <span class="freeze" title="A streak freeze covers one missed day">❄ ${st.freezes} freeze${st.freezes === 1 ? '' : 's'}</span>` : ''}`;
   const state = todays ? (todays.solved ? (todays.revealed ? 'Solution revealed' : 'Solved today') : `${todays.percent || 0}% done`) : '';
   box.innerHTML = `<p class="daily-title"><b>${esc(l.title)}</b></p>
     <p class="daily-meta"><span class="pill">${esc(daily.longDate(l.date))}</span> <span class="pill">${esc(l.difficultyName)}</span> <span class="pill">${esc(l.themeName)}</span> <span class="pill">${l.categories} × ${l.items}</span>${state ? ` <span class="pill">${esc(state)}</span>` : ''}</p>
