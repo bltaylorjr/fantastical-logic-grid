@@ -129,7 +129,7 @@ async function start() {
   const goOn = async () => { const name = await drawName(); if (next && account.current() && name) location.href = next; };
   account.onChange(goOn);
   // The name chosen in the Create an account form arrives after the sign-in.
-  compete.onName((n) => { if (n && n !== named) goOn(); });
+  if (typeof compete.onName === 'function') compete.onName((n) => { if (n && n !== named) goOn(); });
   goOn();
 }
 start();

@@ -1,5 +1,5 @@
 // Guest puzzles: how many new puzzles a guest (not signed in) may start each
-// day, counted here so clearing the browser does not reset it.
+// day (1 since 2026-12-02), counted here so clearing the browser does not reset it.
 //
 //   POST /v1/guest-play  { d: device id, take: true|false }
 //        take: false  how many are left today, nothing used
