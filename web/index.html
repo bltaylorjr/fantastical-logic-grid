@@ -357,6 +357,12 @@
     <p class="streak-line" id="solved-streak" hidden></p>
     <p class="streak-line" id="solved-daily-numbers" hidden></p>
     <div class="new-badges" id="solved-badges" hidden></div>
+    <div class="reminder-ask" id="reminder-ask" role="region" aria-labelledby="reminder-ask-h" hidden>
+      <h3 id="reminder-ask-h">Want a daily reminder?</h3>
+      <p id="reminder-ask-text">We'll let you know when each new case is ready, once a day at the time you pick. Free, and off again in one tap.</p>
+      <div class="row-inline" id="reminder-ask-controls"><label for="reminder-ask-hour" class="sr-only">Time</label><select id="reminder-ask-hour"></select><button class="btn primary" type="button" id="reminder-ask-go">Remind me</button><button class="btn quiet" type="button" id="reminder-ask-no">No thanks</button></div>
+      <p class="help" id="reminder-ask-note" role="status"></p>
+    </div>
     <div class="quick-next" id="quick-next" role="region" aria-labelledby="quick-next-h" hidden>
       <h3 id="quick-next-h">One more quick puzzle?</h3>
       <p><b id="quick-next-name"></b> <span id="quick-next-blurb"></span></p>
@@ -645,6 +651,11 @@
         <div class="field"><label for="musicVolume">Music volume</label><input type="range" id="musicVolume" name="musicVolume" min="0" max="100" step="5"></div>
       </div>
       <p class="help">The Sound button at the top of a puzzle turns all sound off and on in one tap.</p>
+    </fieldset>
+    <fieldset id="reminder-settings" hidden><legend>Daily case reminder</legend>
+      <p class="help" id="reminder-set-text">A free reminder once a day, at the time you pick, when the new case is ready.</p>
+      <div class="row-inline" id="reminder-set-controls"><label for="reminder-set-hour">Time</label><select id="reminder-set-hour"></select><button class="btn" type="button" id="reminder-set-toggle">Turn on</button></div>
+      <p class="help" id="reminder-set-note" role="status"></p>
     </fieldset>
     <fieldset id="access-settings"><legend>Easier to see and hear</legend>
       <label class="check"><input type="checkbox" name="captions"> Captions: show the words on screen while voices speak</label>

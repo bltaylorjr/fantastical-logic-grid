@@ -44,6 +44,7 @@ import * as stats from './stats.js';
 import { shareResult } from './share-result.js';
 import * as challenge from './challenge.js';
 import * as dailyResults from './daily-results.js';
+import * as reminders from './reminders.js';
 import * as dailyEmail from './daily-email.js';
 import * as printPack from './print-pack.js';
 import * as puzzleMail from './puzzle-mail.js';
@@ -2019,6 +2020,7 @@ async function renderSolvedExtras(save) {
   if (!save.daily || save.revealed) return;
   const st = daily.streak(await stats.solveLog().catch(() => []), save.daily);
   if (!S || S.save !== save) return;
+  renderReminderAsk(st);
   line.hidden = false;
   const toNext = daily.FREEZE_EVERY - (st.current % daily.FREEZE_EVERY);
   const freezeWords = !st.days.has(save.daily) ? ''
@@ -2029,6 +2031,62 @@ async function renderSolvedExtras(save) {
     ? (st.current > 1 ? `Daily streak: ${st.current} days in a row. Come back tomorrow for the next one.` : 'Your daily streak has started. Come back tomorrow for the next puzzle.')
     : 'This daily puzzle was finished after its day, so it does not add to your streak.') + freezeWords;
 }
+// Daily case reminder (reminders.js): offered on the solved panel after a
+// player's second daily solve, never before, and not again after No thanks.
+function fillHours(sel, hour) {
+  if (!sel.options.length) sel.innerHTML = reminders.HOURS.map((h) => `<option value="${h}">${reminders.hourName(h)}</option>`).join('');
+  sel.value = String(hour);
+}
+const IOS_INSTALL = 'On iPhone and iPad, add the game to your Home Screen first (the Share button, then Add to Home Screen), open it from there, and turn the reminder on.';
+function renderReminderAsk(st) {
+  const box = $('#reminder-ask');
+  const how = reminders.status();
+  box.hidden = !how || reminders.isOn() || reminders.declined() || st.days.size < 2;
+  if (box.hidden) return;
+  $('#reminder-ask-note').textContent = '';
+  $('#reminder-ask-controls').hidden = how !== 'ok';
+  $('#reminder-ask-text').textContent = how === 'ok' ? "We'll let you know when each new case is ready, once a day at the time you pick. Free, and off again in one tap." : IOS_INSTALL;
+  fillHours($('#reminder-ask-hour'), reminders.DEFAULT_HOUR);
+}
+$('#reminder-ask-go').onclick = async () => {
+  const btn = $('#reminder-ask-go');
+  btn.disabled = true;
+  try {
+    const hour = Number($('#reminder-ask-hour').value);
+    await reminders.turnOn(hour);
+    $('#reminder-ask-controls').hidden = true;
+    $('#reminder-ask-note').textContent = `Done. You'll get a reminder each day at about ${reminders.hourName(hour)}. Change or stop it in Settings.`;
+  } catch (e) { $('#reminder-ask-note').textContent = e.message; }
+  finally { btn.disabled = false; }
+};
+$('#reminder-ask-no').onclick = () => { reminders.decline(); $('#reminder-ask').hidden = true; };
+function renderReminderSettings() {
+  const how = reminders.status();
+  $('#reminder-settings').hidden = !how;
+  if (!how) return;
+  $('#reminder-set-controls').hidden = how !== 'ok';
+  $('#reminder-set-text').textContent = how === 'ok' ? 'A free reminder once a day, at the time you pick, when the new case is ready.' : IOS_INSTALL;
+  const on = reminders.isOn();
+  fillHours($('#reminder-set-hour'), (reminders.saved() || {}).hour ?? reminders.DEFAULT_HOUR);
+  $('#reminder-set-toggle').textContent = on ? 'Turn off' : 'Turn on';
+  $('#reminder-set-toggle').setAttribute('aria-pressed', String(on));
+}
+$('#reminder-set-toggle').onclick = async () => {
+  const note = $('#reminder-set-note');
+  const btn = $('#reminder-set-toggle');
+  btn.disabled = true;
+  try {
+    if (reminders.isOn()) { await reminders.turnOff(); note.textContent = 'The daily reminder is off.'; }
+    else { const h = Number($('#reminder-set-hour').value); await reminders.turnOn(h); note.textContent = `On: each day at about ${reminders.hourName(h)}.`; }
+  } catch (e) { note.textContent = e.message; }
+  finally { btn.disabled = false; renderReminderSettings(); }
+};
+$('#reminder-set-hour').onchange = async () => {
+  if (!reminders.isOn()) return;
+  const h = Number($('#reminder-set-hour').value);
+  try { await reminders.turnOn(h); $('#reminder-set-note').textContent = `Changed: each day at about ${reminders.hourName(h)}.`; } catch (e) { $('#reminder-set-note').textContent = e.message; }
+};
+
 // "One more quick puzzle?": after a solve, one of the other games (a
 // different one each day) is offered, so a player who finished the case has
 // a short next step. Only games that are switched on are offered.
@@ -3031,6 +3089,7 @@ function openSettings() {
   }
   soundPlacesEnabled();
   fillLanguages();
+  renderReminderSettings();
   openDialog($('#dlg-settings'), f.querySelector('input:checked') || f.querySelector('input'));
 }
 $('#settings-form').addEventListener('change', (e) => {

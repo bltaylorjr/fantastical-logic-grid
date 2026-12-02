@@ -1246,3 +1246,9 @@ html.still *, html.still *::before, html.still *::after { transition-duration: 0
 .hero-case .btn { margin-top: 4px; }
 .case-no { display: block; font-size: .85rem; color: var(--muted); font-weight: 700; letter-spacing: .02em; }
 @media (max-width: 640px) { .hero-case .btn { width: 100%; } }
+
+/* Daily case reminder (app.js renderReminderAsk / renderReminderSettings). */
+.reminder-ask { margin: 12px 0; padding: 12px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--edge-hi); }
+.reminder-ask h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.reminder-ask p { margin: 0 0 8px; }
+.reminder-ask select, #reminder-settings select { min-height: 44px; }

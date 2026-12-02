@@ -58,7 +58,7 @@ export async function alert(env, ctx, { category, title, body, link = '', dedupe
   } catch (e) { console.error('alert not recorded', e); }
 }
 
-async function vapidKeys(env) {
+export async function vapidKeys(env) {
   const row = await env.DB.prepare('SELECT public_key, private_jwk FROM alert_keys WHERE id = 1').first();
   if (row) return { publicKey: row.public_key, privateJwk: JSON.parse(row.private_jwk) };
   const keys = await newVapidKeys();
