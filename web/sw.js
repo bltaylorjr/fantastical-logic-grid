@@ -55,3 +55,26 @@ self.addEventListener('fetch', (e) => {
     return res || new Response('Offline', { status: 503 });
   }));
 });
+
+// Daily case reminders (js/reminders.js, server/src/reminders.js): show the
+// push, and open today's case in the game when it is tapped.
+self.addEventListener('push', (e) => {
+  let data = {};
+  try { data = e.data ? e.data.json() : {}; } catch (err) { data = {}; }
+  e.waitUntil(self.registration.showNotification(String(data.title || "Today's case is ready").slice(0, 80), {
+    body: String(data.body || 'A brand new mystery is waiting.').slice(0, 200),
+    icon: new URL('icons/icon-192.png', self.registration.scope).href,
+    badge: new URL('icons/icon-192.png', self.registration.scope).href,
+    tag: 'flg-daily-case',
+  }));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = new URL('./?play=daily', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    const open = list.find((c) => c.url.startsWith(self.registration.scope));
+    if (open) return open.focus().then((c) => (c && 'navigate' in c ? c.navigate(url) : c));
+    return self.clients.openWindow(url);
+  }));
+});

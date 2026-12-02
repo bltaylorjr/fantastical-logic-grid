@@ -15,6 +15,15 @@ for (const dir of ['dist/web', 'dist/site']) {
 }
 const app = readFileSync('web/js/app.js', 'utf8');
 assert.ok(app.includes("/const FILES = (\\[[\\s\\S]*?\\]);/"), 'app.js reads sw.js with the pattern tested here');
+// 3. Code files from different versions ("c.onName is not a function": an old
+//    compete.js next to a new compete-ui.js) are caught through the version
+//    in cloud-config.js, which must match the version stamped into app.js.
+const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
+for (const dir of ['dist/web', 'dist/site']) {
+  const cloud = readFileSync(`${dir}/js/cloud-config.js`, 'utf8');
+  assert.ok(cloud.includes(version), `${dir}/js/cloud-config.js carries version ${version}`);
+}
+assert.ok(/configVersion = .*CLOUD\.appVersion/.test(app), 'app.js compares cloud-config.js\'s version with its own');
 
 
 const ai = readFileSync('web/js/ai.js', 'utf8');
@@ -22,4 +31,4 @@ const fn = ai.slice(ai.indexOf('export function sceneImage'), ai.indexOf('export
 const scene = fn.slice(fn.indexOf('const prompt ='), fn.indexOf('\n', fn.indexOf('const prompt =')));
 assert.ok(!/no faces/i.test(scene), 'the scene prompt never says "no faces"');
 assert.ok(/head to feet/.test(scene), 'the scene prompt asks for whole figures');
-console.log('ok  fresh-copy repair reads sw.js, scene pictures ask for whole people');
+console.log('ok  fresh-copy repair reads sw.js and spots mixed versions, scene pictures ask for whole people');

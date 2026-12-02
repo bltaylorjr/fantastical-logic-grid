@@ -907,7 +907,7 @@ uses a secret, variable or binding that is not listed there.
 | `META_PAGE_TOKEN` | GitHub repository secret | A Page access token made from a long-lived user token, so it does not expire. Also used for Instagram. |
 | `INSTAGRAM_ACCOUNT_ID` | GitHub repository secret | The Instagram business account id linked to the Page (a number). |
 | `DAILY_PUZZLE_SOCIAL` | GitHub repository variable | Value: `off` Only to pause the daily puzzle post to the Facebook Page and Instagram (.github/workflows/daily-puzzle-social.yml). Delete it to post again. Optional. |
-| `SOCIAL_SITES_OFF` | GitHub repository variable | Value: `none` Sites to post nothing to: no daily puzzle, no scheduled ads, no post-by-hand reminders (scripts/marketing-post.py). Meta (facebook,instagram,threads) is switched off by default since 11 Nov 2026; set it to `none` to post everywhere again, or list the sites to skip, for example `facebook,instagram`. Optional. |
+| `SOCIAL_SITES_OFF` | GitHub repository variable | Value: `none` Sites to post nothing to: no daily puzzle, no scheduled ads, no post-by-hand reminders (scripts/marketing-post.py). Threads is switched off by default; Facebook and Instagram post again since 2 Dec 2026, at most one daily puzzle and one ad a day each, to keep within Meta's posting rules. Set it to `none` to post everywhere, or list the sites to skip, for example `facebook,instagram`. Optional. |
 | `DAILY_PUZZLE_GAMES` | GitHub repository variable | Value: `np,cm,sc,pg,ml,sk,sf,ll,ib` Which other games' daily puzzles are posted after the Logic Grid's (scripts/social-games.mjs): leave it unset for all nine, list some (for example `np,cm`), or `none` for the Logic Grid only. Optional. |
 
 **Steps:**

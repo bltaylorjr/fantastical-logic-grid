@@ -797,7 +797,7 @@ dependencies = [
 
 [[package]]
 name = "fantastical-logic-grid"
-version = "1.19.14"
+version = "1.21.0"
 dependencies = [
  "serde_json",
  "tauri",
