@@ -43,7 +43,7 @@ export const SEEDS = [{
     {
       channel: 'reddit', medium: 'forum', content: 'webgames-launch', postOn: '2026-11-11', media: ['lgWide'], where: 'https://www.reddit.com/r/WebGames/',
       title: 'r/WebGames: launch post',
-      body: 'The Logic Grid: 11 free puzzle games in the browser, from story logic grids to number puzzles, loops, bridges and a crossword\n\n{link}\n\nThe games: The Fantastical Logic Grid, NINETIMESNINE, Cage Math, Sum Cross, Picture Grid, More or Less, Skyline, Star Field, Loop Line, Island Bridges and Crossword. The first one writes a short story with a cast and clues for every logic grid puzzle. Every puzzle is made fresh, has exactly one answer, and the hints explain the next step instead of just giving it away.\n\nThere are daily puzzles, races against other players or the computer, and printing with answer keys. Guests can play a few new puzzles a day, and a free account is unlimited and works in every game. Feedback welcome!',
+      body: 'The Logic Grid: 11 free puzzle games in the browser, from story logic grids to number puzzles, loops, bridges and a crossword\n\n{link}\n\nThe games: The Fantastical Logic Grid, NINETIMESNINE, Cage Math, Sum Cross, Picture Grid, More or Less, Skyline, Star Field, Loop Line, Island Bridges and Crossword. The first one writes a short story with a cast and clues for every logic grid puzzle. Every puzzle is made fresh, has exactly one answer, and the hints explain the next step instead of just giving it away.\n\nThere are daily puzzles, races against other players or the computer, and printing with answer keys. Guests can play one new puzzle a day, and a free account is unlimited and works in every game. Feedback welcome!',
       notes: 'Post as a link post with the title above. Reply to comments in the first hour.',
     },
     {
@@ -97,7 +97,7 @@ export const SEEDS = [{
     {
       channel: 'youtube', medium: 'video', content: 'promo-90s', postOn: '2026-11-09', media: ['promoWide'], where: 'YouTube channel for the game',
       title: 'YouTube: 90 second promo',
-      body: 'Title: The Fantastical Logic Grid: logic puzzles with a story (free browser game)\n\nDescription:\nEvery puzzle in The Fantastical Logic Grid comes with its own story and cast. Choose a theme and one of seven levels, from Basic to Theoretical Physicist, then use the clues to work out who did what. A new daily puzzle, races against other players or the computer, hints that explain each step, and printing with answer keys.\n\nIt is one of 11 free puzzle games on The Logic Grid, with NINETIMESNINE, Cage Math, Sum Cross, Picture Grid, More or Less, Skyline, Star Field, Loop Line, Island Bridges and Crossword. Guests can play a few puzzles a day, and a free account gives unlimited puzzles in every game.\n\nPlay free: {link}\n\nChapters\n0:00 Pick a theme and level\n0:20 A new story every time\n0:40 Hints that teach\n1:00 Races and the scoreboard\n1:15 Print, save and install',
+      body: 'Title: The Fantastical Logic Grid: logic puzzles with a story (free browser game)\n\nDescription:\nEvery puzzle in The Fantastical Logic Grid comes with its own story and cast. Choose a theme and one of seven levels, from Basic to Theoretical Physicist, then use the clues to work out who did what. A new daily puzzle, races against other players or the computer, hints that explain each step, and printing with answer keys.\n\nIt is one of 11 free puzzle games on The Logic Grid, with NINETIMESNINE, Cage Math, Sum Cross, Picture Grid, More or Less, Skyline, Star Field, Loop Line, Island Bridges and Crossword. Guests can play one new puzzle a day, and a free account gives unlimited puzzles in every game.\n\nPlay free: {link}\n\nChapters\n0:00 Pick a theme and level\n0:20 A new story every time\n0:40 Hints that teach\n1:00 Races and the scoreboard\n1:15 Print, save and install',
       notes: 'Upload the clean video with the 16x9 .srt captions. Check the chapter times against the video before posting.',
     },
     {
@@ -163,7 +163,7 @@ export const SEEDS = [{
     {
       channel: 'indiehackers', medium: 'community', content: 'launch-post', postOn: '2026-12-07', media: [], where: 'https://www.indiehackers.com/',
       title: 'Indie Hackers: launch post',
-      body: 'Launched: a free logic puzzle game that writes a story for every puzzle\n\n{link}\n\nIt has since grown into The Logic Grid, 11 free puzzle games on one shared engine and one account. The whole thing runs at $0 a month on free tiers (static hosting, a Cloudflare Worker with D1, free on-device voices). Guests can try a few puzzles a day, and a free account is unlimited. Next I am trying to find players through free channels only, and tracking which ones actually bring people who solve a puzzle. I will share the numbers in a month.',
+      body: 'Launched: a free logic puzzle game that writes a story for every puzzle\n\n{link}\n\nIt has since grown into The Logic Grid, 11 free puzzle games on one shared engine and one account. The whole thing runs at $0 a month on free tiers (static hosting, a Cloudflare Worker with D1, free on-device voices). Guests can try one new puzzle a day, and a free account is unlimited. Next I am trying to find players through free channels only, and tracking which ones actually bring people who solve a puzzle. I will share the numbers in a month.',
       notes: '',
     },
     {
@@ -409,5 +409,127 @@ export const SEEDS = [{
         notes: 'The profile bio links to thelogicgrid.com/links/, which lists this video with its tracked link ({link}) once it is posted.',
       },
     ]),
+  ],
+}, {
+  // "Today's case" (1.21.0, PR #445): the daily puzzle is now a numbered case
+  // on the home screen, with a spoiler-free score line to share, streak freezes,
+  // Calm mode, captions and Reduce motion, and a free daily reminder. Guests get
+  // today's case free, plus one new puzzle a day (PR #430). Drafts: nothing is
+  // posted until its ad is approved; Bobby approved them all on 2026-12-02.
+  id: 'daily-case-2026-12',
+  media: {
+    square: { title: 'Square post picture', kind: 'image', url: `${RAW}/media/marketing/square-1080.png`, preview: '/admin/marketing-square.png', size: '1080x1080', notes: 'Instagram and Facebook feed posts.' },
+    wide: { title: 'Wide post picture', kind: 'image', url: `${RAW}/media/marketing/wide-1600x900.png`, preview: '/admin/marketing-wide.png', size: '1600x900', notes: 'X, Bluesky, Threads, Mastodon, LinkedIn, Reddit.' },
+  },
+  campaign: {
+    code: 'daily-case',
+    name: "Today's case and calm play (December update)",
+    status: 'active',
+    starts: '2026-12-07',
+    ends: '2026-12-31',
+    goal: "Players who come for today's numbered case and come back the next day. Watch visits, daily solves and returns within a week per channel.",
+    notes: "Every link opens today's case, which guests can play free with no account. Bobby approved every ad on 2026-12-02; the autopilot posts each on its day.",
+  },
+  // Bobby approved every ad on 2026-12-02 ("Approve all").
+  adStatus: 'approved',
+  ads: [
+    {
+      channel: 'facebook', medium: 'social', content: 'case-launch', postOn: '2026-12-07', media: ['square'], where: "The game's Facebook Page",
+      title: "Facebook Page: Today's case",
+      body: "New: a numbered case every day 🔍\n\nThe Fantastical Logic Grid now opens on Today's case: one logic puzzle with its own little mystery, the same for everyone, with a new case number each morning.\n\nSolve it, then share your time and a row of colored squares with friends. The answer stays secret, so nobody gets spoiled.\n\nFree to play, no account needed for the daily case: {link}",
+      notes: 'Ask in a comment which case number they started on. Reply to comments the same day.',
+    },
+    {
+      channel: 'instagram', medium: 'social', content: 'case-launch', postOn: '2026-12-08', media: ['square'], where: 'Instagram account for the game',
+      title: "Instagram: Today's case",
+      body: "A new numbered case every day 🔍 One logic puzzle, the same for everyone, with a spoiler-free score to share when you crack it. Free to play, link in bio.\n\n#logicpuzzle #puzzleoftheday #dailypuzzle #braingames #mystery",
+      notes: 'The profile bio links to thelogicgrid.com/links/, which lists this post with its tracked link ({link}) once it is posted.',
+    },
+    {
+      channel: 'bluesky', medium: 'social', content: 'case-launch', postOn: '2026-12-08', media: ['wide'], where: 'Bluesky account for the game',
+      title: "Bluesky: Today's case",
+      body: "The daily logic puzzle is now a numbered case 🔍 Same mystery for everyone, a share line with your time and no spoilers, and a streak freeze for every 7 days in a row.\n\n{link}",
+      notes: 'Bluesky holds 300 characters.',
+    },
+    {
+      channel: 'mastodon', medium: 'social', content: 'case-launch', postOn: '2026-12-08', media: ['wide'], where: 'Mastodon account for the game',
+      title: "Mastodon: Today's case",
+      body: "The daily logic puzzle in The Fantastical Logic Grid is now Today's case: a numbered mystery, the same for everyone.\n\nWhen you solve it you can share your time and a row of colored squares, never the answer. Seven days in a row earns a streak freeze for a day you miss.\n\nFree, no ads, no tracking: {link}\n\n#LogicPuzzle #PuzzleOfTheDay #Puzzles",
+      notes: '',
+    },
+    {
+      channel: 'x', medium: 'social', content: 'case-launch', postOn: '2026-12-09', media: ['wide'], where: 'X account for the game',
+      title: "X: Today's case",
+      body: "A new numbered logic case every day 🔍 Same mystery for everyone. Share your time, not the answer.\n\n{link}\n\n#LogicPuzzle #PuzzleOfTheDay",
+      notes: 'X counts each link as 23 characters.',
+    },
+    {
+      channel: 'threads', medium: 'social', content: 'case-launch', postOn: '2026-12-09', media: ['square'], where: 'Threads account for the game',
+      title: "Threads: Today's case",
+      body: "Our daily logic puzzle is now Today's case 🔍 A numbered mystery, the same for everyone, and a score line to share that never gives the answer away. Which case number are you starting on?\n\n{link}",
+      notes: '',
+    },
+    {
+      channel: 'facebook', medium: 'social', content: 'calm-mode', postOn: '2026-12-14', media: ['square'], where: "The game's Facebook Page",
+      title: 'Facebook Page: Calm mode, captions and reminders',
+      body: "Puzzles at your own pace 🌙\n\nTick Calm mode before you start and there is no clock and no racing, the sound is softer and the hints are gentle. Your streak and badges still count.\n\nIn Settings you can also turn on captions for every voice, Reduce motion, and a free daily reminder when each new case is ready, at the time you choose.\n\nTry today's case free: {link}",
+      notes: 'Good for parents, teachers and anyone who finds timers stressful. Reply to comments the same day.',
+    },
+    {
+      channel: 'linkedin', medium: 'social', content: 'case-launch', postOn: '2026-12-15', media: ['wide'], where: 'LinkedIn page or profile',
+      title: "LinkedIn: Today's case and calm play",
+      body: "A small update to The Fantastical Logic Grid, the free logic puzzle game I have been building.\n\nThe daily puzzle is now Today's case: a numbered mystery that is the same for everyone, with a spoiler-free score line to share. There is also a Calm mode with no clock, captions for every voice, Reduce motion, and an optional free daily reminder.\n\nIt is a good five-minute warm-up for the brain. Today's case is free with no account: {link}",
+      notes: '',
+    },
+  ].map((a) => ({ landing: '/fantastical/?play=daily', ...a })),
+}, {
+  // A free sample pack (8 puzzles, grades 3-5) shared on free teacher sites
+  // (Tes, OER Commons) and as a free download on our Educators page, which
+  // leads teachers to the free made-to-order packages. Files and listing text:
+  // media/sample-pack (rebuilt by media/sample-pack/tools/make-sample-pack.mjs).
+  // The OER Commons copy prints these ads' links in the PDFs, so changing an
+  // ad's link name (content) means rebuilding the pack and uploading it again.
+  // Tes doesn't allow links that promote a site inside files, so its link
+  // lives in the Tes shop profile.
+  id: 'sample-pack-2026',
+  media: {
+    spPack: { title: 'Free sample pack: puzzles PDF (OER Commons copy)', kind: 'other', url: `${RAW}/media/sample-pack/oer/free-sample-pack-puzzles.pdf`, size: 'US Letter', notes: 'Copies for Tes and our site are in media/sample-pack/tes and /site.' },
+    spKeys: { title: 'Free sample pack: answer keys PDF (OER Commons copy)', kind: 'other', url: `${RAW}/media/sample-pack/oer/free-sample-pack-answer-keys.pdf`, size: 'US Letter', notes: '' },
+    spThumb: { title: 'Free sample pack: cover picture', kind: 'image', url: `${RAW}/media/sample-pack/thumbnail-1-cover-1080.png`, size: '1080x1080', notes: 'The first picture on each listing.' },
+  },
+  campaign: {
+    code: 'sample-pack-2026',
+    name: 'Free sample pack on teacher sites',
+    status: 'draft',
+    starts: '2026-12-08',
+    ends: '2027-06-30',
+    goal: 'Teachers who download the free sample pack from Tes or OER Commons, then visit the Educators page and ask for a free package made for their class. Watch visits and educator requests per link.',
+    notes: 'Free sites only (Teachers Pay Teachers was dropped: it charges a $29 seller fee). Set the campaign to Running once the listings are live.',
+  },
+  ads: [
+    {
+      channel: 'tes', medium: 'store', content: 'shop-profile', landing: '/educators/', postOn: '2026-12-08', media: ['spThumb'], where: 'Tes author shop details (website link)',
+      title: 'Tes shop: website link',
+      body: 'Put this link in the Tes shop details as the website: {link}',
+      notes: 'Tes rules: no links that promote a site inside the files, so this is the only link on Tes. Mark it Posted when the shop is live.',
+    },
+    {
+      channel: 'oercommons', medium: 'directory', content: 'sample-pack', landing: '/educators/', postOn: '2026-12-08', media: ['spPack', 'spThumb'], where: 'Last page of the sample pack puzzles PDF on OER Commons (clickable link and QR code)',
+      title: 'OER Commons sample pack: free packages page',
+      body: 'Printed on the last page of the sample pack, as a clickable link and a QR code:\n\nWant more? Get a free package of puzzles made for your class: pick the grade, level and themes, up to 30 puzzles with answer keys. {link}',
+      notes: 'Inside the PDF. Mark it Posted when the listing goes live.',
+    },
+    {
+      channel: 'oercommons', medium: 'directory', content: 'answer-key', landing: '/educators/', postOn: '2026-12-08', media: ['spKeys'], where: 'Last page of the sample pack answer keys PDF on OER Commons',
+      title: 'OER Commons answer keys: free packages page',
+      body: 'Printed at the end of the answer keys: More puzzles, made for your grade, free for schools: {link}',
+      notes: 'Inside the PDF. Mark it Posted when the listing goes live.',
+    },
+    {
+      channel: 'oercommons', medium: 'directory', content: 'play-online', landing: '/?play=now', postOn: '2026-12-08', media: ['spPack'], where: 'Last page of the sample pack puzzles PDF on OER Commons',
+      title: 'OER Commons sample pack: play online',
+      body: 'Printed on the last page of the sample pack: Students can also play logic grid puzzles free online, with a new daily case every day: {link}',
+      notes: 'Inside the PDF. Mark it Posted when the listing goes live.',
+    },
   ],
 }];

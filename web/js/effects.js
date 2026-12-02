@@ -199,7 +199,7 @@ export const EFFECTS = {
 // at random, instead of all of them together. theme, topic: the puzzle's
 // theme and topic ids.
 export function celebrate(list = ['confetti'], { random = false, theme, topic } = {}) {
-  if (document.documentElement.classList.contains('silent') || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  if (document.documentElement.classList.contains('silent') || document.documentElement.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
   const on = (Array.isArray(list) ? list : []).filter((k) => EFFECTS[k]);
   if (!on.length) return null;
   const play = random ? [on[Math.floor(Math.random() * on.length)]] : on;

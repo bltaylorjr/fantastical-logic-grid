@@ -10,7 +10,7 @@ import { TIERS } from './tiers.js';
 import { THEMES, plural } from './themes.js';
 import { cap, joinList } from './language.js';
 import { hashString } from './rng.js';
-import { checkCustom, bandOf, PRINT_LIMITS, ORDER_WORDS, FILL_NAMES } from './classroom.js';
+import { checkCustom, bandOf, PRINT_LIMITS, ORDER_WORDS, FILL_NAMES, orderFor } from './classroom.js';
 
 // ---------------------------------------------------------------- custom worlds
 export function customWorld(def) {
@@ -24,7 +24,7 @@ export function customWorld(def) {
     const pos = c.pos ? `${c.pos} {x}` : `has {x} as their ${noun}`;
     const neg = c.pos ? `${c.neg} {x}` : `does not have {x} as their ${noun}`;
     if (!c.order) return { id, name: c.name, noun, pos, neg, items: c.items.slice() };
-    const w = ORDER_WORDS[c.order];
+    const w = ORDER_WORDS[orderFor(c.order, c.name, c.items)];
     const an = (word) => (/^[aeiou]/.test(word) ? 'an' : 'a');
     const own = c.less && c.more;
     return {

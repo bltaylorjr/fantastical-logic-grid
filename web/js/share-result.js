@@ -12,18 +12,28 @@ function siteUrl(daily) {
   return daily ? `${site}/daily/` : `${site}/fantastical/`;
 }
 
-// info: { title, tier, theme, size, time, hints, revealed, daily (a date label), streak }
+// The spoiler-free score line that leads the message, e.g. "🔍 4:12 🟩🟩🟩🟨🟥 🔥5":
+// five squares, one yellow for each hint and one red for each mistake (at most
+// five in all), the rest green. It says how it went, never what the answers are.
+export function scoreLine(info) {
+  const hints = Math.max(0, Number(info.hints) || 0), mistakes = Math.max(0, Number(info.mistakes) || 0);
+  const y = Math.min(5, hints), r = Math.min(5 - y, mistakes);
+  const squares = '🟨'.repeat(y) + '🟥'.repeat(r) + '🟩'.repeat(5 - y - r);
+  return [`🔍${info.caseNo ? ` Case #${info.caseNo}` : ''} ${info.time}`, squares, info.daily && info.streak > 1 ? `🔥${info.streak}` : ''].filter(Boolean).join(' ');
+}
+
+// info: { title, tier, theme, size, time, hints, mistakes, revealed, daily (a date label), streak }
 // The message without its link, which is never translated.
 function message(info) {
   const how = info.hints ? `with ${info.hints} hint${info.hints === 1 ? '' : 's'}` : 'with no hints';
   const parts = [
     `I solved “${info.title}” (${info.tier} · ${info.theme}) in ${info.time} ${how} on The Fantastical Logic Grid.`,
-    info.daily ? `Daily puzzle, ${info.daily}.${info.streak > 1 ? ` ${info.streak}-day streak!` : ''}` : '',
+    info.daily ? `Daily case${info.caseNo ? ` #${info.caseNo}` : ''}, ${info.daily}.${info.streak > 1 ? ` ${info.streak}-day streak!` : ''}` : '',
     'Can you crack it?',
   ];
   return parts.filter(Boolean).join(' ');
 }
-export const shareText = (info) => `${message(info)} ${siteUrl(!!info.daily)}`;
+export const shareText = (info) => `${scoreLine(info)}\n${message(info)} ${siteUrl(!!info.daily)}`;
 
 // The picture's words in the player's language.
 const WORDS = { closed: 'Case closed', daily: 'Daily puzzle', time: 'Time', hints: 'Hints', streak: 'Streak', day: 'day', days: 'days' };
@@ -34,7 +44,7 @@ async function translated(info) {
   return {
     info: { ...info, title, tier, theme, daily: info.daily ? daily : null },
     words: Object.fromEntries(keys.map((k, i) => [k, w[i]])),
-    text: `${text} ${siteUrl(!!info.daily)}`,
+    text: `${scoreLine(info)}\n${text} ${siteUrl(!!info.daily)}`,
   };
 }
 

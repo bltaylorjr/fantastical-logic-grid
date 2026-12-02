@@ -49,7 +49,7 @@ export const NTN_WORLDS = [['vault', 'The Vault'], ['garden', 'The Garden'], [''
 export const TONES = ['Lighthearted', 'Cozy', 'Whimsical', 'Funny', 'Heartwarming', 'Adventurous', 'Mysterious', 'Suspenseful', 'Spooky (not scary)', 'Dramatic'];
 // Ordered lists (engine/src/classroom.js ORDER_WORDS): items listed first to last.
 export const ORDERS = [['', 'Not in order'], ['earlier', 'Earliest to latest (times, dates)'], ['lower', 'Lowest to highest (numbers, prices, ages)'],
-  ['smaller', 'Smallest to biggest'], ['shorter', 'Shortest to longest']];
+  ['smaller', 'Smallest to biggest'], ['shorter', 'Shortest to longest'], ['lighter', 'Lightest to heaviest (weights)']];
 
 // Pictures and sounds the author may add.
 export const FILES = {

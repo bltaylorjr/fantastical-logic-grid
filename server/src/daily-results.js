@@ -3,7 +3,8 @@
 //
 //   POST /v1/daily/:date/start              a player opened the day's puzzle
 //   POST /v1/daily/:date/result             { elapsedMs, revealed }
-//   GET  /v1/daily/:date/stats              { started, solved, revealed, solvedPct, medianMs, minutes }
+//   POST /v1/daily/:date/share              a player shared their result (once per daily save)
+//   GET  /v1/daily/:date/stats              { started, solved, revealed, shared, solvedPct, medianMs, minutes }
 //
 // Only counts are kept: one row per day and minute. Nothing about the player.
 // The game sends each only once per daily save. Days more than two back or
@@ -13,17 +14,18 @@ import { getSettings } from './settings.js';
 
 const DAY = 24 * 3600_000;
 const MAX_MIN = 240;
-const ROUTE = /^\/v1\/daily\/(\d{4}-\d{2}-\d{2})\/(start|result|stats)$/;
+const ROUTE = /^\/v1\/daily\/(\d{4}-\d{2}-\d{2})\/(start|result|share|stats)$/;
 const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
 const okDay = (d, now) => d >= isoDay(now - 2 * DAY) && d <= isoDay(now + DAY);
 
 // The numbers for one day from its rows.
 export function summarize(rows) {
-  let started = 0, revealed = 0, solved = 0;
+  let started = 0, revealed = 0, solved = 0, shared = 0;
   const minutes = [];
   for (const r of rows) {
     if (r.bucket === -1) started += r.n;
     else if (r.bucket === -2) revealed += r.n;
+    else if (r.bucket === -3) shared += r.n;
     else if (r.bucket >= 0) { solved += r.n; minutes.push([r.bucket, r.n]); }
   }
   minutes.sort((a, b) => a[0] - b[0]);
@@ -35,7 +37,7 @@ export function summarize(rows) {
     let seen = 0;
     for (const [m, n] of minutes) { seen += n; if (seen * 2 >= solved) { medianMs = (m + 0.5) * 60_000; break; } }
   }
-  return { started, solved, revealed, solvedPct: started ? Math.round((solved / started) * 100) : null, medianMs, minutes };
+  return { started, solved, revealed, shared, solvedPct: started ? Math.round((solved / started) * 100) : null, medianMs, minutes };
 }
 
 export async function handleDailyResults(req, env, url) {
@@ -55,7 +57,8 @@ export async function handleDailyResults(req, env, url) {
     return json(req, env, { day, ...summarize(results) }, 200, { 'Cache-Control': 'public, max-age=60' });
   }
   if (req.method !== 'POST' || action === 'stats') return fail('not_found', 404);
-  let bucket = -1;
+  // -1 a start, -2 a reveal, -3 a share, 0 and up a solve in that minute.
+  let bucket = action === 'share' ? -3 : -1;
   if (action === 'result') {
     let b;
     try { b = JSON.parse(await readText(req, 1_000)); } catch (e) { return fail('bad_request'); }
