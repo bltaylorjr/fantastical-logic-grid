@@ -74,6 +74,7 @@ import { publicConfig } from './settings.js';
 import { deepHealth } from './upkeep.js';
 import { runArchive } from './archive.js';
 import { sendWaiting, alert } from './alerts.js';
+import { handleReminders, sendReminders } from './reminders.js';
 import { handleSync, handleDeleteAccount, isDeleted, recordSignIn } from './sync.js';
 import { verifyIdToken, AuthError } from './auth.js';
 import { json, corsHeaders, secured } from './http.js';
@@ -161,6 +162,9 @@ async function route(req, env, ctx) {
   const dailyResults = await handleDailyResults(req, env, url);
   if (dailyResults) return dailyResults;
 
+  const reminders = await handleReminders(req, env, url);
+  if (reminders) return reminders;
+
   const dailyEmail = await handleDailyEmail(req, env, url);
   if (dailyEmail) return dailyEmail;
 
@@ -233,6 +237,8 @@ export default {
       // numbers caught up if a night's fetch failed (search.js), so they keep
       // themselves current without anyone pressing Refresh.
       ctx.waitUntil(sendWaiting(env).then((r) => { if (r.sent) console.log('alerts', JSON.stringify(r)); }));
+      // Players' daily case reminders that are due this hour (reminders.js).
+      ctx.waitUntil(sendReminders(env).then((r) => { if (r.sent || r.failed) console.log('reminders', JSON.stringify(r)); }));
       // Accounts that left without choosing a screen name get a suggested one (auto-names.js).
       ctx.waitUntil(nameNamelessAccounts(env).then((r) => { if (r.length) console.log('auto names', r.length); }, (e) => console.error('auto names', e)));
       ctx.waitUntil(catchUpSearch(env).then((r) => { if (Object.values(r).some((v) => v === 'ok' || v === 'error')) console.log('search catch-up', JSON.stringify(r)); }, (e) => console.error('search catch-up', e)));

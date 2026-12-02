@@ -1,0 +1,29 @@
+{
+  "packs": [
+    {
+      "seed": "tpt-sample-2026-12",
+      "made": "2026-12-02",
+      "title": "Logic Grid Puzzles with Stories: Free Sample Pack (Grades 3-5)",
+      "storyIds": [
+        "pets/dogpark|t5|o2|i8|m2|lweight.0|e3",
+        "science/hackathon|t1|o2|i9|m2|llines.1|e3",
+        "sports/skiing|t5|o4|i8|m3|lstart.0|e0",
+        "farm/shearing|t4|o5|i3|m2|ldog.1|e0",
+        "astronomy/planetarium|t3|o6|i4|m3|larrival.0|e1",
+        "cooking/cakes|t0|o2|i6|m2|ldesign.0|e2",
+        "adventure/dive|t0|o7|i2|m3|lgear.0|e2",
+        "mystery/heist|t0|o4|i5|m1|lage.1|e1"
+      ],
+      "titles": [
+        "The Barking Best Pals",
+        "The Speedy Comeback",
+        "The Racing Golden Gate",
+        "The Cozy Library Quilt",
+        "The Spinning Constellation Quiz",
+        "The Towering Window Cake",
+        "The Sunken Tangled Turtle",
+        "The Midnight Fossil"
+      ]
+    }
+  ]
+}
