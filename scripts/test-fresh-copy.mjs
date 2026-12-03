@@ -24,6 +24,13 @@ for (const dir of ['dist/web', 'dist/site']) {
   assert.ok(cloud.includes(version), `${dir}/js/cloud-config.js carries version ${version}`);
 }
 assert.ok(/configVersion = .*CLOUD\.appVersion/.test(app), 'app.js compares cloud-config.js\'s version with its own');
+// 4. A stale daily.js next to a fresh app.js and cloud-config.js gave
+//    "k.caseNumber is not a function": the repair must also fire when an
+//    export app.js uses is missing.
+assert.ok(/staleModule = typeof daily\.caseNumber !== 'function'/.test(app), 'app.js checks daily.js has caseNumber');
+assert.ok(/\(pageVersion !== codeVersion \|\| staleModule\)/.test(app), 'a missing export starts the fresh-copy repair');
+const daily = readFileSync('web/js/daily.js', 'utf8');
+assert.ok(/export const caseNumber\b/.test(daily), 'daily.js exports caseNumber');
 
 
 const ai = readFileSync('web/js/ai.js', 'utf8');

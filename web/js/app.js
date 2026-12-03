@@ -73,15 +73,19 @@ const $ = (s, el = document) => el.querySelector(s);
 // The page halts here instead of half-working. The same goes for code files
 // from different versions (an old compete.js next to a new compete-ui.js gave
 // "c.onName is not a function"): cloud-config.js carries its version too.
+// A stale file can also sit beside a fresh app.js and fresh cloud-config.js
+// (an old daily.js gave "k.caseNumber is not a function"), so a missing
+// export app.js relies on counts as a mismatch as well.
 {
   const codeVersion = '__FLG_VERSION__'; // filled in by the build, like the page's stamp
   const metaVersion = document.querySelector('meta[name="flg-version"]')?.content;
   const configVersion = /^\d+\.\d+\.\d+$/.test(CLOUD.appVersion || '') ? CLOUD.appVersion : codeVersion;
   const pageVersion = metaVersion === codeVersion && configVersion !== codeVersion ? configVersion : metaVersion;
+  const staleModule = typeof daily.caseNumber !== 'function';
   const flag = 'flg-fresh-copy';
   let tried = false;
   try { tried = sessionStorage.getItem(flag) === codeVersion; } catch (e) { /* storage blocked: try once anyway */ }
-  if (/^\d+\.\d+\.\d+$/.test(codeVersion) && pageVersion !== codeVersion && !tried && $('meta[name="flg-mode"]')?.content !== 'preview') {
+  if (/^\d+\.\d+\.\d+$/.test(codeVersion) && (pageVersion !== codeVersion || staleModule) && !tried && $('meta[name="flg-mode"]')?.content !== 'preview') {
     try { sessionStorage.setItem(flag, codeVersion); } catch (e) { /* ignore */ }
     try {
       const regs = await navigator.serviceWorker?.getRegistrations?.() || [];
