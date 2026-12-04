@@ -48,12 +48,12 @@ function render() {
       ${h.tile('Per full Kindle Unlimited read', money(kuEstimate({ kenp: last?.built?.kenp || 600 }).fullRead), `about ${last?.built?.kenp || 600} pages, about half a cent each`)}
     </div>
 
-    <details class="card stack" open><summary><h2 style="display:inline">How the Kindle edition works, and how to sell it</h2></summary>
+    <div class="card stack"><h2>How the Kindle edition works, and how to sell it</h2>
       <p><b>Format:</b> a reflowable Kindle ebook (an EPUB that KDP turns into Kindle format). Kindle books cannot run scripts, so no Kindle format can have a grid you tap to mark. What every Kindle does follow is a tapped link, so each puzzle has <b>Check my answer</b> (tap a name, the book says Correct or Not quite), <b>step-by-step hints</b> from the game's own hint engine (one breakthrough a tap) and the <b>solution</b>, with Next and Contents links everywhere. It works the same on Kindle e-readers (Paperwhite, Basic, Scribe, Colorsoft), Fire tablets and the Kindle apps.</p>
       <p><b>Not used:</b> Kindle Vella (Amazon closed it in February 2025), fixed-layout or print-replica books (tiny text on e-readers, no Kindle Unlimited reach worth having), and "write-on" Scribe books (not something KDP lets authors make).</p>
       <p><b>Selling plan:</b> volumes of 100 puzzles at <b>$2.99</b> each, enrolled in <b>KDP Select</b>. Amazon has no subscription you can run yourself; Kindle Unlimited is the subscription, and Select is how you join it: you get 70% of each $2.99 sale plus a share of the Kindle Unlimited fund for every page read. Add a new volume every month or two, then a 3-volume box set at $6.99 once there are three. Select lasts 90 days at a time; while a volume is in it, its ebook must not be sold anywhere else (the paperbacks and the free website game are fine).</p>
       <p class="muted">Royalty rules: <a href="${KDP.pricing}" target="_blank" rel="noopener">KDP pricing</a>, <a href="${KDP.select}" target="_blank" rel="noopener">KDP Select</a>. The Kindle Unlimited rate changes every month (about half a cent a page lately); change it in the calculator below.</p>
-    </details>
+    </div>
 
     <div class="card stack">
       <h2>Volumes</h2>
