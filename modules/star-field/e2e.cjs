@@ -129,6 +129,8 @@ const P = 'sf';
     for (const theme of ['light', 'dark', 'contrast']) {
       await page.selectOption('#theme', theme);
       await page.waitForTimeout(400);
+      // Slow machines can still be mid-fade: wait for the colour transitions to end.
+      await page.waitForFunction(() => !document.getAnimations().some((a) => a.playState === 'running' && a.transitionProperty), null, { timeout: 10000 });
       const bgs = await page.evaluate(() => [...document.querySelectorAll('#sf-board .gk-cell:not(.sel):not(.peer)')].map((c) => getComputedStyle(c).backgroundColor));
       const kinds = new Set(bgs).size;
       if (theme === 'contrast') assert(kinds === 1, `high contrast: borders only, no tints ${[...new Set(bgs)]}`);
