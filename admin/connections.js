@@ -166,6 +166,41 @@ export const CONNECTIONS = [
     links: [{ label: 'Actions settings', url: `${REPO}/settings/actions` }, { label: 'All workflows', url: `${REPO}/actions` }],
   },
   {
+    id: 'game-sites',
+    group: 'apps',
+    title: 'Game sites with adverts (CrazyGames, GameDistribution, Poki)',
+    why: 'Each of these sites shows the web game to its own players and pays a share of the advert money. The **Game site zip** workflow builds one copy per site with that site\'s advert kit (docs/PORTALS.md, admin > Game sites). GameDistribution also needs its game id inside the copy.',
+    cost: 'Free to join. The sites keep part of the advert money (GameDistribution pays 33%; CrazyGames and Poki set the share per game).',
+    docs: 'docs/PORTALS.md',
+    names: [
+      { name: 'FLG_GD_GAME_ID', where: 'github-variable', optional: true, value: 'the game id GameDistribution shows', note: 'Put into the GameDistribution copy so its adverts are paid to this account. Without it the other copies still build.' },
+    ],
+    steps: [
+      'Sign up free at https://developer.gamedistribution.com, add a new game, and copy its **Game ID**.',
+      `Add the variable \`FLG_GD_GAME_ID\` with that id at ${REPO}/settings/variables/actions, then run **Game site zip** (${REPO}/actions/workflows/portal.yml).`,
+      'Upload the zips from the **web-portal** release as the steps in admin > **Game sites** say.',
+    ],
+    links: [{ label: 'GitHub variables', url: `${REPO}/settings/variables/actions` }, { label: 'web-portal release', url: `${REPO}/releases/tag/web-portal` }],
+  },
+  {
+    id: 'reddit-app',
+    group: 'marketing',
+    title: 'Reddit daily game',
+    why: 'Uploads the Daily Case File Reddit app (reddit/) from GitHub, so the game posts its daily case to its subreddit and people solve it inside Reddit. Without it the app is still built and tested, but not uploaded.',
+    cost: 'Free.',
+    docs: 'reddit/README.md',
+    names: [
+      { name: 'DEVVIT_AUTH_TOKEN', where: 'github-secret', optional: true, note: 'The whole contents of ~/.devvit/token after `npx devvit login` with the game\'s Reddit account.' },
+    ],
+    steps: [
+      'Make a Reddit account for the game and create the subreddit r/TheLogicGrid.',
+      'On a computer with Node.js, run `npx devvit login` and sign in with that account.',
+      ...GH_SECRET_STEPS('DEVVIT_AUTH_TOKEN', 'the whole contents of the file `.devvit/token` in your home folder'),
+      `Run **Reddit app** (${REPO}/actions/workflows/reddit-app.yml) or press **Build now** in admin > Editions > Reddit daily game, then install the app on the subreddit at https://developers.reddit.com/my/apps.`,
+    ],
+    links: [{ label: 'Devvit apps', url: 'https://developers.reddit.com/my/apps' }],
+  },
+  {
     id: 'private-source',
     group: 'github',
     title: 'Private source: build server and public site repo',

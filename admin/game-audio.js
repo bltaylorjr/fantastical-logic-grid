@@ -18,6 +18,8 @@ function audio() {
     musicGain.connect(ctx.destination);
   }
   // iOS also reports 'interrupted' (a call, Siri, another app's audio).
+  // While a game site shows an advert (hold), the game stays silent.
+  if (held) return null;
   if (ctx.state !== 'running' && ctx.state !== 'closed' && !document.hidden) wake();
   restSoon();
   return ctx;
@@ -29,6 +31,14 @@ function audio() {
 // wakes it again for the next sound.
 const REST_AFTER = 8000;
 let restTimer = 0;
+let held = false;
+// Game sites (web/js/portal-ads.js) silence the game while their advert plays.
+export function hold(on) {
+  held = !!on;
+  if (!ctx) return;
+  if (held) { if (ctx.state === 'running') rest(); }
+  else if (music && !document.hidden) wake();
+}
 // resume() and suspend() return promises the device can refuse: iOS rejects
 // resume() with "Failed to start the audio device" while a call, Siri or
 // another app holds the speaker. Sound is optional, so a refusal just means
@@ -42,7 +52,7 @@ function restSoon() {
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {
   if (!ctx) return;
   if (document.hidden) { if (ctx.state === 'running') rest(); }
-  else if (music) wake();
+  else if (music && !held) wake();
 });
 
 export function setVolumes({ sfx = 0.6, music: m = 0.4 } = {}) {

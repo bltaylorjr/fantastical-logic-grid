@@ -26,6 +26,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { printerFromEnv, padPdf, spineFor } from '../editions/printers.mjs';
 import { gridTable, esc } from '../../scripts/worksheet.mjs';
 import { scene } from './scenes.mjs';
 
@@ -145,6 +146,10 @@ for (const [tier, rank, count] of V.ranks) {
   }
 }
 console.log(`\n${cases.length} cases written.`);
+// A volume already made (and on sale) must come out exactly the same, so its
+// other printers' copies (wide print) match the KDP book page for page.
+const before = record.volumes[vol]?.storyIds;
+if (before && before.join() !== cases.map((c) => c.p.story.id).join()) throw new Error(`Volume ${vol} came out with different stories than the copy already made. Stop: check what changed in the engine or the skip lists.`);
 
 // ---------------------------------------------------------------- fonts and art
 const fontFile = (pkg, f) => join(root, 'node_modules', '@fontsource', pkg, 'files', f);
@@ -486,7 +491,9 @@ const interiorHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"
 <body>${pages.join('\n')}</body></html>`;
 
 // ---------------------------------------------------------------- print
-const out = join(here, 'out', `vol-${vol}-${INK}`);
+// FLG_PRINTER=ingram|bn makes another printer's files (media/editions/printers.mjs).
+const PRINTER = printerFromEnv();
+const out = join(here, 'out', `vol-${vol}-${INK}${PRINTER.suffix}`);
 mkdirSync(out, { recursive: true });
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch();
@@ -499,8 +506,10 @@ const layout = await tab.evaluate(() => window.__layout);
 if (layout.problems.length) console.warn(`Layout problems:\n  ${layout.problems.join('\n  ')}`);
 writeFileSync(join(out, 'interior.html'), `<!doctype html>${await tab.evaluate(() => document.documentElement.outerHTML)}`);
 await tab.pdf({ path: join(out, 'interior.pdf'), width: '8.5in', height: '11in', printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
-const pageCount = Number(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [join(out, 'interior.pdf')], { encoding: 'utf8' }))[1]);
-if (pageCount !== layout.pages) throw new Error(`The PDF has ${pageCount} pages but the layout made ${layout.pages}.`);
+const madePages = Number(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [join(out, 'interior.pdf')], { encoding: 'utf8' }))[1]);
+if (madePages !== layout.pages) throw new Error(`The PDF has ${madePages} pages but the layout made ${layout.pages}.`);
+// Blank pages at the end if the printer wants them (IngramSpark: even, last page blank).
+const pageCount = padPdf(join(out, 'interior.pdf'), PRINTER, madePages);
 console.log(`Interior: ${pageCount} pages.`);
 
 // ---------------------------------------------------------------- cover
@@ -508,7 +517,7 @@ console.log(`Interior: ${pageCount} pages.`);
 // (white paper), spine text only from 80 pages, 0.0625 in clear of the spine
 // folds, barcode box 2 x 1.2 in at the back's lower right left clear.
 const BLEED = 0.125;
-const spine = Math.round(pageCount * PAPER_IN * 10000) / 10000;
+const spine = spineFor(PRINTER, pageCount);
 const [TW, TH] = BOOK.trim;
 const W = Math.round((BLEED * 2 + TW * 2 + spine) * 10000) / 10000;
 const H = TH + BLEED * 2;
@@ -640,7 +649,8 @@ const book = {
   cases: cases.map((c) => ({ n: c.n, title: c.p.title, topic: c.topic, rank: c.rank, tier: c.tier, size: `${c.p.categories.length}x${c.p.categories[0].items.length}`, clues: c.p.clues.length, story: c.p.story.id, page: layout.where[`case-${c.n}`] })),
 };
 writeFileSync(join(out, 'book.json'), `${JSON.stringify(book, null, 2)}\n`);
-record.volumes[vol] = { seed: V.seed, made: book.made, title: BOOK.title, storyIds: cases.map((c) => c.p.story.id) };
+// A remake (another printer, or the same book again) keeps the first made date.
+if (!before) record.volumes[vol] = { seed: V.seed, made: book.made, title: BOOK.title, storyIds: cases.map((c) => c.p.story.id) };
 writeFileSync(storyFile, `${JSON.stringify(record, null, 2)}\n`);
 console.log(`Cover: ${W} x ${H} in, spine ${spine} in${spineText ? '' : ' (too thin for spine text)'}.`);
 console.log(`Printing $${cost.cost.toFixed(2)}; at $${price} the royalty is $${roy.amazon.toFixed(2)} a copy.`);

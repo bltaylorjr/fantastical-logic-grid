@@ -150,6 +150,28 @@ favourite star.
   Safari, Bitwarden, 1Password and LastPass (duplicates skipped), CSV export,
   and Change the master password.
 
+## Editions
+
+The **Editions** group in the menu holds every edition sold or shown outside
+the website: Book Studio, Amazon KDP, and one page each for **Ebook stores**
+(Apple Books, Google Play Books, Kobo, B&N), **Wide print** (IngramSpark,
+B&N Press, Lulu), **Printable packs** (Payhip; Etsy only after the owner's
+OK to its fees), **Game sites** (CrazyGames, GameDistribution, Poki, itch.io),
+the **Reddit daily game** and the **Microsoft Store** (`admin/channels.js`,
+`admin/channels-data.js`, `server/src/channels.js`). Each page has:
+
+1. **Build**: what makes the files, and **Build now**, which starts that
+   edition's GitHub Action (needs `GITHUB_DISPATCH_TOKEN`). Paid editions are
+   emailed to the game inbox and never published; the free game-site copies
+   go on the public **web-portal** release.
+2. **Stores**: sign-up, cost to join and what each store keeps.
+3. **Listings**: one per store, checked as it is typed (lengths, claims like
+   "bestseller", other stores' names, the trademark watch list), with what a
+   sale earns and that store's upload checklist.
+4. **Earnings by month**, typed in from each store's report.
+
+The stores have no free API, so nothing here changes a store.
+
 ## On your phone or computer
 
 The dashboard installs like an app, free and with no app store:

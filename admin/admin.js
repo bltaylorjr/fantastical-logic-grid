@@ -27,6 +27,7 @@ import { beatImagesView, initBeatImages } from './beat-images.js';
 import { licensesView, initLicenses } from './licenses.js';
 import { kdpView, initKdp } from './kdp.js';
 import { kindleView, initKindle } from './kindle.js';
+import { channelView, CHANNEL_IDS } from './channels.js';
 import { mediaView } from './media.js';
 import { badgesView, initBadges, playerBadgesHtml, playerBadgeClick } from './badges.js';
 import { vaultView, initVault, lockVault } from './vault.js';
@@ -2268,6 +2269,8 @@ initKdp(kdpHelpers, (name, o) => show(name, o));
 // ---- Kindle editions (kindle.js): the interactive Kindle ebooks, built by the Kindle book Action.
 views.kindle = () => kindleView(kdpHelpers);
 initKindle(kdpHelpers);
+// ---- Editions outside Amazon (channels.js): ebook stores, wide print, printable packs, game sites, Reddit, Microsoft Store.
+for (const c of CHANNEL_IDS) views[`ed-${c}`] = (o) => channelView(kdpHelpers, c, o);
 // ---- App keys for the Windows and Android apps (licenses.js).
 const licenseHelpers = { api, esc, fmt, when, tile, act, ask, toast, setCount };
 views.licenses = () => licensesView(licenseHelpers);

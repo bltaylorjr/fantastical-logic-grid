@@ -57,6 +57,7 @@ import * as license from './license.js';
 import * as licenseDownload from './license-download.js';
 import { addCloseButtons, closeDialog } from './dialog-close.js';
 import * as games from './games.js';
+import * as portalAds from './portal-ads.js';
 import { knownMode, modeName, tableSvg, labSize, labRecord, labTuningFor, labNext } from './lab.js';
 
 addCloseButtons();
@@ -64,6 +65,7 @@ addCloseButtons();
 errorReports.init();
 campaign.init();
 countVisit(signedIn());
+portalAds.loaded();
 const $ = (s, el = document) => el.querySelector(s);
 
 // A page and code from different versions cannot work together (buttons the
@@ -1178,6 +1180,8 @@ $('#import-file').onchange = async (e) => {
 // ====================================================================
 function openGame(save, { fresh = false } = {}) {
   closeGame();
+  // Game sites with adverts: maybe an advert between puzzles, then play starts.
+  portalAds.between().then(() => portalAds.started());
   // A new puzzle in Saved Puzzles stops counting as new once it is opened.
   if (!save.openedAt) { save.openedAt = Date.now(); store.putSave(save).catch(() => {}); }
   campaign.played();
@@ -1264,6 +1268,7 @@ function openGame(save, { fresh = false } = {}) {
 }
 
 function closeGame() {
+  portalAds.stopped();
   $('#toasts').replaceChildren(); // toast actions belong to the game they came from
   if (!S) return;
   try { sfx.stopMusic(); ai.stopSpeaking(); } catch (e) { /* ignore */ }
@@ -1890,6 +1895,7 @@ const SOLVE_PRAISE = ['Great job!', 'Well done!', 'Nicely solved!', 'Great work,
 
 function showSolved(celebrate) {
   const save = S.save;
+  portalAds.solved();
   wake.setPlaying(false);
   const tier = S.puzzle.difficulty.id;
   const i = TIER_IDS.indexOf(tier);

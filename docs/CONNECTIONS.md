@@ -743,6 +743,24 @@ uses a secret, variable or binding that is not listed there.
 
 ## Desktop and mobile apps
 
+### Game sites with adverts (CrazyGames, GameDistribution, Poki)
+
+**Why:** Each of these sites shows the web game to its own players and pays a share of the advert money. The **Game site zip** workflow builds one copy per site with that site's advert kit (docs/PORTALS.md, admin > Game sites). GameDistribution also needs its game id inside the copy.
+
+**Cost:** Free to join. The sites keep part of the advert money (GameDistribution pays 33%; CrazyGames and Poki set the share per game).
+
+| Name | Where | Notes |
+| --- | --- | --- |
+| `FLG_GD_GAME_ID` | GitHub repository variable | Value: `the game id GameDistribution shows` Put into the GameDistribution copy so its adverts are paid to this account. Without it the other copies still build. Optional. |
+
+**Steps:**
+
+1. Sign up free at <https://developer.gamedistribution.com>, add a new game, and copy its **Game ID**.
+2. Add the variable `FLG_GD_GAME_ID` with that id at <https://github.com/bltaylorjr/fantastical-logic-grid/settings/variables/actions>, then run **Game site zip** (<https://github.com/bltaylorjr/fantastical-logic-grid/actions/workflows/portal.yml>).
+3. Upload the zips from the **web-portal** release as the steps in admin > **Game sites** say.
+
+**Links:** [GitHub variables](https://github.com/bltaylorjr/fantastical-logic-grid/settings/variables/actions) · [web-portal release](https://github.com/bltaylorjr/fantastical-logic-grid/releases/tag/web-portal) · [Full guide (docs/PORTALS.md)](https://github.com/bltaylorjr/fantastical-logic-grid/blob/main/docs/PORTALS.md)
+
 ### App keys for the Windows and Android apps
 
 **Why:** The apps ask for an app key the first time they open. The Worker signs each activated key with this private key, and the apps check that signature with the matching public key built into them, so they keep working offline. Until this secret is set the apps open without a key.
@@ -826,6 +844,26 @@ uses a secret, variable or binding that is not listed there.
 **Links:** [iOS workflow](https://github.com/bltaylorjr/fantastical-logic-grid/actions/workflows/ios.yml) · [GitHub secrets](https://github.com/bltaylorjr/fantastical-logic-grid/settings/secrets/actions) · [Full guide (docs/APP-STORE.md)](https://github.com/bltaylorjr/fantastical-logic-grid/blob/main/docs/APP-STORE.md)
 
 ## Marketing autopilot (posting the approved ads)
+
+### Reddit daily game
+
+**Why:** Uploads the Daily Case File Reddit app (reddit/) from GitHub, so the game posts its daily case to its subreddit and people solve it inside Reddit. Without it the app is still built and tested, but not uploaded.
+
+**Cost:** Free.
+
+| Name | Where | Notes |
+| --- | --- | --- |
+| `DEVVIT_AUTH_TOKEN` | GitHub repository secret | The whole contents of ~/.devvit/token after `npx devvit login` with the game's Reddit account. Optional. |
+
+**Steps:**
+
+1. Make a Reddit account for the game and create the subreddit r/TheLogicGrid.
+2. On a computer with Node.js, run `npx devvit login` and sign in with that account.
+3. Open <https://github.com/bltaylorjr/fantastical-logic-grid/settings/secrets/actions> and click **New repository secret** (or the pencil next to `DEVVIT_AUTH_TOKEN`).
+4. Name: `DEVVIT_AUTH_TOKEN`. Secret: the whole contents of the file `.devvit/token` in your home folder. Click **Add secret**.
+5. Run **Reddit app** (<https://github.com/bltaylorjr/fantastical-logic-grid/actions/workflows/reddit-app.yml>) or press **Build now** in admin > Editions > Reddit daily game, then install the app on the subreddit at <https://developers.reddit.com/my/apps>.
+
+**Links:** [Devvit apps](https://developers.reddit.com/my/apps) · [Full guide (reddit/README.md)](https://github.com/bltaylorjr/fantastical-logic-grid/blob/main/reddit/README.md)
 
 ### Bluesky (automatic posts)
 

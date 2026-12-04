@@ -2,11 +2,28 @@
 // apps (ALLOWED_ORIGINS in wrangler.toml) may call the Worker from a browser.
 // Requests carry a bearer token, never cookies, so no credentials mode is needed.
 
+// An entry may be an exact origin or a wildcard for one game site's own
+// subdomains, like https://*.poki-gdn.com (game sites serve each upload from
+// its own subdomain). A wildcard matches subdomains only, over https.
+export function originMatches(origin, list) {
+  if (!origin) return false;
+  return list.some((o) => {
+    if (o === origin) return true;
+    const m = /^https:\/\/\*\.([a-z0-9.-]+)$/.exec(o);
+    if (!m) return false;
+    try {
+      const u = new URL(origin);
+      return u.protocol === 'https:' && u.origin === origin && u.hostname.endsWith(`.${m[1]}`);
+    } catch (e) { return false; }
+  });
+}
+
+export const originList = (env) => String(env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
+
 export function allowedOrigin(req, env) {
   const origin = req.headers.get('Origin');
   if (!origin) return null;
-  const list = String(env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
-  return list.includes(origin) ? origin : null;
+  return originMatches(origin, originList(env)) ? origin : null;
 }
 
 export function corsHeaders(req, env) {

@@ -1252,3 +1252,9 @@ html.still *, html.still *::before, html.still *::after { transition-duration: 0
 .reminder-ask h3 { margin: 0 0 4px; font-size: 1.05rem; }
 .reminder-ask p { margin: 0 0 8px; }
 .reminder-ask select, #reminder-settings select { min-height: 44px; }
+
+/* Game sites with adverts (web/js/portal-ads.js): no links out, no sign-in, no payments. */
+html[data-portal] [data-cmd=account], html[data-portal] [data-cmd=site], html[data-portal] [data-cmd=install],
+html[data-portal] [data-cmd=mail], html[data-portal] #support-link, html[data-portal] #support-ask,
+html[data-portal] #supporters-go, html[data-portal] #challenge-btn, html[data-portal] #share-result,
+html[data-portal] #mail-invite, html[data-portal] #daily-email-signin { display: none !important; }
