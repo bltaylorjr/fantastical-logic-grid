@@ -23,3 +23,6 @@ vox-engine/**/__pycache__/
 vox-engine/*.egg-info/
 desktop-book-studio/src-tauri/target/
 desktop-book-studio/src-tauri/gen/
+
+# Other printers' copies of the KDP books (media/editions/printers.mjs)
+media/christmas-book/out-*/
