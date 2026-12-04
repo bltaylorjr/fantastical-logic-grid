@@ -26,6 +26,7 @@ import { puzzleSubmissionsView, initPuzzleSubmissions } from './puzzle-submissio
 import { beatImagesView, initBeatImages } from './beat-images.js';
 import { licensesView, initLicenses } from './licenses.js';
 import { kdpView, initKdp } from './kdp.js';
+import { kindleView, initKindle } from './kindle.js';
 import { channelView, CHANNEL_IDS } from './channels.js';
 import { mediaView } from './media.js';
 import { badgesView, initBadges, playerBadgesHtml, playerBadgeClick } from './badges.js';
@@ -2265,6 +2266,9 @@ initEducators(educatorHelpers, (name, o) => show(name, o));
 const kdpHelpers = { api, esc, fmt, when, tile, bars, can, act, ask, toast };
 views.kdp = (o) => kdpView(kdpHelpers, o);
 initKdp(kdpHelpers, (name, o) => show(name, o));
+// ---- Kindle editions (kindle.js): the interactive Kindle ebooks, built by the Kindle book Action.
+views.kindle = () => kindleView(kdpHelpers);
+initKindle(kdpHelpers);
 // ---- Editions outside Amazon (channels.js): ebook stores, wide print, printable packs, game sites, Reddit, Microsoft Store.
 for (const c of CHANNEL_IDS) views[`ed-${c}`] = (o) => channelView(kdpHelpers, c, o);
 // ---- App keys for the Windows and Android apps (licenses.js).
