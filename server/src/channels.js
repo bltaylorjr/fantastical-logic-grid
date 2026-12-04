@@ -78,6 +78,7 @@ const rowOut = (r) => ({
 export async function startBuild(env, channel, raw, fetcher = fetch) {
   const b = CHANNELS[channel]?.build;
   if (!b?.workflow) return { ok: false, why: 'This edition has nothing to build.' };
+  if (b.waiting) return { ok: false, why: b.waiting };
   if (!env.GITHUB_DISPATCH_TOKEN) return { ok: false, why: 'GITHUB_DISPATCH_TOKEN is not set (Connections and setup > GitHub dispatch).' };
   const inputs = {};
   for (const k of b.inputs || []) if (raw?.[k] != null && raw[k] !== '') inputs[k] = INPUTS[k](raw[k]);

@@ -50,9 +50,9 @@ function buildCard() {
   const zips = ch === 'portals' ? `<ul class="plain">${storesOf('portals').map((s) => `<li><a href="${REPO}/releases/download/web-portal/${s.zip}">${e(s.zip)}</a> <small class="muted">for ${e(s.name)}</small></li>`).join('')}</ul>` : '';
   return `<div class="card stack"><h2>Build</h2><p>${e(b.what)}</p>${zips}
     ${b.workflow ? `${inputs ? `<div class="row">${inputs}</div>` : ''}
-    <div class="row">${canEdit() ? `<button class="btn primary" type="button" data-ch-build${data.canBuild ? '' : ' disabled'}>Build now</button>` : ''}
+    <div class="row">${canEdit() ? `<button class="btn primary" type="button" data-ch-build${data.canBuild && !b.waiting ? '' : ' disabled'}>Build now</button>` : ''}
       <a class="btn small" href="${REPO}/actions/workflows/${b.workflow}" target="_blank" rel="noopener">See the builds on GitHub</a></div>
-    ${data.canBuild ? '' : '<p class="muted">Build now needs <b>GITHUB_DISPATCH_TOKEN</b> (Connections and setup). Until then, open the workflow on GitHub and press <b>Run workflow</b>.</p>'}` : ''}
+    ${b.waiting ? `<p class="muted">${e(b.waiting)}</p>` : data.canBuild ? '' : '<p class="muted">Build now needs <b>GITHUB_DISPATCH_TOKEN</b> (Connections and setup). Until then, open the workflow on GitHub and press <b>Run workflow</b>.</p>'}` : ''}
   </div>`;
 }
 
