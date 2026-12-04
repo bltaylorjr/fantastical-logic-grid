@@ -38,6 +38,7 @@
 //   POST /admin/v1/mail/(due|claim|done)  what the puzzle email Action sends, and how it went (owner)
 //   GET  /admin/v1/specials            special edition puzzles; POST .../, .../:id, .../:id/cancel (admin, editions.js)
 //   GET  /admin/v1/books[/used|/:id]   books for publishing; POST .../, .../:id/(publish|delete), .../scan, /admin/v1/book-templates (books.js)
+//   GET  /admin/v1/kindle; POST /admin/v1/kindle/build   Kindle editions: start the Kindle book Action (kindle.js)
 //   GET  /admin/v1/kdp[/:id]           Amazon KDP listings and sales; POST .../, .../:id/delete, .../:id/sales[/:month/delete] (kdp.js)
 //   GET  /admin/v1/names?status=       screen names to moderate; POST /admin/v1/names/:uid/approve
 //   GET  /admin/v1/players?q=&filter=&sort=&dir=&page=&per=  every player, a page at a time; GET /admin/v1/players/:uid
@@ -129,6 +130,7 @@ import { puzzleMailRoutes } from './puzzle-mail.js';
 import { editionRoutes } from './editions.js';
 import { bookRoutes } from './books.js';
 import { kdpRoutes } from './kdp.js';
+import { kindleRoutes } from './kindle.js';
 import { studioRoutes } from './studio-sync.js';
 import { playerPuzzleRoutes } from './studio-player-puzzles.js';
 import { educatorRoutes } from './educators.js';
@@ -1003,6 +1005,8 @@ const ROUTES = [
   ...bookRoutes(Refusal).map((r) => [...r.slice(0, 5), { ...(r[5] || {}), publishers: true }]),
   // ---- Amazon KDP: each book's listing, its status on KDP and its sales (kdp.js).
   ...kdpRoutes(Refusal),
+  // ---- Kindle editions: start the Kindle book Action (kindle.js).
+  ...kindleRoutes(Refusal),
   // ---- Supporters and premium extras (supporters.js).
   ...supporterRoutes(Refusal),
   // ---- App keys for the Windows and Android apps (licenses.js).
