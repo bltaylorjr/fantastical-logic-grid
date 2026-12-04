@@ -743,6 +743,24 @@ uses a secret, variable or binding that is not listed there.
 
 ## Desktop and mobile apps
 
+### Game sites with adverts (CrazyGames, GameDistribution, Poki)
+
+**Why:** Each of these sites shows the web game to its own players and pays a share of the advert money. The **Game site zip** workflow builds one copy per site with that site's advert kit (docs/PORTALS.md, admin > Game sites). GameDistribution also needs its game id inside the copy.
+
+**Cost:** Free to join. The sites keep part of the advert money (GameDistribution pays 33%; CrazyGames and Poki set the share per game).
+
+| Name | Where | Notes |
+| --- | --- | --- |
+| `FLG_GD_GAME_ID` | GitHub repository variable | Value: `the game id GameDistribution shows` Put into the GameDistribution copy so its adverts are paid to this account. Without it the other copies still build. Optional. |
+
+**Steps:**
+
+1. Sign up free at <https://developer.gamedistribution.com>, add a new game, and copy its **Game ID**.
+2. Add the variable `FLG_GD_GAME_ID` with that id at <https://github.com/bltaylorjr/fantastical-logic-grid/settings/variables/actions>, then run **Game site zip** (<https://github.com/bltaylorjr/fantastical-logic-grid/actions/workflows/portal.yml>).
+3. Upload the zips from the **web-portal** release as the steps in admin > **Game sites** say.
+
+**Links:** [GitHub variables](https://github.com/bltaylorjr/fantastical-logic-grid/settings/variables/actions) · [web-portal release](https://github.com/bltaylorjr/fantastical-logic-grid/releases/tag/web-portal) · [Full guide (docs/PORTALS.md)](https://github.com/bltaylorjr/fantastical-logic-grid/blob/main/docs/PORTALS.md)
+
 ### App keys for the Windows and Android apps
 
 **Why:** The apps ask for an app key the first time they open. The Worker signs each activated key with this private key, and the apps check that signature with the matching public key built into them, so they keep working offline. Until this secret is set the apps open without a key.
