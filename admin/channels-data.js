@@ -148,7 +148,7 @@ export function checkListing(channel, storeId, l = {}) {
   kws.forEach((k, i) => { if (String(k).length > lim.keyword) problems.push(`Keyword ${i + 1} is over ${lim.keyword} characters.`); });
   const words = `${title} ${l.subtitle || ''} ${desc} ${kws.join(' ')}`.toLowerCase();
   for (const bad of ['bestseller', 'best seller', 'free', '#1', 'kindle', 'amazon']) {
-    if (new RegExp(`(^|\\W)${bad.replace(/[#]/g, '\\#')}(\\W|$)`).test(words) && !(bad === 'free' && channel === 'portals')) problems.push(`Leave out "${bad}": stores refuse claims and other stores' names in listings.`);
+    if (new RegExp(`(^|\\W)${bad.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\W|$)`).test(words) && !(bad === 'free' && channel === 'portals')) problems.push(`Leave out "${bad}": stores refuse claims and other stores' names in listings.`);
   }
   if (c.price && storeId !== 'msstore' && !(Number(l.price) > 0)) problems.push('Set a price.');
   if (s?.paid && !l.ownerOk) problems.push(`${s.name} charges fees: tick "Bobby said yes to the fees" first.`);
