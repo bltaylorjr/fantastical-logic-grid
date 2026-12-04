@@ -72,7 +72,7 @@ export const CHANNELS = {
     nav: 'Ebook stores', title: 'Ebook stores: Apple Books, Google Play Books, Kobo, B&N',
     intro: 'The same puzzle casebook as an EPUB for every ebook store except Amazon. Every case has tap-to-check answer pages and a hint trail, so it plays on any reader. Stories are new: never the ones in the Kindle edition (KDP Select wants those only on Amazon), the paperbacks or the sample pack.',
     price: true, isbn: true,
-    build: { workflow: 'ebook-edition.yml', waiting: 'The ebook build switches on once the Kindle edition is finished, because it shares the Kindle book maker.', what: 'Makes the EPUB, cover and a preview page, and emails them to the game inbox (fantasticallogicgrid@gmail.com). Nothing is published anywhere public.', inputs: ['volume', 'theme', 'count', 'price'] },
+    build: { workflow: 'ebook-edition.yml', what: 'Makes the EPUB, cover and a preview page, and emails them to the game inbox (fantasticallogicgrid@gmail.com). Nothing is published anywhere public.', inputs: ['volume', 'theme', 'count', 'price'] },
     limits: { title: 200, subtitle: 200, description: 4000, keywords: 7, keyword: 50 },
     defaults: { price: 3.99, author: 'Bobby Taylor' },
   },

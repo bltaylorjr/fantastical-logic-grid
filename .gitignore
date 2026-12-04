@@ -26,3 +26,4 @@ desktop-book-studio/src-tauri/gen/
 
 # Other printers' copies of the KDP books (media/editions/printers.mjs)
 media/christmas-book/out-*/
+media/ebooks/out/

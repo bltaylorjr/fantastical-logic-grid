@@ -39,8 +39,10 @@ safe.
    - https://www.kobo.com/writinglife
    - https://press.barnesandnoble.com
 2. Add your tax and bank details in each one.
-3. The ebook build button switches on once the Kindle edition is finished.
-   You will get an email when it is ready.
+3. In the admin app, open **Editions > Ebook stores** and press **Build now**.
+   The book (EPUB, cover and a preview page) arrives in the game inbox in
+   about 15 minutes. Upload the same files to all four stores, never to
+   Amazon (the Kindle book is in KDP Select, which forbids that).
 
 ## 4. Wide print (IngramSpark, Barnes & Noble print)
 
