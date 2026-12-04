@@ -323,7 +323,7 @@ views.overview = async () => {
   if (can('moderator') && d.review.stories) review.push(`<a href="#story-submissions">${fmt(d.review.stories)} new storyline ${d.review.stories === 1 ? 'submission' : 'submissions'} waiting for review</a>`);
   if (can('moderator') && d.review.educators) review.push(`<a href="#educators">${fmt(d.review.educators)} educator ${d.review.educators === 1 ? 'request' : 'requests'} waiting for review</a>`);
   if (can('moderator') && d.review.educatorFeedback) review.push(`<a href="#edu-feedback">${fmt(d.review.educatorFeedback)} new ${d.review.educatorFeedback === 1 ? 'note' : 'notes'} from educators</a>`);
-  if (can('moderator') && d.review.namesWaiting) review.push(`<a href="#names">${fmt(d.review.namesWaiting)} new or changed screen ${d.review.namesWaiting === 1 ? 'name' : 'names'}</a>`);
+  if (can('moderator') && d.review.namesWaiting) review.push(`<a href="#names">${fmt(d.review.namesWaiting)} new or changed screen ${d.review.namesWaiting === 1 ? 'name' : 'names'} to check</a>`);
   $('#ov-body').innerHTML = `
     ${alertsHtml(al)}
     ${review.length ? `<div class="note">${review.join(' · ')}</div>` : ''}
@@ -1199,9 +1199,9 @@ views.names = async () => {
   $('#names-rows').innerHTML = d.names.length ? d.names.map((n) => `<tr>
       <td><b>${esc(n.name)}</b> ${n.flagged ? '<span class="badge warn">Check</span>' : ''}</td>
       <td>${day(n.updatedAt)}</td>
-      <td>${n.banned ? '<span class="badge bad">Banned</span>' : n.reviewed ? `<span class="badge ok">Approved</span>` : '<span class="badge">New</span>'}</td>
+      <td>${n.banned ? '<span class="badge bad">Banned</span>' : n.reviewed ? `<span class="badge ok">Checked</span>` : '<span class="badge">To check</span>'}</td>
       <td><div class="actions">
-        ${!n.reviewed ? `<button class="btn small primary" data-act="approve" data-uid="${esc(n.uid)}" aria-label="Approve ${esc(n.name)}">Approve</button>` : ''}
+        ${!n.reviewed ? `<button class="btn small primary" data-act="approve" data-uid="${esc(n.uid)}" aria-label="${esc(n.name)} looks fine">Looks fine</button>` : ''}
         <button class="btn small" data-act="rename" data-uid="${esc(n.uid)}" data-name="${esc(n.name)}">Rename</button>
         <button class="btn small" data-act="reset" data-uid="${esc(n.uid)}" data-name="${esc(n.name)}">Reset name</button>
         ${n.banned ? '' : `<button class="btn small danger" data-act="ban" data-uid="${esc(n.uid)}" data-name="${esc(n.name)}">Ban</button>`}
@@ -1254,7 +1254,7 @@ async function playerAction(kind, uid, name, button) {
 }
 
 const SECTION_BADGES = {
-  pending: '<span class="badge warn">Needs approval</span>',
+  pending: '<span class="badge warn">To check</span>',
   active: '<span class="badge ok">Approved, active</span>',
   inactive: '<span class="badge">Approved, inactive</span>',
   blocked: '<span class="badge bad">Blocked</span>',
@@ -1281,7 +1281,7 @@ views.players = async ({ arg } = {}) => {
     if (!moderator) return '';
     const n = esc(p.name || '');
     return `<td><div class="actions">
-      ${p.section === 'pending' ? `<button class="btn small primary" data-act="approve" data-uid="${esc(p.uid)}" data-name="${n}" aria-label="Approve ${n}">Approve</button>` : ''}
+      ${p.section === 'pending' ? `<button class="btn small primary" data-act="approve" data-uid="${esc(p.uid)}" data-name="${n}" aria-label="${n} looks fine">Looks fine</button>` : ''}
       ${p.banned ? `<button class="btn small" data-act="unban" data-uid="${esc(p.uid)}" data-name="${n}" aria-label="Unblock ${n || 'this player'}">Unblock</button>`
         : `<button class="btn small danger" data-act="ban" data-uid="${esc(p.uid)}" data-name="${n}" aria-label="Block ${n || 'this player'}">Block</button>`}
     </div></td>`;
@@ -1391,7 +1391,7 @@ async function openPlayer(uid) {
       ${tile('Scored solves', fmt((sc.solo?.solves || 0) + (sc.race?.solves || 0)))}
       ${tile('Races', fmt(p.races.entered), `${fmt(p.races.solved)} solved · ${fmt(p.races.hosted)} hosted`)}
       ${p.account ? tile('Synced account', `${fmt(p.account.saves)} saves`, `${bytes(p.account.bytes)} · since ${day(p.account.createdAt)} · last sync ${day(p.account.lastSync)}`) : tile('Synced account', 'None')}
-      ${tile('Screen name', p.screenName ? (p.nameReviewed ? 'Approved' : 'Needs approval') : '–', [p.autoNamed ? 'picked by the game; the player is asked to keep or change it' : '', p.nameSince ? `since ${day(p.nameSince)}` : ''].filter(Boolean).join(' · '))}
+      ${tile('Screen name', p.screenName ? (p.nameReviewed ? 'Checked' : 'To check') : '–', [p.autoNamed ? 'picked by the game; the player is asked to keep or change it' : '', p.nameSince ? `since ${day(p.nameSince)}` : ''].filter(Boolean).join(' · '))}
       ${p.signIn ? tile('Signed in', day(p.signIn.last), `first ${day(p.signIn.first)}`) : ''}
     </div>
     <div class="row">
