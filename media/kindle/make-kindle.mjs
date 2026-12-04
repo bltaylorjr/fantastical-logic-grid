@@ -318,7 +318,9 @@ ${tapCard}
 
 // ---------------------------------------------------------------- record
 const roy = ebookRoyalty({ price: V.price, megabytes: bytes / 1048576 });
-const ku = kuEstimate({ chars: previewBody.replace(/<[^>]+>/g, '').length });
+// Reading length for the KENP estimate: characters outside tags (counted, not stripped).
+const textChars = (html) => { let n = 0, inTag = false; for (const ch of html) { if (ch === '<') inTag = true; else if (ch === '>') inTag = false; else if (!inTag) n++; } return n; };
+const ku = kuEstimate({ chars: textChars(previewBody) });
 const book = {
   volume: vol, title: BOOK.title, series: V.series, subtitle: V.subtitle, made: new Date().toISOString().slice(0, 10),
   theme: V.theme, caseCount: cases.length, ladder: Object.fromEntries(ladder.map(([t, n]) => [RANKS[t], n])),

@@ -190,9 +190,9 @@ export function chapterMaker({ cases, mystery }) {
   }
 }
 
-// A deterministic urn:uuid from a seed, so a rebuilt volume keeps its id.
+// A deterministic urn:uuid from a seed (not a secret), so a rebuilt volume keeps its id.
 export function uuidFrom(seed) {
-  const h = createHash('sha1').update(String(seed)).digest('hex');
+  const h = createHash('sha256').update(String(seed)).digest('hex');
   return `urn:uuid:${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
