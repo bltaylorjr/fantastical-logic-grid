@@ -41,7 +41,7 @@ function buildCard() {
   const b = c.build;
   const inputs = (b.inputs || []).map((k) => {
     if (k === 'book') return `<div class="field"><label for="ch-in-book">Book</label><select id="ch-in-book"><option value="casebook-1">Mystery Casebook, volume 1</option><option value="christmas">Christmas Puzzle Book</option></select></div>`;
-    if (k === 'printer') return `<div class="field"><label for="ch-in-printer">Printer</label><select id="ch-in-printer"><option value="all">All three</option><option value="ingram">IngramSpark</option><option value="bn">B&amp;N Press</option><option value="lulu">Lulu</option></select></div>`;
+    if (k === 'printer') return `<div class="field"><label for="ch-in-printer">Printer</label><select id="ch-in-printer"><option value="all">Both</option><option value="ingram">IngramSpark</option><option value="bn">B&amp;N Press</option></select></div>`;
     if (k === 'level') return `<div class="field"><label for="ch-in-level">Level</label><select id="ch-in-level"><option value="mixed">Mixed, easy to hard</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option><option value="expert">Expert</option></select></div>`;
     const label = { volume: 'Volume', theme: 'Theme (blank: a mix)', count: 'Puzzles', price: 'Price (USD)' }[k];
     const value = { volume: 1, theme: '', count: ch === 'packs' ? 20 : 25, price: c.defaults.price ?? '' }[k];

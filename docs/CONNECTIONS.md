@@ -845,6 +845,26 @@ uses a secret, variable or binding that is not listed there.
 
 ## Marketing autopilot (posting the approved ads)
 
+### Reddit daily game
+
+**Why:** Uploads the Daily Case File Reddit app (reddit/) from GitHub, so the game posts its daily case to its subreddit and people solve it inside Reddit. Without it the app is still built and tested, but not uploaded.
+
+**Cost:** Free.
+
+| Name | Where | Notes |
+| --- | --- | --- |
+| `DEVVIT_AUTH_TOKEN` | GitHub repository secret | The whole contents of ~/.devvit/token after `npx devvit login` with the game's Reddit account. Optional. |
+
+**Steps:**
+
+1. Make a Reddit account for the game and create the subreddit r/TheLogicGrid.
+2. On a computer with Node.js, run `npx devvit login` and sign in with that account.
+3. Open <https://github.com/bltaylorjr/fantastical-logic-grid/settings/secrets/actions> and click **New repository secret** (or the pencil next to `DEVVIT_AUTH_TOKEN`).
+4. Name: `DEVVIT_AUTH_TOKEN`. Secret: the whole contents of the file `.devvit/token` in your home folder. Click **Add secret**.
+5. Run **Reddit app** (<https://github.com/bltaylorjr/fantastical-logic-grid/actions/workflows/reddit-app.yml>) or press **Build now** in admin > Editions > Reddit daily game, then install the app on the subreddit at <https://developers.reddit.com/my/apps>.
+
+**Links:** [Devvit apps](https://developers.reddit.com/my/apps) · [Full guide (reddit/README.md)](https://github.com/bltaylorjr/fantastical-logic-grid/blob/main/reddit/README.md)
+
 ### Bluesky (automatic posts)
 
 **Why:** Lets the marketing autopilot post approved Bluesky ads on their day. Also posts the daily puzzle (both slides) every morning. Without it, the Bluesky ad is emailed to you to post by hand.

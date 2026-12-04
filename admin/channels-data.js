@@ -55,11 +55,11 @@ export const STORES = {
   bnprint: { name: 'Barnes & Noble Press (print)', channel: 'print', signup: 'https://press.barnesandnoble.com', upload: 'https://press.barnesandnoble.com', reports: 'https://press.barnesandnoble.com', cost: 'Free; free ISBN', keeps: 'B&N\'s share + printing', earn: (p, x) => p * (1 - (x.discount ?? 0.45)) - (x.printCost || 0),
     steps: ['Sign in at Barnes & Noble Press (same account as the ebook).', 'Create a print project; take B&N\'s free ISBN.', 'Upload the interior and the B&N cover from the build email.', 'Check the print previewer, set the price, publish.', 'Once live, paste the B&N link here.'] },
   lulu: { name: 'Lulu', channel: 'print', signup: 'https://www.lulu.com', upload: 'https://www.lulu.com/create', reports: 'https://www.lulu.com/account', cost: 'Free; free ISBN', keeps: 'Lulu\'s share + printing', earn: (p, x) => (p - (x.printCost || 0)) * (1 - (x.discount ?? 0.2)),
-    steps: ['Optional third printer. Sign up at Lulu.', 'Create a print book; upload the interior and the Lulu cover.', 'Set the price, publish, then paste the link here.'] },
+    steps: ['Not built yet: Lulu wants a 1 inch inside margin for books of 151 to 400 pages, wider than these books\' 0.75 inch, so it needs its own layout. Ask Claude if you want a Lulu copy.', 'Sign up at Lulu.', 'Create a print book; upload the interior and cover.', 'Set the price, publish, then paste the link here.'] },
 
   // ---- Reddit daily game
   reddit: { name: 'Reddit (Devvit)', channel: 'reddit', signup: 'https://developers.reddit.com', upload: 'https://developers.reddit.com/my/apps', reports: 'https://developers.reddit.com/my/apps', cost: 'Free', keeps: 'Nothing; Reddit Developer Funds may pay for engagement (check its current terms)', earn: null,
-    steps: ['Create a Reddit account for the game (u/TheLogicGrid or similar) and open developers.reddit.com.', 'Create a subreddit for it (r/TheLogicGrid) where the daily case is posted.', 'Make a Devvit token and add it as the GitHub secret DEVVIT_TOKEN (Connections and setup > Reddit daily game), then press Build now.', 'Install the app on the subreddit; it posts the daily case every morning.', 'Read Reddit Developer Funds and apply when the app qualifies.', 'Paste the subreddit link here.'] },
+    steps: ['Create a Reddit account for the game (u/TheLogicGrid or similar) and open developers.reddit.com.', 'Create a subreddit for it (r/TheLogicGrid) where the daily case is posted.', 'Run `npx devvit login` on a computer with Node.js and add the contents of the token file as the GitHub secret DEVVIT_AUTH_TOKEN (Connections and setup > Reddit daily game), then press Build now.', 'Install the app on the subreddit; it posts the daily case every morning.', 'Read Reddit Developer Funds and apply when the app qualifies.', 'Paste the subreddit link here.'] },
 
   // ---- Microsoft Store
   msstore: { name: 'Microsoft Store', channel: 'msstore', signup: 'https://storedeveloper.microsoft.com', upload: 'https://partner.microsoft.com/dashboard/apps-and-games/overview', reports: 'https://partner.microsoft.com/dashboard/insights/analytics/overview', cost: 'Free for individual developers', keeps: 'Nothing on a free app; 12% for games on paid apps (approx)', earn: (p) => p * 0.88,
@@ -96,7 +96,7 @@ export const CHANNELS = {
     nav: 'Wide print', title: 'Wide print: IngramSpark, Barnes & Noble Press, Lulu',
     intro: 'The paperbacks already made for KDP, printed and sold through other printers too, so bookstores and libraries can order them. Same interior; each printer gets a cover with its own spine width and barcode box.',
     price: true, isbn: true,
-    build: { workflow: 'wide-print.yml', what: 'Remakes a book\'s interior and a cover for each printer (IngramSpark, B&N Press, Lulu) and emails them to the game inbox. Nothing is published anywhere public.', inputs: ['book', 'printer'] },
+    build: { workflow: 'wide-print.yml', what: 'Remakes a KDP book (same stories, page for page) with each printer\'s padding and cover spine (IngramSpark, B&N Press) and emails the files to the game inbox. Nothing is published anywhere public. About 10 minutes a printer.', inputs: ['book', 'printer'] },
     limits: { title: 200, subtitle: 200, description: 4000, keywords: 7, keyword: 50 },
     defaults: { price: 12.99, author: 'Bobby Taylor' },
   },
@@ -104,7 +104,7 @@ export const CHANNELS = {
     nav: 'Reddit daily game', title: 'Reddit daily game',
     intro: 'The daily case as a game inside Reddit posts (a Devvit app). Each morning it posts that day\'s case to the game\'s subreddit; players solve it right in the post, and solve times show in the comments. Free to make and run.',
     price: false,
-    build: { workflow: 'reddit-app.yml', what: 'Builds the Reddit app from the game\'s engine and, when DEVVIT_TOKEN is set, uploads the new version to Reddit.' },
+    build: { workflow: 'reddit-app.yml', what: 'Builds the Reddit app from the game\'s engine and, when DEVVIT_AUTH_TOKEN is set, uploads the new version to Reddit. Steps: reddit/README.md.' },
     limits: { title: 300, description: 500, keywords: 0, keyword: 0 },
     defaults: {},
   },

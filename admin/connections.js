@@ -183,6 +183,24 @@ export const CONNECTIONS = [
     links: [{ label: 'GitHub variables', url: `${REPO}/settings/variables/actions` }, { label: 'web-portal release', url: `${REPO}/releases/tag/web-portal` }],
   },
   {
+    id: 'reddit-app',
+    group: 'marketing',
+    title: 'Reddit daily game',
+    why: 'Uploads the Daily Case File Reddit app (reddit/) from GitHub, so the game posts its daily case to its subreddit and people solve it inside Reddit. Without it the app is still built and tested, but not uploaded.',
+    cost: 'Free.',
+    docs: 'reddit/README.md',
+    names: [
+      { name: 'DEVVIT_AUTH_TOKEN', where: 'github-secret', optional: true, note: 'The whole contents of ~/.devvit/token after `npx devvit login` with the game\'s Reddit account.' },
+    ],
+    steps: [
+      'Make a Reddit account for the game and create the subreddit r/TheLogicGrid.',
+      'On a computer with Node.js, run `npx devvit login` and sign in with that account.',
+      ...GH_SECRET_STEPS('DEVVIT_AUTH_TOKEN', 'the whole contents of the file `.devvit/token` in your home folder'),
+      `Run **Reddit app** (${REPO}/actions/workflows/reddit-app.yml) or press **Build now** in admin > Editions > Reddit daily game, then install the app on the subreddit at https://developers.reddit.com/my/apps.`,
+    ],
+    links: [{ label: 'Devvit apps', url: 'https://developers.reddit.com/my/apps' }],
+  },
+  {
     id: 'private-source',
     group: 'github',
     title: 'Private source: build server and public site repo',

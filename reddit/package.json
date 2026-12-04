@@ -1,0 +1,16 @@
+{
+  "name": "logic-grid-daily-reddit",
+  "private": true,
+  "type": "module",
+  "description": "The Daily Case File as a Reddit app (Devvit Web). See README.md.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "upload": "node build.mjs && devvit upload"
+  },
+  "devDependencies": {
+    "@devvit/web": "0.15.6",
+    "devvit": "0.15.6",
+    "esbuild": "0.28.2"
+  }
+}

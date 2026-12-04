@@ -31,7 +31,7 @@ const INPUTS = {
   level: (v) => pick(String(v), ['easy', 'medium', 'hard', 'expert', 'mixed'], 'mixed'),
   price: (v) => (Math.round(Math.max(0, Math.min(99, Number(v) || 0)) * 100) / 100).toFixed(2),
   book: (v) => pick(String(v), ['casebook-1', 'christmas'], 'casebook-1'),
-  printer: (v) => pick(String(v), ['ingram', 'bn', 'lulu', 'all'], 'all'),
+  printer: (v) => pick(String(v), ['ingram', 'bn', 'all'], 'all'),
 };
 
 export function checkChannelListing(channel, body) {
