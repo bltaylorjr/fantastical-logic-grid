@@ -69,8 +69,8 @@ Want more? A free new logic puzzle is waiting every day at thelogicgrid.com.
 - **Print ISBN:** Get a free KDP ISBN (free; it is printed on the back in the white box).
 - **Publication date:** leave blank.
 - **Print options:** Black & white interior, **white** paper, trim **8.5 x 11 in**, bleed **No bleed**, cover finish **Glossy**.
-- **Manuscript:** upload `interior.pdf` (222 pages).
-- **Book cover:** choose **Upload a cover you already have (print-ready PDF only)** and upload `cover.pdf`. Its spine is sized for 222 pages on white paper. If KDP says the cover size is wrong, the interior page count or paper changed: tell Claude and it will rebuild both.
+- **Manuscript:** upload `interior.pdf` (220 pages).
+- **Book cover:** choose **Upload a cover you already have (print-ready PDF only)** and upload `cover.pdf`. Its spine is sized for 220 pages on white paper. If KDP says the cover size is wrong, the interior page count or paper changed: tell Claude and it will rebuild both.
 - **AI-generated content:** answer **Yes**. The story text and the puzzle wording were written with AI (Claude, by Anthropic) and the puzzle engine; the cover art was drawn with Claude as code. Pick "Text: entire work, with extensive editing" (or the closest option) and "Images: one or a few, with extensive editing", tool **Claude**. KDP does not show this answer to customers.
 - **Book preview:** open the previewer and page through it. Check that nothing is flagged in red.
 
@@ -78,8 +78,8 @@ Want more? A free new logic puzzle is waiting every day at thelogicgrid.com.
 
 - **Territories:** All territories (worldwide rights).
 - **Primary marketplace:** Amazon.com
-- **List price (USD):** **$12.99** suggested. Printing costs $4.77 a copy, so you earn about **$3.02** a sale on Amazon.com (60%). KDP's lowest allowed price is $9.54.
-- **Expanded Distribution:** optional. At $12.99 it earns only about $0.43 a copy through bookstores and libraries.
+- **List price (USD):** **$12.99** suggested. Printing costs $4.74 a copy, so you earn about **$3.05** a sale on Amazon.com (60%). KDP's lowest allowed price is $9.48.
+- **Expanded Distribution:** optional. At $12.99 it earns only about $0.46 a copy through bookstores and libraries.
 - Other marketplaces: let KDP convert from the US price.
 
 ## Timing for Christmas

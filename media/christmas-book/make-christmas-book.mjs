@@ -20,7 +20,8 @@
 // color, drawn in art.mjs.
 //
 // Needs: npm ci (fonts), npm i --no-save @fontsource/playfair-display
-// @fontsource/mountains-of-christmas, Playwright's Chromium, pip install pypdf.
+// @fontsource/mountains-of-christmas @fontsource/source-sans-3 (plain zero, not
+// slashed: Bobby 2026-12-05), Playwright's Chromium, pip install pypdf.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -85,9 +86,9 @@ const face = (family, pkg, w, f, style = 'normal') => {
   return `@font-face{font-family:"${family}";font-weight:${w};font-style:${style};src:url(data:font/woff2;base64,${readFileSync(fontFile(pkg, f)).toString('base64')}) format('woff2')}`;
 };
 const FONTS = [
-  face('Atkinson Hyperlegible', 'atkinson-hyperlegible', 400, 'atkinson-hyperlegible-latin-400-normal.woff2'),
-  face('Atkinson Hyperlegible', 'atkinson-hyperlegible', 700, 'atkinson-hyperlegible-latin-700-normal.woff2'),
-  face('Atkinson Hyperlegible', 'atkinson-hyperlegible', 400, 'atkinson-hyperlegible-latin-400-italic.woff2', 'italic'),
+  face('Source Sans 3', 'source-sans-3', 400, 'source-sans-3-latin-400-normal.woff2'),
+  face('Source Sans 3', 'source-sans-3', 700, 'source-sans-3-latin-700-normal.woff2'),
+  face('Source Sans 3', 'source-sans-3', 400, 'source-sans-3-latin-400-italic.woff2', 'italic'),
   face('Playfair Display', 'playfair-display', 400, 'playfair-display-latin-400-normal.woff2'),
   face('Playfair Display', 'playfair-display', 700, 'playfair-display-latin-700-normal.woff2'),
   face('Playfair Display', 'playfair-display', 900, 'playfair-display-latin-900-normal.woff2'),
@@ -104,7 +105,7 @@ const stars = (tier) => `<span class="stars" aria-label="${LEVELS[tier].stars} o
 const CSS = `${FONTS}
 @page{size:8.5in 11in;margin:0}
 *{box-sizing:border-box}
-html{font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-size:10.5pt;line-height:1.42;color:#111}
+html{font-family:"Source Sans 3",Arial,sans-serif;font-size:11pt;line-height:1.4;color:#111}
 body{margin:0}
 .page{width:8.5in;height:11in;padding:.6in .5in .8in .75in;position:relative;overflow:hidden;break-after:page;display:flex;flex-direction:column}
 .page.even{padding-left:.5in;padding-right:.75in}
@@ -383,7 +384,7 @@ const LAYOUT = `
   }
   // Pages that run long get smaller type, never under 8.5 pt; notes boxes keep at least 0.7 in.
   for (const p of all) {
-    let size = 10.5;
+    let size = 11;
     const bottom = () => { let m = 0; for (const el of p.children) if (!el.classList.contains('folio')) m = Math.max(m, el.getBoundingClientRect().bottom); return m - p.getBoundingClientRect().top; };
     const lim = 11 * PAGE_IN - 0.75 * PAGE_IN;
     while (bottom() > lim && size > 8.5) { size -= 0.25; p.style.fontSize = size + 'pt'; }
@@ -472,7 +473,7 @@ const coverCss = `${FONTS}
 @page{size:${W}in ${H}in;margin:0}
 *{box-sizing:border-box}
 html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{width:${W}in;height:${H}in;position:relative;overflow:hidden;font-family:"Atkinson Hyperlegible",Arial,sans-serif;color:#fff8ec;
+body{width:${W}in;height:${H}in;position:relative;overflow:hidden;font-family:"Source Sans 3",Arial,sans-serif;color:#fff8ec;
  background:radial-gradient(ellipse at 74% 42%,#b4182f 0,#8e0b20 48%,#5a0614 100%)}
 .snow{position:absolute;inset:0;width:100%;height:100%}
 .panel{position:absolute;top:0;height:${H}in}
