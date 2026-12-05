@@ -63,6 +63,7 @@ import { handleTranslate } from './translate.js';
 import { handleAdmin } from './admin.js';
 import { NIGHTLY_CRONS, isMaintenanceHour, runNightly } from './nightly.js';
 import { catchUpSearch } from './search.js';
+import { kickSocialPosts } from './social-kick.js';
 import { handleMarketing } from './marketing.js';
 import { handleVisits } from './visits.js';
 import { handleGuestPlays } from './guest-plays.js';
@@ -241,6 +242,8 @@ export default {
       ctx.waitUntil(sendReminders(env).then((r) => { if (r.sent || r.failed) console.log('reminders', JSON.stringify(r)); }));
       // Accounts that left without choosing a screen name get a suggested one (auto-names.js).
       ctx.waitUntil(nameNamelessAccounts(env).then((r) => { if (r.length) console.log('auto names', r.length); }, (e) => console.error('auto names', e)));
+      // The morning social posts, started on time (social-kick.js): GitHub's own schedule can run hours late.
+      ctx.waitUntil(kickSocialPosts(env, controller.scheduledTime || Date.now()).then((r) => { if (r.started.length) console.log('social kick', JSON.stringify(r)); }, (e) => console.error('social kick', e)));
       ctx.waitUntil(catchUpSearch(env).then((r) => { if (Object.values(r).some((v) => v === 'ok' || v === 'error')) console.log('search catch-up', JSON.stringify(r)); }, (e) => console.error('search catch-up', e)));
       return;
     }

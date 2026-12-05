@@ -16,6 +16,7 @@
 name: Marketing autopilot
 on:
   schedule:
+    # The Worker also starts this at 10:23 am New York time (server/src/social-kick.js); this cron is the backup.
     - cron: '7 15 * * *'   # 15:07 UTC = 10:07 am Eastern (11:07 in summer time)
     - cron: '23 12 * * 1'  # Mondays 12:23 UTC: the weekly key check, emailing only if a key stopped working
   workflow_dispatch:

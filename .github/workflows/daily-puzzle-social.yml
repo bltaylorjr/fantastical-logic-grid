@@ -50,6 +50,8 @@
 name: Daily puzzle to Facebook and Instagram
 on:
   schedule:
+    # The Worker also starts this at 8:23 am New York time (server/src/social-kick.js), because
+    # GitHub's schedule can run hours late; this cron stays as the backup.
     - cron: '41 13 * * *'   # 13:41 UTC = 8:41 am Eastern (9:41 in summer time); the day's puzzle is published just after midnight Eastern
   workflow_dispatch:
     inputs:
