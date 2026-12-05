@@ -29,6 +29,10 @@ process.env.FLG_TODAY = today;
 const site = mkdtempSync(join(tmpdir(), 'flg-picks-'));
 try {
   cpSync(built, site, { recursive: true });
+  // Leave out the copied daily puzzles: the build may have kept live ones
+  // (with older story ids) that fall outside this run's window, and the test
+  // must only pick from days this run builds itself.
+  rmSync(join(site, 'daily', 'puzzles'), { recursive: true, force: true });
   await buildSeo({ root, site });
   assert(JSON.parse(readFileSync(join(site, 'daily', 'picks.json'), 'utf8')).picks.length === 0, 'no picks before any ratings');
   const past = readdirSync(join(site, 'daily', 'puzzles')).map((f) => f.slice(0, 10)).filter((d) => d < today).sort();
