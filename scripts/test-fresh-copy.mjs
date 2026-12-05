@@ -24,6 +24,22 @@ for (const dir of ['dist/web', 'dist/site']) {
   assert.ok(cloud.includes(version), `${dir}/js/cloud-config.js carries version ${version}`);
 }
 assert.ok(/configVersion = .*CLOUD\.appVersion/.test(app), 'app.js compares cloud-config.js\'s version with its own');
+// 4. A stale daily.js next to a fresh app.js and cloud-config.js gave
+//    "k.caseNumber is not a function": the repair must also fire when an
+//    export app.js uses is missing.
+assert.ok(/staleModule = typeof daily\.caseNumber !== 'function'/.test(app), 'app.js checks daily.js has caseNumber');
+assert.ok(/\(pageVersion !== codeVersion \|\| staleModule\)/.test(app), 'a missing export starts the fresh-copy repair');
+const daily = readFileSync('web/js/daily.js', 'utf8');
+assert.ok(/export const caseNumber\b/.test(daily), 'daily.js exports caseNumber');
+// 5. If the refresh still leaves an old daily.js ("w.caseNumber is not a
+//    function"), app.js uses its own stand-ins, which must match daily.js.
+assert.ok(!/daily\.caseNumber\(|daily\.FREEZE_EVERY\b(?! \|\|)/.test(app), 'app.js calls daily.js new parts only through its stand-ins');
+const start = (t) => (t.match(/CASE_START = '([\d-]+)'/) || [])[1];
+assert.equal(start(app), start(daily), 'app.js case numbers start on the same day as daily.js');
+assert.equal((app.match(/FREEZE_EVERY \|\| (\d+)/) || [])[1], (daily.match(/export const FREEZE_EVERY = (\d+)/) || [])[1], 'app.js streak freeze stand-in matches daily.js');
+const { caseNumber } = await import('../web/js/daily.js');
+const fallback = (d) => Math.round((Date.parse(`${d}T00:00:00Z`) - Date.parse(`${start(app)}T00:00:00Z`)) / 86400_000) + 1;
+for (const d of ['2026-10-25', '2026-12-04', '2027-03-14']) assert.equal(fallback(d), caseNumber(d), `case number for ${d}`);
 
 
 const ai = readFileSync('web/js/ai.js', 'utf8');

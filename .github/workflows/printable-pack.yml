@@ -1,0 +1,74 @@
+# Printable and pen-ready puzzle pack (admin > Editions > Printable packs,
+# media/packs/make-pack.mjs). Started by Build now in the admin app or by hand.
+# The repository is public, so the paid PDFs are never put on a release or an
+# artifact: they are emailed to the game inbox (media/editions/email-files.py)
+# and deleted. Only the story record comes back, as a pull request, so the
+# stories are never used again.
+name: Printable pack
+on:
+  workflow_dispatch:
+    inputs:
+      theme: { description: 'Theme id or word (blank: a mix)', required: false, default: '' }
+      count: { description: 'Puzzles (5 to 100)', required: false, default: '20' }
+      level: { description: 'easy, medium, hard, expert or mixed', required: false, default: 'mixed' }
+      price: { description: 'Price in USD', required: false, default: '4.99' }
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: printable-pack
+  cancel-in-progress: false
+jobs:
+  pack:
+    runs-on: ${{ fromJSON(vars.FLG_RUNNER || '"ubuntu-latest"') }}
+    timeout-minutes: 60
+    steps:
+      - if: runner.environment == 'self-hosted'
+        name: Start from an empty folder (our build server keeps the last job's files)
+        run: sudo find "$GITHUB_WORKSPACE" -mindepth 1 -delete || true
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install tools
+        run: |
+          npm ci
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Make the pack
+        env:
+          THEME: ${{ inputs.theme }}
+          COUNT: ${{ inputs.count }}
+          LEVEL: ${{ inputs.level }}
+          PRICE: ${{ inputs.price }}
+        run: |
+          set -- --count "${COUNT:-20}" --level "${LEVEL:-mixed}" --price "${PRICE:-4.99}"
+          [ -n "$THEME" ] && set -- "$@" --theme "$THEME"
+          node media/packs/make-pack.mjs "$@"
+          echo "PACK_DIR=$(ls -d media/packs/out/*/ | head -1)" >> "$GITHUB_ENV"
+      - name: Email the files to the game inbox
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          d="$PACK_DIR"
+          title=$(node -p "require('./$d/pack.json').title")
+          { echo "Your printable pack is ready: $title"; echo; echo "Upload print.pdf and pen.pdf as the download, cover.png and the previews as pictures,"; echo "and paste the words from LISTING.md (admin > Editions > Printable packs has the store steps)."; echo; cat "$d/LISTING.md"; } > "$RUNNER_TEMP/body.txt"
+          python3 media/editions/email-files.py --subject "Printable pack: $title" --body-file "$RUNNER_TEMP/body.txt" \
+            "$d/print.pdf" "$d/pen.pdf" "$d/cover.png" "$d"/preview-*.png "$d/LISTING.md"
+      - name: Delete the files from the runner
+        if: always()
+        run: rm -rf media/packs/out
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          branch: packs/story-record
+          base: main
+          delete-branch: true
+          add-paths: media/packs/story-ids.json
+          commit-message: 'Printable pack: record its stories'
+          title: 'Printable pack: record its stories'
+          body: |
+            The stories used by the newest printable pack, so no later book, pack or ebook uses them again. Safe to merge.
+
+            Made by `.github/workflows/printable-pack.yml`.

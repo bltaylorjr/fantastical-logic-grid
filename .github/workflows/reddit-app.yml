@@ -1,0 +1,44 @@
+# The Daily Case File Reddit app (reddit/, admin > Editions > Reddit daily
+# game): builds and tests it on every change, and uploads the new version to
+# Reddit when started by hand or from the admin page and DEVVIT_AUTH_TOKEN is set.
+name: Reddit app
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['reddit/**', 'engine/src/play.js', '.github/workflows/reddit-app.yml']
+permissions:
+  contents: read
+concurrency:
+  group: reddit-app-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  app:
+    runs-on: ${{ fromJSON((github.event.pull_request.head.repo.fork && '"ubuntu-latest"') || vars.FLG_RUNNER || '"ubuntu-latest"') }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: reddit
+    steps:
+      - if: runner.environment == 'self-hosted'
+        name: Start from an empty folder (our build server keeps the last job's files)
+        working-directory: .
+        run: sudo find "$GITHUB_WORKSPACE" -mindepth 1 -delete || true
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm test
+      - run: node test/client.e2e.cjs
+      - name: Upload to Reddit
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          DEVVIT_AUTH_TOKEN: ${{ secrets.DEVVIT_AUTH_TOKEN }}
+        run: |
+          if [ -z "$DEVVIT_AUTH_TOKEN" ]; then echo "::notice::DEVVIT_AUTH_TOKEN is not set, so the app was built and tested but not uploaded (reddit/README.md)."; exit 0; fi
+          npx devvit upload --just-do-it

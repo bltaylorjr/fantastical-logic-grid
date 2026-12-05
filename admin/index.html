@@ -99,8 +99,17 @@
       <li data-dash="main"><a href="#search" data-min="viewer">Search (Google and Bing)</a></li>
       <li data-dash="main"><a href="#website" data-min="viewer">Website</a></li>
       <li data-dash="main"><a href="#marketing" data-min="viewer">Marketing</a></li>
+      <li data-dash="main" class="nav-head" aria-hidden="true">Editions</li>
       <li data-dash="main"><a href="/admin/book-studio/" data-min="viewer" data-publish>Book Studio</a></li>
       <li data-dash="main"><a href="#kdp" data-min="viewer">Amazon KDP</a></li>
+      <li data-dash="main"><a href="#kindle" data-min="viewer">Kindle editions</a></li>
+      <li data-dash="main"><a href="#ed-ebooks" data-min="viewer">Ebook stores</a></li>
+      <li data-dash="main"><a href="#ed-print" data-min="viewer">Wide print</a></li>
+      <li data-dash="main"><a href="#ed-packs" data-min="viewer">Printable packs</a></li>
+      <li data-dash="main"><a href="#ed-portals" data-min="viewer">Game sites</a></li>
+      <li data-dash="main"><a href="#ed-reddit" data-min="viewer">Reddit daily game</a></li>
+      <li data-dash="main"><a href="#ed-msstore" data-min="viewer">Microsoft Store</a></li>
+      <li data-dash="main" class="nav-head" aria-hidden="true">More</li>
       <li data-dash="main"><a href="#voice-engine" data-min="admin">Voice engine</a></li>
       <li data-dash="main"><a href="#communication" data-min="viewer">Communication <span class="count" id="count-comm" hidden></span></a></li>
       <li data-dash="main"><a href="#errortracking" data-min="moderator">Error tracking <span class="count" id="count-errors" hidden></span></a></li>
@@ -480,9 +489,9 @@
 
     <section data-view="names" hidden aria-labelledby="h-names">
       <div class="head"><h1 id="h-names">Screen names</h1>
-        <div class="field inline"><label for="names-status">Show</label><select id="names-status"><option value="pending">New or changed</option><option value="reviewed">Approved</option><option value="all">All</option></select></div>
+        <div class="field inline"><label for="names-status">Show</label><select id="names-status"><option value="pending">To check</option><option value="reviewed">Checked</option><option value="all">All</option></select></div>
       </div>
-      <p class="muted">Names other players can see. Names the word filter would refuse today are marked <span class="badge warn">Check</span> and listed first.</p>
+      <p class="muted">Names other players can see. A name a player types shows to everyone straight away (unless Settings &gt; Play &gt; Hold typed screen names until approved is on), and you get an alert to check it here. If it meets the rules, press <b>Looks fine</b>. If not, use <b>Rename</b>, <b>Reset name</b> or <b>Ban</b>. Names the word filter would refuse today are marked <span class="badge warn">Check</span> and listed first.</p>
       <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Screen name</th><th scope="col">Since</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="names-rows"></tbody></table></div>
     </section>
 
@@ -495,7 +504,7 @@
         <button class="btn primary" type="submit">Search</button>
       </form>
       <div class="sections" role="group" aria-label="Show players" id="players-sections">
-        <button type="button" class="btn small" data-section="pending" aria-pressed="false">Needs approval <span class="n"></span></button>
+        <button type="button" class="btn small" data-section="pending" aria-pressed="false">To check <span class="n"></span></button>
         <button type="button" class="btn small" data-section="active" aria-pressed="false">Approved, active <span class="n"></span></button>
         <button type="button" class="btn small" data-section="inactive" aria-pressed="false">Approved, inactive 30+ days <span class="n"></span></button>
         <button type="button" class="btn small" data-section="blocked" aria-pressed="false">Blocked <span class="n"></span></button>
@@ -503,7 +512,7 @@
         <button type="button" class="btn small" data-section="all" aria-pressed="true">Everyone <span class="n"></span></button>
       </div>
       <p class="row"><button type="button" class="btn small" id="players-name-all" hidden>Give names now to accounts without one</button></p>
-      <p class="muted">Every player who has an account, by section. <b>Needs approval</b>: new or changed screen names nobody has approved yet. <b>Approved, active</b>: approved names that played, synced or changed something in the last 30 days. <b>Approved, inactive</b>: approved names with nothing for over 30 days. <b>Blocked</b>: banned players. <b>No screen name yet</b>: accounts that signed up or signed in and left before choosing a name. Every account needs one, so after 15 minutes the game gives such an account a suggested name (checked every hour, or now with Give names now), shown with <b>Picked by the game</b>, and asks the player to keep it or choose their own when they next sign in. Every account shows here from its first sign-in, before it has chosen a name or synced anything. Emails stay in Firebase and are not shown here; saved puzzles are only counted. <span data-min="moderator">Pick a name to see that player's page.</span> Select a column heading to sort by it.</p>
+      <p class="muted">Every player who has an account, by section. <b>To check</b>: new or changed screen names nobody has checked yet. <b>Approved, active</b>: approved names that played, synced or changed something in the last 30 days. <b>Approved, inactive</b>: approved names with nothing for over 30 days. <b>Blocked</b>: banned players. <b>No screen name yet</b>: accounts that signed up or signed in and left before choosing a name. Every account needs one, so after 15 minutes the game gives such an account a suggested name (checked every hour, or now with Give names now), shown with <b>Picked by the game</b>, and asks the player to keep it or choose their own when they next sign in. Every account shows here from its first sign-in, before it has chosen a name or synced anything. Emails stay in Firebase and are not shown here; saved puzzles are only counted. <span data-min="moderator">Pick a name to see that player's page.</span> Select a column heading to sort by it.</p>
       <p id="players-count" class="muted" role="status"></p>
       <div class="table-wrap"><table class="table" id="players-table"><thead><tr>
         <th scope="col" data-sort="name"><button type="button" class="sort">Screen name</button></th>
@@ -662,6 +671,12 @@
       <div id="np-body"><p class="muted">Loading…</p></div>
     </section>
 
+    <section data-view="ed-ebooks" hidden aria-labelledby="h-ed-ebooks"><p class="muted">Loading…</p></section>
+    <section data-view="ed-print" hidden aria-labelledby="h-ed-print"><p class="muted">Loading…</p></section>
+    <section data-view="ed-packs" hidden aria-labelledby="h-ed-packs"><p class="muted">Loading…</p></section>
+    <section data-view="ed-portals" hidden aria-labelledby="h-ed-portals"><p class="muted">Loading…</p></section>
+    <section data-view="ed-reddit" hidden aria-labelledby="h-ed-reddit"><p class="muted">Loading…</p></section>
+    <section data-view="ed-msstore" hidden aria-labelledby="h-ed-msstore"><p class="muted">Loading…</p></section>
     <section data-view="kdp" hidden aria-labelledby="h-kdp">
       <div class="head"><h1 id="h-kdp">Amazon KDP</h1>
         <div class="row"><button class="btn primary" type="button" id="kdp-new" hidden>New listing</button></div>
@@ -671,6 +686,12 @@
       <div id="kdp-chart"></div>
       <div class="table-wrap"><table class="table"><thead><tr><th scope="col"><span class="sr-only">Open</span></th><th scope="col">Book</th><th scope="col">Status</th><th scope="col">Price</th><th scope="col">Copies sold</th><th scope="col">Royalties</th></tr></thead><tbody id="kdp-rows"></tbody></table></div>
       <div class="card stack" id="kdp-editor" hidden></div>
+    </section>
+
+    <section data-view="kindle" hidden aria-labelledby="h-kindle">
+      <div class="head"><h1 id="h-kindle">Kindle editions</h1></div>
+      <p class="muted">The interactive Kindle ebooks: tap-to-check answers, step-by-step hints and solutions inside every puzzle. Build a volume here (like the book build in Book Studio), then upload it on KDP yourself. Nothing here changes KDP or Amazon.</p>
+      <div id="kindle-body"><p class="muted">Loading…</p></div>
     </section>
 
     <section data-view="licenses" hidden aria-labelledby="h-licenses">

@@ -57,6 +57,7 @@ import * as license from './license.js';
 import * as licenseDownload from './license-download.js';
 import { addCloseButtons, closeDialog } from './dialog-close.js';
 import * as games from './games.js';
+import * as portalAds from './portal-ads.js';
 import { knownMode, modeName, tableSvg, labSize, labRecord, labTuningFor, labNext } from './lab.js';
 
 addCloseButtons();
@@ -64,6 +65,7 @@ addCloseButtons();
 errorReports.init();
 campaign.init();
 countVisit(signedIn());
+portalAds.loaded();
 const $ = (s, el = document) => el.querySelector(s);
 
 // A page and code from different versions cannot work together (buttons the
@@ -73,15 +75,19 @@ const $ = (s, el = document) => el.querySelector(s);
 // The page halts here instead of half-working. The same goes for code files
 // from different versions (an old compete.js next to a new compete-ui.js gave
 // "c.onName is not a function"): cloud-config.js carries its version too.
+// A stale file can also sit beside a fresh app.js and fresh cloud-config.js
+// (an old daily.js gave "k.caseNumber is not a function"), so a missing
+// export app.js relies on counts as a mismatch as well.
 {
   const codeVersion = '__FLG_VERSION__'; // filled in by the build, like the page's stamp
   const metaVersion = document.querySelector('meta[name="flg-version"]')?.content;
   const configVersion = /^\d+\.\d+\.\d+$/.test(CLOUD.appVersion || '') ? CLOUD.appVersion : codeVersion;
   const pageVersion = metaVersion === codeVersion && configVersion !== codeVersion ? configVersion : metaVersion;
+  const staleModule = typeof daily.caseNumber !== 'function';
   const flag = 'flg-fresh-copy';
   let tried = false;
   try { tried = sessionStorage.getItem(flag) === codeVersion; } catch (e) { /* storage blocked: try once anyway */ }
-  if (/^\d+\.\d+\.\d+$/.test(codeVersion) && pageVersion !== codeVersion && !tried && $('meta[name="flg-mode"]')?.content !== 'preview') {
+  if (/^\d+\.\d+\.\d+$/.test(codeVersion) && (pageVersion !== codeVersion || staleModule) && !tried && $('meta[name="flg-mode"]')?.content !== 'preview') {
     try { sessionStorage.setItem(flag, codeVersion); } catch (e) { /* ignore */ }
     try {
       const regs = await navigator.serviceWorker?.getRegistrations?.() || [];
@@ -103,6 +109,13 @@ const $ = (s, el = document) => el.querySelector(s);
   }
 }
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+// If the one fresh-copy try above still left an old daily.js (some browsers
+// keep handing it back: "w.caseNumber is not a function"), the game works
+// on with these stand-ins instead of stopping. Keep them in step with daily.js.
+const CASE_START = '2026-10-25';
+const caseNumber = typeof daily.caseNumber === 'function' ? daily.caseNumber
+  : (d) => Math.round((Date.parse(`${d}T00:00:00Z`) - Date.parse(`${CASE_START}T00:00:00Z`)) / 86400_000) + 1;
+const FREEZE_EVERY = daily.FREEZE_EVERY || 7;
 const TIERS = Object.fromEntries(OPTIONS.difficulties.map((d) => [d.id, d]));
 const TIER_IDS = OPTIONS.difficulties.map((d) => d.id);
 const MINUTES_PER_CELL = { basic: 0.12, easy: 0.16, medium: 0.22, hard: 0.3, expert: 0.36, mensa: 0.42, theorist: 0.63 };
@@ -214,14 +227,15 @@ function openDialog(dlg, focusEl) {
 const PLACE_KEY = { sfx: { play: 'sfxPlay', finish: 'sfxFinish' }, speech: { story: 'speechStory', play: 'speechPlay', finish: 'speechFinish' } };
 const placeOn = (type, where) => { const k = PLACE_KEY[type][where]; return !k || settings[k] !== false; };
 // Captions: the words of every spoken line at the bottom of the screen
-// (ai.js sends 'flg-caption'), on by default. Hidden from screen readers,
+// (ai.js sends 'flg-caption'), only when the player turns them on under
+// Accessibility in Settings (off by default). Hidden from screen readers,
 // which read the same words from the page.
 let captionTimer = null;
 function showCaption(d) {
   const box = $('#speech-caption');
   if (!box) return;
   clearTimeout(captionTimer);
-  if (!d || !settings.captions) { captionTimer = setTimeout(() => { box.hidden = true; }, d ? 0 : 600); return; }
+  if (!d || !settings.showCaptions) { captionTimer = setTimeout(() => { box.hidden = true; }, d ? 0 : 600); return; }
   const who = d.who === 'narrator' ? 'Narrator' : d.who;
   box.innerHTML = `<b>${esc(who)}:</b> ${esc(d.text)}`;
   box.hidden = false;
@@ -244,7 +258,7 @@ function applyMode() {
   document.documentElement.classList.toggle('silent', !!settings.silent);
   document.documentElement.classList.toggle('calm', calmOn());
   document.documentElement.classList.toggle('still', !!settings.stillMotion);
-  if (!settings.captions) showCaption(null);
+  if (!settings.showCaptions) showCaption(null);
   const calmPick = $('#calm-pick');
   if (calmPick) { calmPick.checked = calmOn(); $('#calm-pick-row').hidden = !remote.feature('calmMode'); }
   applySpeechButtons();
@@ -1167,6 +1181,8 @@ $('#import-file').onchange = async (e) => {
 // ====================================================================
 function openGame(save, { fresh = false } = {}) {
   closeGame();
+  // Game sites with adverts: maybe an advert between puzzles, then play starts.
+  portalAds.between().then(() => portalAds.started());
   // A new puzzle in Saved Puzzles stops counting as new once it is opened.
   if (!save.openedAt) { save.openedAt = Date.now(); store.putSave(save).catch(() => {}); }
   campaign.played();
@@ -1253,6 +1269,7 @@ function openGame(save, { fresh = false } = {}) {
 }
 
 function closeGame() {
+  portalAds.stopped();
   $('#toasts').replaceChildren(); // toast actions belong to the game they came from
   if (!S) return;
   try { sfx.stopMusic(); ai.stopSpeaking(); } catch (e) { /* ignore */ }
@@ -1879,6 +1896,7 @@ const SOLVE_PRAISE = ['Great job!', 'Well done!', 'Nicely solved!', 'Great work,
 
 function showSolved(celebrate) {
   const save = S.save;
+  portalAds.solved();
   wake.setPlaying(false);
   const tier = S.puzzle.difficulty.id;
   const i = TIER_IDS.indexOf(tier);
@@ -2026,9 +2044,9 @@ async function renderSolvedExtras(save) {
   if (!S || S.save !== save) return;
   renderReminderAsk(st);
   line.hidden = false;
-  const toNext = daily.FREEZE_EVERY - (st.current % daily.FREEZE_EVERY);
+  const toNext = FREEZE_EVERY - (st.current % FREEZE_EVERY);
   const freezeWords = !st.days.has(save.daily) ? ''
-    : st.freezes && st.current % daily.FREEZE_EVERY === 0 ? ` You earned a streak freeze: if you miss a day, it keeps your streak going (you have ${st.freezes}).`
+    : st.freezes && st.current % FREEZE_EVERY === 0 ? ` You earned a streak freeze: if you miss a day, it keeps your streak going (you have ${st.freezes}).`
       : st.freezes ? ` You have ${st.freezes} streak freeze${st.freezes === 1 ? '' : 's'} to cover a missed day.`
         : ` ${toNext} more day${toNext === 1 ? '' : 's'} in a row earns a streak freeze.`;
   line.textContent = (st.days.has(save.daily)
@@ -2174,7 +2192,7 @@ $('#share-result').onclick = async () => {
   if (save.daily) { try { streakNow = daily.streak(await stats.solveLog(), save.daily).current; } catch (e) { /* no streak */ } }
   const info = {
     title: save.name, tier: p.difficulty.name, theme: p.theme.name, size: `${p.categories.length} × ${p.categories[0].items.length}`,
-    time: fmtTime(save.elapsedMs), hints: save.hintsUsed || 0, mistakes: save.mistakes || 0, daily: save.daily ? daily.longDate(save.daily) : null, caseNo: save.daily ? daily.caseNumber(save.daily) : null, streak: streakNow,
+    time: fmtTime(save.elapsedMs), hints: save.hintsUsed || 0, mistakes: save.mistakes || 0, daily: save.daily ? daily.longDate(save.daily) : null, caseNo: save.daily ? caseNumber(save.daily) : null, streak: streakNow,
   };
   const res = await shareResult(info);
   // Counted once per daily puzzle, so the admin sees how often players share.
@@ -2302,7 +2320,7 @@ async function renderDaily() {
   sl.innerHTML = `<b>${st.current}</b> day streak${st.best > st.current ? ` · best ${st.best}` : ''}${st.current && st.freezes ? ` · <span class="freeze" title="A streak freeze covers one missed day">❄ ${st.freezes} freeze${st.freezes === 1 ? '' : 's'}</span>` : ''}`;
   const state = todays ? (todays.solved ? (todays.revealed ? 'Solution revealed' : 'Solved today') : `${todays.percent || 0}% done`) : '';
   renderHeroCase(l, st, todays, state);
-  box.innerHTML = `<p class="daily-title"><span class="case-no">Case #${daily.caseNumber(l.date)}</span> <b>${esc(l.title)}</b></p>
+  box.innerHTML = `<p class="daily-title"><span class="case-no">Case #${caseNumber(l.date)}</span> <b>${esc(l.title)}</b></p>
     <p class="daily-meta"><span class="pill">${esc(daily.longDate(l.date))}</span> <span class="pill">${esc(l.difficultyName)}</span> <span class="pill">${esc(l.themeName)}</span> <span class="pill">${l.categories} × ${l.items}</span>${state ? ` <span class="pill">${esc(state)}</span>` : ''}</p>
     ${l.offline ? '<p class="help">Offline: showing the last daily puzzle this device saw.</p>' : ''}
     <p class="daily-numbers muted" id="daily-numbers" hidden></p>
@@ -2482,7 +2500,7 @@ function renderHeroCase(l, st, todays, state) {
   const box = $('#hero-case');
   box.hidden = $('#daily-section').hidden;
   if (box.hidden) return;
-  $('#hero-case-no').textContent = `Case #${daily.caseNumber(l.date)}:`;
+  $('#hero-case-no').textContent = `Case #${caseNumber(l.date)}:`;
   $('#hero-case-title').textContent = l.title;
   $('#hero-case-meta').textContent = [l.difficultyName, l.themeName, `${l.categories} × ${l.items}`, state].filter(Boolean).join(' · ');
   const sk = $('#hero-case-streak');

@@ -169,8 +169,9 @@ export const DEFAULT_SETTINGS = {
   learn: true, shareNoticeShown: false, language: 'en-US', languageOffered: false,
   // Calm mode (app.js calmOn): no clock, no races, softer sound, kinder hints.
   calm: false,
-  // Accessibility: words on screen while voices speak, and no movement.
-  captions: true, stillMotion: false,
+  // Accessibility: words on screen while voices speak (off unless the player
+  // turns it on, Bobby 2026-12-05), and no movement.
+  showCaptions: false, stillMotion: false,
 };
 
 // Chosen in the admin dashboard for every player (GET /v1/config, kept by
@@ -186,7 +187,10 @@ const OLD_DEFAULTS = { sound: true, volume: 60, music: false, musicVolume: 40 };
 // Settings that moved to the admin dashboard. Players' own AI keys are removed
 // from this device: the game's server now makes pictures and voices.
 const MOVED = ['aiKey', 'geminiKey', 'aiVoice', 'serverVoices', 'shareLearning', 'reportErrors',
-  'imageModel', 'imageQuality', 'voiceModel', 'geminiVoiceModel', 'storyModel'];
+  'imageModel', 'imageQuality', 'voiceModel', 'geminiVoiceModel', 'storyModel',
+  // 'captions' started on for everyone (1.21.0); captions are now off until a
+  // player turns on showCaptions under Accessibility.
+  'captions'];
 
 export function loadSettings() {
   const saved = ls.get('settings') || {};
