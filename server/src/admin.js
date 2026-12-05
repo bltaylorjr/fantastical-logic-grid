@@ -38,6 +38,8 @@
 //   POST /admin/v1/mail/(due|claim|done)  what the puzzle email Action sends, and how it went (owner)
 //   GET  /admin/v1/specials            special edition puzzles; POST .../, .../:id, .../:id/cancel (admin, editions.js)
 //   GET  /admin/v1/books[/used|/:id]   books for publishing; POST .../, .../:id/(publish|delete), .../scan, /admin/v1/book-templates (books.js)
+//   GET  /admin/v1/kindle; POST /admin/v1/kindle/build   Kindle editions: start the Kindle book Action (kindle.js)
+//   GET  /admin/v1/channels/:channel[/:id] Editions outside Amazon; POST save, delete, sales, build (channels.js)
 //   GET  /admin/v1/kdp[/:id]           Amazon KDP listings and sales; POST .../, .../:id/delete, .../:id/sales[/:month/delete] (kdp.js)
 //   GET  /admin/v1/names?status=       screen names to moderate; POST /admin/v1/names/:uid/approve
 //   GET  /admin/v1/players?q=&filter=&sort=&dir=&page=&per=  every player, a page at a time; GET /admin/v1/players/:uid
@@ -129,6 +131,8 @@ import { puzzleMailRoutes } from './puzzle-mail.js';
 import { editionRoutes } from './editions.js';
 import { bookRoutes } from './books.js';
 import { kdpRoutes } from './kdp.js';
+import { kindleRoutes } from './kindle.js';
+import { channelRoutes } from './channels.js';
 import { studioRoutes } from './studio-sync.js';
 import { playerPuzzleRoutes } from './studio-player-puzzles.js';
 import { educatorRoutes } from './educators.js';
@@ -160,7 +164,7 @@ const SESSION_MAX_S = 12 * 3600;
 const DENIED_PER_DAY = 500; // refused requests written to the audit log, so a flood cannot fill it
 const ANALYTICS_CACHE_MS = 120_000;
 const TABLES = ['sync_users', 'sync_records', 'sync_deleted_users', 'account_logins', 'account_days', 'account_places', 'players', 'scores', 'races', 'race_entries', 'race_invites', 'plays', 'parts', 'usage',
-  'app_errors', 'upkeep_log', 'admins', 'admin_audit', 'settings', 'announcements', 'bans', 'name_reviews', 'archive_log', 'feedback', 'feedback_replies', 'error_fixes', 'conversations', 'conversation_messages', 'message_contacts', 'news', 'search_snapshots', 'daily_plan', 'translations', 'rating_insights', 'campaigns', 'campaign_ads', 'marketing_media', 'campaign_stats', 'challenges', 'daily_results', 'daily_email', 'supporters', 'payment_blocks', 'puzzle_mail', 'puzzle_mail_got', 'puzzle_mail_days', 'special_editions', 'educator_requests', 'special_badges', 'badge_awards', 'puzzle_reports', 'player_puzzles', 'visit_stats', 'educator_feedback', 'print_packs', 'print_pack_stories', 'admin_passkeys', 'admin_sessions', 'admin_keys', 'np_plays', 'kit_plays', 'alert_prefs', 'alert_devices', 'alert_queue', 'site_design', 'site_accounts', 'tuning_proposals', 'house_nudges', 'tuning_rules', 'vault_items', 'vault_devices', 'quality_puzzles', 'books', 'book_puzzles', 'book_templates', 'studio_books', 'studio_book_parts', 'inactive_warnings', 'kdp_listings', 'kdp_sales'];
+  'app_errors', 'upkeep_log', 'admins', 'admin_audit', 'settings', 'announcements', 'bans', 'name_reviews', 'archive_log', 'feedback', 'feedback_replies', 'error_fixes', 'conversations', 'conversation_messages', 'message_contacts', 'news', 'search_snapshots', 'daily_plan', 'translations', 'rating_insights', 'campaigns', 'campaign_ads', 'marketing_media', 'campaign_stats', 'challenges', 'daily_results', 'daily_email', 'supporters', 'payment_blocks', 'puzzle_mail', 'puzzle_mail_got', 'puzzle_mail_days', 'special_editions', 'educator_requests', 'special_badges', 'badge_awards', 'puzzle_reports', 'player_puzzles', 'visit_stats', 'educator_feedback', 'print_packs', 'print_pack_stories', 'admin_passkeys', 'admin_sessions', 'admin_keys', 'np_plays', 'kit_plays', 'alert_prefs', 'alert_devices', 'alert_queue', 'site_design', 'site_accounts', 'tuning_proposals', 'house_nudges', 'tuning_rules', 'vault_items', 'vault_devices', 'quality_puzzles', 'books', 'book_puzzles', 'book_templates', 'studio_books', 'studio_book_parts', 'inactive_warnings', 'kdp_listings', 'kdp_sales', 'channel_listings', 'channel_sales'];
 // worker-src blob: lets the Media library's celebrations draw off the main
 // thread, as they do in the game (canvas-confetti makes its own small worker).
 // frame-src: the Website page's live preview shows pages of the website (only).
@@ -1003,6 +1007,10 @@ const ROUTES = [
   ...bookRoutes(Refusal).map((r) => [...r.slice(0, 5), { ...(r[5] || {}), publishers: true }]),
   // ---- Amazon KDP: each book's listing, its status on KDP and its sales (kdp.js).
   ...kdpRoutes(Refusal),
+  // ---- Kindle editions: start the Kindle book Action (kindle.js).
+  ...kindleRoutes(Refusal),
+  // ---- Editions outside Amazon: ebook stores, game sites, packs, wide print, Reddit, Microsoft Store (channels.js).
+  ...channelRoutes(Refusal),
   // ---- Supporters and premium extras (supporters.js).
   ...supporterRoutes(Refusal),
   // ---- App keys for the Windows and Android apps (licenses.js).

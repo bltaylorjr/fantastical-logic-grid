@@ -31,6 +31,10 @@ before(async () => {
     const sql = readFileSync(join(root, 'migrations', f), 'utf8').replace(/--.*$/gm, '');
     for (const stmt of sql.split(';').map((s) => s.trim()).filter(Boolean)) await db.prepare(stmt).run();
   }
+  // These checks cover the "Hold typed screen names until approved" switch turned on
+  // (off by default; name-review.test.mjs covers the default). Set before the first
+  // request: the Worker keeps settings for 30 seconds.
+  await db.prepare("INSERT INTO settings (key, value, updated_at, updated_by) VALUES ('names_need_approval', 'true', 0, 'test')").run();
 });
 after(() => mf.dispose());
 

@@ -1,0 +1,116 @@
+# Wide ebook (admin > Editions > Ebook stores): builds one volume of the
+# interactive ebook for Apple Books, Google Play Books, Kobo and B&N Press
+# (media/ebooks/make-ebook.mjs, built from the Kindle book's parts with its own
+# new stories), checks it (media/kindle/check-epub.py and the W3C EPUBCheck),
+# emails the EPUB, cover, preview page and numbers to the owner inbox, and
+# opens a pull request that records the volume's stories.
+# The repository is public, so the book is never uploaded here as an artifact
+# or release: it only goes out by email. Nothing is sent to any store.
+# Free: GitHub Actions on a public repo, EPUBCheck (open source) and Gmail.
+name: Wide ebook
+on:
+  workflow_dispatch:
+    inputs:
+      volume:
+        description: Volume number (1-99)
+        required: true
+      theme:
+        description: Theme id (mystery, fantasy, scifi, ...)
+        required: false
+        default: mystery
+      count:
+        description: How many puzzles (10-200)
+        required: false
+        default: '100'
+      price:
+        description: List price in US dollars
+        required: false
+        default: '2.99'
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: wide-ebook
+jobs:
+  build:
+    runs-on: ${{ fromJSON(vars.FLG_RUNNER || '"ubuntu-latest"') }}
+    timeout-minutes: 60
+    env:
+      VOLUME: ${{ inputs.volume }}
+      THEME: ${{ inputs.theme }}
+      COUNT: ${{ inputs.count }}
+      PRICE: ${{ inputs.price }}
+    steps:
+      - if: runner.environment == 'self-hosted'
+        name: Start from an empty folder (our build server keeps the last job's files)
+        run: sudo find "$GITHUB_WORKSPACE" -mindepth 1 -delete || true
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install tools
+        run: |
+          npm ci
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          command -v zip || { sudo apt-get update -qq && sudo apt-get install -y -qq zip; }
+      - name: Make the book
+        shell: bash
+        run: |
+          [[ "$VOLUME" =~ ^[0-9]{1,2}$ ]] || { echo "::error::Volume must be a number"; exit 1; }
+          args=("$VOLUME")
+          [ -n "$THEME" ] && args+=(--theme "$THEME")
+          [ -n "$COUNT" ] && args+=(--count "$COUNT")
+          [ -n "$PRICE" ] && args+=(--price "$PRICE")
+          node media/ebooks/make-ebook.mjs "${args[@]}"
+      - name: Check the EPUB
+        shell: bash
+        run: |
+          python3 -I media/kindle/check-epub.py media/ebooks/out/vol-"$VOLUME"/*.epub
+          curl -sSfL -o "$RUNNER_TEMP/epubcheck.zip" https://github.com/w3c/epubcheck/releases/download/v5.3.0/epubcheck-5.3.0.zip
+          unzip -q "$RUNNER_TEMP/epubcheck.zip" -d "$RUNNER_TEMP"
+          java -jar "$RUNNER_TEMP/epubcheck-5.3.0/epubcheck.jar" media/ebooks/out/vol-"$VOLUME"/*.epub
+      - name: Email the files to the owner
+        shell: bash
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          OWNER_TO: ${{ secrets.OWNER_TASKS_TO }}
+        run: |
+          out=media/ebooks/out/vol-"$VOLUME"
+          node -e '
+            const b = require(process.argv[1]);
+            const lines = [
+              `${b.title}`, `${b.subtitle}`, "",
+              `Volume ${b.volume}: ${b.caseCount} new puzzles (${b.theme}), made ${b.made}.`,
+              `File: ${b.epub.file}, ${b.epub.megabytes} MB. Cover: cover.jpg, 1600 x 2560.`,
+              `Price $${b.price}. A sale earns: ${Object.values(b.stores).map((s) => `${s.name} $${s.perSale.toFixed(2)}`).join(", ")}.`, "",
+              "To publish: upload the same .epub and cover.jpg to Apple Books, Google Play Books, Kobo Writing Life and Barnes & Noble Press. Do NOT upload it to Amazon (the Kindle book is in KDP Select).",
+              "Open preview.html in any browser to read the whole book and try the links first.",
+              "Full steps and the listing checker: admin > Editions > Ebook stores.",
+            ];
+            require("fs").writeFileSync(process.argv[2], lines.join("\n"));
+          ' "$PWD/$out/book.json" "$RUNNER_TEMP/body.txt"
+          python3 -I media/editions/email-files.py --subject "Wide ebook: volume $VOLUME is ready" --body-file "$RUNNER_TEMP/body.txt" "$out"/*.epub "$out"/cover.jpg "$out"/preview.html "$out"/book.json
+          rm -rf media/ebooks/out
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          branch: ebooks/vol-${{ inputs.volume }}
+          base: main
+          delete-branch: true
+          add-paths: |
+            media/ebooks/story-ids.json
+            media/ebooks/volumes.json
+          commit-message: 'Wide ebook: record volume ${{ inputs.volume }} stories'
+          title: 'Wide ebook: record volume ${{ inputs.volume }} stories'
+          body: |
+            Records the stories used by wide ebook volume ${{ inputs.volume }}, so no other book, pack or the website reuses them.
+
+            The book itself was emailed to the owner inbox; it is not in this pull request (the repository is public).
+
+            Made by `.github/workflows/ebook-edition.yml`.

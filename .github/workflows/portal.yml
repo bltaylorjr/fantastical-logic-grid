@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   zip:
-    runs-on: ${{ fromJSON((github.event.pull_request.head.repo.fork && '"ubuntu-latest"') || '"ubuntu-latest"') }}
+    runs-on: ${{ fromJSON((github.event.pull_request.head.repo.fork && '"ubuntu-latest"') || vars.FLG_RUNNER || '"ubuntu-latest"') }}
     steps:
       - if: runner.environment == 'self-hosted'
         name: Start from an empty folder (our build server keeps the last job's files)
@@ -33,8 +33,12 @@ jobs:
           FLG_CLOUD_URL: ${{ vars.FLG_CLOUD_URL }}
           FLG_SITE_URL: ${{ vars.FLG_SITE_URL }}
           FLG_SITE_REPO: ${{ vars.FLG_SITE_REPO }}
+          FLG_GD_GAME_ID: ${{ vars.FLG_GD_GAME_ID }}
       - name: Zip the game for game sites
-        run: cd dist/portal && zip -qr ../the-fantastical-logic-grid-web-game.zip . && ls -l ../the-fantastical-logic-grid-web-game.zip
+        run: |
+          cd dist/portal && zip -qr ../the-fantastical-logic-grid-web-game.zip . && cd ../..
+          for s in crazygames gamedistribution poki; do (cd "dist/portal-$s" && zip -qr "../the-fantastical-logic-grid-$s.zip" .); done
+          ls -l dist/*.zip
       - name: Put it on the web-portal release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -44,5 +48,5 @@ jobs:
             gh release create web-portal --prerelease --latest=false --title "Web game for itch.io and other game sites" \
               --notes "The zip to upload to itch.io and similar sites as an HTML5 game. Rebuilt after every game change. Steps: docs/PORTALS.md."
           fi
-          gh release upload web-portal dist/the-fantastical-logic-grid-web-game.zip --clobber
-          gh release edit web-portal --notes "Version $v, built $(date -u +%Y-%m-%d). Upload the zip to itch.io (Kind of project: HTML, This file will be played in the browser). Steps: docs/PORTALS.md."
+          gh release upload web-portal dist/the-fantastical-logic-grid-web-game.zip dist/the-fantastical-logic-grid-crazygames.zip dist/the-fantastical-logic-grid-gamedistribution.zip dist/the-fantastical-logic-grid-poki.zip --clobber
+          gh release edit web-portal --notes "Version $v, built $(date -u +%Y-%m-%d). itch.io: the-fantastical-logic-grid-web-game.zip. CrazyGames, GameDistribution, Poki: their own zip (with their advert kit). Steps: docs/PORTALS.md and admin > Game sites."

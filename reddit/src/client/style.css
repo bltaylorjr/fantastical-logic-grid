@@ -1,0 +1,25 @@
+:root{--ink:#1d1733;--muted:#5d5873;--accent:#5b3fd0;--bg:#f6f4fb;--card:#fff;--line:#c9c3dc;--ok:#1f7a4a;--bad:#b3261e;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+@media (prefers-color-scheme:dark){:root{--ink:#eceaf5;--muted:#aaa5c0;--bg:#14111f;--card:#1e1a2e;--line:#3d3755;--accent:#9d86ff}}
+*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:0 auto;padding:12px}
+h1{font-size:1.25rem;margin:.2em 0}.kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+ol{padding-left:1.3em;margin:.3em 0}li{margin:.2em 0}
+.grid-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
+table.g{border-collapse:collapse;margin:0 auto;font-size:.78rem}
+.g th,.g td{border:1px solid var(--line);padding:0}
+.g td button{width:34px;height:34px;border:0;background:transparent;color:var(--ink);font:700 1rem system-ui;cursor:pointer;display:block}
+.g td button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.g td.l{border-left:2px solid var(--ink)}.g tr.t td,.g tr.t th{border-top:2px solid var(--ink)}
+.g th.item{padding:2px 6px;font-weight:500;white-space:nowrap;text-align:right}
+.g thead th.item{height:88px;vertical-align:bottom;text-align:left}.g thead th.item span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.g th.cat{font-weight:700;background:color-mix(in srgb,var(--accent) 12%,transparent);padding:2px 4px}
+.g th.side span{writing-mode:vertical-rl;transform:rotate(180deg)}.corner{border:none!important}
+.o{color:var(--ok)}.x{color:var(--muted)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.btn{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--accent);background:var(--accent);color:#fff;font:600 .95rem system-ui;cursor:pointer}
+.btn.quiet{background:transparent;color:var(--accent)}
+.msg{font-weight:600}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.board td,.board th{padding:4px 8px;text-align:left}.board{border-collapse:collapse;width:100%}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+@media (max-width:480px){.g td button{width:28px;height:28px;font-size:.9rem}.g thead th.item{height:76px}}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "logic-grid-daily",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": { "entry": "index.html", "height": "tall" }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "http": { "enable": true, "domains": ["thelogicgrid.com"] },
+    "redis": true
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-case": { "endpoint": "/internal/scheduler/daily-case", "cron": "5 11 * * *" }
+    }
+  },
+  "triggers": {
+    "onAppInstall": "/internal/on-install"
+  },
+  "menu": {
+    "items": [
+      { "label": "Post today's case", "description": "Posts the Daily Case File now (it also posts itself each morning)", "location": "subreddit", "forUserType": "moderator", "endpoint": "/internal/menu/post-today" }
+    ]
+  },
+  "dev": { "subreddit": "TheLogicGrid" }
+}

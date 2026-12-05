@@ -125,7 +125,7 @@ jobs:
           exit 0   # the next step reads the results and emails the owner about any that are not ok
       - name: Remember which sites already have today's puzzle
         if: always() && steps.make.outcome != 'skipped'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: out/posted
           key: daily-posted-${{ steps.make.outputs.day }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -178,7 +178,7 @@ jobs:
           exit 1
       - name: Save which sites have today's puzzle, for a re-run
         if: always() && hashFiles('out/posted/**') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: out/posted
           key: daily-posted-${{ steps.make.outputs.day }}-${{ github.run_id }}-${{ github.run_attempt }}

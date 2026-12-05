@@ -1,0 +1,4 @@
+{
+  "_about": "Wide ebook volumes (Apple Books, Google Play Books, Kobo, B&N Press) for media/ebooks/make-ebook.mjs. A new volume needs a new seed; stories already used anywhere are skipped automatically.",
+  "volumes": {}
+}

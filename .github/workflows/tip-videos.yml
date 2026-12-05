@@ -23,7 +23,7 @@ concurrency:
 jobs:
   videos:
     if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[tips]') }}
-    runs-on: ${{ fromJSON('"ubuntu-latest"') }}
+    runs-on: ${{ fromJSON(vars.FLG_RUNNER || '"ubuntu-latest"') }}
     timeout-minutes: 120
     steps:
       - if: runner.environment == 'self-hosted'
@@ -37,7 +37,7 @@ jobs:
       - if: runner.environment == 'self-hosted'
         name: Add lsb_release (setup-python needs it; our build server image lacks it)
         run: command -v lsb_release || { sudo apt-get update -qq && sudo apt-get install -y -qq lsb-release; }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
@@ -50,7 +50,7 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
           pip install -r video/requirements.txt scipy pillow
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: media/promo/.kokoro
           key: kokoro-v1.0
@@ -75,7 +75,7 @@ jobs:
             [ -f "$f" ] && cp "$f" ../
           done
           ls -la ../how-to-play-* ../the-fantastical-logic-grid-promo-*
-      - uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           branch: video/marketing-videos
           base: main

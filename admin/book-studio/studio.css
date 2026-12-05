@@ -377,6 +377,7 @@ dialog.wide { width: min(760px, calc(100vw - 32px)); }
 .grid-books .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .grid-books .nav a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; color: var(--text); text-decoration: none; }
 .grid-books .nav a:hover { background: var(--bg); }
+.grid-books .nav .nav-head { padding: 12px 12px 2px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .grid-books .nav a[aria-current=page] { background: var(--accent); color: var(--accent-text); font-weight: 600; }
 .grid-books .dash-switch { display: flex; flex-direction: column; gap: 4px; margin: 0 0 10px; padding: 0 0 10px; border-bottom: 1px solid var(--line); }
 .grid-books .dash-switch button { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; min-height: 44px; padding: 6px 12px; border-radius: 8px; border: 2px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }

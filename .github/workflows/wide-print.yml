@@ -1,0 +1,60 @@
+# Wide print (admin > Editions > Wide print, media/editions/printers.mjs): the
+# KDP paperbacks remade for IngramSpark and Barnes & Noble Press. Same stories
+# and pages as the KDP book (the casebook maker stops if a volume would come
+# out different); each printer gets its own interior padding and cover spine.
+# The repository is public, so the files are emailed to the game inbox
+# (media/editions/email-files.py) and deleted, never published.
+name: Wide print
+on:
+  workflow_dispatch:
+    inputs:
+      book: { description: 'casebook-1 or christmas', required: false, default: 'casebook-1' }
+      printer: { description: 'ingram, bn or all', required: false, default: 'all' }
+permissions:
+  contents: read
+concurrency:
+  group: wide-print
+  cancel-in-progress: false
+jobs:
+  print:
+    runs-on: ${{ fromJSON(vars.FLG_RUNNER || '"ubuntu-latest"') }}
+    timeout-minutes: 90
+    steps:
+      - if: runner.environment == 'self-hosted'
+        name: Start from an empty folder (our build server keeps the last job's files)
+        run: sudo find "$GITHUB_WORKSPACE" -mindepth 1 -delete || true
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          npm ci
+          npm install --no-save --no-audit --no-fund playwright@1.63.0 @fontsource/playfair-display @fontsource/mountains-of-christmas
+          npx playwright install --with-deps chromium
+          python3 -m pip install --quiet pypdf segno || python3 -m pip install --quiet --break-system-packages pypdf segno
+      - name: Make and email each printer's files
+        env:
+          BOOK: ${{ inputs.book }}
+          PRINTERS: ${{ inputs.printer }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          case "${PRINTERS:-all}" in all) list="ingram bn" ;; ingram|bn) list="$PRINTERS" ;; *) echo "::error::printer is ingram, bn or all"; exit 1 ;; esac
+          for p in $list; do
+            if [ "${BOOK:-casebook-1}" = christmas ]; then
+              FLG_PRINTER=$p node media/christmas-book/make-christmas-book.mjs
+              d="media/christmas-book/out-$p"; name="Christmas Puzzle Book"
+            else
+              FLG_PRINTER=$p node media/casebook/make-casebook.mjs 1 black
+              d="media/casebook/out/vol-1-black-$p"; name="Mystery Casebook, volume 1"
+            fi
+            pages=$(node -p "require('./$d/book.json').interior.pages"); spine=$(node -p "require('./$d/book.json').cover.spineIn")
+            printf '%s for %s.\n\nInterior: %s pages (blank pages added at the end if this printer wants them).\nCover spine: %s in. Check it against the printer'"'"'s own cover template before uploading.\n\nSteps: admin > Editions > Wide print.\n' "$name" "$p" "$pages" "$spine" > "$RUNNER_TEMP/body.txt"
+            python3 media/editions/email-files.py --subject "Wide print ($p): $name" --body-file "$RUNNER_TEMP/body.txt" "$d/interior.pdf" "$d/cover.pdf" "$d/cover-front.png" "$d/book.json"
+          done
+      - name: Delete the files from the runner
+        if: always()
+        run: rm -rf media/casebook/out media/christmas-book/out-*

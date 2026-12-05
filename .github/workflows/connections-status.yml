@@ -58,6 +58,7 @@ jobs:
             ${{ secrets.CLOUDFLARE_API_TOKEN != '' && 'CLOUDFLARE_API_TOKEN' || '' }}
             ${{ secrets.CLOUDFLARE_PROJECT != '' && 'CLOUDFLARE_PROJECT' || '' }}
             ${{ secrets.DEPLOY_HOOK_URL != '' && 'DEPLOY_HOOK_URL' || '' }}
+            ${{ secrets.DEVVIT_AUTH_TOKEN != '' && 'DEVVIT_AUTH_TOKEN' || '' }}
             ${{ secrets.FLG_ADMIN_TOKEN != '' && 'FLG_ADMIN_TOKEN' || '' }}
             ${{ secrets.FLG_PUZZLE_KEY != '' && 'FLG_PUZZLE_KEY' || '' }}
             ${{ secrets.FLG_TUNNEL_TOKEN != '' && 'FLG_TUNNEL_TOKEN' || '' }}
