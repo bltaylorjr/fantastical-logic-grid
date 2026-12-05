@@ -532,4 +532,135 @@ export const SEEDS = [{
       notes: 'Inside the PDF. Mark it Posted when the listing goes live.',
     },
   ],
+}, {
+  // The Fantastical Logic Grid Christmas Puzzle Book, the KDP paperback
+  // (media/christmas-book), $14.99 on Amazon. Every link opens the book's page
+  // on the website (christmas-puzzle-book/), which has the Amazon button, so
+  // visits per ad show here and sales show in KDP. Pictures:
+  // media/marketing/tools/make-christmas-book-images.mjs. Drafts: nothing is
+  // posted until Bobby approves the ads. Facebook and Instagram dates avoid the
+  // days that already have a post (one post a day on each Meta site).
+  id: 'christmas-book-2026',
+  media: {
+    bookSquare: { title: 'Christmas book: square picture', kind: 'image', url: `${RAW}/media/marketing/christmas-book-square-1080.png`, preview: '/admin/marketing-christmas-book-square.png', size: '1080x1080', notes: 'Instagram and Facebook feed posts.' },
+    bookWide: { title: 'Christmas book: wide picture', kind: 'image', url: `${RAW}/media/marketing/christmas-book-wide-1600x900.png`, preview: '/admin/marketing-christmas-book-wide.png', size: '1600x900', notes: 'X, Bluesky, Mastodon, LinkedIn.' },
+    bookInside: { title: 'Christmas book: look inside', kind: 'image', url: `${RAW}/media/marketing/christmas-book-inside-1600x900.png`, preview: '/admin/marketing-christmas-book-inside.png', size: '1600x900', notes: 'The first puzzle\'s two pages, for "look inside" posts.' },
+    bookPin: { title: 'Christmas book: pin', kind: 'image', url: `${RAW}/media/marketing/christmas-book-pin-1000x1500.png`, preview: '/admin/marketing-christmas-book-pin.png', size: '1000x1500', notes: 'Pinterest.' },
+    bookStory: { title: 'Christmas book: story picture', kind: 'image', url: `${RAW}/media/marketing/christmas-book-story-1080x1920.png`, preview: '/admin/marketing-christmas-book-story.png', size: '1080x1920', notes: 'Instagram and Facebook stories, posted by hand.' },
+  },
+  campaign: {
+    code: 'christmas-book',
+    name: 'Christmas Puzzle Book (paperback, $14.99)',
+    status: 'active',
+    starts: '2026-12-09',
+    ends: '2026-12-24',
+    goal: 'Paperback sales before Christmas. Watch visits to the book page per channel here, and sales in the KDP Reports page.',
+    notes: 'Every link opens thelogicgrid.com/christmas-puzzle-book/, which has the Amazon button. The front page also shows a banner for the book in November and December. Bobby approved every ad and started the launch on 2026-12-05. Reddit is left out on purpose: puzzle subreddits remove posts that sell things.',
+  },
+  // Bobby approved every ad on 2026-12-05 ("approve and start launch").
+  adStatus: 'approved',
+  ads: [
+    {
+      channel: 'facebook', medium: 'social', content: 'book-launch', postOn: '2026-12-09', media: ['bookSquare'], where: "The game's Facebook Page",
+      title: 'Facebook Page: the Christmas Puzzle Book is out',
+      body: "It's here! 🎄 The Fantastical Logic Grid Christmas Puzzle Book\n\n100 brand-new Christmas stories, each with a logic puzzle inside. The cookie tins got mixed up on Holly Lane, an elf crew built the toys on the night shift, and the reindeer cadets have a flight test tonight. Who did what? The clues are all here.\n\n⭐ Easy to expert, with a full answer key\n⭐ Big 8.5 x 11 pages with room for notes\n⭐ Ages 10 to adult\n\nPaperback, $14.99 on Amazon. See inside: {link}",
+      notes: 'Pin this post to the top of the Page until Christmas. Reply to comments the same day.',
+    },
+    {
+      channel: 'instagram', medium: 'social', content: 'book-launch', postOn: '2026-12-10', media: ['bookSquare'], where: 'Instagram account for the game',
+      title: 'Instagram: the Christmas Puzzle Book is out',
+      body: "Our first Christmas puzzle book is here 🎄 100 cozy holiday story mysteries to solve with a pencil, from easy to expert, with a full answer key. Paperback, $14.99 on Amazon. Link in bio.\n\n#christmasgifts #stockingstuffers #logicpuzzles #puzzlebook #brainteasers",
+      notes: 'The bio link (thelogicgrid.com/links/) lists the book. Also post bookStory as an Instagram story with a link sticker to {link}.',
+    },
+    {
+      channel: 'bluesky', medium: 'social', content: 'book-launch', postOn: '2026-12-09', media: ['bookWide'], where: 'Bluesky account for the game',
+      title: 'Bluesky: the Christmas Puzzle Book is out',
+      body: "New: The Fantastical Logic Grid Christmas Puzzle Book 🎄 100 brand-new holiday story logic puzzles, easy to expert, with an answer key. Paperback, $14.99.\n\n{link}",
+      notes: 'Bluesky holds 300 characters.',
+    },
+    {
+      channel: 'pinterest', medium: 'social', content: 'book-pin', postOn: '2026-12-09', media: ['bookPin'], where: 'Pinterest boards: Christmas Gift Ideas, Stocking Stuffers, Brain Games, Puzzle Night',
+      title: 'Pinterest: Christmas logic puzzle book pin',
+      body: 'Pin title: Christmas Logic Puzzle Book: 100 Holiday Story Puzzles\n\nDescription: A stocking stuffer for puzzle fans from age 10 to adult. 100 brand-new Christmas story logic puzzles, from easy Snowflake level to expert North Star, with a full answer key and big 8.5 x 11 pages with room for notes. Paperback, $14.99 on Amazon.\n\nLink: {link}',
+      notes: 'Gift-idea pins get saved for next year too; leave it up after Christmas.',
+    },
+    {
+      channel: 'mastodon', medium: 'social', content: 'book-launch', postOn: '2026-12-10', media: ['bookWide'], where: 'Mastodon account for the game',
+      title: 'Mastodon: the Christmas Puzzle Book is out',
+      body: "The Fantastical Logic Grid now comes in a book: 100 brand-new Christmas story logic puzzles, from easy to expert, each with exactly one answer you can reach by logic alone. Full answer key, big pages, room for notes.\n\nPaperback, $14.99 on Amazon. See inside: {link}\n\n#LogicPuzzle #Puzzles #Christmas",
+      notes: '',
+    },
+    {
+      channel: 'x', medium: 'social', content: 'book-launch', postOn: '2026-12-11', media: ['bookWide'], where: 'X account for the game',
+      title: 'X: the Christmas Puzzle Book is out',
+      body: "100 Christmas stories. One pencil. No guessing. 🎄\n\nThe Fantastical Logic Grid Christmas Puzzle Book is out in paperback, $14.99.\n\n{link}\n\n#LogicPuzzles #StockingStuffers",
+      notes: 'X counts each link as 23 characters.',
+    },
+    {
+      channel: 'linkedin', medium: 'social', content: 'book-launch', postOn: '2026-12-11', media: ['bookWide'], where: "Bobby's LinkedIn profile",
+      title: 'LinkedIn: I published a puzzle book',
+      body: "I just published my first puzzle book: The Fantastical Logic Grid Christmas Puzzle Book.\n\nIt has 100 brand-new Christmas story logic puzzles, from easy to expert. Every puzzle is checked by the same engine that runs the free daily puzzle on thelogicgrid.com, so each one has exactly one answer you can reach by logic alone.\n\nIt makes a good stocking stuffer for puzzle fans, families and teachers. Paperback, $14.99 on Amazon: {link}",
+      notes: '',
+    },
+    {
+      channel: 'facebook', medium: 'social', content: 'book-inside', postOn: '2026-12-12', media: ['bookInside'], where: "The game's Facebook Page",
+      title: 'Facebook Page: look inside the Christmas book',
+      body: "Take a peek inside 👀 Every puzzle in the Christmas Puzzle Book is a short holiday story. Read it, follow the clues, mark the grid, and fill in the match table on the facing page.\n\nThis is Puzzle 1, The Holly Lane Cookie Swap. Can you work out who baked the Snickerdoodles?\n\nThe whole book has 100 of them, from easy to expert: {link}",
+      notes: 'Ask people to post their answer in the comments (no spoilers until the evening).',
+    },
+    {
+      channel: 'instagram', medium: 'social', content: 'book-inside', postOn: '2026-12-13', media: ['bookInside'], where: 'Instagram account for the game',
+      title: 'Instagram: look inside the Christmas book',
+      body: "Look inside 👀 Every puzzle is a little Christmas story with a logic grid, a match table and room for notes. This is Puzzle 1: who baked the Snickerdoodles? 100 puzzles in the book, link in bio.\n\n#logicpuzzles #puzzlebook #christmasgifts #brainteasers #puzzletime",
+      notes: 'The bio link page lists this post with its tracked link ({link}) once it is posted.',
+    },
+    {
+      channel: 'pinterest', medium: 'social', content: 'book-inside-pin', postOn: '2026-12-15', media: ['bookInside'], where: 'Pinterest boards: Brain Games, Puzzle Night, Christmas Activities',
+      title: 'Pinterest: Christmas logic puzzle, look inside',
+      body: 'Pin title: Christmas Logic Grid Puzzle: The Holly Lane Cookie Swap\n\nDescription: A cozy holiday logic puzzle from The Fantastical Logic Grid Christmas Puzzle Book. Read the story, follow the clues and work out who baked which cookies. The book has 100 of them, easy to expert, with a full answer key.\n\nLink: {link}',
+      notes: '',
+    },
+    {
+      channel: 'bluesky', medium: 'social', content: 'book-gift', postOn: '2026-12-16', media: ['bookSquare'], where: 'Bluesky account for the game',
+      title: 'Bluesky: a gift for puzzle fans',
+      body: "Still looking for a stocking stuffer? 🎁 The Fantastical Logic Grid Christmas Puzzle Book: 100 cozy holiday logic puzzles, ages 10 to adult, $14.99 in paperback.\n\n{link}",
+      notes: '',
+    },
+    {
+      channel: 'facebook', medium: 'social', content: 'book-gift', postOn: '2026-12-17', media: ['bookSquare'], where: "The game's Facebook Page",
+      title: 'Facebook Page: stocking stuffer',
+      body: "Looking for a stocking stuffer that isn't another gadget? 🎁\n\nThe Fantastical Logic Grid Christmas Puzzle Book has 100 cozy holiday mysteries to solve with a pencil, from easy to expert, for ages 10 to adult. Perfect for the quiet days between Christmas and New Year.\n\nPaperback, $14.99 on Amazon. Order soon for Christmas delivery: {link}",
+      notes: '',
+    },
+    {
+      channel: 'mastodon', medium: 'social', content: 'book-gift', postOn: '2026-12-17', media: ['bookSquare'], where: 'Mastodon account for the game',
+      title: 'Mastodon: a gift for puzzle fans',
+      body: "Gift idea for the puzzle fan in your life: 100 Christmas story logic puzzles in one paperback, easy to expert, with a full answer key. No screens needed, just a pencil.\n\n{link}\n\n#LogicPuzzle #GiftIdeas",
+      notes: '',
+    },
+    {
+      channel: 'instagram', medium: 'social', content: 'book-gift', postOn: '2026-12-18', media: ['bookSquare'], where: 'Instagram account for the game',
+      title: 'Instagram: stocking stuffer',
+      body: "A stocking stuffer for puzzle fans 🎁 100 cozy Christmas logic puzzles, ages 10 to adult, $14.99 in paperback. Order soon for Christmas, link in bio.\n\n#stockingstuffers #christmasgifts #giftideas #logicpuzzles #puzzlebook",
+      notes: 'Post bookStory as a story the same day, with a link sticker. Story link sticker: {link}',
+    },
+    {
+      channel: 'x', medium: 'social', content: 'book-gift', postOn: '2026-12-18', media: ['bookSquare'], where: 'X account for the game',
+      title: 'X: a gift for puzzle fans',
+      body: "Stocking stuffer for the puzzle fan in your life 🎁 100 Christmas story logic puzzles, easy to expert, $14.99 in paperback.\n\n{link}\n\n#GiftIdeas #LogicPuzzles",
+      notes: '',
+    },
+    {
+      channel: 'facebook', medium: 'social', content: 'book-holidays', postOn: '2026-12-21', media: ['bookInside'], where: "The game's Facebook Page",
+      title: 'Facebook Page: puzzles for the holidays',
+      body: "Winter break is almost here ❄️ If the family needs something to do by the fire, the Christmas Puzzle Book has 100 story puzzles to share, with an answer key in the back for settling arguments.\n\nPaperback, $14.99 on Amazon: {link}\n\nWant a free one right now? There's a new puzzle every day at thelogicgrid.com.",
+      notes: 'Amazon delivery dates vary by area; the Amazon page shows the date before checkout.',
+    },
+    {
+      channel: 'instagram', medium: 'social', content: 'book-holidays', postOn: '2026-12-22', media: ['bookSquare'], where: 'Instagram account for the game',
+      title: 'Instagram: puzzles for the holidays',
+      body: "Cozy days by the fire need a puzzle ❄️ 100 Christmas story logic puzzles to solve with the family, easy to expert. Link in bio.\n\n#christmasbreak #familytime #logicpuzzles #puzzlebook #cozy",
+      notes: 'The bio link page lists this post with its tracked link ({link}) once it is posted.',
+    },
+  ].map((a) => ({ landing: '/christmas-puzzle-book/', ...a })),
 }];

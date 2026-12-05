@@ -78,10 +78,14 @@ Want more? A free new logic puzzle is waiting every day at thelogicgrid.com.
 
 - **Territories:** All territories (worldwide rights).
 - **Primary marketplace:** Amazon.com
-- **List price (USD):** **$12.99** suggested. Printing costs $4.74 a copy, so you earn about **$3.05** a sale on Amazon.com (60%). KDP's lowest allowed price is $9.48.
-- **Expanded Distribution:** optional. At $12.99 it earns only about $0.46 a copy through bookstores and libraries.
+- **List price (USD):** **$14.99**. Printing costs $4.74 a copy, so you earn about **$4.25** a sale on Amazon.com (60%). KDP's lowest allowed price is $9.48.
+- **Expanded Distribution:** optional. At $14.99 it earns about $1.26 a copy through bookstores and libraries.
 - Other marketplaces: let KDP convert from the US price.
 
 ## Timing for Christmas
 
 KDP reviews a paperback in up to 72 hours (often less), then the book appears on Amazon within a day or two. Amazon prints each copy on demand, usually in 2 to 5 days, plus shipping. To sell in time for Christmas, publish **by about December 7**. Skip the printed proof copy (it can take two weeks to arrive): use the online previewer instead.
+
+## Advertising
+
+The book's page on the website is https://thelogicgrid.com/christmas-puzzle-book/ (cover, look inside, Amazon button). Once Amazon shows the book, put its Amazon address in `store.json` (`amazonUrl`) so the button goes straight to it; until then it searches Amazon for the title. The social ads are the `christmas-book` campaign in the admin Marketing section.

@@ -309,6 +309,9 @@ header.top { display: flex; flex-wrap: wrap; align-items: center; justify-conten
 .eyebrow { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
 .hero h1 { font: 700 clamp(2.3rem, 6.4vw, 4.2rem)/1.05 var(--display); letter-spacing: .02em; margin: 0 0 18px; }
 .hero p { max-width: 36rem; margin: 0 auto; color: var(--muted); font-size: 1.1rem; }
+.promo { display: flex; align-items: center; justify-content: center; gap: 10px 16px; flex-wrap: wrap; margin: 0 auto 28px; max-width: 46rem; padding: 12px 18px; border-radius: var(--radius); background: #8e0b20; color: #fff; text-decoration: none; text-align: center; box-shadow: 0 6px 18px rgb(0 0 0 / .18); }
+.promo b { font-size: 1.05rem; } .promo span { opacity: .92; } .promo i { font-style: normal; background: #d9a521; color: #5a0614; font-weight: 700; border-radius: 999px; padding: 4px 12px; }
+.promo:hover i { background: #f3d27a; }
 .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; padding-bottom: 56px; }
 .games:focus { outline: none; }
 .card { position: relative; display: flex; flex-direction: column; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--shadow);
@@ -474,6 +477,11 @@ export const videoTag = (site, up, name, label, preload = 'none') => `<video con
 </video>`;
 
 export function writeHubPages({ site, url, verification, tdmMeta, copyright, socialList = [], pages, updated, csp, cloud = '', socialHtml = null }) {
+  // In November and December the front page points to the Christmas puzzle
+  // book's page (made by scripts/seo.mjs, which runs first).
+  const month = Number((process.env.FLG_TODAY || new Date().toISOString()).slice(5, 7));
+  const bookPromo = (month === 11 || month === 12) && existsSync(join(site, 'christmas-puzzle-book', 'index.html'))
+    ? '<a class="promo" href="christmas-puzzle-book/"><b>New: The Christmas Puzzle Book</b><span>100 holiday story logic puzzles in paperback</span><i>See inside</i></a>\n' : '';
   const year = new Date().getUTCFullYear();
   const description = 'The Logic Grid: eleven free puzzle games in your browser, from The Fantastical Logic Grid and NINETIMESNINE to Picture Grid, Loop Line and Crossword.';
   const og = (title, desc, path) => `<link rel="canonical" href="${url(path)}">
@@ -541,7 +549,7 @@ ${themeSelect}
 <h1 id="hero-title" data-design-text="heroTitle">Pick your puzzle.</h1>
 <p data-design-text="heroText">Eleven puzzle games, free to play in your browser. No guessing needed in any of them — every puzzle can be solved by reasoning alone.</p>
 </section>
-<dialog class="wiz-pick" id="wizard-pick" aria-labelledby="wizard-pick-h">
+${bookPromo}<dialog class="wiz-pick" id="wizard-pick" aria-labelledby="wizard-pick-h">
 <h2 id="wizard-pick-h">Which puzzle would you like to make?</h2>
 <p>The wizard asks only what that puzzle needs, step by step, and checks it has exactly one answer.</p>
 <div class="wiz-games">

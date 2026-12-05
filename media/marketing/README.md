@@ -24,6 +24,22 @@ npm run build        # or set FONT_DIR, see the top of the tool
 node media/marketing/tools/make-hub-images.mjs
 ```
 
+## The Christmas Puzzle Book
+
+Ads for the KDP paperback (`media/christmas-book`), campaign `christmas-book`
+in the admin Marketing section. Drawn from the book's own cover, colours and
+fonts by `tools/make-christmas-book-images.mjs` (build the book first; the
+tool lists the fonts it needs). It also writes the website book page's
+pictures in `media/christmas-book/site/`.
+
+| File | Size | For |
+| --- | --- | --- |
+| `christmas-book-square-1080.png` | 1080 x 1080 | Instagram and Facebook feed posts |
+| `christmas-book-wide-1600x900.png` | 1600 x 900 | X, Bluesky, Mastodon, LinkedIn |
+| `christmas-book-inside-1600x900.png` | 1600 x 900 | "Look inside" posts: the first puzzle's two pages |
+| `christmas-book-pin-1000x1500.png` | 1000 x 1500 | Pinterest |
+| `christmas-book-story-1080x1920.png` | 1080 x 1920 | Instagram and Facebook stories |
+
 ## The Fantastical Logic Grid
 
 Pictures of the story logic puzzle game on its own, one per channel size. They are
