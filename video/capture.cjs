@@ -655,7 +655,7 @@ const CSS = `
     card('more', ['Finally, make the game your own.']);
     await p.click('#menu-btn'); await p.click('[data-cmd=settings]'); await p.waitForTimeout(300); await prep();
     await p.evaluate(() => document.querySelector('#sound-settings').scrollIntoView({ block: 'center' })); await p.waitForTimeout(200);
-    await scene('settings', ['In Settings, sound effects and theme music start on, and you can turn either one off.', 'Learn from how I play tunes your next puzzles to suit you.']);
+    await scene('settings', ['In Settings, sound effects and theme music start on, and you can turn either one off.', 'The narrator reads the opening story and cheers when you solve. While you play, voices speak only when you select a character or press Read the clues aloud.', 'Learn from how I play tunes your next puzzles to suit you.']);
     if (await p.isVisible('#access-settings')) {
       await p.evaluate(() => document.querySelector('#access-settings').scrollIntoView({ block: 'center' })); await p.waitForTimeout(200); await hl('#access-settings');
       await scene('access', ['Under Accessibility, you can turn on captions to show the words on screen whenever a voice speaks.', 'Reduce motion turns off animations, and High contrast under Colors makes everything easier to see.']);
