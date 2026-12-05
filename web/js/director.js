@@ -1,8 +1,8 @@
 // Story beat director.
 //
 // While the player solves, it shows short story moments (engine/src/beats.js)
-// under the scene as grid sections are finished, and reads them aloud when
-// read-aloud is on, with a picture beside it when the team has uploaded one
+// under the scene as grid sections are finished (no longer read aloud while
+// solving, Bobby 2026-12-05, unless a caller passes `speak`), with a picture beside it when the team has uploaded one
 // for the theme (admin dashboard > Story beat pictures, server/src/story-images.js).
 // Later it will also tell the scene animation what to do.
 //

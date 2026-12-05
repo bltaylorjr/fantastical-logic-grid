@@ -1396,8 +1396,9 @@ function tryAgainNearEnd(k) {
   const say = () => {
     if (!S || S.save.solved || S.save.revealed || Date.now() - lastTryAgain < 4000) return;
     lastTryAgain = Date.now();
+    // Shown, not spoken: the narrator only talks at the start and the solve
+    // (Bobby, 2026-12-05).
     status('Try again.');
-    ai.speak(settings, S.puzzle, 'narrator', 'Try again.', { volume: settings.volume / 100 }).catch(() => {});
   };
   if (S.marks.get(k) !== 'X') { say(); return; }
   const puzzle = S.puzzle;
@@ -2729,7 +2730,9 @@ function renderMedia() {
   S.sceneLayers = -1;
   // The whole picture shows from the start; finished sections light up its parts.
   $('#scene').innerHTML = `${sceneSvg(p, 5, { animate: false })}${GLINTS}`;
-  director.start(p, { silent: settings.silent, speak: (text, whisper) => { if (voiceOn('play')) ai.speak(settings, p, 'narrator', text, { volume: settings.volume / 100, whisper }).catch(() => {}); } });
+  // Story moments are shown, not read aloud: the narrator only speaks for the
+  // opening story and the solve (Bobby, 2026-12-05).
+  director.start(p, { silent: settings.silent });
   const names = S.ix.cats[0].items.map((i) => i.label);
   const drawCastRow = () => {
   $('#cast-row').innerHTML = names.map((n) => {
