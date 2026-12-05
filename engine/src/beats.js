@@ -18,6 +18,10 @@
 //     {one}  the cast word, e.g. "ghost hunter"   {One}  same, capitalized
 //     {many} the plural, e.g. "ghost hunters"     {Many} same, capitalized
 //     {name} one of the cast (any of them, picked at random)
+//     {prize} what the story is about, e.g. "the signed playbill"
+//     {ask}   the goal question without its "?", e.g. "who waited in the Wings"
+//   Beats follow the puzzle's own story: talk about {prize} or {ask}, and
+//   never add new events, people or places the opening did not set up.
 //   A theme with an empty list uses the "default" lines instead.
 //
 // Lab puzzles (Timeline Case, Seating Plan; modes.js) use their own story
@@ -26,20 +30,38 @@ import { hashString } from './rng.js';
 import { LAB_BEATS } from './lab-stories.js';
 
 export const BEATS = {
-  // Lines for any theme: one sentence each, and nothing that belongs to one
-  // kind of place (no doors or rooms), so they fit a beach, a forest or space.
+  // Lines for any theme. They follow the puzzle's own story (Bobby,
+  // 2026-12-05: stories veered off path as play went on): each one talks
+  // about the event at stake ({prize}) or the question the player is
+  // answering ({ask}), and never invents new happenings, people or places.
   default: {
     early: [
-      'The first pieces fall into place.',
-      '{name} looks around, as if counting who is still here.',
+      'The first facts are in place, and the question about {prize} starts to take shape.',
+      'One part of the grid is settled. The {many} are easier to tell apart now.',
     ],
     middle: [
-      'Halfway there, and the {many} start to watch each other closely.',
-      '{name} changes the subject a little too fast.',
+      'Halfway there. Every clue so far points back to {prize}.',
+      'More of the grid is filled in, and the big question is getting closer: {ask}?',
     ],
     late: [
-      'Only one part of the puzzle is left, and everyone goes quiet.',
-      'The {many} gather close, because the answer is near.',
+      'Only one part of the grid is left. Soon you will know {ask}.',
+      'Almost done. One last part, and the truth about {prize} will be clear.',
+    ],
+  },
+  // For puzzles saved before stories named their event: lines that only use
+  // the cast word, so they still fit the story.
+  plain: {
+    early: [
+      'The first facts are in place.',
+      'One part of the grid is settled. The {many} are easier to tell apart now.',
+    ],
+    middle: [
+      'Halfway there, and the answer is taking shape.',
+      'More of the grid is filled in, and the {many} wait to hear what you find.',
+    ],
+    late: [
+      'Only one part of the grid is left.',
+      'Almost done. One last part, and the answer will be clear.',
     ],
   },
   // Bobby's beats for the Mystery theme go here.
@@ -79,6 +101,11 @@ export function storyBeats(puzzle, beats = BEATS) {
   // A Lab puzzle's moments come from its mode's own lists.
   const lab = puzzle.mode && LAB_BEATS[puzzle.mode];
   if (lab) beats = lab;
+  const prize = puzzle.story.prize;
+  const goal = String(puzzle.story.goal || '').replace(/\?$/, '');
+  const ask = goal ? goal.charAt(0).toLowerCase() + goal.slice(1) : '';
+  // Puzzles from before stories named their event use the plain lines.
+  if (!lab && beats === BEATS && !(prize && ask)) beats = { ...beats, default: beats.plain };
   const own = beats[puzzle.theme.id] || {};
   const seed = hashString(String(puzzle.story.id));
   const names = puzzle.categories[0].items.map((it) => it.label);
@@ -88,7 +115,7 @@ export function storyBeats(puzzle, beats = BEATS) {
     const list = own[stage] && own[stage].length ? own[stage] : beats.default[stage];
     const text = list[(seed + i * 7) % list.length];
     const name = names[(seed >>> 3) % names.length];
-    const vars = { one, One: cap(one), many, Many: cap(many), name };
+    const vars = { one, One: cap(one), many, Many: cap(many), name, ...(prize ? { prize } : {}), ...(ask ? { ask } : {}) };
     if (lab) {
       const w = puzzle.story.beatWords || {};
       Object.assign(vars, { thing: w.thing || 'the missing thing', scene: w.scene || 'the party', Scene: cap(w.scene || 'the party') });

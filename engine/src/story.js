@@ -51,16 +51,21 @@ function scenarioParts(scenario, extra) {
 export function pickStoryline(rng, scenario, leadCat, usedStories = [], { extraParts, prefs } = {}) {
   const S = scenarioParts(scenario, extraParts);
   const key = scenario.key;
-  const used = new Set(usedStories);
+  // The mix-up part is no longer shown (Bobby, 2026-12-05: less "what got
+  // mixed up"), so two ids that differ only in it read the same. Compare
+  // stories without it, so a story a player has read is never shown again.
+  const visible = (id) => String(id).replace(/\|m[^|]*/, '');
+  const used = new Set(usedStories.map(visible));
+  const firstMishap = S.mishaps[0].key;
   const recent = usedStories.slice(-300).map(parseStoryId).filter((u) => u.key === key);
   const random = () => ({
     adj: rng.int(S.adjs.length), o: rng.pick(S.openings).key,
-    i: rng.pick(S.incidents).key, m: rng.pick(S.mishaps).key, leadCat, lead: rng.int(S.leads[leadCat].length),
+    i: rng.pick(S.incidents).key, m: firstMishap, leadCat, lead: rng.int(S.leads[leadCat].length),
     e: rng.pick(S.endings).key,
   });
   const liking = prefs && Object.keys(prefs).length ? prefs : null;
   const overlap = (c) => {
-    const parts = { t: String(c.adj), o: String(c.o), i: String(c.i), m: String(c.m), l: `${c.leadCat}.${c.lead}`, e: String(c.e) };
+    const parts = { t: String(c.adj), o: String(c.o), i: String(c.i), l: `${c.leadCat}.${c.lead}`, e: String(c.e) };
     let score = 0;
     recent.forEach((u, idx) => {
       // The last few stories count far more, so back-to-back stories never
@@ -75,7 +80,7 @@ export function pickStoryline(rng, scenario, leadCat, usedStories = [], { extraP
   for (let n = 0; n < 400; n++) {
     const c = random();
     const id = makeId(key, c);
-    if (used.has(id)) continue;
+    if (used.has(visible(id))) continue;
     const sc = overlap(c);
     if (sc < bestScore) { best = { ...c, id }; bestScore = sc; }
     if (sc === 0 && !liking) break;
@@ -84,14 +89,13 @@ export function pickStoryline(rng, scenario, leadCat, usedStories = [], { extraP
   // Random picks all hit used storylines: walk every combination in order.
   for (const e of S.endings)
     for (let lead = 0; lead < S.leads[leadCat].length; lead++)
-      for (const m of S.mishaps)
-        for (const i of S.incidents)
-          for (const o of S.openings)
-            for (let adj = 0; adj < S.adjs.length; adj++) {
-                const c = { adj, o: o.key, i: i.key, m: m.key, leadCat, lead, e: e.key };
-                const id = makeId(key, c);
-                if (!used.has(id)) return finish(S, { ...c, id });
-              }
+      for (const i of S.incidents)
+        for (const o of S.openings)
+          for (let adj = 0; adj < S.adjs.length; adj++) {
+            const c = { adj, o: o.key, i: i.key, m: firstMishap, leadCat, lead, e: e.key };
+            const id = makeId(key, c);
+            if (!used.has(visible(id))) return finish(S, { ...c, id });
+          }
   throw new Error(`Every ${scenario.theme.name} / ${scenario.topic.name} storyline for this goal has been used. Choose another topic.`);
 }
 
@@ -101,7 +105,37 @@ function finish(S, c) {
 }
 
 // model: built puzzle model (see generator); goal: { cat, item }.
-export function buildStory({ rng, scenario, goal, model, L, customTitle, usedStories, extraParts, storyPrefs }) {
+//
+// A story reads in the order a person tells one (Bobby, 2026-12-05):
+//   1. The setting and who is there: the opening, then the cast by name.
+//   2. What happened, and the one fact that links it to the grid (the lead).
+//   3. The column notes, if any (which way the numbers run).
+//   4. The job: match everyone with this puzzle's own categories, then answer
+//      the big question about the event.
+// Every story is built from the puzzle in front of it (its cast, its
+// categories and its goal item), then vetted (vetStory). A storyline that
+// fails the vetting is set aside and another is tried, so a player only ever
+// reads a story that checks out against their grid.
+export function buildStory({ rng, scenario, goal, model, L, customTitle, usedStories = [], extraParts, storyPrefs }) {
+  const skipped = [];
+  let best = null;
+  for (let tries = 0; tries < 12; tries++) {
+    let story;
+    try {
+      story = writeStory({ rng, scenario, goal, model, L, customTitle, usedStories: [...usedStories, ...skipped], extraParts, storyPrefs });
+    } catch (err) {
+      if (best) break;
+      throw err;
+    }
+    const problems = vetStory(story, { scenario, model, goal });
+    if (!problems.length) return story;
+    if (!best || problems.length < best.problems.length) best = { story, problems };
+    skipped.push(story.id);
+  }
+  return best.story;
+}
+
+function writeStory({ rng, scenario, goal, model, L, customTitle, usedStories, extraParts, storyPrefs }) {
   const { N, cats } = model;
   const S = scenario.story;
   const cast = scenario.cast;
@@ -121,29 +155,34 @@ export function buildStory({ rng, scenario, goal, model, L, customTitle, usedSto
     n, N: cap(n), many: cast.many, one: cast.one,
     x: L.label(goalItem), prize: incident.prize, winner, Fact: cap(fact), fact,
   };
+  const say = (t) => capFirst(fill(t, vars)).replace(/\s+/g, ' ').trim();
 
-  const scene = [pick.parts.opening, incident.text, pick.parts.mishap].map((t) => capFirst(fill(t, vars))).join(' ');
-  const castLine = `The ${cast.many} are ${joinList(names)}.`;
+  // 1. Where we are and who is there.
+  const setting = `${say(pick.parts.opening)} The ${cast.many} are ${joinList(names)}.`;
+  // 2. What happened, then the fact that ties it to the grid. The old
+  // "why the facts got mixed up" line is left out: the clues speak for
+  // themselves.
+  const lead = say(S.leads[pick.leadCat][pick.lead]);
+  const event = say(incident.text);
+  // 4. What to do, in this puzzle's own words, ending on one clear question.
   const catNames = cats.slice(1).map((c) => c.name.toLowerCase());
-  const task = `Use the clues to match each ${cast.one} with their ${joinList(catNames)}.`;
-  const lead = capFirst(fill(S.leads[pick.leadCat][pick.lead], vars));
   const question = `Who ${L.pos(goalItem)}?`;
   // The goal question ties the grid fact back to the event, so a story about
   // a song request never ends on an unexplained "who ordered the Tacos?".
-  const goalLine = `The ${cast.one} who ${L.pos(goalItem)} is the one behind ${incident.prize}. Can you work out who ${L.pos(goalItem)}?`;
-  const ending = capFirst(fill(pick.parts.ending, vars));
-  // Category notes explain what a column means and which way its numbers
+  const task = `Use the clues to match each ${cast.one} with their ${joinList(catNames)}. Then answer the big question about ${incident.prize}: who ${L.pos(goalItem)}?`;
+  const ending = say(pick.parts.ending);
+  // 3. Category notes explain what a column means and which way its numbers
   // run ("rank 1 is the lowest rank"). They are rules, not scene, so they
   // sit apart from the word count.
   // {low} and {high} are the smallest and biggest values this puzzle uses.
   const notes = cats.slice(1).filter((c) => c.note).map((c) => capFirst(fill(c.note, { ...vars, low: c.labels[0], high: c.labels.at(-1) })));
 
-  const withNotes = (ps) => (notes.length ? [...ps.slice(0, -1), notes.join(' '), ps.at(-1)] : ps);
-  let paragraphs = [scene, castLine, `${task} ${lead}`, goalLine];
-  // Guideline: the story sets the scene in under 150 words.
-  if (countWords(paragraphs.join(' ')) >= 150) paragraphs = [scene, `${task} ${lead}`, goalLine];
+  let paragraphs = [setting, `${event} ${lead}`, task];
+  // Guideline: the story sets the scene in under 150 words. The task already
+  // names the goal fact, so the lead is the line that can go.
+  if (countWords(paragraphs.join(' ')) >= 150) paragraphs = [setting, event, task];
   const wordCount = countWords(paragraphs.join(' '));
-  paragraphs = withNotes(paragraphs);
+  if (notes.length) paragraphs = [...paragraphs.slice(0, -1), notes.join(' '), paragraphs.at(-1)];
 
   return {
     id: pick.id,
@@ -155,8 +194,58 @@ export function buildStory({ rng, scenario, goal, model, L, customTitle, usedSto
     ending,
     notes,
     wordCount,
+    prize: incident.prize,
     parts: { t: String(pick.adj), o: pick.o, i: pick.i, m: pick.m, l: `${pick.leadCat}.${pick.lead}`, e: pick.e },
   };
+}
+
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const mentions = (text, word) => new RegExp(`(^|[^\\w'-])${escRe(word)}(?=$|'s\\b|[^\\w'-])`, 'i').test(text);
+
+// Checks a built story against the puzzle it belongs to. Returns a list of
+// problems in plain words (empty when the story is good):
+//   - every blank was filled in, and every sentence starts with a capital
+//   - the head count, the cast word and every cast member's name are there
+//   - the goal item is named, and the story ends on the goal question,
+//     which names the event it is about
+//   - each of this puzzle's categories is named in the task
+//   - no grid item other than the goal is named (a reader would take it for
+//     a clue), and no one outside this puzzle's cast is named
+//   - the ending names the answer
+//   - the story stays under 150 words
+export function vetStory(story, { scenario, model, goal }) {
+  const { N, cats } = model;
+  const cast = scenario.cast;
+  const names = cats[0].labels;
+  const problems = [];
+  const all = [story.title, ...story.paragraphs, story.ending].join('\n');
+  if (/\{|\}|undefined|null\b|\s{2,}[^\n]/.test(all.replace(/\n\n/g, '\n'))) problems.push('a blank was left unfilled');
+  for (const p of [...story.paragraphs, story.ending]) {
+    for (const sentence of p.split(/(?<=[.!?])\s+/)) if (/^[^A-Za-z]*[a-z]/.test(sentence)) problems.push(`a sentence starts in lower case: "${sentence.slice(0, 30)}"`);
+  }
+  const n = NUMBER_WORDS[N] || String(N);
+  if (!new RegExp(`\\b${n}\\b`, 'i').test(story.text)) problems.push(`the head count is not ${n}`);
+  if (!mentions(story.text, cast.many)) problems.push(`never calls the cast "${cast.many}"`);
+  for (const name of names) if (!mentions(story.text, name)) problems.push(`never introduces ${name}`);
+  const goalLabel = cats[goal.cat].labels[goal.item];
+  if (!mentions(story.text, goalLabel)) problems.push(`the goal "${goalLabel}" is not in the story`);
+  const last = story.paragraphs.at(-1);
+  if (!last.endsWith('?') || !mentions(last, goalLabel)) problems.push('the story does not end on its goal question');
+  if (story.prize && !last.includes(story.prize)) problems.push('the goal question does not name the event');
+  const task = story.paragraphs.find((x) => x.startsWith('Use the clues')) || '';
+  for (const c of cats.slice(1)) if (!task.toLowerCase().includes(c.name.toLowerCase())) problems.push(`the task leaves out ${c.name}`);
+  const winner = names[model.sol[goal.cat].indexOf(goal.item)];
+  if (!mentions(story.ending, winner)) problems.push('the ending does not name the answer');
+  for (const c of cats) {
+    if (c.ordinal || c === cats[0]) continue;
+    for (const w of c.labels) {
+      if (w.length < 2 || w === goalLabel || mentions(goalLabel, w)) continue;
+      if (mentions(story.text, w)) problems.push(`names the ${c.name} item "${w}", which is not the answer`);
+    }
+  }
+  for (const other of scenario.names || []) if (!names.includes(other) && !names.some((nm) => mentions(nm, other)) && mentions(all, other)) problems.push(`names "${other}", who is not in the puzzle`);
+  if (story.wordCount >= 150) problems.push(`the story is ${story.wordCount} words`);
+  return problems;
 }
 
 // Answer questions: the story's goal question first, then a mix of
