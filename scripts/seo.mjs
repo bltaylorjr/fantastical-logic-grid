@@ -232,21 +232,25 @@ export async function buildSeo({ root, site }) {
     process.env.FLG_BING_SITE_VERIFICATION && `<meta name="msvalidate.01" content="${esc(process.env.FLG_BING_SITE_VERIFICATION)}">`,
   ].filter(Boolean).join('\n');
   // These pages are The Fantastical Logic Grid's, so they share its picture.
-  const social = ({ title, description, path, type = 'website' }) => `<link rel="canonical" href="${url(path)}">
+  // A page may bring its own picture (the book page shows the book's cover).
+  const social = ({ title, description, path, type = 'website', image = null }) => {
+    const img = image || { src: url('og-fantastical.jpg'), width: 1200, height: 630, alt: `${name}: story logic grid puzzles` };
+    return `<link rel="canonical" href="${url(path)}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${siteName}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url(path)}">
-<meta property="og:image" content="${url('og-fantastical.jpg')}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${name}: story logic grid puzzles">
+<meta property="og:image" content="${img.src}">
+<meta property="og:image:width" content="${img.width}">
+<meta property="og:image:height" content="${img.height}">
+<meta property="og:image:alt" content="${esc(img.alt)}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${url('og-fantastical.jpg')}">`;
+<meta name="twitter:image" content="${img.src}">`;
+  };
 
   // Inlined so the page paints without waiting for a stylesheet.
   const css = readFileSync(join(root, 'seo', 'site.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n');
@@ -277,7 +281,7 @@ export async function buildSeo({ root, site }) {
   // App pages (privacy, terms) belong to The Logic Grid as a whole, not one
   // game: their header and footer lead back to the front page and every game.
   const APP_NAV = [['fantastical/', 'The Fantastical Logic Grid'], ...OWN_PAGES.map((g) => [g.page, g.name]), ['privacy/', 'Privacy'], ['terms/', 'Terms of use']];
-  const page = ({ path, title: fullTitle, description: fullDescription, body, crumbs = [], schema = [], lastmod = updated, priority = 0.6, type, listed = true, csp = SITE_CSP, style = '', script = '', app = false }) => {
+  const page = ({ path, title: fullTitle, description: fullDescription, body, crumbs = [], schema = [], lastmod = updated, priority = 0.6, type, listed = true, csp = SITE_CSP, style = '', script = '', app = false, image = null }) => {
     const title = fitTitle(fullTitle);
     const description = fitDescription(fullDescription);
     const file = path.endsWith('.html') ? path : `${path}index.html`;
@@ -295,7 +299,7 @@ export async function buildSeo({ root, site }) {
 <meta name="robots" content="${listed ? 'index, follow, max-image-preview:large' : 'noindex'}">
 <meta name="theme-color" content="#5B3CC4">
 ${tdmMeta}
-${social({ title, description, path, type })}
+${social({ title, description, path, type, image })}
 ${verification}
 <link rel="icon" href="${up}icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${up}icons/icon-192.png">
@@ -399,6 +403,59 @@ ${verification}
   // The game moves to fantastical/; index.html becomes The Logic Grid's front page.
   writeGamePage(site, game_html);
   pages.push({ path: GAME, lastmod: updated, priority: 1 });
+  // ---------- The Christmas puzzle book (christmas-puzzle-book/): the KDP
+  // paperback made by media/christmas-book. Its price and Amazon link live in
+  // media/christmas-book/store.json; until the Amazon page is known the button
+  // searches Amazon for the title. The pictures come from
+  // media/marketing/tools/make-christmas-book-images.mjs.
+  const bookDir = join(root, 'media', 'christmas-book');
+  const bookStore = existsSync(join(bookDir, 'store.json')) ? JSON.parse(readFileSync(join(bookDir, 'store.json'), 'utf8')) : null;
+  if (bookStore && existsSync(join(bookDir, 'site', 'cover.jpg'))) {
+    const bookPath = 'christmas-puzzle-book/';
+    const title = 'The Fantastical Logic Grid Christmas Puzzle Book';
+    const amazon = bookStore.amazonUrl || `https://www.amazon.com/s?k=${encodeURIComponent(title)}&i=stripbooks`;
+    mkdirSync(join(site, bookPath), { recursive: true });
+    for (const f of ['cover.jpg', 'sample-spread.jpg', 'og-1200x630.jpg']) if (existsSync(join(bookDir, 'site', f))) cpSync(join(bookDir, 'site', f), join(site, bookPath, f));
+    const buy = (cls = 'btn big') => `<a class="${cls}" href="${esc(amazon)}" target="_blank" rel="noopener" data-book-buy>Get the paperback on Amazon, $${esc(bookStore.price)}</a>`;
+    page({
+      path: bookPath, priority: 0.7, type: 'book',
+      image: existsSync(join(bookDir, 'site', 'og-1200x630.jpg')) ? { src: url(`${bookPath}og-1200x630.jpg`), width: 1200, height: 630, alt: `${title}: 100 holiday story logic puzzles` } : null,
+      title: `Christmas logic puzzle book: 100 holiday story puzzles | ${name}`,
+      description: `${title}: 100 brand-new Christmas story logic puzzles from easy to expert, with a full answer key. 8.5 x 11 paperback, $${bookStore.price} on Amazon.`,
+      crumbs: [[bookPath, 'Christmas puzzle book']],
+      style: '.book{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start;margin:12px 0 8px}.book img{width:100%;height:auto;border-radius:4px;box-shadow:0 10px 28px rgba(0,0,0,.28)}.book .price{font-size:1.5rem;font-weight:700;margin:12px 0}.book ul{padding-left:1.2em}.inside img{width:100%;height:auto;border:1px solid var(--edge);border-radius:6px}@media (max-width:640px){.book{grid-template-columns:1fr}.book img{max-width:260px;margin:0 auto;display:block}}',
+      schema: [{ '@context': 'https://schema.org', '@type': 'Book', name: title, author: { '@type': 'Person', name: owner }, bookFormat: 'https://schema.org/Paperback', numberOfPages: 220, inLanguage: 'en', genre: 'Puzzles',
+        image: url(`${bookPath}cover.jpg`), url: url(bookPath), description: '100 brand-new Christmas story logic puzzles from easy to expert, with a full answer key.',
+        offers: { '@type': 'Offer', price: bookStore.price, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: amazon } }],
+      body: (up) => `<h1>The Christmas Puzzle Book</h1>
+<div class="book">
+<img src="cover.jpg" width="816" height="1056" alt="Cover of ${esc(title)}: a red cover with a Christmas tree made of logic grid squares">
+<div>
+<p class="lede"><strong>100 Christmas stories. One pencil. No guessing.</strong></p>
+<p>The cookie tins got mixed up on Holly Lane. An elf crew built the toys on the night shift. Five travelers are snowed in at a mountain inn, and the reindeer cadets have a flight test tonight. Who did what? The clues are all here.</p>
+<p class="price">$${esc(bookStore.price)} paperback</p>
+<p>${buy()}</p>
+</div>
+</div>
+<h2>What's inside</h2>
+<ul>
+<li><strong>100 brand-new puzzles</strong>, each with its own Christmas story, written for this book and never used anywhere else</li>
+<li><strong>Four levels</strong> that build as you go: Snowflake, Candy Cane, Nutcracker and North Star</li>
+<li>Every puzzle has <strong>exactly one answer</strong>, reachable by logic alone</li>
+<li>Story and clues on one page; the grid, a blank match table and room for notes on the facing page</li>
+<li>A step-by-step guide to solving, and a <strong>full answer key</strong> with each story's happy ending</li>
+<li>Large 8.5 x 11 inch pages, 220 pages in all, for ages 10 to adult</li>
+</ul>
+<h2>Look inside</h2>
+<p>Here is the very first puzzle, The Holly Lane Cookie Swap, just as it looks in the book.</p>
+<p class="inside"><img src="sample-spread.jpg" width="1942" height="1258" loading="lazy" alt="Puzzle 1, The Holly Lane Cookie Swap: the story, clues and questions on the left page, and the grid, match table and notes on the right page"></p>
+<p>${buy()}</p>
+<h2>Want to try one now?</h2>
+<p>${name} has a free new logic puzzle every day, made the same way as the puzzles in the book.</p>
+<p><a class="btn quiet" href="${up}daily/">Play today's free puzzle</a></p>`,
+    });
+  }
+
   writeHubPages({ site, url, verification, tdmMeta, copyright, socialList, pages, updated, csp: SITE_CSP, cloud, socialHtml: socialPages.socialHtml });
   // Rules and how to play pages for every grid-kit game.
   await writeGuides({ root, site, url, page, updated });
@@ -820,6 +877,7 @@ ${playBtn(up)}`,
 <li><a class="btn link-btn" href="${up}daily/">Today's daily puzzle</a></li>
 <li><a class="btn link-btn" href="${up}how-to-play/">Rules and how to play</a></li>
 <li><a class="btn link-btn" href="${up}educators/">Free printable puzzles for teachers</a></li>
+${bookStore ? `<li><a class="btn link-btn" href="${up}christmas-puzzle-book/">The Christmas Puzzle Book <small>100 holiday story puzzles, paperback</small></a></li>` : ''}
 </ul>
 <section id="latest" data-api="${cloud || ''}" hidden aria-labelledby="latest-h">
 <h2 id="latest-h">From our latest posts</h2>
@@ -1007,7 +1065,7 @@ Sitemap: ${url('sitemap.xml')}
 - [Themes](${url('themes/')})
 - [Difficulty levels](${url('difficulty-levels/')})
 - [For educators](${url('educators/')}): free printable puzzle packages for a class, made to order and sent by email
-- [Privacy](${url('privacy/')}): no ads, no tracking cookies, no selling data
+${bookStore ? `- [The Christmas Puzzle Book](${url('christmas-puzzle-book/')}): a paperback of 100 Christmas story logic puzzles with an answer key\n` : ''}- [Privacy](${url('privacy/')}): no ads, no tracking cookies, no selling data
 - [Terms of use](${url('terms/')})
 
 Contact: the Contact us link at the foot of every page on ${url('')}

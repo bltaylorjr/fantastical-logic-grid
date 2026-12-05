@@ -48,7 +48,7 @@ export const BOOK = {
   year: 2026,
   seed: 'christmas-1-2026-12',
   trim: [8.5, 11],
-  price: 12.99,
+  price: 14.99,
 };
 const LEVELS = {
   easy: { name: 'Snowflake', stars: 1, about: '3 categories, 4 items. Gentle warm-ups with simple clues.' },
