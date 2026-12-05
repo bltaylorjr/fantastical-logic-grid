@@ -551,12 +551,14 @@ export const SEEDS = [{
   campaign: {
     code: 'christmas-book',
     name: 'Christmas Puzzle Book (paperback, $14.99)',
-    status: 'draft',
+    status: 'active',
     starts: '2026-12-09',
     ends: '2026-12-24',
     goal: 'Paperback sales before Christmas. Watch visits to the book page per channel here, and sales in the KDP Reports page.',
-    notes: 'Every link opens thelogicgrid.com/christmas-puzzle-book/, which has the Amazon button. The front page also shows a banner for the book in November and December. Set the campaign to Running once the ads are approved. Reddit is left out on purpose: puzzle subreddits remove posts that sell things.',
+    notes: 'Every link opens thelogicgrid.com/christmas-puzzle-book/, which has the Amazon button. The front page also shows a banner for the book in November and December. Bobby approved every ad and started the launch on 2026-12-05. Reddit is left out on purpose: puzzle subreddits remove posts that sell things.',
   },
+  // Bobby approved every ad on 2026-12-05 ("approve and start launch").
+  adStatus: 'approved',
   ads: [
     {
       channel: 'facebook', medium: 'social', content: 'book-launch', postOn: '2026-12-09', media: ['bookSquare'], where: "The game's Facebook Page",
