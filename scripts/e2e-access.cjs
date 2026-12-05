@@ -1,5 +1,5 @@
-// Easier to see and hear: captions show the words of every spoken line on
-// screen (on by default), and Reduce motion stops animations and solve effects.
+// Accessibility: captions show the words of every spoken line on screen
+// (off until the player turns them on), and Reduce motion stops animations and solve effects.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
@@ -19,7 +19,17 @@ const assert = (c, m) => { if (!c) throw new Error(`FAIL: ${m}`); console.log(`o
     await page.click('#welcome-skip');
     await page.waitForSelector('#screen-play:not([hidden])', { timeout: 30000 });
 
-    // Reading the story aloud shows its words as a caption.
+    // Captions are off to start with: a spoken line shows no words.
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('flg-caption', { detail: { who: 'narrator', text: 'Hello there.' } })));
+    await page.waitForTimeout(200);
+    assert(await page.locator('#speech-caption').isHidden(), 'captions are off unless the player turns them on');
+    await page.click('#menu-btn'); await page.click('[data-cmd=settings]');
+    await page.waitForSelector('#dlg-settings[open]');
+    assert(!(await page.locator('#dlg-settings input[name=showCaptions]').isChecked()), 'the Captions box starts unticked');
+    await page.check('#dlg-settings input[name=showCaptions]');
+    await page.keyboard.press('Escape');
+
+    // With captions on, reading the story aloud shows its words.
     await page.click('#read-story');
     await page.waitForSelector('#speech-caption:not([hidden])', { timeout: 10000 });
     const words = await page.textContent('#speech-caption');
@@ -32,8 +42,8 @@ const assert = (c, m) => { if (!c) throw new Error(`FAIL: ${m}`); console.log(`o
 
     await page.click('#menu-btn'); await page.click('[data-cmd=settings]');
     await page.waitForSelector('#dlg-settings[open]');
-    assert(await page.locator('#dlg-settings input[name=captions]').isChecked(), 'captions are on to start with');
-    await page.uncheck('#dlg-settings input[name=captions]');
+    assert(await page.locator('#dlg-settings input[name=showCaptions]').isChecked(), 'captions stay on once turned on');
+    await page.uncheck('#dlg-settings input[name=showCaptions]');
     await page.check('#dlg-settings input[name=stillMotion]');
     assert(await page.evaluate(() => document.documentElement.classList.contains('still')), 'Reduce motion turns animations off');
     await page.keyboard.press('Escape');

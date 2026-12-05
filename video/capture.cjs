@@ -658,7 +658,7 @@ const CSS = `
     await scene('settings', ['In Settings, sound effects and theme music start on, and you can turn either one off.', 'Learn from how I play tunes your next puzzles to suit you.']);
     if (await p.isVisible('#access-settings')) {
       await p.evaluate(() => document.querySelector('#access-settings').scrollIntoView({ block: 'center' })); await p.waitForTimeout(200); await hl('#access-settings');
-      await scene('access', ['Under Easier to see and hear, captions show the words on screen whenever a voice speaks.', 'Reduce motion turns off animations, and High contrast under Colors makes everything easier to see.']);
+      await scene('access', ['Under Accessibility, you can turn on captions to show the words on screen whenever a voice speaks.', 'Reduce motion turns off animations, and High contrast under Colors makes everything easier to see.']);
       await clearFx();
     }
     if (await p.isVisible('#reminder-settings')) {

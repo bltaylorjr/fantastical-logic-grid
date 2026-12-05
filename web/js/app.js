@@ -227,14 +227,15 @@ function openDialog(dlg, focusEl) {
 const PLACE_KEY = { sfx: { play: 'sfxPlay', finish: 'sfxFinish' }, speech: { story: 'speechStory', play: 'speechPlay', finish: 'speechFinish' } };
 const placeOn = (type, where) => { const k = PLACE_KEY[type][where]; return !k || settings[k] !== false; };
 // Captions: the words of every spoken line at the bottom of the screen
-// (ai.js sends 'flg-caption'), on by default. Hidden from screen readers,
+// (ai.js sends 'flg-caption'), only when the player turns them on under
+// Accessibility in Settings (off by default). Hidden from screen readers,
 // which read the same words from the page.
 let captionTimer = null;
 function showCaption(d) {
   const box = $('#speech-caption');
   if (!box) return;
   clearTimeout(captionTimer);
-  if (!d || !settings.captions) { captionTimer = setTimeout(() => { box.hidden = true; }, d ? 0 : 600); return; }
+  if (!d || !settings.showCaptions) { captionTimer = setTimeout(() => { box.hidden = true; }, d ? 0 : 600); return; }
   const who = d.who === 'narrator' ? 'Narrator' : d.who;
   box.innerHTML = `<b>${esc(who)}:</b> ${esc(d.text)}`;
   box.hidden = false;
@@ -257,7 +258,7 @@ function applyMode() {
   document.documentElement.classList.toggle('silent', !!settings.silent);
   document.documentElement.classList.toggle('calm', calmOn());
   document.documentElement.classList.toggle('still', !!settings.stillMotion);
-  if (!settings.captions) showCaption(null);
+  if (!settings.showCaptions) showCaption(null);
   const calmPick = $('#calm-pick');
   if (calmPick) { calmPick.checked = calmOn(); $('#calm-pick-row').hidden = !remote.feature('calmMode'); }
   applySpeechButtons();
