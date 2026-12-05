@@ -446,7 +446,7 @@ export async function handleCompete(req, env, ctx, url, signedIn) {
     if (area === 'profile' && !sub) {
       // The game asks for the name straight after every sign-in.
       if (method === 'GET') {
-        await recordSignIn(env, uid, now);
+        await recordSignIn(env, uid, now, req);
         // Every account has a name: one that signed up a while ago and never
         // chose one gets a suggested name now, and is asked to keep or change it.
         if (!profile && settings.names_enabled) {
@@ -491,8 +491,15 @@ export async function handleCompete(req, env, ctx, url, signedIn) {
         }
         boardCache.clear();
         const approved = await isApproved(env, uid, settings);
+        // Every typed name (not one from Suggest a name) is sent to the admins
+        // to check against the rules, whether or not it shows straight away.
         // Sent with the hourly round-up, since names come in often.
-        if (!approved) await alert(env, null, { category: 'approvals', instant: false, title: 'A screen name is waiting', body: `A player chose "${name}". Approve it in Screen names.`, link: 'names' });
+        const changed = !profile || nameKey(profile.screen_name || '') !== key;
+        if (changed && !isSuggestedName(name)) {
+          await alert(env, null, approved
+            ? { category: 'approvals', instant: false, title: 'New screen name to check', body: `A player now goes by "${name}" and everyone can see it. Check it meets the rules in Screen names; if not, use Rename, Reset name or Ban.`, link: 'names' }
+            : { category: 'approvals', instant: false, title: 'A screen name is waiting', body: `A player chose "${name}". Approve it in Screen names.`, link: 'names' });
+        }
         return json(req, env, { screenName: name, acceptInvites: !!accept, nameApproved: approved, autoNamed: false });
       }
       return fail('not_found', 404);

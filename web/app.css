@@ -957,6 +957,9 @@ dialog.rules table.board td { font-variant-numeric: tabular-nums; }
 .special-badges { white-space: nowrap; margin-left: 4px; }
 .special-badges > span { display: inline-block; font-size: 1.05em; margin-left: 2px; cursor: default; }
 .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 12px; }
+.quick-next { margin: 12px 0; padding: 12px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--edge-hi); }
+.quick-next h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.quick-next p { margin: 0 0 10px; }
 .share-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--edge-hi); margin-bottom: 12px; }
 #share-text { width: 100%; }
 .stats-tiles { margin-bottom: 16px; }
@@ -1217,3 +1220,41 @@ html[data-embed] dialog::backdrop { background: transparent; }
 .stars:disabled:hover label { color: var(--muted); }
 .stars:disabled:has(input:checked) label { color: var(--accent); }
 .stars:disabled label:has(input:checked) ~ label { color: var(--muted); }
+
+/* Calm mode (app.js calmOn): no clock, no races or scoreboard, softer look. */
+.calm-pick { margin: 4px 0 12px; }
+.calm-pick small { display: block; }
+.calm-note { margin: 0 0 6px; color: var(--muted); font-style: italic; }
+html.calm #timer, html.calm #compete-section, html.calm #challenge-btn, html.calm #miniboard { display: none !important; }
+
+/* Captions for spoken lines (app.js showCaption) and Reduce motion (html.still). */
+.speech-caption { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; width: min(680px, calc(100% - 32px)); margin: 0; padding: 10px 14px; border-radius: 12px; background: rgb(0 0 0 / .82); color: #fff; font-size: 1.05rem; line-height: 1.4; text-align: center; pointer-events: none; box-sizing: border-box; }
+[data-theme="contrast"] .speech-caption { background: #000; color: #fff; border: 2px solid #fff; }
+html.still *, html.still *::before, html.still *::after { transition-duration: 0ms !important; animation: none !important; scroll-behavior: auto !important; }
+@media print { .speech-caption { display: none !important; } }
+
+.streak .freeze { white-space: nowrap; }
+
+/* Today's case at the top of the home screen (app.js renderHeroCase). */
+.hero-case { margin: 0 0 16px; padding: 14px 16px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--edge-hi); border-left: 4px solid var(--accent); max-width: 560px; box-sizing: border-box; }
+.hero-case p { margin: 0 0 6px; }
+.hero-case-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; align-items: baseline; }
+.hero-case-top .eyebrow { margin: 0; }
+.hero-case-streak { font-weight: 700; white-space: nowrap; }
+.hero-case-title { font-size: 1.15rem; overflow-wrap: anywhere; }
+.hero-case-title b { color: var(--accent); }
+.hero-case .btn { margin-top: 4px; }
+.case-no { display: block; font-size: .85rem; color: var(--muted); font-weight: 700; letter-spacing: .02em; }
+@media (max-width: 640px) { .hero-case .btn { width: 100%; } }
+
+/* Daily case reminder (app.js renderReminderAsk / renderReminderSettings). */
+.reminder-ask { margin: 12px 0; padding: 12px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--edge-hi); }
+.reminder-ask h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.reminder-ask p { margin: 0 0 8px; }
+.reminder-ask select, #reminder-settings select { min-height: 44px; }
+
+/* Game sites with adverts (web/js/portal-ads.js): no links out, no sign-in, no payments. */
+html[data-portal] [data-cmd=account], html[data-portal] [data-cmd=site], html[data-portal] [data-cmd=install],
+html[data-portal] [data-cmd=mail], html[data-portal] #support-link, html[data-portal] #support-ask,
+html[data-portal] #supporters-go, html[data-portal] #challenge-btn, html[data-portal] #share-result,
+html[data-portal] #mail-invite, html[data-portal] #daily-email-signin { display: none !important; }

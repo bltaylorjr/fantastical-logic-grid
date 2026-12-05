@@ -50,7 +50,8 @@ export function initCompete(hooks) {
   $('#help-compete').hidden = false;
   name = compete.cachedName();
   // A name saved elsewhere (the Create an account form) shows straight away.
-  compete.onName((n) => { if (account.current() && n !== name) { name = n; renderCard(); } });
+  // A copy mixing old and new files may have a compete.js without onName.
+  if (typeof compete.onName === 'function') compete.onName((n) => { if (account.current() && n !== name) { name = n; renderCard(); } });
   wireName();
   wireRace();
   wireBoard();
@@ -152,7 +153,7 @@ function renderCard() {
   }
   $('#compete-intro').textContent = user && name
     ? 'Race on the very same puzzle: the fastest solve wins. Every solved puzzle also earns points on the scoreboard.'
-    : 'Race the computer any time, or sign in and choose a screen name to race other detectives on the very same puzzle and climb the scoreboard. Guests can play a few new puzzles a day without an account.';
+    : 'Race the computer any time, or sign in and choose a screen name to race other detectives on the very same puzzle and climb the scoreboard. Guests can play one new puzzle a day without an account.';
   $('#compete-actions').innerHTML = actions;
   renderInvites();
 }

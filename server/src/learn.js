@@ -18,7 +18,7 @@ import { THEMES } from '../../engine/src/themes.js';
 import { getTopics, storyKey } from '../../engine/src/topics.js';
 import { TIER_ORDER, CLUE_TYPES } from '../../engine/src/tiers.js';
 import { getSettings } from './settings.js';
-import { readText } from './http.js';
+import { readText, originMatches, originList } from './http.js';
 import { GEMINI_VOICES } from './voices.js';
 import { postNpPlays, getNpTuning, npVerdict } from './number-place.js';
 import { loadCrowd, priorFor, shrink } from './shared-learning.js';
@@ -45,8 +45,7 @@ const num = (v, lo, hi, d = 0) => (Number.isFinite(+v) ? clamp(+v, lo, hi) : d);
 
 function cors(req, env) {
   const origin = req.headers.get('Origin') || '';
-  const allowed = String(env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
-  const ok = allowed.includes(origin);
+  const ok = originMatches(origin, originList(env));
   return {
     ...(ok ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {}),
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',

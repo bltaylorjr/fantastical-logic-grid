@@ -1,0 +1,23 @@
+{
+  "_about": "Kindle (ebook) volumes for media/kindle/make-kindle.mjs. A new volume needs a new seed; stories already used anywhere are skipped automatically. Admin > Kindle editions starts the Kindle book Action with these same settings.",
+  "volumes": {
+    "1": {
+      "seed": "kindle-vol1-2026-12",
+      "year": 2026,
+      "theme": "mystery",
+      "count": 100,
+      "price": 2.99,
+      "series": "The Fantastical Logic Grid Tap-and-Solve Mysteries",
+      "title": "Tap-and-Solve Mysteries, Volume 1",
+      "subtitle": "100 Interactive Logic Grid Puzzle Stories with Tap-to-Check Answers and Step-by-Step Hints",
+      "built": {
+        "made": "2026-12-04",
+        "cases": 100,
+        "megabytes": 0.28,
+        "kenp": 492,
+        "royalty": 2.07,
+        "rate": 70
+      }
+    }
+  }
+}

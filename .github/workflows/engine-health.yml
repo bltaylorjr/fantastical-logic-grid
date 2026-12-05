@@ -47,7 +47,7 @@ jobs:
         run: node engine/test/doctor-tests.js
       - name: Restore the adapted speed baseline
         if: github.event_name != 'pull_request'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: engine/health
           key: engine-health-${{ github.run_id }}
@@ -64,7 +64,7 @@ jobs:
           echo "code=$?" >> "$GITHUB_OUTPUT"
       - name: Keep the adapted baseline for tomorrow
         if: always() && github.event_name != 'pull_request'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: engine/health
           key: engine-health-${{ github.run_id }}

@@ -263,6 +263,11 @@ const CSS = `
     await p.click('#learn-back'); await p.click('#learn-tips-btn'); await p.waitForSelector('#learn-tips:not([hidden])'); await top();
     await scene('tips', ['Tips and tricks puts the moves that solve most puzzles on one page.']);
     await p.click('#tips-back'); await p.click('#learn-exit'); await p.waitForSelector('#screen-home:not([hidden])'); await prep(); await top();
+    if (await p.isVisible('#hero-case')) {
+      await hl('#hero-case'); await point('#hero-case-go');
+      await scene('hero-case', ["At the top is Today's case: a new numbered mystery every day, the same one for everyone.", 'Solve one each day to build a streak. Seven days in a row earns a streak freeze, which covers a day you miss.']);
+      await clearFx();
+    }
     if (await p.isVisible('#quick-btn')) {
       await hl('#quick-btn'); await point('#quick-btn');
       await scene('quick', ['In a hurry? Play a quick puzzle starts a small Easy case straight away, with no choices to make.']);
@@ -323,6 +328,11 @@ const CSS = `
     await scene('playstyle', ['Under More options, Full experience adds scenes, characters and sound.', 'Silent mode keeps only the story, the grid, the clues and the answer key.']);
     await clearFx();
     await p.evaluate(() => { document.querySelector('#more-options').open = false; });
+    if (await p.isVisible('#calm-pick')) {
+      await scrollTo('#calm-pick-row'); await hl('#calm-pick-row'); await point('#calm-pick');
+      await scene('calm', ['Prefer to relax? Tick Calm mode.', 'There is no clock and no racing, the sound is softer, and hints are gentle. Your streaks and badges still count.']);
+      await clearFx();
+    }
     await scrollTo('#gen-btn'); await hl('#gen-btn'); await point('#gen-btn');
     await scene('generate', ['Press Generate puzzle, and your story is written in a moment.']);
     await clearFx();
@@ -450,7 +460,12 @@ const CSS = `
     await p.waitForTimeout(4000);
     if (await p.isVisible('#share-result')) {
       await scrollTo('#share-result'); await hl(['#solved-badges', '#share-result']);
-      await scene('share', ['Solving puzzles earns badges, like First case closed.', 'Press Share my result to send friends a picture of your win. It never gives the answers away.']);
+      await scene('share', ['Solving puzzles earns badges, like First case closed.', 'Press Share my result to send friends your score and a picture of your win. It never gives the answers away.']);
+      await clearFx();
+    }
+    if (await p.isVisible('#quick-next')) {
+      await scrollTo('#quick-next'); await hl('#quick-next');
+      await scene('quick-next', ['Want one more? The game suggests a quick puzzle from its other games, a different one each day.']);
       await clearFx();
     }
     if (await p.isVisible('#challenge-btn')) {
@@ -518,7 +533,7 @@ const CSS = `
     card('online', ['You can also play with other detectives.']);
     if (await p.isVisible('#sync-line')) {
       await scrollTo('#sync-line'); await hl('#sync-line');
-      await scene('sync', ['You can play as a guest, with a few new puzzles a day in every game, plus the daily puzzle, saved puzzles and How to play.', 'A free account gives you unlimited puzzles, and keeps your puzzles, progress and settings in step on the website, the desktop app and your phone.']);
+      await scene('sync', ['You can play as a guest, with one new puzzle a day across every game, plus the daily puzzle, saved puzzles and How to play.', 'A free account gives you unlimited puzzles, and keeps your puzzles, progress and settings in step on the website, the desktop app and your phone.']);
       await clearFx();
       if (await p.isVisible('#player-chip')) {
         await hl('#player-chip');
@@ -641,6 +656,16 @@ const CSS = `
     await p.click('#menu-btn'); await p.click('[data-cmd=settings]'); await p.waitForTimeout(300); await prep();
     await p.evaluate(() => document.querySelector('#sound-settings').scrollIntoView({ block: 'center' })); await p.waitForTimeout(200);
     await scene('settings', ['In Settings, sound effects and theme music start on, and you can turn either one off.', 'Learn from how I play tunes your next puzzles to suit you.']);
+    if (await p.isVisible('#access-settings')) {
+      await p.evaluate(() => document.querySelector('#access-settings').scrollIntoView({ block: 'center' })); await p.waitForTimeout(200); await hl('#access-settings');
+      await scene('access', ['Under Accessibility, you can turn on captions to show the words on screen whenever a voice speaks.', 'Reduce motion turns off animations, and High contrast under Colors makes everything easier to see.']);
+      await clearFx();
+    }
+    if (await p.isVisible('#reminder-settings')) {
+      await p.evaluate(() => document.querySelector('#reminder-settings').scrollIntoView({ block: 'center' })); await p.waitForTimeout(200); await hl('#reminder-settings');
+      await scene('reminder', ['And a free daily reminder lets you know when each new case is ready, at the time you pick.']);
+      await clearFx();
+    }
     await p.evaluate(() => document.querySelector('#language-settings').scrollIntoView({ block: 'start' })); await p.waitForTimeout(200);
     await scene('language', ['And play in your own language.', 'US English is the default, and you can choose any of 100 languages under Language.', 'The game translates itself as you play, and the English button at the top shows the original at any time.']);
     await p.keyboard.press('Escape');

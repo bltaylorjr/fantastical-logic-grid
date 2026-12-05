@@ -39,9 +39,11 @@
 # Only some games: repository variable DAILY_PUZZLE_GAMES (e.g. np,cm; empty or
 # unset = all nine; none = the Logic Grid only).
 # Pause it: repository variable DAILY_PUZZLE_SOCIAL = off.
-# Skip some sites: repository variable SOCIAL_SITES_OFF (default facebook,instagram,threads,
-# switched off 11 Nov 2026; set it to none to post everywhere again);
-# the rest still post. Also stops scheduled ads to those sites (marketing-post.yml).
+# Skip some sites: repository variable SOCIAL_SITES_OFF (default threads; Facebook and
+# Instagram were off 11 Nov to 2 Dec 2026; set it to none to post everywhere). On
+# Facebook and Instagram only The Fantastical Logic Grid's daily puzzle goes up, one a day
+# (Meta posting rules); the other sites get every game. The switch also stops scheduled
+# ads to those sites (marketing-post.yml).
 # Uses the marketing autopilot's Facebook keys (META_PAGE_ID, META_PAGE_TOKEN;
 # Instagram also needs instagram_basic and instagram_content_publish on the key).
 # Free: scheduled GitHub Actions on a public repo, the Facebook Graph API and Gmail.
@@ -123,7 +125,7 @@ jobs:
           exit 0   # the next step reads the results and emails the owner about any that are not ok
       - name: Remember which sites already have today's puzzle
         if: always() && steps.make.outcome != 'skipped'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: out/posted
           key: daily-posted-${{ steps.make.outputs.day }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -139,9 +141,11 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           OWNER_TASKS_TO: ${{ secrets.OWNER_TASKS_TO }}
-          # Sites switched off: Meta (Facebook, Instagram, Threads) since 11 Nov 2026 at the owner's request.
-          # Repository variable SOCIAL_SITES_OFF overrides it; set it to none to post everywhere again.
-          SOCIAL_SITES_OFF: ${{ vars.SOCIAL_SITES_OFF || 'facebook,instagram,threads' }}
+          # Sites switched off: Threads (Meta). Facebook and Instagram were off from 11 Nov 2026 and
+          # back on from 2 Dec 2026 at the owner's request, at a pace that keeps within Meta's
+          # posting rules (scripts/marketing-post.py, META_SITES).
+          # Repository variable SOCIAL_SITES_OFF overrides it; set it to none to post everywhere.
+          SOCIAL_SITES_OFF: ${{ vars.SOCIAL_SITES_OFF || 'threads' }}
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
@@ -174,7 +178,7 @@ jobs:
           exit 1
       - name: Save which sites have today's puzzle, for a re-run
         if: always() && hashFiles('out/posted/**') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: out/posted
           key: daily-posted-${{ steps.make.outputs.day }}-${{ github.run_id }}-${{ github.run_attempt }}

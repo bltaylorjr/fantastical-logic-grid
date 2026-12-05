@@ -743,6 +743,24 @@ uses a secret, variable or binding that is not listed there.
 
 ## Desktop and mobile apps
 
+### Game sites with adverts (CrazyGames, GameDistribution, Poki)
+
+**Why:** Each of these sites shows the web game to its own players and pays a share of the advert money. The **Game site zip** workflow builds one copy per site with that site's advert kit (docs/PORTALS.md, admin > Game sites). GameDistribution also needs its game id inside the copy.
+
+**Cost:** Free to join. The sites keep part of the advert money (GameDistribution pays 33%; CrazyGames and Poki set the share per game).
+
+| Name | Where | Notes |
+| --- | --- | --- |
+| `FLG_GD_GAME_ID` | GitHub repository variable | Value: `the game id GameDistribution shows` Put into the GameDistribution copy so its adverts are paid to this account. Without it the other copies still build. Optional. |
+
+**Steps:**
+
+1. Sign up free at <https://developer.gamedistribution.com>, add a new game, and copy its **Game ID**.
+2. Add the variable `FLG_GD_GAME_ID` with that id at <https://github.com/bltaylorjr/fantastical-logic-grid/settings/variables/actions>, then run **Game site zip** (<https://github.com/bltaylorjr/fantastical-logic-grid/actions/workflows/portal.yml>).
+3. Upload the zips from the **web-portal** release as the steps in admin > **Game sites** say.
+
+**Links:** [GitHub variables](https://github.com/bltaylorjr/fantastical-logic-grid/settings/variables/actions) · [web-portal release](https://github.com/bltaylorjr/fantastical-logic-grid/releases/tag/web-portal) · [Full guide (docs/PORTALS.md)](https://github.com/bltaylorjr/fantastical-logic-grid/blob/main/docs/PORTALS.md)
+
 ### App keys for the Windows and Android apps
 
 **Why:** The apps ask for an app key the first time they open. The Worker signs each activated key with this private key, and the apps check that signature with the matching public key built into them, so they keep working offline. Until this secret is set the apps open without a key.
@@ -827,6 +845,26 @@ uses a secret, variable or binding that is not listed there.
 
 ## Marketing autopilot (posting the approved ads)
 
+### Reddit daily game
+
+**Why:** Uploads the Daily Case File Reddit app (reddit/) from GitHub, so the game posts its daily case to its subreddit and people solve it inside Reddit. Without it the app is still built and tested, but not uploaded.
+
+**Cost:** Free.
+
+| Name | Where | Notes |
+| --- | --- | --- |
+| `DEVVIT_AUTH_TOKEN` | GitHub repository secret | The whole contents of ~/.devvit/token after `npx devvit login` with the game's Reddit account. Optional. |
+
+**Steps:**
+
+1. Make a Reddit account for the game and create the subreddit r/TheLogicGrid.
+2. On a computer with Node.js, run `npx devvit login` and sign in with that account.
+3. Open <https://github.com/bltaylorjr/fantastical-logic-grid/settings/secrets/actions> and click **New repository secret** (or the pencil next to `DEVVIT_AUTH_TOKEN`).
+4. Name: `DEVVIT_AUTH_TOKEN`. Secret: the whole contents of the file `.devvit/token` in your home folder. Click **Add secret**.
+5. Run **Reddit app** (<https://github.com/bltaylorjr/fantastical-logic-grid/actions/workflows/reddit-app.yml>) or press **Build now** in admin > Editions > Reddit daily game, then install the app on the subreddit at <https://developers.reddit.com/my/apps>.
+
+**Links:** [Devvit apps](https://developers.reddit.com/my/apps) · [Full guide (reddit/README.md)](https://github.com/bltaylorjr/fantastical-logic-grid/blob/main/reddit/README.md)
+
 ### Bluesky (automatic posts)
 
 **Why:** Lets the marketing autopilot post approved Bluesky ads on their day. Also posts the daily puzzle (both slides) every morning. Without it, the Bluesky ad is emailed to you to post by hand.
@@ -907,7 +945,7 @@ uses a secret, variable or binding that is not listed there.
 | `META_PAGE_TOKEN` | GitHub repository secret | A Page access token made from a long-lived user token, so it does not expire. Also used for Instagram. |
 | `INSTAGRAM_ACCOUNT_ID` | GitHub repository secret | The Instagram business account id linked to the Page (a number). |
 | `DAILY_PUZZLE_SOCIAL` | GitHub repository variable | Value: `off` Only to pause the daily puzzle post to the Facebook Page and Instagram (.github/workflows/daily-puzzle-social.yml). Delete it to post again. Optional. |
-| `SOCIAL_SITES_OFF` | GitHub repository variable | Value: `none` Sites to post nothing to: no daily puzzle, no scheduled ads, no post-by-hand reminders (scripts/marketing-post.py). Meta (facebook,instagram,threads) is switched off by default since 11 Nov 2026; set it to `none` to post everywhere again, or list the sites to skip, for example `facebook,instagram`. Optional. |
+| `SOCIAL_SITES_OFF` | GitHub repository variable | Value: `none` Sites to post nothing to: no daily puzzle, no scheduled ads, no post-by-hand reminders (scripts/marketing-post.py). Threads is switched off by default; Facebook and Instagram post again since 2 Dec 2026, at most one daily puzzle and one ad a day each, to keep within Meta's posting rules. Set it to `none` to post everywhere, or list the sites to skip, for example `facebook,instagram`. Optional. |
 | `DAILY_PUZZLE_GAMES` | GitHub repository variable | Value: `np,cm,sc,pg,ml,sk,sf,ll,ib` Which other games' daily puzzles are posted after the Logic Grid's (scripts/social-games.mjs): leave it unset for all nine, list some (for example `np,cm`), or `none` for the Logic Grid only. Optional. |
 
 **Steps:**
@@ -925,7 +963,7 @@ uses a secret, variable or binding that is not listed there.
 11. For Instagram: make the game's Instagram a free **Business** or **Creator** account (**Settings** > **Account type and tools**) and link it to the Page (Page **Settings** > **Linked accounts** > **Instagram**). Make the token again with the Instagram permissions ticked and update `META_PAGE_TOKEN`. Then in the Explorer run `<page id>?fields=instagram_business_account` and add its `id` as the secret `INSTAGRAM_ACCOUNT_ID`.
 12. Test: <https://github.com/bltaylorjr/fantastical-logic-grid/actions/workflows/marketing-post.yml> > **Run workflow** with mode `check`. Facebook Page (and Instagram) should say connected.
 13. The same keys post the daily puzzle every morning after it passes its checks (<https://github.com/bltaylorjr/fantastical-logic-grid/actions/workflows/daily-puzzle-social.yml>). To pause it, open <https://github.com/bltaylorjr/fantastical-logic-grid/settings/variables/actions>, click **New repository variable**, name `DAILY_PUZZLE_SOCIAL`, value `off`. Delete the variable to start again. NINETIMESNINE, Cage Math, Sum Cross, Picture Grid, More or Less, Skyline, Star Field, Loop Line and Island Bridges post their daily puzzles right after (each checked first, each with its answer key page at `<game>/daily/<date>/`); a game with its daily puzzle switched off in admin is skipped. To post only some of them, add the repository variable `DAILY_PUZZLE_GAMES` (for example `np,cm`, or `none`).
-14. Facebook, Instagram and Threads are switched off (since 11 Nov 2026): nothing is posted there. To post to them again, open <https://github.com/bltaylorjr/fantastical-logic-grid/settings/variables/actions>, click **New repository variable**, name `SOCIAL_SITES_OFF`, value `none`. To switch off other sites instead, list them, for example `facebook,instagram`.
+14. Facebook and Instagram post again since 2 Dec 2026, at a pace within Meta's rules: one daily puzzle and at most one ad a day on each. Threads stays off. To switch sites off, open <https://github.com/bltaylorjr/fantastical-logic-grid/settings/variables/actions>, click **New repository variable**, name `SOCIAL_SITES_OFF`, and list them, for example `facebook,instagram,threads`. Value `none` posts everywhere.
 
 **Links:** [Meta apps](https://developers.facebook.com/apps) · [Graph API Explorer](https://developers.facebook.com/tools/explorer) · [Full guide (scripts/marketing-post.py)](https://github.com/bltaylorjr/fantastical-logic-grid/blob/main/scripts/marketing-post.py)
 

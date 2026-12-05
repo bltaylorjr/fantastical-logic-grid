@@ -43,3 +43,43 @@ To update it later, upload the new zip from the release and delete the old one.
 
 Visits from itch.io count under the source **itch** in the admin Marketing
 section, because the game reads the page it was opened from.
+
+## Game sites that pay from adverts: CrazyGames, GameDistribution, Poki
+
+These three sites show the game to their own players and pay part of the
+advert money. Each gets its own copy, built with its advert kit
+(`web/js/portal-ads.js`, `dist/portal-<site>`), on the same **web-portal**
+release:
+
+| Site | Zip | Sign up (free) | Share of advert money |
+| --- | --- | --- | --- |
+| CrazyGames | `the-fantastical-logic-grid-crazygames.zip` | https://developer.crazygames.com | Set per game by CrazyGames |
+| GameDistribution | `the-fantastical-logic-grid-gamedistribution.zip` | https://developer.gamedistribution.com | 33% of net advert revenue |
+| Poki | `the-fantastical-logic-grid-poki.zip` | https://developers.poki.com | Agreed per game with Poki |
+
+What these copies do differently:
+
+- The site's advert kit loads. It hears when a puzzle starts and stops, and
+  a solve counts as a happy moment (CrazyGames).
+- An advert may play **only between puzzles**: when a new puzzle opens after
+  one was solved, at most once every 3 minutes, never in the first 3 minutes.
+  The game's sound is held while it plays.
+- These sites do not allow links to other websites, outside sign-in or
+  payments, so the copies hide sign-in, Support the game, Challenge a friend,
+  Share my result, emails and **Play on thelogicgrid.com**, and block every
+  link that leaves the game.
+- Their security policy lets scripts, frames and pictures load over https,
+  because adverts come from many advert companies. These copies are served
+  only from the game site's domain.
+- The Worker accepts calls from `https://*.crazygames.com`,
+  `https://*.poki-gdn.com` and `https://*.gamedistribution.com`
+  (`ALLOWED_ORIGINS`; a `*.` entry matches that site's subdomains only).
+  Check each site's real game address after the first upload, and add it if
+  it differs.
+
+GameDistribution needs its **Game ID** inside the copy: add it as the
+repository variable `FLG_GD_GAME_ID` (admin > Connections and setup > Game
+sites with adverts) and run **Game site zip** again.
+
+Upload steps for each site, a status tracker and monthly earnings are in
+admin > **Game sites**.

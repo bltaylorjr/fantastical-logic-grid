@@ -124,7 +124,7 @@ The main game, The Fantastical Logic Grid, turns every case into a brand new sto
 • Race other players or the computer, and challenge friends to beat your time
 • VoiceOver friendly, with dark and high-contrast colors and a Silent mode
 
-Free, with no ads. Guests can play a few new puzzles a day; a free account (email only) gives unlimited puzzles, syncs your saves and lets you race.
+Free, with no ads. Guests can play one new puzzle a day; a free account (email only) gives unlimited puzzles, syncs your saves and lets you race.
 
 - **Category:** Games, sub-categories Puzzle and Board
 - **Support URL:** https://thelogicgrid.com/ (contact: support@thelogicgrid.com)
@@ -141,7 +141,8 @@ These match `mobile/ios/LogicGrid/PrivacyInfo.xcprivacy`.
 - **Identifiers > User ID**: App Functionality. Linked. Not tracking.
 - **User Content > Gameplay Content**: App Functionality (synced saves). Linked. Not tracking.
 - **User Content > Other User Content**: App Functionality (ideas and problem reports). Linked. Not tracking.
-- **Usage Data > Product Interaction**: Analytics, App Functionality. Not linked. Not tracking. (Can be turned off in Settings > Learning.)
+- **Location > Coarse Location**: Analytics. Linked to the user. Not tracking. (Only while signed in: city, region and country of the connection, kept 180 days.)
+- **Usage Data > Product Interaction**: Analytics, App Functionality. Linked to the user. Not tracking. (Anonymous play summaries are not linked and can be turned off in Settings > Learning; while signed in, the days played and roughly how long the game was open are kept with the account.)
 - **Diagnostics > Crash Data**: App Functionality. Not linked. Not tracking.
 
 ## Age rating answers
@@ -156,7 +157,7 @@ is no chat). Unrestricted web access: No. Gambling, contests: No. Expect **4+**
 > The Logic Grid is a set of logic puzzle games. All game content is bundled
 > in the app and works offline. No sign-in is needed to review: open The
 > Fantastical Logic Grid from the games list, pick a difficulty and a theme,
-> then Start (guests get a few new puzzles a day). A
+> then Start (guests get one new puzzle a day). A
 > free account (email only) gives unlimited puzzles, syncs saves and races; it can be deleted in Menu > Account and
 > sync > Delete account. Screen names typed by players are approved by an admin
 > before anyone sees them, and players can report problems from Menu > Report a

@@ -329,6 +329,34 @@ if (!portalHtml.includes('content="portal"')) throw new Error('Could not mark th
 writeFileSync(join(portal, 'index.html'), portalHtml);
 console.log('Built dist/portal for game sites such as itch.io.');
 
+// 4c. dist/portal-<site>: copies for game sites that pay from adverts
+// (web/js/portal-ads.js loads their advert kit). Their adverts come from many
+// advert companies' addresses, so the security policy lets scripts, frames
+// and pictures load over https. These copies are only ever served from the
+// game site's own domain, never from thelogicgrid.com. GameDistribution needs
+// its game id in the copy: repository variable FLG_GD_GAME_ID (docs/PORTALS.md).
+const AD_PORTALS = ['crazygames', 'gamedistribution', 'poki'];
+for (const siteName of AD_PORTALS) {
+  const dir = join(root, 'dist', `portal-${siteName}`);
+  rmSync(dir, { recursive: true, force: true });
+  cpSync(portal, dir, { recursive: true });
+  const gdId = siteName === 'gamedistribution' ? String(process.env.FLG_GD_GAME_ID || '').replace(/[^\w-]/g, '') : '';
+  let page = readFileSync(join(dir, 'index.html'), 'utf8');
+  page = page.replace(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/, (m, policy) => {
+    const p = policy
+      .replace(/script-src ([^;]*)/, "script-src $1 https:")
+      .replace(/img-src ([^;]*)/, 'img-src $1 https:')
+      .replace(/media-src ([^;]*)/, 'media-src $1 https:')
+      .replace(/connect-src ([^;]*)/, 'connect-src $1 https: wss:')
+      .replace("frame-src 'none'", 'frame-src https:')
+      .replace("form-action 'self'", "form-action 'self' https:");
+    return `<meta http-equiv="Content-Security-Policy" content="${p}">`;
+  }).replace('<meta name="flg-mode" content="portal">', `<meta name="flg-mode" content="portal">\n<meta name="flg-portal" content="${siteName}">${gdId ? `\n<meta name="flg-gd-id" content="${gdId}">` : ''}`);
+  if (!page.includes(`content="${siteName}"`) || !page.includes('frame-src https:')) throw new Error(`Could not make the ${siteName} copy`);
+  writeFileSync(join(dir, 'index.html'), page);
+}
+console.log(`Built dist/portal-{${AD_PORTALS.join(',')}} for game sites with adverts.`);
+
 // 5. dist/site: the web build plus host settings files and a deploy guide,
 // ready to upload to any static host (see hosting/DEPLOY.md).
 const site = join(root, 'dist', 'site');

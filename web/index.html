@@ -113,6 +113,12 @@
       <p class="eyebrow">Story logic puzzles</p>
       <h1 class="hero-title" id="hero-h">The Fantastical Logic Grid<sup class="tm" aria-hidden="true">™</sup></h1>
       <p class="hero-tag">Every case is a brand new story. Read the clues, fill the grid, close the case.</p>
+      <div class="hero-case" id="hero-case" role="region" aria-labelledby="hero-case-h" hidden>
+        <p class="hero-case-top"><span class="eyebrow" id="hero-case-h">Today's case</span> <span class="hero-case-streak" id="hero-case-streak" hidden></span></p>
+        <p class="hero-case-title"><b id="hero-case-no"></b> <span id="hero-case-title"></span></p>
+        <p class="hero-case-meta muted" id="hero-case-meta"></p>
+        <button class="btn primary" type="button" id="hero-case-go">Open today's case</button>
+      </div>
       <div class="hero-actions">
         <button class="btn primary big" type="button" id="continue-btn" hidden><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg> <span>Continue <small id="continue-name"></small></span></button>
         <button class="btn big" type="button" id="quick-btn">Play a quick puzzle</button>
@@ -182,6 +188,7 @@
         </details>
         <p class="preview" id="preview" aria-live="polite"></p>
         <p class="warn" id="size-warning" hidden></p>
+        <p class="calm-pick" id="calm-pick-row"><label class="check"><input type="checkbox" id="calm-pick"> <span><b>Calm mode</b> <small class="help">No clock, no races, softer sound and gentle hints. Streaks and badges still count.</small></span></label></p>
         <div class="gen-row">
           <button class="btn primary big" type="submit" id="gen-btn">Generate puzzle</button>
           <p class="gen-status" id="gen-status" role="status" aria-live="polite"></p>
@@ -219,7 +226,7 @@
 
     <section class="card compete-card" id="compete-section" aria-labelledby="compete-h" hidden>
       <h2 id="compete-h">Play against others</h2>
-      <p class="lede" id="compete-intro">Race other detectives on the very same puzzle and climb the scoreboard. Guests can play a few new puzzles a day without an account.</p>
+      <p class="lede" id="compete-intro">Race other detectives on the very same puzzle and climb the scoreboard. Guests can play one new puzzle a day without an account.</p>
       <p class="compete-me" id="compete-me" hidden></p>
       <div class="compete-actions" id="compete-actions"></div>
       <div class="invites" id="compete-invites" hidden></div>
@@ -346,14 +353,25 @@
     <p class="char-line cheer media" id="solved-cheer" hidden></p>
     <p class="ending" id="ending"></p>
     <dl class="solved-stats" id="solved-stats"></dl>
+    <div class="row-inline share-row"><button class="btn primary" type="button" id="share-result"><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg> Share my result</button><button class="btn" type="button" id="challenge-btn" hidden>Challenge a friend</button><span class="help" id="share-note" role="status"></span></div>
     <p class="streak-line" id="solved-streak" hidden></p>
     <p class="streak-line" id="solved-daily-numbers" hidden></p>
     <div class="new-badges" id="solved-badges" hidden></div>
+    <div class="reminder-ask" id="reminder-ask" role="region" aria-labelledby="reminder-ask-h" hidden>
+      <h3 id="reminder-ask-h">Want a daily reminder?</h3>
+      <p id="reminder-ask-text">We'll let you know when each new case is ready, once a day at the time you pick. Free, and off again in one tap.</p>
+      <div class="row-inline" id="reminder-ask-controls"><label for="reminder-ask-hour" class="sr-only">Time</label><select id="reminder-ask-hour"></select><button class="btn primary" type="button" id="reminder-ask-go">Remind me</button><button class="btn quiet" type="button" id="reminder-ask-no">No thanks</button></div>
+      <p class="help" id="reminder-ask-note" role="status"></p>
+    </div>
+    <div class="quick-next" id="quick-next" role="region" aria-labelledby="quick-next-h" hidden>
+      <h3 id="quick-next-h">One more quick puzzle?</h3>
+      <p><b id="quick-next-name"></b> <span id="quick-next-blurb"></span></p>
+      <button class="btn" type="button" id="quick-next-go">Play it</button>
+    </div>
     <div class="support-ask" id="support-ask" role="region" aria-label="Support the game" hidden>
       <p id="support-ask-text"></p>
       <div class="row-inline"><a class="btn primary" id="support-ask-go" href="#" target="_blank" rel="noopener">Support the game</a><button class="btn primary" type="button" id="support-ask-how" hidden>See how</button><button class="btn" type="button" id="support-ask-later">Maybe later</button><button class="btn quiet" type="button" id="support-ask-never">Don't ask again</button></div>
     </div>
-    <div class="row-inline share-row"><button class="btn" type="button" id="share-result"><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg> Share my result</button><button class="btn" type="button" id="challenge-btn" hidden>Challenge a friend</button><span class="help" id="share-note" role="status"></span></div>
     <div class="compete-result" id="challenge-result" hidden></div>
     <div class="compete-result" id="compete-result" hidden></div>
     <div class="feedback" id="feedback">
@@ -380,6 +398,8 @@
     </div>
   </section>
 </main>
+
+<p class="speech-caption" id="speech-caption" aria-hidden="true" hidden></p>
 
 <!-- ============ NINETIMESNINE: the numbers game (modules/number-place) ============ -->
 <main id="screen-np" class="screen" tabindex="-1" hidden>
@@ -632,6 +652,16 @@
       </div>
       <p class="help">The Sound button at the top of a puzzle turns all sound off and on in one tap.</p>
     </fieldset>
+    <fieldset id="reminder-settings" hidden><legend>Daily case reminder</legend>
+      <p class="help" id="reminder-set-text">A free reminder once a day, at the time you pick, when the new case is ready.</p>
+      <div class="row-inline" id="reminder-set-controls"><label for="reminder-set-hour">Time</label><select id="reminder-set-hour"></select><button class="btn" type="button" id="reminder-set-toggle">Turn on</button></div>
+      <p class="help" id="reminder-set-note" role="status"></p>
+    </fieldset>
+    <fieldset id="access-settings"><legend>Accessibility: easier to see and hear</legend>
+      <label class="check"><input type="checkbox" name="showCaptions"> Captions: show the words on screen while voices speak <small class="help">off unless you turn it on</small></label>
+      <label class="check"><input type="checkbox" name="stillMotion"> Reduce motion: no animations or solve effects</label>
+      <p class="help">For the clearest screen, pick High contrast under Colors. Marks are always shapes (X, O and ?), never color alone.</p>
+    </fieldset>
     <fieldset><legend>Colors</legend>
       <label class="radio"><input type="radio" name="colorTheme" value="system"> Match my device</label>
       <label class="radio"><input type="radio" name="colorTheme" value="light"> Light</label>
@@ -640,6 +670,7 @@
     </fieldset>
     <fieldset><legend>Mode</legend>
       <label class="check"><input type="checkbox" name="silent"> Silent mode: only the story, grid, clues and answer key. No pictures, sound, music or animation.</label>
+      <label class="check" id="calm-setting"><input type="checkbox" name="calm"> Calm mode: no clock, no races or scoreboard, softer sound and gentle hints. Streaks and badges still count.</label>
     </fieldset>
     <fieldset id="language-settings"><legend>Language</legend>
       <div class="field"><label for="language">Game language</label><select id="language" name="language" translate="no" aria-describedby="language-help"></select></div>
@@ -742,7 +773,7 @@
   <section aria-labelledby="msg-convs-h">
     <h3 id="msg-convs-h">You and the team</h3>
     <div id="msg-signed-out" hidden>
-      <p class="help">Sign in to write to the game's team and read their replies here. Guests can play a few new puzzles a day without an account.</p>
+      <p class="help">Sign in to write to the game's team and read their replies here. Guests can play one new puzzle a day without an account.</p>
       <div class="row-inline"><button class="btn primary" type="button" id="msg-signin">Sign in</button></div>
     </div>
     <div id="msg-signed-in" hidden>
@@ -777,7 +808,7 @@
       <p class="help" id="si-bio-who"></p>
       <div class="bio-error" id="si-bio-error" role="alert" hidden></div>
     </div>
-    <p class="help">Sign in for unlimited puzzles, and to keep your saved puzzles, progress and settings on every device: the website, the desktop app and your phone. Guests can play a few new puzzles a day without an account.</p>
+    <p class="help">Sign in for unlimited puzzles, and to keep your saved puzzles, progress and settings on every device: the website, the desktop app and your phone. Guests can play one new puzzle a day without an account.</p>
     <div class="field"><label for="si-email">Email or screen name</label><input type="text" id="si-email" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="si-email-help"><p class="help" id="si-email-help">A screen name works once you have chosen one for the scoreboard.</p></div>
     <div class="field"><label for="si-pass">Password</label><input type="password" id="si-pass" name="password" autocomplete="current-password" required></div>
     <label class="check"><input type="checkbox" data-show-pass> Show password</label>
@@ -893,29 +924,29 @@
     <summary>Read the transcript</summary>
       <p>Welcome to The Fantastical Logic Grid. Every case is a brand new story, and you are the detective. Each puzzle is a logic grid wrapped in a story. The story sets up a mystery, the clues give you the facts, and the grid is where you work out the answer. Every story is written fresh for you and never repeated. And every puzzle has exactly one answer you can reach without guessing.</p>
       <p>New to logic puzzles? Press How to play, at the top of every page. It teaches you to solve them step by step, on real grids. Five short lessons take you from your very first mark to solving a whole puzzle on your own. They cover every kind of clue, carrying facts across the grid, what-if thinking, and hints. Each step explains one idea, then you make the marks yourself. The game tells you when a mark does not fit, and Show me makes the marks for you if you are stuck.</p>
-      <p>Tips and tricks puts the moves that solve most puzzles on one page. In a hurry? Play a quick puzzle starts a small Easy case straight away, with no choices to make. Every day there is also a new Daily puzzle, the same one for everyone. Solve it each day to build a streak. With a free sign-in, you can get each day&#x27;s puzzle by email. Every Monday there is also a Puzzle of the week: a bigger Expert puzzle with a brand-new story.</p>
-      <p>Anyone can get the puzzle of the week and special edition puzzles by email, with no account. Choose Puzzle emails in the Menu, type your address, then press Confirm in the email we send you. Here&#x27;s how to play. Start on the New puzzle screen and pick a difficulty. Basic and Easy are perfect for beginners. Quantum Physicist is for true masterminds. And Theoretical Physicist is for the best of the best.</p>
+      <p>Tips and tricks puts the moves that solve most puzzles on one page. At the top is Today&#x27;s case: a new numbered mystery every day, the same one for everyone. Solve one each day to build a streak. Seven days in a row earns a streak freeze, which covers a day you miss. In a hurry? Play a quick puzzle starts a small Easy case straight away, with no choices to make. Every day there is also a new Daily puzzle, the same one for everyone. Solve it each day to build a streak.</p>
+      <p>With a free sign-in, you can get each day&#x27;s puzzle by email. Every Monday there is also a Puzzle of the week: a bigger Expert puzzle with a brand-new story. Anyone can get the puzzle of the week and special edition puzzles by email, with no account. Choose Puzzle emails in the Menu, type your address, then press Confirm in the email we send you. Here&#x27;s how to play. Start on the New puzzle screen and pick a difficulty. Basic and Easy are perfect for beginners. Quantum Physicist is for true masterminds. And Theoretical Physicist is for the best of the best.</p>
       <p>Next, choose a theme. Themes are grouped, like Mystery and Action, Imagination, or Science and Learning. Or pick Surprise me. Most themes also open a list of topics right under them, like which holiday or which kind of mystery. Pick one, or leave it on Any. Then pick a size. More categories and more items make a bigger, harder grid.</p>
-      <p>Under More options, Full experience adds scenes, characters and sound. Silent mode keeps only the story, the grid, the clues and the answer key. Press Generate puzzle, and your story is written in a moment. Here&#x27;s our case: The Perfect Crown. The buttons along the top help you as you play. Read the story first. It tells you who is involved, and it ends with the question you need to answer. Here, it&#x27;s: Who works as the Gift Shop Clerk? You can also press Read the story aloud to hear it.</p>
-      <p>Every character has a personality, shown under their name, and a voice of their own. Select a character&#x27;s portrait to hear the clues they remember, in their own words. Every clue is also in the clue list. To hear every clue in order, press Read the clues aloud. Each character tells their own clue, and the clue being read lights up. On your first Easy puzzle, coach tips appear above the grid to guide your first moves.</p>
-      <p>Now the grid. Each square is where two things meet, like a suspect and an age. Your job is to decide whether they go together. Click or tap a square once to mark an X. X means ruled out: these two don&#x27;t go together. Tap again for an O. O means confirmed: these two are a match. Tap a third time to clear the square.</p>
-      <p>Let&#x27;s solve it together, starting with the simplest clues. Clue 1 says Ada is 35 years old. Mark an O there. Clue 2 says Clara is not 40 years old, and Edith is not 40 years old. Mark an X there. Clue 3 says the suspect who works as the Photographer is 50 years old. Mark an O there.</p>
-      <p>Clue 4 says the suspect who is 40 years old works as the Gift Shop Clerk or Night Guard, so no other job is possible. Clue 5 says Ada is not 45 years old, and Edith is not 45 years old. Mark an X there. Clue 6 says the suspect who works as the Night Guard is 45 years old. Mark an O there. Ada is 35 years old, so Ada cannot go with any other age, and no other suspect can go with 35. Each row and each column in a section has exactly one match, so everything else in that line is an X.</p>
-      <p>The suspect who works as the Night Guard is 45 years old, so Night Guard cannot go with any other age, and no other job can go with 45. The suspect who works as the Photographer is 50 years old, so Photographer cannot go with any other age, and no other job can go with 50. In the full experience, each finished section also reveals more of the scene. Stuck? Press Hint. The first hint shows you which clue to use, and names the trick that cracks it. Press Which cell? for the exact square, then Explain why for the full reasoning. It ends with a short lesson on how that trick works, so you can spot it yourself next time. You can even let it mark the square for you.</p>
+      <p>Under More options, Full experience adds scenes, characters and sound. Silent mode keeps only the story, the grid, the clues and the answer key. Prefer to relax? Tick Calm mode. There is no clock and no racing, the sound is softer, and hints are gentle. Your streaks and badges still count. Press Generate puzzle, and your story is written in a moment. Here&#x27;s our case: The Silent Recipe. The buttons along the top help you as you play.</p>
+      <p>Read the story first. It tells you who is involved, and it ends with the question you need to answer. Here, it&#x27;s: Who arrived at 7:30 PM? You can also press Read the story aloud to hear it. Every character has a personality, shown under their name, and a voice of their own. Select a character&#x27;s portrait to hear the clues they remember, in their own words. Every clue is also in the clue list.</p>
+      <p>To hear every clue in order, press Read the clues aloud. Each character tells their own clue, and the clue being read lights up. On your first Easy puzzle, coach tips appear above the grid to guide your first moves. Now the grid. Each square is where two things meet, like a suspect and an arrival time. Your job is to decide whether they go together.</p>
+      <p>Click or tap a square once to mark an X. X means ruled out: these two don&#x27;t go together. Tap again for an O. O means confirmed: these two are a match. Tap a third time to clear the square. Let&#x27;s solve it together, starting with the simplest clues. Clues 1 and 2 each rule out pairs directly. Mark an X for each one.</p>
+      <p>Clue 3 says Clara arrived at 7:30 PM or 8:00 PM, so no other arrival is possible. Clues 4, 5, 6 and 7 each rule out pairs directly. Mark an X for each one. Clue 8 says Basil did not arrive at 7:45 PM. Mark an X there. 7:30 PM is the only arrival left for Dorian. Mark an O there. When only one square is left in a row or column, it must be the answer.</p>
+      <p>Dorian arrived at 7:30 PM, so Dorian cannot go with any other arrival, and no other suspect can go with 7:30 PM. Each row and each column in a section has exactly one match, so everything else in that line is an X. In the full experience, each finished section also reveals more of the scene. Stuck? Press Hint. The first hint shows you which clue to use, and names the trick that cracks it. Press Which cell? for the exact square, then Explain why for the full reasoning. It ends with a short lesson on how that trick works, so you can spot it yourself next time. You can even let it mark the square for you.</p>
       <p>Press Check at any time to see whether any of your marks are wrong. Made a mistake? Undo and Redo take back any move, as many times as you like. Want a fresh start? Press Start over. It clears your marks and resets the timer, hints and checks. Your notes stay unless you choose to clear them, and Undo can bring everything back. Prefer words to grids? List view lets you choose each match from a menu. The game also works fully by keyboard and with a screen reader.</p>
-      <p>When you think you know, answer the questions under the clues, and press Check answers. Want to jot something down? Press My notes and type. Press Save to keep them, or Close to get back to the puzzle. Only you can see your notes, even in a race. Keep going the same way, clue by clue, until the whole grid is filled in. Case closed! Greta works as the Gift Shop Clerk, and Greta only hid the queen&#x27;s crown to test the new alarms. You also see your time and a suggestion for your next puzzle.</p>
-      <p>Every solve ends with a celebration, like confetti, fireworks, ribbons, balloons or shooting stars. Silent mode and your device&#x27;s reduce motion setting turn it off. Solving puzzles earns badges, like First case closed. Press Share my result to send friends a picture of your win. It never gives the answers away. Challenge a friend makes a link to this very puzzle, with your time to beat. Your friend needs no account, and you both see who was quicker.</p>
+      <p>When you think you know, answer the questions under the clues, and press Check answers. Want to jot something down? Press My notes and type. Press Save to keep them, or Close to get back to the puzzle. Only you can see your notes, even in a race. Keep going the same way, clue by clue, until the whole grid is filled in. Case closed! The mystery is solved! Dorian arrived at 7:30 PM, and the secret recipe is found hidden in a flowerpot. You also see your time and a suggestion for your next puzzle.</p>
+      <p>Every solve ends with a celebration, like confetti, fireworks, ribbons, balloons or shooting stars. Silent mode and your device&#x27;s reduce motion setting turn it off. Solving puzzles earns badges, like First case closed. Press Share my result to send friends your score and a picture of your win. It never gives the answers away. Want one more? The game suggests a quick puzzle from its other games, a different one each day. Challenge a friend makes a link to this very puzzle, with your time to beat. Your friend needs no account, and you both see who was quicker.</p>
       <p>If you like, rate the puzzle from 1 to 5 stars, where 5 is excellent, and say whether it felt too easy, just right or too hard. It is optional. The game learns from your answers and tunes your next puzzle to suit you. You can print any puzzle, blank or with your marks, with the answer key on its own page. Your progress saves automatically. Come back any time and pick up where you left off, from Saved puzzles. My stats and badges, in the Menu, shows your totals, best times, favorite themes, your daily streak and every badge to earn.</p>
       <p>Press Help to see every keyboard shortcut. And Introduction, at the top of every page, plays this video again. Play in light or dark colors, or in high contrast. And Silent mode is always there when you just want the puzzle. To play without opening a browser, choose Install the app on The Logic Grid home page. Download the Windows desktop app, which keeps itself up to date. Or add the game&#x27;s icon to your phone&#x27;s home screen. On your phone, the same button shows you how. On a phone, pull down from the top of the page to refresh. Your progress is saved first.</p>
-      <p>You can also play with other detectives. You can play as a guest, with a few new puzzles a day in every game, plus the daily puzzle, saved puzzles and How to play. A free account gives you unlimited puzzles, and keeps your puzzles, progress and settings in step on the website, the desktop app and your phone. The name at the top shows who you are playing as. Until you sign in, you play as Guest. Race the computer pits you against a computer player on a brand new puzzle. Pick how fast it plays, and the race bar shows how far along it is. Solve it first to win.</p>
+      <p>You can also play with other detectives. You can play as a guest, with one new puzzle a day across every game, plus the daily puzzle, saved puzzles and How to play. A free account gives you unlimited puzzles, and keeps your puzzles, progress and settings in step on the website, the desktop app and your phone. The name at the top shows who you are playing as. Until you sign in, you play as Guest. Race the computer pits you against a computer player on a brand new puzzle. Pick how fast it plays, and the race bar shows how far along it is. Solve it first to win.</p>
       <p>Create one with your email and a password. Keep me signed in is ticked, so you stay signed in on this device. Untick it on a shared computer. If you ever forget your password, Forgot password sends you a reset link. Once you are signed in, your puzzles sync on their own. Sign in on another device and they are waiting for you. Signed in, Printable puzzle pack in the Menu prints a few brand-new puzzles at once, with their answer keys. Pick how many, the difficulty and the theme. Each player gets a set number of packs a week.</p>
       <p>Once you are signed in, you pick a screen name. Type your own, or press Suggest a name and the game makes one up for you. It is the only thing other players see, and rude names are turned away. Don&#x27;t want one? Sign out instead, and you play as Guest. Your screen name now shows at the top. Play against others lets you race other players on the very same puzzle, and climb the scoreboard.</p>
       <p>To race, press Start a race. It uses the difficulty, theme and size you picked on the New puzzle screen. Share the race code or link with a friend. Or anyone can press Find a race to join an open race. Everyone gets the very same puzzle. The race bar shows the code, and Standings shows who is still solving.</p>
       <p>When you finish, you see your place. Fastest solve wins, and each hint adds time. The scoreboard ranks players this week and of all time. Every solve earns points, even when you play on your own. Press Scoring and race rules to see exactly how points are awarded. This week&#x27;s leaders are always in view at the top of the page. Select Scoreboard there to see the full board.</p>
       <p>To race one particular player, press Challenge a player and type their screen name. They see your challenge under Play against others, the next time they open the game. Accept starts the race on the very same puzzle. No thanks turns it down. Finally, make the game your own. In Settings, sound effects and theme music start on, and you can turn either one off. Learn from how I play tunes your next puzzles to suit you.</p>
-      <p>And play in your own language. US English is the default, and you can choose any of 100 languages under Language. The game translates itself as you play, and the English button at the top shows the original at any time. When the team writes to you, or posts news, you see a number on the Menu button in the desktop and phone apps. Messages and news, on The Logic Grid home page, has news from the game&#x27;s team for everyone. Signed in, you can write to the team with a question, an idea or a problem, and read their replies right here. Tick Email me, and you get a short email when the team writes back.</p>
-      <p>Dream up a character of your own with Suggest a character, in the menu. Answer a few questions about their name, look, personality and voice. The game&#x27;s team reviews every suggestion, and you might meet yours in a puzzle. Want to write a whole puzzle of your own? Submit Puzzle Ideas, in the menu, walks you through your story, your characters, the lists to match and the answer. It checks that your puzzle has exactly one answer, gives you a PDF to download or print, and saves it to your Saved puzzles.</p>
-      <p>That&#x27;s all you need: read the story, follow the clues, and mark your X&#x27;s and O&#x27;s. Welcome to The Fantastical Logic Grid. Happy sleuthing!</p>
+      <p>Under Accessibility, you can turn on captions to show the words on screen whenever a voice speaks. Reduce motion turns off animations, and High contrast under Colors makes everything easier to see. And a free daily reminder lets you know when each new case is ready, at the time you pick. And play in your own language. US English is the default, and you can choose any of 100 languages under Language. The game translates itself as you play, and the English button at the top shows the original at any time.</p>
+      <p>When the team writes to you, or posts news, you see a number on the Menu button in the desktop and phone apps. Messages and news, on The Logic Grid home page, has news from the game&#x27;s team for everyone. Signed in, you can write to the team with a question, an idea or a problem, and read their replies right here. Tick Email me, and you get a short email when the team writes back. Dream up a character of your own with Suggest a character, in the menu. Answer a few questions about their name, look, personality and voice. The game&#x27;s team reviews every suggestion, and you might meet yours in a puzzle.</p>
+      <p>Want to write a whole puzzle of your own? Submit Puzzle Ideas, in the menu, walks you through your story, your characters, the lists to match and the answer. It checks that your puzzle has exactly one answer, gives you a PDF to download or print, and saves it to your Saved puzzles. That&#x27;s all you need: read the story, follow the clues, and mark your X&#x27;s and O&#x27;s. Welcome to The Fantastical Logic Grid. Happy sleuthing!</p>
   </details>
   <div class="dlg-actions"><button class="btn" type="button" id="video-learn">How to play, step by step</button><button class="btn primary" type="button" id="video-close">Close</button></div>
 </dialog>
@@ -945,7 +976,7 @@
     <p class="help">Other players see only this name, on the scoreboard and in races. Never your email.</p>
     <div class="field"><label for="name-input">Screen name</label>
       <div class="name-row"><input type="text" id="name-input" maxlength="20" autocomplete="nickname" spellcheck="false" aria-describedby="name-rules" required><button class="btn" type="button" id="name-suggest">Suggest a name</button></div></div>
-    <p class="help" id="name-rules">Type your own, or press Suggest a name for one made up for you (press again for another). 3 to 20 letters or numbers. Spaces, dots, dashes and underscores are fine. Names must be friendly and not already taken. <span id="name-approval">A name you type yourself is checked by the game's team first, and until then other players see you as "New player". A suggested name shows straight away.</span></p>
+    <p class="help" id="name-rules">Type your own, or press Suggest a name for one made up for you (press again for another). 3 to 20 letters or numbers. Spaces, dots, dashes and underscores are fine. Names must be friendly and not already taken. The game's team checks every name you type and may change one that breaks the rules. <span id="name-approval">A name you type yourself is checked by the game's team first, and until then other players see you as "New player". A suggested name shows straight away.</span></p>
     <p class="sr-only" id="name-suggested" aria-live="polite"></p>
     <label class="check"><input type="checkbox" id="name-post"> Put my solved puzzles on the scoreboard</label>
     <label class="check"><input type="checkbox" id="name-invites"> Let other players challenge me by my screen name</label>

@@ -1,0 +1,44 @@
+# The Daily Case File on Reddit
+
+A Reddit app (Devvit Web) that posts the website's daily puzzle to the game's
+subreddit every morning (11:05 UTC, about 6 am Eastern) and lets people solve
+it right in the post. Admin: **Editions > Reddit daily game**.
+
+- `src/server/index.js`: Devvit's server. Reads the day's case from
+  `https://thelogicgrid.com/daily/puzzles/<date>.json` once and keeps it in
+  Redis, sends it to the post without the answers, checks a solve on the
+  server, times it from when that player first opened the case, and keeps
+  the day's board of fastest solvers.
+- `src/server/logic.js`: the parts that do not need Reddit (tested in
+  `test/logic.test.mjs`).
+- `src/client/`: the post's page: story, clues and the grid (tap: X, then ●).
+- `devvit.json`: the post, the server, the daily cron, the install trigger, a
+  moderator menu item **Post today's case**, and permission to fetch only
+  `thelogicgrid.com`.
+
+## Build and upload
+
+```
+cd reddit && npm install && npm run build && npm test && node test/client.e2e.cjs
+npx devvit upload
+```
+
+The **Reddit app** workflow (`.github/workflows/reddit-app.yml`, admin
+**Build now**) builds and tests it, and uploads it when the GitHub secret
+`DEVVIT_AUTH_TOKEN` is set. The CLI reads that variable in place of
+`~/.devvit/token`: its value is the whole contents of that file after
+`npx devvit login` on any computer.
+
+## Owner steps
+
+1. Make a Reddit account for the game and log in at https://developers.reddit.com.
+2. Create the subreddit r/TheLogicGrid (or change `dev.subreddit` in `devvit.json`).
+3. On a computer with Node.js: `npx devvit login`, then copy the contents of
+   `~/.devvit/token` (Windows: `%USERPROFILE%\.devvit\token`) into the GitHub
+   secret `DEVVIT_AUTH_TOKEN` (Connections and setup > Reddit daily game).
+4. Press **Build now** on the admin page; then install the app on the
+   subreddit from https://developers.reddit.com/my/apps. It posts the first
+   case when installed and a new one each morning.
+5. Reddit reviews apps that fetch outside sites (`thelogicgrid.com`); approval
+   comes by email. Reddit Developer Funds: check the current terms on
+   developers.reddit.com before counting on payouts.
