@@ -8,7 +8,7 @@ import {
 } from '../src/index.js';
 import { buildScenario, TOPICS } from '../src/topics.js';
 import { buildModel, randomSolution } from '../src/generator.js';
-import { buildStory } from '../src/story.js';
+import { buildStory, vetStory } from '../src/story.js';
 import { makeLanguage } from '../src/language.js';
 import { makeRng } from '../src/rng.js';
 import { storyBeats } from '../src/beats.js';
@@ -288,6 +288,40 @@ for (const diff of ['easy', 'medium', 'expert']) {
   check('no story id repeats when used ids are passed back', repeats === 0, `${repeats} repeats`);
   check('the last 3 stories never share an opening or an incident', sameScene === 0, `${sameScene} times`);
   check('story ids are in the puzzle', typeof used[0] === 'string' && used[0].startsWith('mystery|'));
+}
+// Stories read in a person's order and are vetted against their own puzzle
+// (Bobby, 2026-12-05): setting and cast first, then the event, then the job
+// ending on one question; no "mixed up" line; a story read under an old id
+// with a different mix-up part is never shown again; story moments follow
+// the puzzle's own event.
+{
+  const p = generatePuzzle({ difficulty: 'medium', theme: 'mystery', topic: 'whodunit', seed: 'order-1' });
+  const [setting, event, ...rest] = p.story.paragraphs;
+  const names = p.categories[0].items.map((it) => it.label);
+  check('story opens with the setting and the cast by name', names.every((n) => setting.includes(n)) && !names.some((n) => event.includes(n)), setting);
+  check('story ends on the job and one question', rest.at(-1).startsWith('Use the clues') && (rest.at(-1).match(/\?/g) || []).length === 1, rest.at(-1));
+  check('the goal question names what the story is about', p.story.prize && rest.at(-1).includes(p.story.prize));
+  const sc = buildScenario(THEMES.find((t) => t.id === 'mystery'), TOPICS.mystery.find((t) => t.id === 'whodunit'));
+  check('story leaves out the mix-up line', !sc.story.mishaps.some((m) => p.story.text.includes(m.slice(0, 25))));
+  const beats = storyBeats(p);
+  check('story moments follow the puzzle\'s own event or question', beats.length > 0 && beats.every((b) => b.text.includes(p.story.prize) || b.text.toLowerCase().includes(p.story.goal.slice(0, -1).toLowerCase())), beats.map((b) => b.text).join(' / '));
+  const old = { ...p, story: { ...p.story, prize: undefined } };
+  check('older saved puzzles still get story moments', storyBeats(old).every((b) => b.text && !/\{/.test(b.text)));
+  const oldId = p.story.id.replace(/\|m[^|]*/, '|m3');
+  const again = generatePuzzle({ difficulty: 'medium', theme: 'mystery', topic: 'whodunit', seed: 'order-1', usedStories: [oldId] });
+  check('a story read under an old id is never shown again', again.story.id.replace(/\|m[^|]*/, '') !== p.story.id.replace(/\|m[^|]*/, ''));
+  // The vetting catches a story that drifts from its puzzle.
+  const rng = makeRng('vet');
+  const model = buildModel({ rng, scenario: sc, K: 4, N: 4, weights: { less: 1 } });
+  model.sol = randomSolution(rng, 4, 4);
+  const goal = { cat: model.goal.cat, item: 0 };
+  const story = buildStory({ rng, scenario: sc, goal, model, L: makeLanguage(model) });
+  check('a built story passes its own vetting', vetStory(story, { scenario: sc, model, goal }).length === 0, vetStory(story, { scenario: sc, model, goal }).join('; '));
+  const other = model.cats[1].labels.find((_, i) => !(goal.cat === 1 && i === goal.item));
+  const drift = { ...story, paragraphs: [story.paragraphs[0].replace(model.cats[0].labels[1], 'someone'), `${story.paragraphs[1]} The ${other} was there too.`, ...story.paragraphs.slice(2)] };
+  drift.text = drift.paragraphs.join('\n\n');
+  const found = vetStory(drift, { scenario: sc, model, goal });
+  check('vetting catches a story that leaves someone out or names a non-answer item', found.some((x) => x.startsWith('never introduces')) && found.some((x) => x.includes(`"${other}"`)), found.join('; '));
 }
 // The same holds within every topic, and across topics when "Any" is chosen.
 {

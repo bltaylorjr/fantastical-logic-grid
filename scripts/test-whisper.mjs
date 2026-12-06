@@ -7,20 +7,17 @@ import assert from 'node:assert/strict';
 import { BEATS, whisperPart, storyBeats } from '../engine/src/beats.js';
 import { whisperSamples, wavBytes } from '../web/js/whisper.js';
 
-const line = BEATS.default.late.find((t) => /everyone goes quiet/.test(t));
-assert.equal(line, 'Only one part of the puzzle is left, and everyone goes quiet.');
-assert.equal(whisperPart(line), null);
-assert.equal(whisperPart('The first pieces fall into place.'), null);
+// The hushed line itself was retired on 2026-12-05 (beats now follow the
+// puzzle's own story), so check that no story moment is whispered at all.
+for (const set of [BEATS.default, BEATS.plain]) for (const t of Object.values(set).flat()) assert.equal(whisperPart(t), null, t);
+assert.equal(whisperPart('Only one part of the puzzle is left, and everyone goes quiet.'), null);
 
 // No puzzle's late beat carries `whisper`, the hushed line included.
 const fake = (id) => ({ grid: { blocks: [1, 2, 3, 4] }, theme: { id: 'nowhere' }, story: { id }, categories: [{ items: [{ label: 'Ann' }, { label: 'Bo' }] }], cast: { one: 'guest', many: 'guests' } });
-let found = false;
-for (let i = 0; i < 200 && !found; i++) {
+for (let i = 0; i < 200; i++) {
   const late = storyBeats(fake(`s${i}`)).find((b) => b.stage === 'late');
   assert.equal(late.whisper, undefined);
-  if (late.text === line) found = true;
 }
-assert.ok(found, 'some puzzle gets the hushed line');
 
 // A buzzy 150 Hz voice-like tone: strong pitch peak before, none after.
 const rate = 24000, n = rate;
