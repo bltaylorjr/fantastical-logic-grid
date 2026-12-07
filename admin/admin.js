@@ -1574,7 +1574,7 @@ const KIT_SECTIONS = {
 const KIT_TECH_NAMES = {
   cm: { nakedSingle: 'Only number left', hiddenSingle: 'Only place left', cageCombo: 'Cage combinations', cageLine: 'Cage claims a line', nakedPair: 'Matching pair', hiddenPair: 'Hidden pair', nakedTriple: 'Matching three', cageTotal: 'Line total' },
   sc: { nakedSingle: 'Only number left', hiddenSingle: 'A run needs it here', combo: 'Run combinations', comboFit: 'Fitting the combinations', nakedPair: 'Matching pair', nakedTriple: 'Matching three' },
-  pg: { overlap: 'Overlapping runs', finish: 'Finished line', edge: 'Pushing from the edge', reach: 'Out of reach', cross: 'Working both ways' },
+  pg: { overlap: 'Overlapping runs', finish: 'Finished line', edge: 'Pushing from the edge', reach: 'Out of reach', cross: 'Working both ways', probe: 'What if' },
   // The same names as each engine's list of steps (engine/src/<game>.js).
   ml: { nakedSingle: 'Only number left', hiddenSingle: 'Only place left', signLimit: 'Sign limits', signChain: 'Sign chains', nakedPair: 'Matching pair', hiddenPair: 'Hidden pair', nakedTriple: 'Matching three' },
   sk: { nakedSingle: 'Only number left', hiddenSingle: 'Only place left', edgeOne: 'Edge 1', edgeAll: 'Edge sees all', distance: 'Distance limits', visibility: 'Visibility counting', nakedPair: 'Matching pair', hiddenPair: 'Hidden pair', nakedTriple: 'Matching three' },
