@@ -6,6 +6,7 @@
 
 import { makeRng, hashString } from './rng.js';
 import { buildNpStory } from './number-place-story.js';
+import { dropExtras } from './kit-common.js';
 
 export const NP_SIZES = {
   4: { box: [2, 2] },
@@ -355,18 +356,17 @@ function candidate(shape, tier, rng, { parity, symmetric }) {
   return { solution, givens, evenMask, res };
 }
 
-// Gentler inside the tier: give back a few numbers while the tier's own
-// techniques are still needed.
-function soften(shape, tier, rng, c, extra, symmetric) {
+// No extra givens (Dec 2026, after a puzzle expert's report): every number
+// left in the grid is needed, either for the one answer or to keep the puzzle
+// within its level's techniques. The builder takes numbers out in mirror
+// pairs; this pass then takes out any single number nobody needs (so a grid
+// may lose its mirror pattern). The answer never changes.
+function dropExtraGivens(shape, tier, rng, c) {
   const { N } = shape;
-  for (const i of rng.shuffle([...Array(N * N).keys()])) {
-    if (extra <= 0) break;
-    if (c.givens[i]) continue;
-    const group = symmetric && N * N - 1 - i !== i ? [i, N * N - 1 - i] : [i];
-    group.forEach((x) => { c.givens[x] = c.solution[x]; });
-    const res = solveLogically(shape, c.givens, { maxLevel: tier.maxLevel, evenMask: c.evenMask });
-    if (tierOk(tier, res)) { c.res = res; extra--; } else group.forEach((x) => { c.givens[x] = 0; });
-  }
+  const ok = () => tierOk(tier, solveLogically(shape, c.givens, { maxLevel: tier.maxLevel, evenMask: c.evenMask }));
+  const n = dropExtras(rng.shuffle([...Array(N * N).keys()].filter((i) => c.givens[i])), (i) => { c.givens[i] = 0; }, (i) => { c.givens[i] = c.solution[i]; }, ok);
+  if (n) c.res = solveLogically(shape, c.givens, { maxLevel: tier.maxLevel, evenMask: c.evenMask });
+  return n;
 }
 
 // Options:
@@ -387,7 +387,8 @@ export function generateNumberPlace({ difficulty = 'medium', size, variants = []
   const seen = new Set(avoid);
   const t = Math.max(0, Math.min(1, Number(toughness) || 0));
   // Tougher picks the hardest of a few candidates; practice looks a little longer for its technique.
-  const want = t > 0.65 ? (N === 9 && tier.minLevel >= 4 ? 2 : 3) : 1;
+  // Gentler picks the gentlest of a few (it no longer adds numbers back: every number must be needed).
+  const want = t > 0.65 ? (N === 9 && tier.minLevel >= 4 ? 2 : 3) : t < 0.35 ? (N === 9 && tier.minLevel >= 4 ? 2 : 3) : 1;
   const found = [];
   let tries = 0;
   // A seed that finds nothing in 300 tries keeps looking (up to 1,200), so a
@@ -402,12 +403,10 @@ export function generateNumberPlace({ difficulty = 'medium', size, variants = []
   }
   if (!found.length) throw new Error('Could not build a puzzle for those options. Try another seed.');
   for (const c of found) c.score = toughnessOf(c.res.steps, c.givens.filter((d) => !d).length);
-  const pick = found.reduce((a, b) => (b.score > a.score ? b : a));
-  if (t < 0.35) {
-    const maxExtra = N === 9 ? 8 : N === 6 ? 4 : 1;
-    soften(shape, tier, makeRng(`${seed}:soft`), pick, Math.round(((0.35 - t) / 0.35) * maxExtra), symmetric);
-    pick.score = toughnessOf(pick.res.steps, pick.givens.filter((d) => !d).length);
-  }
+  const pick = found.reduce((a, b) => ((t < 0.35 ? b.score < a.score : b.score > a.score) ? b : a));
+  // The fingerprint stays the one the build was checked against (players' played lists use it).
+  const fp = fingerprintOf(pick.givens, pick.evenMask ? pick.evenMask.map((e, i) => (e ? i : -1)).filter((i) => i >= 0) : [], variants);
+  if (dropExtraGivens(shape, tier, makeRng(`${seed}:extras`), pick)) pick.score = toughnessOf(pick.res.steps, pick.givens.filter((d) => !d).length);
   const { givens, solution, evenMask, res } = pick;
   const evenCells = evenMask ? evenMask.map((e, i) => (e ? i : -1)).filter((i) => i >= 0) : [];
   const puzzle = {
@@ -425,7 +424,7 @@ export function generateNumberPlace({ difficulty = 'medium', size, variants = []
     hardestTechnique: res.hardest,
     techniques: [...new Set(res.steps.map((x) => x.technique))],
     toughness: pick.score,
-    fingerprint: fingerprintOf(givens, evenCells, variants),
+    fingerprint: fp,
     rules: rulesText(N, variants),
   };
   if (story) puzzle.story = buildNpStory(seed, usedStories, N, theme);

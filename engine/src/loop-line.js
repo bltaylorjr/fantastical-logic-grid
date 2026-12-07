@@ -12,7 +12,7 @@
 //   solveLoopLine(puzzle, entries)     the logical solver (used by the tests)
 //   countLoopLine(puzzle, limit)       brute-force count of answers (tests, small grids)
 import { makeRng } from './rng.js';
-import { cap, clamp01, fingerprint, pickByToughness, KIT_LEVEL_NAMES } from './kit-common.js';
+import { cap, clamp01, fingerprint, pickByToughness, dropExtras, KIT_LEVEL_NAMES } from './kit-common.js';
 import { kitThemeStory } from './kit-story.js';
 
 export const LL_TECHNIQUES = {
@@ -610,6 +610,18 @@ export function generateLoopLine({ difficulty = 'medium', size, seed = Math.rand
   if (!found.length && backup) found.push(backup);
   if (!found.length) throw new Error('Could not build a puzzle for those options. Try again.');
   const pick = pickByToughness(found, clamp01(toughness));
+  // No extra numbers: each one left is needed for the one answer or to keep
+  // the puzzle within its level's steps (Basic to Medium once kept a share of
+  // numbers they didn't need).
+  const fitsNow = (r) => r.solved && (pick.res.hardest < tier.minTech || r.hardest >= tier.minTech);
+  const cur = () => ({ size: N, cols: N, clues: pick.clues, solution: pick.sol });
+  const saved = pick.clues.slice();
+  const numbered = pick.clues.map((n, i) => (n >= 0 ? i : -1)).filter((i) => i >= 0);
+  if (dropExtras(makeRng(`${seed}:extras`).shuffle(numbered), (i) => { pick.clues[i] = -1; }, (i) => { pick.clues[i] = saved[i]; }, () => fitsNow(solveLoopLine(cur(), [], { maxLevel: tier.maxTech })))) {
+    pick.res = solveLoopLine(cur(), [], { maxLevel: tier.maxTech });
+    const left = pick.clues.filter((n) => n >= 0).length;
+    pick.score = scoreOf(pick.res, left, N * N);
+  }
   const { res } = pick;
   const g = llGeometry(N, N);
   const p = {

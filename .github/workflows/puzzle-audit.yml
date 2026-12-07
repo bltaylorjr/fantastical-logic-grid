@@ -1,0 +1,97 @@
+# Puzzle audit: an independent check of every game's puzzles (engine/audit/).
+# A SAT solver (python-sat, free and open source) rewrites each game's rules
+# from scratch and proves every sampled puzzle has exactly one answer, that its
+# stored answer is right, that no starting number or clue is extra, that the
+# engine solves it without guessing at its level, and that stories never repeat.
+# The daily puzzles a week either side of today are checked too.
+#
+#   - Pull requests that touch the engine or the daily puzzles: quick audit;
+#     the PR fails if any puzzle is wrong, so nothing broken reaches main.
+#   - Before every desktop release (release.yml calls this): quick audit; the
+#     release stops if any puzzle is wrong.
+#   - Weekly, Sunday 09:17 UTC (4:17 am Eastern): full audit with new seeds.
+#     Problems go in one GitHub issue labelled puzzle-audit (updated each week,
+#     closed by itself on a clean week). The weekly Claude "Puzzle audit
+#     repairs" task reads that issue on Monday, fixes the generator in a small
+#     PR and merges it when every check passes.
+# Free: GitHub Actions on a public repository.
+name: Puzzle audit
+on:
+  schedule:
+    - cron: '17 9 * * 0'
+  pull_request:
+    paths:
+      - 'engine/**'
+      - 'modules/*/game.js'
+      - 'modules/grid-kit/story.js'
+      - 'scripts/game-daily.mjs'
+      - '.github/workflows/puzzle-audit.yml'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Full audit (more puzzles per level)
+        type: boolean
+        default: true
+  workflow_call:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: puzzle-audit-${{ github.event_name }}-${{ github.ref }}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install the SAT solver
+        run: pip install -r engine/audit/requirements.txt
+      - name: Check every game's puzzles
+        id: run
+        run: |
+          set +e
+          if [ "${{ github.event_name }}" = schedule ] || [ "${{ inputs.full }}" = true ]; then
+            node engine/audit/audit.mjs --per 25 --days 14 --tag "week-$(date -u +%G-%V)" --out out
+          else
+            node engine/audit/audit.mjs --per 3 --days 7 --tag pr --out out
+          fi
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          cat out/audit-report.md >> "$GITHUB_STEP_SUMMARY"
+          exit $code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: puzzle-audit
+          path: out/audit-report.*
+          retention-days: 30
+      - name: Open, update or close the puzzle-audit issue
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const label = 'puzzle-audit';
+            const md = fs.existsSync('out/audit-report.md') ? fs.readFileSync('out/audit-report.md', 'utf8') : 'The audit did not finish. See the run log.';
+            const failed = '${{ steps.run.outputs.code }}' !== '0';
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: label });
+            if (failed) {
+              const body = `${md.slice(0, 60000)}\n\n[Audit run](${run}). This issue is updated every week and closes itself on a clean week.`;
+              if (open.length) await github.rest.issues.update({ ...context.repo, issue_number: open[0].number, body });
+              else {
+                await github.rest.issues.createLabel({ ...context.repo, name: label, color: 'b60205', description: 'Opened by the weekly puzzle audit' }).catch(() => {});
+                await github.rest.issues.create({ ...context.repo, title: 'Puzzle audit: a puzzle generator needs a fix', labels: [label], body });
+              }
+            } else {
+              for (const issue of open) {
+                await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: `Clean audit: every puzzle checked. [Audit run](${run})` });
+                await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed' });
+              }
+            }

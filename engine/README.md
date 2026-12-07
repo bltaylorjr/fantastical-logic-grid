@@ -366,3 +366,24 @@ test/run-tests.js  test suite with brute-force uniqueness check
 test/kernel-tests.js shared engine core tests
 test/doctor-tests.js the doctor catches planted faults; the speed judgement adapts
 ```
+
+## Puzzle audit (independent check)
+
+`engine/audit/audit.mjs` checks every game's puzzles outside the engine. A SAT
+solver (`engine/audit/verify.py`, python-sat, free and open source) writes each
+game's rules from scratch and proves, for a sample at every level and the daily
+puzzles a week either side of today: the stored answer obeys the rules, there
+is no second answer, and no starting number, sign, edge number or clue is
+extra (each one is needed for the one answer, or to keep the puzzle solvable
+with its level's own steps; Picture Grid starting cells must be needed for the
+one answer). It also checks the level (the hardest step stays within the
+level's range) and that stories never repeat for a player.
+
+    pip install -r engine/audit/requirements.txt
+    node engine/audit/audit.mjs --per 3 --days 7      # quick (PRs, releases)
+    node engine/audit/audit.mjs --per 25 --days 14    # full (weekly)
+
+`.github/workflows/puzzle-audit.yml` runs it on engine pull requests, before
+every desktop release, and weekly (issue labelled `puzzle-audit`). Generators
+remove extras themselves after building (`dropExtras` in kit-common.js, and the
+last step of `selectClues` for the Logic Grid); the answer never changes.
