@@ -102,6 +102,10 @@ for (const difficulty of levels(PG_TIERS)) for (const seed of seeds) {
   // shaded cell the numbers did not need. It now starts with none.
   const p = generatePictureGrid({ difficulty: 'master', size: 20, seed: 'daily-pg-2026-12-06' });
   check('pg Dec 6 Master needs no starting cells', p.givens.every((v) => !v) && countPictureGrid(p, 2)?.count === 1);
+  // The posted Dec 6 daily keeps its picture (so its answer key still matches
+  // the post), now without the starting cell.
+  const d = generatePictureGrid({ difficulty: 'master', size: 20, seed: 'daily-pg-2026-12-06', daily: '2026-12-06' });
+  check('pg Dec 6 daily keeps its picture, minus the starting cell', d.picture.id === 'whale20-m' && d.givens.every((v) => !v) && countPictureGrid(d, 2)?.count === 1);
 }
 {
   const p = generatePictureGrid({ difficulty: 'easy', seed: 'u' });

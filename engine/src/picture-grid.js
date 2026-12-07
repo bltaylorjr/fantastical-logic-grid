@@ -336,9 +336,51 @@ function proveAndGive(cells, R, C, tier, rng) {
   return { rowClues, colClues, givens: givens.slice(), res: full, nGivens: givens.filter(Boolean).length };
 }
 
+// Daily puzzles dated before the fix (Dec 7 2026) keep the old builder's
+// picture, so the answer keys of puzzles already posted still match the
+// picture players saw; only their unneeded starting cells are taken away
+// (the answer stays the same).
+export const PG_FIX_DAY = '2026-12-07';
+function proveAndGiveV1(cells, R, C, tier, rng) {
+  const rowClues = [...Array(R)].map((_, r) => cluesOf(cells.slice(r * C, r * C + C)));
+  const colClues = [...Array(C)].map((_, c) => cluesOf([...Array(R)].map((_, r) => cells[r * C + c])));
+  const givens = Array(R * C).fill(0);
+  const maxGivens = Math.ceil(R * C * tier.givens);
+  const base = { size: R, cols: C, rowClues, colClues, givens, solution: cells };
+  let res = solvePictureGrid(base, [], { probe: false });
+  for (let n = 0; ; n++) {
+    if (res.contradiction) return null;
+    if (res.solved) {
+      // The picture is chosen as before (by the old proof), then trimmed.
+      const pick = { pickRes: solvePictureGrid({ ...base, givens: givens.slice() }, [], { probe: false }), pickGivens: n };
+      for (let i = 0; i < givens.length; i++) {
+        if (!givens[i]) continue;
+        givens[i] = 0;
+        const found = countPictureGrid(base, 2);
+        if (!found || found.count !== 1 || !solvePictureGrid(base).solved) givens[i] = 1;
+      }
+      return { rowClues, colClues, givens: givens.slice(), res: solvePictureGrid(base), nGivens: givens.filter(Boolean).length, ...pick };
+    }
+    if (n >= maxGivens) return null;
+    const open = cells.map((v, i) => (v === 1 && !res.values[i] ? i : -1)).filter((i) => i >= 0);
+    if (!open.length) return null;
+    let best = null;
+    for (const c of rng.sample(open, Math.min(open.length, 10))) {
+      const v = res.values.slice();
+      v[c] = 1;
+      const r2 = solvePictureGrid(base, v, { probe: false });
+      const left = r2.values.filter((x) => !x).length;
+      if (!best || left < best.left) best = { c, left, r2 };
+    }
+    givens[best.c] = 1;
+    res = best.r2;
+  }
+}
+
 const scoreOf = (res, nGivens, R) => Math.round(res.rounds * 4 + res.steps.filter((s) => s.technique === 'cross' || s.technique === 'reach').length * 2 + res.steps.filter((s) => s.technique === 'probe').length * 4 + R - nGivens * 3);
 
-export function generatePictureGrid({ difficulty = 'medium', size, seed = Math.random().toString(36).slice(2), avoid = [], toughness = 0.5, usedPictures = [], theme = null } = {}) {
+export function generatePictureGrid({ difficulty = 'medium', size, seed = Math.random().toString(36).slice(2), avoid = [], toughness = 0.5, usedPictures = [], theme = null, daily = null } = {}) {
+  const prove = typeof daily === 'string' && daily < PG_FIX_DAY ? proveAndGiveV1 : proveAndGive;
   const tier = PG_TIERS[difficulty];
   if (!tier) throw new Error(`Unknown difficulty "${difficulty}".`);
   const N = PG_SIZES.includes(Number(size)) ? Number(size) : tier.sizes[0];
@@ -352,18 +394,18 @@ export function generatePictureGrid({ difficulty = 'medium', size, seed = Math.r
   for (const a of art) {
     if (found.length >= 3) break;
     if (seen.has(fpOf(a.cells, N))) continue;
-    const proof = proveAndGive(a.cells, N, N, tier, rng);
-    if (proof) found.push({ ...a, ...proof, score: scoreOf(proof.res, proof.nGivens, N) });
+    const proof = prove(a.cells, N, N, tier, rng);
+    if (proof) found.push({ ...a, ...proof, score: scoreOf(proof.pickRes || proof.res, proof.pickGivens ?? proof.nGivens, N) });
   }
   // The build is bounded by work, not the clock: the same seed gives the same puzzle on every device, however fast or busy (attempt counts match the old time budget on the puzzle server, Nov 2026).
   for (let attempt = 0; found.length < 3 && attempt < 300; attempt++) {
     const r2 = makeRng(`${seed}:m${attempt}`);
     const m = mosaic(N, r2, tier.mosaic);
     if (m.cells.every((v) => v === 2) || seen.has(fpOf(m.cells, N))) continue;
-    const proof = proveAndGive(m.cells, N, N, tier, r2);
+    const proof = prove(m.cells, N, N, tier, r2);
     if (!proof) continue;
-    if (tier.minRounds && proof.res.rounds < tier.minRounds && attempt < 150) continue;
-    found.push({ id: `mosaic-${seed}-${attempt}`, name: m.name, cells: m.cells, ...proof, score: scoreOf(proof.res, proof.nGivens, N) });
+    if (tier.minRounds && (proof.pickRes || proof.res).rounds < tier.minRounds && attempt < 150) continue;
+    found.push({ id: `mosaic-${seed}-${attempt}`, name: m.name, cells: m.cells, ...proof, score: scoreOf(proof.pickRes || proof.res, proof.pickGivens ?? proof.nGivens, N) });
   }
   if (!found.length) throw new Error('Could not build a puzzle for those options. Try again.');
   // A hand-drawn picture is always preferred while the player has some left.
