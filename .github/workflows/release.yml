@@ -43,8 +43,17 @@ jobs:
             echo "release=true" >> "$GITHUB_OUTPUT"
           fi
 
-  windows:
+  # Every game's puzzles are checked before a release goes out (puzzle-audit.yml).
+  puzzle-audit:
     needs: new-version
+    if: needs.new-version.outputs.release == 'true'
+    uses: ./.github/workflows/puzzle-audit.yml
+    permissions:
+      contents: read
+      issues: write
+
+  windows:
+    needs: [new-version, puzzle-audit]
     if: needs.new-version.outputs.release == 'true'
     runs-on: windows-latest
     steps:
