@@ -36,6 +36,13 @@ export const DEFAULT_LINKS = {
   // Bluesky posting keys on its next run, or the owner sets it in admin.
 };
 
+// Links known to be wrong: an old guess at the game's Bluesky profile that
+// was saved in the admin settings before the default was removed (the page
+// says the profile does not exist). Never shown; the marketing autopilot
+// replaces it with the real profile from the Bluesky posting keys.
+export const BAD_LINKS = new Set(['https://bsky.app/profile/thelogicgrid.bsky.social']);
+const isBad = (url) => BAD_LINKS.has(String(url).replace(/\/+$/, ''));
+
 // [{ id, name, url }] for the networks with a usable link, in NETWORKS order.
 export function socialLinks(links) {
   const out = [];
@@ -44,7 +51,7 @@ export function socialLinks(links) {
     if (!raw) continue;
     try {
       const u = new URL(raw);
-      if (u.protocol === 'https:' && n.hosts.test(u.hostname.toLowerCase())) out.push({ id: n.id, name: n.name, url: u.href });
+      if (u.protocol === 'https:' && n.hosts.test(u.hostname.toLowerCase()) && !isBad(u.href)) out.push({ id: n.id, name: n.name, url: u.href });
     } catch (e) { /* not a link */ }
   }
   return out;

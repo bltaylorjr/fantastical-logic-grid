@@ -28,7 +28,7 @@ import { alert } from './alerts.js';
 import { json, readText, TooLarge } from './http.js';
 import { SEEDS } from './marketing-seed.js';
 import { getSettings, checkSetting, saveSetting } from './settings.js';
-import { NETWORKS, DEFAULT_LINKS } from '../../web/js/social.js';
+import { NETWORKS, DEFAULT_LINKS, BAD_LINKS } from '../../web/js/social.js';
 
 const DAY = 24 * 3600_000;
 const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -307,8 +307,9 @@ function checkUrl(v, Refusal, what) {
 // Networks whose footer link was never set (no saved setting and no built-in
 // default), so the autopilot may fill them in.
 export async function unsetNetworks(env) {
-  const { results } = await env.DB.prepare("SELECT key FROM settings WHERE key LIKE 'social\\_%' ESCAPE '\\'").all();
-  const saved = new Set(results.map((r) => r.key));
+  const { results } = await env.DB.prepare("SELECT key, value FROM settings WHERE key LIKE 'social\\_%' ESCAPE '\\'").all();
+  // A saved link known to be wrong (BAD_LINKS) counts as not set, so the autopilot replaces it.
+  const saved = new Set(results.filter((r) => !BAD_LINKS.has(String(r.value || '').replace(/\/+$/, ''))).map((r) => r.key));
   return NETWORKS.map((n) => n.id).filter((id) => !saved.has(`social_${id}`) && !DEFAULT_LINKS[id]);
 }
 
