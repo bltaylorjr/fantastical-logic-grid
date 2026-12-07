@@ -1,14 +1,18 @@
 // Picture Grid: shade cells so each row and column has the runs of shaded
 // cells its numbers call for, in order, with at least one blank between runs.
 // Solve it and a picture appears. Every puzzle is proven solvable one line at
-// a time (the way a person solves it), so it has exactly one answer and needs
-// no guessing; where a picture needs it, a few cells start shaded.
+// a time (the way a person solves it; Expert and Master may also ask "what
+// if this cell were shaded?"), so it has exactly one answer and needs no
+// guessing. A cell only starts shaded when the numbers alone allow more than
+// one picture, and every starting cell is checked to be needed: take any one
+// away and a second picture fits (a player's report, Dec 2026).
 //
 // Cell values: 1 shaded, 2 blank (a cross), 0 not decided yet.
 //
 //   generatePictureGrid({ difficulty, size, seed, avoid, toughness, usedPictures, theme })
 //   getPictureGridHint(puzzle, entries)
-//   solvePictureGrid(puzzle, entries)
+//   solvePictureGrid(puzzle, entries, { probe })
+//   countPictureGrid(puzzle, limit)
 import { makeRng } from './rng.js';
 import { cellName, cap, clamp01, fingerprint, pickByToughness, KIT_LEVEL_NAMES } from './kit-common.js';
 import { PG_ART } from './picture-grid-art.js';
@@ -20,6 +24,7 @@ export const PG_TECHNIQUES = {
   edge: { level: 2, name: 'Pushing from the edge' },
   reach: { level: 3, name: 'Out of reach' },
   cross: { level: 4, name: 'Working both ways' },
+  probe: { level: 5, name: 'What if' },
 };
 
 export const PG_TIERS = {
@@ -27,8 +32,8 @@ export const PG_TIERS = {
   easy: { name: 'Easy', sizes: [10, 5], givens: 0.08, mosaic: 0.55 },
   medium: { name: 'Medium', sizes: [10], givens: 0.04, mosaic: 0.5 },
   hard: { name: 'Hard', sizes: [15, 10], givens: 0.03, mosaic: 0.5, minRounds: 3 },
-  expert: { name: 'Expert', sizes: [15, 20], givens: 0.02, mosaic: 0.48, minRounds: 4 },
-  master: { name: 'Master', sizes: [20, 25], givens: 0.01, mosaic: 0.47, minRounds: 5 },
+  expert: { name: 'Expert', sizes: [15, 20], givens: 0.02, mosaic: 0.48, minRounds: 4, probe: true },
+  master: { name: 'Master', sizes: [20, 25], givens: 0.01, mosaic: 0.47, minRounds: 5, probe: true },
 };
 export const PG_SIZES = [5, 10, 15, 20, 25];
 
@@ -123,43 +128,128 @@ function explain(isRow, idx, clues, before, after, n) {
 
 // ---------- the whole grid ----------
 
-export function solvePictureGrid(p, entries = [], { stopAtChange = false, maxRounds = 200 } = {}) {
-  const R = p.size, C = p.cols;
-  const g = Array(R * C).fill(0);
-  p.givens.forEach((v, i) => { if (v) g[i] = v; });
+const valuesOf = (p, entries) => {
+  const g = Array(p.size * p.cols).fill(0);
+  (p.givens || []).forEach((v, i) => { if (v) g[i] = v; });
   entries.forEach((v, i) => { if (v && !g[i] && v === p.solution[i]) g[i] = v; });
-  const steps = [];
-  let rounds = 0, contradiction = false;
+  return g;
+};
+const allLines = (R, C) => new Set([...Array(R)].map((_, r) => `r${r}`).concat([...Array(C)].map((_, c) => `c${c}`)));
+
+// Line by line until nothing more follows. Works on g in place. A full line
+// is still checked, so a wrong guess (in a "what if" or a search) shows up as
+// a contradiction. Returns { rounds, contradiction, badLine, stopped }.
+function propagate(p, g, dirty, { steps = null, stopAtChange = false, maxRounds = 200, round0 = 0 } = {}) {
+  const R = p.size, C = p.cols;
   const row = (r) => g.slice(r * C, r * C + C);
   const col = (c) => [...Array(R)].map((_, r) => g[r * C + c]);
-  const dirty = new Set([...Array(R)].map((_, r) => `r${r}`).concat([...Array(C)].map((_, c) => `c${c}`)));
+  let rounds = 0;
   while (dirty.size && rounds < maxRounds) {
     rounds++;
     const lines = [...dirty];
     dirty.clear();
-    // Lines with the most to give first, the way a person scans.
     for (const key of lines) {
       const isRow = key[0] === 'r', idx = Number(key.slice(1));
       const clues = isRow ? p.rowClues[idx] : p.colClues[idx];
       const before = isRow ? row(idx) : col(idx);
-      if (before.every(Boolean)) continue;
       const after = solveLine(clues, before);
-      if (!after) { contradiction = true; break; }
+      if (!after) return { rounds, contradiction: true, badLine: key };
       const changed = [];
       after.forEach((v, i) => { if (v !== before[i]) changed.push(i); });
       if (!changed.length) continue;
-      const { technique, why } = explain(isRow, idx, clues, before, after, before.length);
       const marks = changed.map((i) => [isRow ? idx * C + i : i * C + idx, after[i]]);
       for (const [cell, v] of marks) {
         g[cell] = v;
         dirty.add(isRow ? `c${cell % C}` : `r${Math.floor(cell / C)}`);
       }
-      steps.push({ technique, line: isRow ? `r${idx}` : `c${idx}`, marks, why, cells: marks.map(([c]) => c), round: rounds });
-      if (stopAtChange) return { solved: false, steps, values: g, rounds, contradiction };
+      if (steps) {
+        const { technique, why } = explain(isRow, idx, clues, before, after, before.length);
+        steps.push({ technique, line: key, marks, why, cells: marks.map(([c]) => c), round: round0 + rounds });
+      }
+      if (stopAtChange) return { rounds, contradiction: false, stopped: true };
     }
-    if (contradiction) break;
+  }
+  return { rounds, contradiction: false };
+}
+
+// "What if": suppose one open cell is shaded (or blank) and follow the lines
+// from there; if some line can no longer fit its runs, the cell is the other
+// way. Cells next to what is already known are tried first, the way a person
+// looks. Returns the first cell this settles, or null.
+function probeOnce(p, g) {
+  const R = p.size, C = p.cols;
+  const open = [];
+  for (let i = 0; i < g.length; i++) {
+    if (g[i]) continue;
+    const r = Math.floor(i / C), c = i % C;
+    let near = 0;
+    if (r > 0 && g[i - C]) near++;
+    if (r < R - 1 && g[i + C]) near++;
+    if (c > 0 && g[i - 1]) near++;
+    if (c < C - 1 && g[i + 1]) near++;
+    open.push([i, near]);
+  }
+  open.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  for (const [i] of open) {
+    for (const v of [1, 2]) {
+      const h = g.slice();
+      h[i] = v;
+      const res = propagate(p, h, new Set([`r${Math.floor(i / C)}`, `c${i % C}`]));
+      if (res.contradiction) return { cell: i, value: v === 1 ? 2 : 1, tried: v, badLine: res.badLine };
+    }
+  }
+  return null;
+}
+
+function probeWhy(p, pr) {
+  const C = p.cols, name = cellName(C, pr.cell);
+  const isRow = pr.badLine[0] === 'r', idx = Number(pr.badLine.slice(1));
+  const clues = isRow ? p.rowClues[idx] : p.colClues[idx];
+  return `What if ${name} were ${pr.tried === 1 ? 'shaded' : 'blank'}? Follow the rows and columns from there and ${lineName(isRow, idx)} (${cluesText(clues)}) can no longer fit its runs. So ${name} must be ${pr.value === 1 ? 'shaded' : 'blank'}.`;
+}
+
+// Solves the way a person does: line by line, and (with probe, the default)
+// a "what if" on one cell when the lines alone stall.
+export function solvePictureGrid(p, entries = [], { stopAtChange = false, maxRounds = 200, probe = true } = {}) {
+  const R = p.size, C = p.cols;
+  const g = valuesOf(p, entries);
+  const steps = [];
+  const dirty = allLines(R, C);
+  let rounds = 0, contradiction = false;
+  for (;;) {
+    const res = propagate(p, g, dirty, { steps, stopAtChange, maxRounds: maxRounds - rounds, round0: rounds });
+    rounds += res.rounds;
+    if (res.contradiction) { contradiction = true; break; }
+    if (res.stopped) return { solved: false, steps, values: g, rounds, contradiction };
+    if (!probe || g.every(Boolean) || rounds >= maxRounds) break;
+    const pr = probeOnce(p, g);
+    if (!pr) break;
+    rounds++;
+    g[pr.cell] = pr.value;
+    dirty.add(`r${Math.floor(pr.cell / C)}`).add(`c${pr.cell % C}`);
+    steps.push({ technique: 'probe', line: `r${Math.floor(pr.cell / C)}`, marks: [[pr.cell, pr.value]], why: probeWhy(p, pr), cells: [pr.cell], round: rounds });
+    if (stopAtChange) return { solved: false, steps, values: g, rounds, contradiction };
   }
   return { solved: !contradiction && g.every(Boolean), steps, values: g, rounds, contradiction };
+}
+
+// How many pictures fit the numbers (and the starting cells, or the cells in
+// start), up to limit, by a full search. Returns { count, answers } or null
+// when the search runs past its budget (then nothing is proven).
+export function countPictureGrid(p, limit = 2, { start = null, budget = 4000 } = {}) {
+  const R = p.size, C = p.cols;
+  const answers = [];
+  let nodes = 0, over = false;
+  const dfs = (g) => {
+    if (over || answers.length >= limit) return;
+    if (++nodes > budget) { over = true; return; }
+    if (propagate(p, g, allLines(R, C)).contradiction) return;
+    const i = g.indexOf(0);
+    if (i < 0) { answers.push(g); return; }
+    for (const v of [1, 2]) { const h = g.slice(); h[i] = v; dfs(h); }
+  };
+  dfs(start ? start.slice() : valuesOf(p, []));
+  return over ? null : { count: answers.length, answers };
 }
 
 // ---------- pictures ----------
@@ -195,39 +285,58 @@ function mosaic(N, rng, density) {
 
 const fpOf = (cells, R) => fingerprint('pg', `${R}|${cells.join('')}`);
 
+// Proves a picture can be solved at this level, starting some cells shaded
+// only where the numbers alone allow another picture. Returns null when the
+// picture does not suit the level (too many starting cells, or it has one
+// answer but needs reasoning beyond the level: no free cell is given then).
 function proveAndGive(cells, R, C, tier, rng) {
   const rowClues = [...Array(R)].map((_, r) => cluesOf(cells.slice(r * C, r * C + C)));
   const colClues = [...Array(C)].map((_, c) => cluesOf([...Array(R)].map((_, r) => cells[r * C + c])));
   const givens = Array(R * C).fill(0);
   const maxGivens = Math.ceil(R * C * tier.givens);
+  const probe = !!tier.probe;
   const base = { size: R, cols: C, rowClues, colClues, givens, solution: cells };
-  let res = solvePictureGrid(base);
   for (let n = 0; ; n++) {
+    const res = solvePictureGrid(base, [], { probe });
     if (res.contradiction) return null;
-    if (res.solved) {
-      // The proof from a clean start (with the starting cells), for the solution replay.
-      const full = solvePictureGrid({ ...base, givens });
-      return { rowClues, colClues, givens: givens.slice(), res: full, nGivens: n };
-    }
+    if (res.solved) break;
     if (n >= maxGivens) return null;
-    // Where the logic stalls, start the picture with the shaded cell that
-    // unlocks the most (tried on a handful of candidates).
-    const open = cells.map((v, i) => (v === 1 && !res.values[i] ? i : -1)).filter((i) => i >= 0);
+    // Where the logic stalls, look for a second picture that fits everything
+    // known so far. None: the numbers already decide it, so no cell is given.
+    const found = countPictureGrid(base, 2, { start: res.values });
+    if (!found || found.count < 2) return null;
+    const other = found.answers.find((a) => a.some((v, i) => (v === 1) !== (cells[i] === 1)));
+    if (!other) return null;
+    // Start the picture with a shaded cell the other picture leaves blank,
+    // the one (of a handful) that unlocks the most.
+    const open = cells.map((v, i) => (v === 1 && !res.values[i] && other[i] !== 1 ? i : -1)).filter((i) => i >= 0);
     if (!open.length) return null;
     let best = null;
     for (const c of rng.sample(open, Math.min(open.length, 10))) {
       const v = res.values.slice();
       v[c] = 1;
-      const r2 = solvePictureGrid(base, v);
-      const left = r2.values.filter((x) => !x).length;
-      if (!best || left < best.left) best = { c, left, r2 };
+      const left = solvePictureGrid(base, v, { probe: false }).values.filter((x) => !x).length;
+      if (!best || left < best.left) best = { c, left };
     }
     givens[best.c] = 1;
-    res = best.r2;
   }
+  // Every starting cell must be needed: take it away and another picture
+  // must fit. A cell that isn't needed is dropped if the level's logic still
+  // finishes without it; otherwise the picture is not used.
+  for (let i = 0; i < givens.length; i++) {
+    if (!givens[i]) continue;
+    givens[i] = 0;
+    const found = countPictureGrid(base, 2);
+    if (!found) return null;
+    if (found.count >= 2) { givens[i] = 1; continue; }
+    if (!solvePictureGrid(base, [], { probe }).solved) return null;
+  }
+  const full = solvePictureGrid(base, [], { probe });
+  if (!full.solved) return null;
+  return { rowClues, colClues, givens: givens.slice(), res: full, nGivens: givens.filter(Boolean).length };
 }
 
-const scoreOf = (res, nGivens, R) => Math.round(res.rounds * 4 + res.steps.filter((s) => s.technique === 'cross' || s.technique === 'reach').length * 2 + R - nGivens * 3);
+const scoreOf = (res, nGivens, R) => Math.round(res.rounds * 4 + res.steps.filter((s) => s.technique === 'cross' || s.technique === 'reach').length * 2 + res.steps.filter((s) => s.technique === 'probe').length * 4 + R - nGivens * 3);
 
 export function generatePictureGrid({ difficulty = 'medium', size, seed = Math.random().toString(36).slice(2), avoid = [], toughness = 0.5, usedPictures = [], theme = null } = {}) {
   const tier = PG_TIERS[difficulty];
@@ -301,6 +410,14 @@ export function getPictureGridHint(p, entries = []) {
   const res = solvePictureGrid(p, entries, { stopAtChange: true });
   const step = res.steps[0];
   if (!step) return { kind: 'stuck', levels: ['Look for a row or column whose numbers nearly fill it.'] };
+  if (step.technique === 'probe') {
+    const name = cellName(C, step.cell ?? step.marks[0][0]);
+    return {
+      kind: 'step', technique: step.technique, techniqueName: PG_TECHNIQUES[step.technique].name,
+      cell: step.marks[0][0], marks: step.marks, cells: step.cells,
+      levels: [`The rows and columns alone are stuck. Look at ${name}.`, `Ask "what if?": suppose ${name} were shaded, or blank, and follow where it leads.`, step.why],
+    };
+  }
   const [line, idx] = [step.line[0] === 'r' ? 'row' : 'column', Number(step.line.slice(1)) + 1];
   return {
     kind: 'step', technique: step.technique, techniqueName: PG_TECHNIQUES[step.technique].name,
