@@ -12,7 +12,7 @@
 // A sign is { c, d, lt }: between cell c and its neighbour to the right
 // (d 'r') or below (d 'd'); lt is true when c is the smaller of the two.
 import { makeRng } from './rng.js';
-import { bit, bitsOf, cellName, cap, clamp01, fingerprint, pickByToughness, KIT_LEVEL_NAMES, listAnd, listOr } from './kit-common.js';
+import { bit, bitsOf, cellName, cap, clamp01, fingerprint, pickByToughness, dropExtras, KIT_LEVEL_NAMES, listAnd, listOr } from './kit-common.js';
 import { latinSquare, latinState, latinFinders, runSolver, countLatin, pruneClues, checkLatin, latinHint, latinStory, pathOf, toughnessOf, highBit, lowBit, elimText, unitName } from './latin-kit.js';
 import { kitThemeStory } from './kit-story.js';
 
@@ -199,6 +199,19 @@ export function generateMoreOrLess({ difficulty = 'medium', size, seed = Math.ra
   if (!found.length && backup) found.push(backup);
   if (!found.length) throw new Error('Could not build a puzzle for those options. Try again.');
   const pick = pickByToughness(found, clamp01(toughness));
+  // No extra numbers or signs: each one left is needed for the one answer or
+  // to keep the puzzle within its level's steps (Basic once kept every sign).
+  // The fingerprint stays the one the build was checked against (players' played lists use it).
+  const fp = fpOf(N, pick.givens, pick.signs);
+  const fitsNow = (r) => r.solved && (!pick.fits || (r.hardest >= tier.minTech && (!tier.minTop || r.steps.filter((s) => ML_TECHNIQUES[s.technique].level >= tier.minTech).length >= tier.minTop)));
+  const off = new Set();
+  const cur = () => ({ size: N, givens: pick.givens.map((d, c) => (off.has(`g${c}`) ? 0 : d)), signs: pick.signs.filter((_, j) => !off.has(`s${j}`)) });
+  const keys = [...pick.givens.map((d, c) => (d ? `g${c}` : null)).filter(Boolean), ...pick.signs.map((_, j) => `s${j}`)];
+  if (dropExtras(makeRng(`${seed}:extras`).shuffle(keys), (k) => off.add(k), (k) => off.delete(k), () => fitsNow(solveMoreOrLess(cur(), [], { maxTech: tier.maxTech })))) {
+    Object.assign(pick, cur());
+    pick.res = solveMoreOrLess(cur(), [], { maxTech: tier.maxTech });
+    pick.score = toughnessOf(pick.res.steps, ML_TECHNIQUES, N);
+  }
   const { sol, givens, signs, res } = pick;
   const p = {
     kind: 'more-or-less', game: 'ml',
@@ -210,7 +223,7 @@ export function generateMoreOrLess({ difficulty = 'medium', size, seed = Math.ra
     hardestTechnique: res.hardest,
     techniques: [...new Set(res.steps.map((s) => s.technique))],
     toughness: pick.score,
-    fingerprint: fpOf(N, givens, signs),
+    fingerprint: fp,
     rules: [
       `Fill every cell with a number from 1 to ${N}.`,
       'Each row and each column holds every number exactly once.',

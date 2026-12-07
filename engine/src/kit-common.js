@@ -21,6 +21,23 @@ export function pickByToughness(cands, t) {
   return sorted[Math.min(sorted.length - 1, Math.round(clamp01(t) * (sorted.length - 1)))];
 }
 
+// No extra givens or clues (Dec 2026, after a puzzle expert's report): every
+// starting number and every clue a puzzle keeps must be needed, either for its
+// one answer or to keep it solvable with its level's own steps. Runs once on
+// the chosen puzzle, so the answer never changes, only the extras go.
+//   keys      the removable things (cells, clue numbers, ...), tried in this order
+//   remove(k) / restore(k)  take one away / put it back
+//   ok()      the puzzle is still solved by logic at its level (one answer, no guessing)
+// Returns how many were removed.
+export function dropExtras(keys, remove, restore, ok) {
+  let n = 0;
+  for (const k of keys) {
+    remove(k);
+    if (ok()) n++; else restore(k);
+  }
+  return n;
+}
+
 // Bits for small sets of numbers 1..9.
 export const bit = (d) => 1 << (d - 1);
 export const bitCount = (m) => { let n = 0; while (m) { m &= m - 1; n++; } return n; };

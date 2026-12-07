@@ -8,7 +8,7 @@
 //   getSumCrossHint(puzzle, entries)   a nudge, then where, then why
 //   solveSumCross(puzzle, entries)     the logical solver (used by the tests)
 import { makeRng } from './rng.js';
-import { aNum, bit, bitCount, bitsOf, onlyBit, cellName, cap, clamp01, fingerprint, pickByToughness, kitStory, KIT_LEVEL_NAMES, listOr } from './kit-common.js';
+import { aNum, bit, bitCount, bitsOf, onlyBit, cellName, cap, clamp01, fingerprint, pickByToughness, dropExtras, kitStory, KIT_LEVEL_NAMES, listOr } from './kit-common.js';
 import { kitThemeStory } from './kit-story.js';
 
 export const SC_TECHNIQUES = {
@@ -329,6 +329,17 @@ export function generateSumCross({ difficulty = 'medium', size, seed = Math.rand
   if (!found.length && backup) found.push(backup);
   if (!found.length) throw new Error('Could not build a puzzle for those options. Try again.');
   const pick = pickByToughness(found, clamp01(toughness));
+  // No extra starting numbers: each one left is needed for the one answer or
+  // to keep the puzzle within its level's steps.
+  // The fingerprint stays the one the build was checked against (players' played lists use it).
+  const fp = fpOf(R, C, pick.clues, pick.givens);
+  const fitsNow = (r) => r.solved && (!pick.fits || (r.hardest >= tier.minTech && (!tier.minTop || r.steps.filter((s) => SC_TECHNIQUES[s.technique].level >= tier.minTech).length >= tier.minTop)));
+  const given = pick.givens.map((d, c) => (d ? c : -1)).filter((c) => c >= 0);
+  if (dropExtras(makeRng(`${seed}:extras`).shuffle(given), (c) => { pick.givens[c] = 0; }, (c) => { pick.givens[c] = pick.sol[c]; },
+    () => fitsNow(solveSumCross({ size: R, cols: C, clues: pick.clues, givens: pick.givens, solution: pick.sol }, [], { maxTech: tier.maxTech })))) {
+    pick.res = solveSumCross({ size: R, cols: C, clues: pick.clues, givens: pick.givens, solution: pick.sol }, [], { maxTech: tier.maxTech });
+    pick.score = toughnessOf(pick.res.steps, pick.sol.filter(Boolean).length, pick.givens.filter(Boolean).length);
+  }
   const { sol, clues, givens, res } = pick;
   const p = {
     kind: 'sum-cross', game: 'sc',
@@ -339,7 +350,7 @@ export function generateSumCross({ difficulty = 'medium', size, seed = Math.rand
     hardestTechnique: res.hardest,
     techniques: [...new Set(res.steps.map((s) => s.technique))],
     toughness: pick.score,
-    fingerprint: fpOf(R, C, clues, givens),
+    fingerprint: fp,
     rules: [
       'Fill every white cell with a number from 1 to 9.',
       'Each run of white cells adds up to its clue. In a clue square, the number at the upper right is the total for the run going across, and the number at the lower left is the total for the run going down.',

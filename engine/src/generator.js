@@ -230,11 +230,22 @@ function selectClues(o, model, sol) {
   // 4. Fix the display order now. Clue order is part of the puzzle for life
   //    (guideline), and what-if chain length can depend on it, so the order is
   //    checked again before it is accepted.
-  for (let i = 0; i < 20; i++) {
+  let final = null;
+  for (let i = 0; i < 20 && !final; i++) {
     const order = rng.shuffle(kept);
-    if (isSolvable(K, N, order, tier.maxLevel, tier.whatIfDepth)) return order;
+    if (isSolvable(K, N, order, tier.maxLevel, tier.whatIfDepth)) final = order;
   }
-  return isSolvable(K, N, kept, tier.maxLevel, tier.whatIfDepth) ? kept : null;
+  if (!final) final = isSolvable(K, N, kept, tier.maxLevel, tier.whatIfDepth) ? kept : null;
+  // 5. No extra clues (Dec 2026): a what-if chain can depend on the order, so
+  //    in the final order a clue may no longer be needed. Drop any such clue
+  //    (not when the player asked for a clue count).
+  if (final && !o.clueCount) {
+    for (const c of final.slice()) {
+      const trial = final.filter((x) => x !== c);
+      if (isSolvable(K, N, trial, tier.maxLevel, tier.whatIfDepth)) final = trial;
+    }
+  }
+  return final;
 }
 
 export function generatePuzzle(options = {}) {

@@ -14,7 +14,7 @@
 // clues: { top, bottom, left, right }, each N numbers (0 for no clue). top[c]
 // looks down column c, left[r] looks along row r from the left.
 import { makeRng } from './rng.js';
-import { bit, bitsOf, cellName, cap, clamp01, fingerprint, pickByToughness, KIT_LEVEL_NAMES, listAnd } from './kit-common.js';
+import { bit, bitsOf, cellName, cap, clamp01, fingerprint, pickByToughness, dropExtras, KIT_LEVEL_NAMES, listAnd } from './kit-common.js';
 import { latinSquare, latinState, latinFinders, runSolver, countLatin, pruneClues, checkLatin, latinHint, latinStory, pathOf, toughnessOf, elimText, unitName } from './latin-kit.js';
 import { kitThemeStory } from './kit-story.js';
 
@@ -257,6 +257,21 @@ export function generateSkyline({ difficulty = 'medium', size, seed = Math.rando
   if (!found.length && backup) found.push(backup);
   if (!found.length) throw new Error('Could not build a puzzle for those options. Try again.');
   const pick = pickByToughness(found, clamp01(toughness));
+  // No extra heights or edge numbers: each one left is needed for the one
+  // answer or to keep the puzzle within its level's steps (Basic and Easy once
+  // kept every edge number).
+  // The fingerprint stays the one the build was checked against (players' played lists use it).
+  const fp = fpOf(N, pick.givens, pick.clues);
+  const fitsNow = (r) => r.solved && (!pick.fits || (r.hardest >= tier.minTech && (!tier.minTop || r.steps.filter((s) => SK_TECHNIQUES[s.technique].level >= tier.minTech).length >= tier.minTop)));
+  const cur = () => ({ size: N, givens: pick.givens, clues: pick.clues });
+  const keys = [...pick.givens.map((d, c) => (d ? ['g', c] : null)).filter(Boolean), ...SIDES.flatMap((s) => pick.clues[s].map((v, i) => (v ? [s, i] : null)).filter(Boolean))];
+  const saved = new Map();
+  const take = ([s, i]) => { if (s === 'g') { saved.set(`g${i}`, pick.givens[i]); pick.givens[i] = 0; } else { saved.set(s + i, pick.clues[s][i]); pick.clues[s][i] = 0; } };
+  const back = ([s, i]) => { if (s === 'g') pick.givens[i] = saved.get(`g${i}`); else pick.clues[s][i] = saved.get(s + i); };
+  if (dropExtras(makeRng(`${seed}:extras`).shuffle(keys), take, back, () => fitsNow(solveSkyline(cur(), [], { maxTech: tier.maxTech })))) {
+    pick.res = solveSkyline(cur(), [], { maxTech: tier.maxTech });
+    pick.score = toughnessOf(pick.res.steps, SK_TECHNIQUES, N) + pick.givens.filter(Boolean).length * -0.5;
+  }
   const { sol, givens, clues, res } = pick;
   const p = {
     kind: 'skyline', game: 'sk',
@@ -268,7 +283,7 @@ export function generateSkyline({ difficulty = 'medium', size, seed = Math.rando
     hardestTechnique: res.hardest,
     techniques: [...new Set(res.steps.map((s) => s.technique))],
     toughness: Math.round(pick.score),
-    fingerprint: fpOf(N, givens, clues),
+    fingerprint: fp,
     rules: [
       `Fill every cell with a building from 1 to ${N} floors tall.`,
       'Each row and each column holds every height exactly once.',
