@@ -37,3 +37,8 @@ test('the footers show only networks with a link, in a fixed order', () => {
 test('every network has an inline icon', () => {
   for (const n of NETWORKS) assert.match(ICONS[n.id] || '', /^M/, n.id);
 });
+
+test('a link known to be wrong (the old Bluesky guess) never reaches the footer', () => {
+  assert.deepEqual(socialLinks({ bluesky: 'https://bsky.app/profile/thelogicgrid.bsky.social/' }), []);
+  assert.equal(socialLinks({ bluesky: 'https://bsky.app/profile/someone-real.bsky.social' }).length, 1);
+});
