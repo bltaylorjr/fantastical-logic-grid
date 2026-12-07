@@ -29,7 +29,7 @@ import { OPS as PG } from '../engine/src/pg-ops.js';
 import { makeShape, countSolutions, solveLogically } from '../engine/src/number-place.js';
 import { solveCageMath, countCageMath } from '../engine/src/cage-math.js';
 import { solveSumCross } from '../engine/src/sum-cross.js';
-import { solvePictureGrid } from '../engine/src/picture-grid.js';
+import { solvePictureGrid, countPictureGrid } from '../engine/src/picture-grid.js';
 import { OPS as ML } from '../engine/src/ml-ops.js';
 import { OPS as SK } from '../engine/src/sk-ops.js';
 import { OPS as SF } from '../engine/src/sf-ops.js';
@@ -313,7 +313,16 @@ export const DAILY_GAMES = [
     css: pgDef.printCss, board: (p, values, answers) => pgDef.printBoard(p, values, { answers }), rules: pgRules,
     unique(p) {
       const s = solvePictureGrid(p);
-      return s.solved && sameAnswer(s.values, p.solution, (v) => (v === 1 ? 1 : 0)) ? [] : ['the line-by-line solver could not reach the picture without guessing'];
+      const out = s.solved && sameAnswer(s.values, p.solution, (v) => (v === 1 ? 1 : 0)) ? [] : ['the step-by-step solver could not reach the picture without guessing'];
+      const all = countPictureGrid(p, 2);
+      if (!all || all.count !== 1) out.push('a full search does not find exactly one picture');
+      // Every starting cell must be needed: without it, a second picture fits.
+      p.givens.forEach((v, i) => {
+        if (!v || out.length) return;
+        const c = countPictureGrid({ ...p, givens: p.givens.map((g, j) => (j === i ? 0 : g)) }, 2);
+        if (c && c.count < 2) out.push('a starting cell is not needed for one answer');
+      });
+      return out;
     },
   },
   kitGame(mlDef, {

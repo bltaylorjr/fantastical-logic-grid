@@ -4,7 +4,7 @@
 // clues with sound deductions only, which can reach just one answer.
 import { generateCageMath, countCageMath, solveCageMath, getCageMathHint, checkCageMath, CM_TIERS, CM_TECHNIQUES } from '../src/cage-math.js';
 import { generateSumCross, solveSumCross, getSumCrossHint, checkSumCross, SC_TIERS, SC_TECHNIQUES, runsOf, combosFor } from '../src/sum-cross.js';
-import { generatePictureGrid, solvePictureGrid, getPictureGridHint, checkPictureGrid, PG_TIERS, PG_TECHNIQUES, cluesOf } from '../src/picture-grid.js';
+import { generatePictureGrid, solvePictureGrid, countPictureGrid, getPictureGridHint, checkPictureGrid, PG_TIERS, PG_TECHNIQUES, cluesOf } from '../src/picture-grid.js';
 import { kitThemeStory, KIT_THEME_IDS, KIT_THEME_CHOICES } from '../src/kit-story.js';
 import { GAMES as STORY_GAMES, THEMES as STORY_WORDS } from '../src/kit-story-words.js';
 import { THEMES } from '../src/themes.js';
@@ -90,9 +90,22 @@ for (const difficulty of levels(PG_TIERS)) for (const seed of seeds) {
   check(`${name} clues match the picture`, p.rowClues.every((cl, r) => JSON.stringify(cl) === JSON.stringify(cluesOf(row(r))))
     && p.colClues.every((cl, c) => JSON.stringify(cl) === JSON.stringify(cluesOf(col(c)))));
   check(`${name} has a picture name`, !!p.picture?.name);
+  check(`${name} has exactly one picture`, countPictureGrid(p, 2)?.count === 1);
+  check(`${name} every starting cell is needed`, p.givens.every((v, i) => !v || countPictureGrid({ ...p, givens: p.givens.map((g, j) => (j === i ? 0 : g)) }, 2)?.count === 2));
+  check(`${name} what-if only at Expert and Master`, PG_TIERS[difficulty].probe || p.solvePath.every((s) => s.technique !== 'probe'));
   check(`${name} every step named`, p.solvePath.every((s) => PG_TECHNIQUES[s.technique] && s.why));
   check(`${name} same seed same puzzle`, generatePictureGrid({ difficulty, seed }).fingerprint === p.fingerprint);
   check(`${name} plays by hints`, playByHints(p, getPictureGridHint, (e) => checkPictureGrid(p, e).solved, (e, h) => { for (const [c, v] of h.marks) e[c] = v; }));
+}
+{
+  // A player's report (Dec 2026): the Dec 6 Master picture started with a
+  // shaded cell the numbers did not need. It now starts with none.
+  const p = generatePictureGrid({ difficulty: 'master', size: 20, seed: 'daily-pg-2026-12-06' });
+  check('pg Dec 6 Master needs no starting cells', p.givens.every((v) => !v) && countPictureGrid(p, 2)?.count === 1);
+  // The posted Dec 6 daily keeps its picture (so its answer key still matches
+  // the post), now without the starting cell.
+  const d = generatePictureGrid({ difficulty: 'master', size: 20, seed: 'daily-pg-2026-12-06', daily: '2026-12-06' });
+  check('pg Dec 6 daily keeps its picture, minus the starting cell', d.picture.id === 'whale20-m' && d.givens.every((v) => !v) && countPictureGrid(d, 2)?.count === 1);
 }
 {
   const p = generatePictureGrid({ difficulty: 'easy', seed: 'u' });
