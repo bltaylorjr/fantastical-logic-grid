@@ -5,7 +5,8 @@
 //
 // Writes media/ninetimesnine-book/out/vol-<n>/:
 //   interior.pdf     8.5 x 11 in, no bleed, black ink, KDP margins
-//   cover.pdf        full wrap (back, spine, front), 0.125 in bleed, color
+//   cover.pdf        full wrap (back, spine, front), 0.125 in bleed, color,
+//                    one 300 dpi picture drawn in cover-art.mjs
 //   cover-front.png  the front panel, for ads and the website
 //   cover-guides.png the whole wrap with safe areas and the barcode box
 //   interior.html, cover.html, book.json (every puzzle, its grade and checks,
@@ -25,7 +26,8 @@
 // digit of every puzzle and solution grid is compared with the checked data.
 // Any problem stops the build.
 //
-// Needs: npm ci, npm i --no-save @fontsource/playfair-display
+// Needs: npm ci, npm i --no-save @fontsource/playfair-display @fontsource/great-vibes
+// @fontsource/cormorant-garamond
 // @fontsource/mountains-of-christmas @fontsource/source-sans-3, Playwright's
 // Chromium, poppler-utils (pdfinfo, pdftotext), pip install pypdf.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -35,7 +37,8 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { printerFromEnv, padPdf, spineFor } from '../editions/printers.mjs';
 import { esc } from '../../scripts/worksheet.mjs';
-import { C, star, flake, holly } from '../christmas-book/art.mjs';
+import { star, flake } from '../christmas-book/art.mjs';
+import { DEFS, bokeh, sparkles, bough, ornament, pinecone, hollySprig, puzzleCard, goldText } from './cover-art.mjs';
 import { CHAPTERS } from './christmas-stories.mjs';
 import { checkPuzzle, gradeOf } from './check-np.mjs';
 
@@ -467,202 +470,170 @@ if (cost.error) throw new Error(cost.error);
 const roy = royalty({ price: BOOK.price, cost: cost.cost });
 const royEx = royalty({ price: BOOK.price, cost: cost.cost, expanded: true });
 
-let s0 = 11;
-const rnd = () => { s0 = (s0 * 16807) % 2147483647; return s0 / 2147483647; };
-// Falling snow and a few stars, scattered with a fixed seed so every build matches.
-const snow = (w, h, k) => Array.from({ length: k }, () => {
-  const x = rnd() * w, y = rnd() * h, r = 0.2 + rnd() * 0.8;
-  return rnd() < 0.18 ? `<g opacity="${(0.25 + rnd() * 0.3).toFixed(2)}">${flake(+(x * 100).toFixed(2), +(y * 100).toFixed(2), +(r * 0.9).toFixed(2), '#ffffff', 0.12)}</g>`
-    : `<circle cx="${(x * 100).toFixed(2)}" cy="${(y * 100).toFixed(2)}" r="${(r * 0.2).toFixed(2)}" fill="#fff" opacity="${(0.25 + rnd() * 0.45).toFixed(2)}"/>`;
-}).join('');
-
-// A snowy hillside along the foot of the whole wrap: two drifts, pine trees,
-// a little village with lit windows on the front, all drawn here (no stock art).
-// Units are hundredths of an inch.
-const pine = (x, y, h, dark) => {
-  const w = h * 0.62, t = [];
-  for (let k = 0; k < 3; k++) {
-    const top = y - h + k * h * 0.27, bot = y - h * 0.08 - (2 - k) * h * 0.2 + k * 0.02 * h;
-    const half = w * (0.3 + k * 0.17);
-    t.push(`<path d="M${x} ${top}L${x - half} ${bot}H${x + half}Z" fill="${dark}"/><path d="M${x} ${top}L${x - half * 0.35} ${top + (bot - top) * 0.35}L${x - half * 0.08} ${top + (bot - top) * 0.28}L${x + half * 0.12} ${top + (bot - top) * 0.38}L${x + half * 0.35} ${top + (bot - top) * 0.35}Z" fill="#f4f8fb"/>`);
-  }
-  return `<rect x="${x - h * 0.04}" y="${y - h * 0.12}" width="${h * 0.08}" height="${h * 0.12}" fill="#4a3220"/>${t.join('')}`;
-};
-const house = (x, y, w, h, wall, roof) => {
-  const win = (wx, wy) => `<rect x="${wx}" y="${wy}" width="${w * 0.18}" height="${w * 0.2}" fill="#ffd36b"/><path d="M${wx + w * 0.09} ${wy}v${w * 0.2}M${wx} ${wy + w * 0.1}h${w * 0.18}" stroke="${wall}" stroke-width="${w * 0.025}"/>`;
-  return `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${wall}"/>
-<path d="M${x - w * 0.1} ${y - h}L${x + w / 2} ${y - h - w * 0.5}L${x + w * 1.1} ${y - h}Z" fill="${roof}"/>
-<path d="M${x - w * 0.12} ${y - h + 2}L${x + w / 2} ${y - h - w * 0.5 - 4}L${x + w * 1.12} ${y - h + 2}" stroke="#fff" stroke-width="${w * 0.09}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="${x + w * 0.66}" y="${y - h - w * 0.42}" width="${w * 0.12}" height="${w * 0.22}" fill="${roof}"/>
-${win(x + w * 0.14, y - h + h * 0.22)}${win(x + w * 0.68, y - h + h * 0.22)}<rect x="${x + w * 0.4}" y="${y - h * 0.5}" width="${w * 0.2}" height="${h * 0.5}" fill="${roof}"/>`;
-};
-const landscape = (Win, band, frontX) => {
-  const w = Win * 100, h = band * 100, fx = frontX * 100;
-  const back = `M0 ${h * 0.42}C${w * 0.12} ${h * 0.22} ${w * 0.24} ${h * 0.5} ${w * 0.38} ${h * 0.34}S${w * 0.62} ${h * 0.18} ${w * 0.78} ${h * 0.36}S${w * 0.94} ${h * 0.26} ${w} ${h * 0.32}V${h}H0Z`;
-  const fore = `M0 ${h * 0.7}C${w * 0.15} ${h * 0.52} ${w * 0.3} ${h * 0.78} ${w * 0.46} ${h * 0.64}S${w * 0.7} ${h * 0.5} ${w * 0.84} ${h * 0.66}S${w * 0.96} ${h * 0.6} ${w} ${h * 0.62}V${h}H0Z`;
-  const trees = [[0.03, 0.4, 70], [0.07, 0.44, 52], [0.3, 0.42, 62], [0.35, 0.4, 44], [0.555, 0.31, 58], [0.6, 0.33, 46], [0.9, 0.34, 66], [0.955, 0.32, 50]]
-    .map(([px, py, th]) => pine(px * w, py * h + 10, th, '#123d2a')).join('');
-  const village = [
-    house(fx + 110, h * 0.5, 62, 42, '#7c2a2a', '#3b1a1a'),
-    house(fx + 200, h * 0.46, 54, 38, '#2f4f6f', '#17283a'),
-    house(fx + 565, h * 0.48, 66, 44, '#6b4a2b', '#33220f'),
-    house(fx + 650, h * 0.5, 50, 34, '#7c2a2a', '#3b1a1a'),
-  ].join('');
-  const nearTrees = [[fx + 45, h * 0.74, 84], [fx + 225, h * 0.8, 56], [fx + 690, h * 0.78, 60], [fx + 785, h * 0.74, 88], [585, h * 0.8, 58]]
-    .map(([x, y, th]) => pine(x, y, th, '#0d3322')).join('');
-  return `<svg class="land" viewBox="0 0 ${w} ${h}" width="${Win}in" height="${band}in" aria-hidden="true">
-<path d="${back}" fill="#cfdcea"/>${trees}${village}<path d="${fore}" fill="#f7fafc"/>${nearTrees}
-<path d="${fore}" fill="none" stroke="#dfe8f1" stroke-width="2"/></svg>`;
-};
-// A crescent moon.
-const moon = (size) => `<svg viewBox="0 0 100 100" width="${size}in" height="${size}in" aria-hidden="true"><defs><mask id="mm"><rect width="100" height="100" fill="#fff"/><circle cx="66" cy="38" r="40" fill="#000"/></mask><radialGradient id="mg"><stop offset="60%" stop-color="#fff6d6" stop-opacity=".35"/><stop offset="100%" stop-color="#fff6d6" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#mg)"/><circle cx="50" cy="50" r="34" fill="#fff3c9" mask="url(#mm)"/></svg>`;
-
-// The front's hero: a puzzle grid wrapped as a present, ribbon and bow on top
-// and a gift tag. The numbers are puzzle 1's real starting numbers.
-const heroGift = () => {
-  const s = 30, x0 = 25, y0 = 62, P = puzzles[0].p;
-  const parts = [`<rect x="${x0 - 7}" y="${y0 - 7}" width="${9 * s + 14}" height="${9 * s + 14}" rx="7" fill="${C.cream}" stroke="${C.goldL}" stroke-width="3.5"/>`];
-  parts.push(`<rect x="${x0 - 7}" y="${y0 + 9 * s + 7}" width="${9 * s + 14}" height="8" rx="4" fill="#000" opacity=".25"/>`);
-  for (let k = 1; k < 9; k++) {
-    const w = k % 3 ? 0.8 : 2.4;
-    parts.push(`<path d="M${x0 + k * s} ${y0}v${9 * s}M${x0} ${y0 + k * s}h${9 * s}" stroke="#2a2a2a" stroke-width="${w}"/>`);
-  }
-  parts.push(`<rect x="${x0}" y="${y0}" width="${9 * s}" height="${9 * s}" fill="none" stroke="#111" stroke-width="3"/>`);
-  // Ribbon down the middle column and across the middle row.
-  parts.push(`<rect x="${x0 + 4 * s + 3}" y="${y0 - 7}" width="${s - 6}" height="${9 * s + 14}" fill="${C.red}" opacity=".9"/>`);
-  parts.push(`<rect x="${x0 - 7}" y="${y0 + 4 * s + 3}" width="${9 * s + 14}" height="${s - 6}" fill="${C.red}" opacity=".9"/>`);
-  P.givens.forEach((d, i) => {
-    if (!d) return;
-    const r = Math.floor(i / 9), c = i % 9, onRibbon = r === 4 || c === 4;
-    parts.push(`<text x="${x0 + c * s + s / 2}" y="${y0 + r * s + s / 2 + 7.5}" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="21" fill="${onRibbon ? '#fff' : '#1d1d1d'}">${d}</text>`);
-  });
-  // Bow, sitting on top of the box (above the first row).
-  const bx = x0 + 4.5 * s, by = y0 - 12;
-  parts.push(`<path d="M${bx} ${by}c-24-36-66-34-58-8c5 14 34 14 58 8zM${bx} ${by}c24-36 66-34 58-8c-5 14-34 14-58 8z" fill="${C.red}" stroke="${C.deep}" stroke-width="2.2"/>
-<path d="M${bx - 6} ${by - 4}c-14-12-34-14-36-4M${bx + 6} ${by - 4}c14-12 34-14 36-4" stroke="${C.deep}" stroke-width="2" fill="none" opacity=".7"/>
-<ellipse cx="${bx}" cy="${by + 1}" rx="11" ry="9" fill="${C.deep}"/>`);
-  // Gift tag on a string from the bow.
-  const tx = x0 + 9 * s - 6, ty = y0 - 40;
-  parts.push(`<path d="M${bx + 10} ${by}C${bx + 60} ${by - 24} ${tx - 10} ${ty - 6} ${tx + 6} ${ty + 6}" stroke="${C.goldL}" stroke-width="1.6" fill="none"/>
-<g transform="rotate(14 ${tx + 24} ${ty + 22})"><path d="M${tx} ${ty + 10}l10-10h40v44h-40l-10-10z" fill="${C.cream}" stroke="${C.gold}" stroke-width="2"/><circle cx="${tx + 10}" cy="${ty + 22}" r="3" fill="none" stroke="${C.gold}" stroke-width="1.5"/>
-<text x="${tx + 32}" y="${ty + 20}" text-anchor="middle" font-family="Mountains of Christmas" font-weight="700" font-size="11" fill="${C.deep}">To:</text><text x="${tx + 32}" y="${ty + 36}" text-anchor="middle" font-family="Mountains of Christmas" font-weight="700" font-size="13" fill="${C.green}">You!</text></g>`);
-  // Holly on the box's corner.
-  parts.push(holly(x0 + 2, y0 + 9 * s + 2, 1.15, -20));
-  return `<svg viewBox="0 0 340 360" width="100%" aria-hidden="true">${parts.join('')}</svg>`;
-};
+// The cover is drawn as one picture and rendered at 300 dpi (KDP's print
+// resolution), then placed on a PDF page of the exact wrap size.
+const DPI = 300;
+const PX = 96; // CSS px per inch
+const fx = (BLEED + TW + spine) * PX; // front panel's left edge (trim)
+const Wpx = W * PX, Hpx = H * PX;
+const b = BLEED * PX;
 const sample = puzzles[Math.floor(puzzles.length / 2)];
-const coverCss = `${FONTS}
+const extraFonts = [
+  face('Great Vibes', 'great-vibes', 400, 'great-vibes-latin-400-normal.woff2'),
+  face('Cormorant Garamond', 'cormorant-garamond', 500, 'cormorant-garamond-latin-500-normal.woff2'),
+  face('Cormorant Garamond', 'cormorant-garamond', 700, 'cormorant-garamond-latin-700-normal.woff2'),
+  face('Cormorant Garamond', 'cormorant-garamond', 500, 'cormorant-garamond-latin-500-italic.woff2', 'italic'),
+].join('');
+
+// Background picture: velvet ground, lights, boughs, ornaments, glints.
+const art = () => {
+  const p = [];
+  p.push(bokeh(Wpx, Hpx, 70, 7, { bottomFade: 0.75 }));
+  p.push(sparkles(Wpx, Hpx, 70, 9, [[b + 0.5 * PX, 1.4 * PX, b + 8.2 * PX, 10 * PX], [fx + 0.9 * PX, 0.9 * PX, fx + 7.6 * PX, 10.9 * PX]]));
+  // Boughs across the top of the front, framing the title.
+  const top = [
+    [fx - 40, b + 10, 18, 300, 1], [fx - 20, b - 40, 42, 250, 2], [fx + 150, b - 70, 70, 170, 3],
+    [fx + TW * PX + 40, b + 10, 162, 300, 4], [fx + TW * PX + 20, b - 40, 138, 250, 5], [fx + TW * PX - 150, b - 70, 110, 170, 6],
+  ];
+  top.forEach(([x, y, a, L, s], i) => p.push(bough(x, y, a, L, s * 101, { shade: i, scale: 1.25 })));
+  // And the top left of the back.
+  [[-20, b - 30, 28, 250, 7], [60, b - 60, 62, 170, 8], [b + TW * PX - 10, b - 30, 150, 250, 13]].forEach(([x, y, a, L, s], i) => p.push(bough(x, y, a, L, s * 97, { shade: i, scale: 1.15 })));
+  // Ornaments hanging from the front boughs.
+  p.push(ornament(fx + 95, b + 150, 30, 'gold', 90), ornament(fx + 165, b + 62, 19, 'red', 40));
+  p.push(ornament(fx + TW * PX - 95, b + 158, 32, 'red', 100), ornament(fx + TW * PX - 165, b + 60, 18, 'silver', 40));
+  return `<svg class="art" viewBox="0 0 ${Wpx} ${Hpx}" width="${W}in" height="${H}in" aria-hidden="true">${p.join('')}</svg>`;
+};
+
+// The front title, in gold leaf.
+const CARD = 3.9 * PX;
+const frontArt = () => {
+  const w = TW * PX, cx = w / 2;
+  const title = `<svg class="title" viewBox="0 0 ${w} 280" width="${TW}in" height="${280 / PX}in">
+${goldText('Christmas', { x: cx, y: 128, size: 124, family: 'Great Vibes' })}
+${goldText('NINETIMESNINE', { x: cx, y: 214, size: 74, family: 'Playfair Display', weight: 900, spacing: 1 })}
+<path d="M${cx - 230} 254h150M${cx + 80} 254h150" stroke="url(#goldH)" stroke-width="2"/>
+<text x="${cx}" y="262" text-anchor="middle" font-family="Cormorant Garamond" font-weight="700" font-size="25" letter-spacing="9" fill="#f7ecd2">PUZZLE BOOK</text>
+</svg>`;
+  const card = `<svg class="card" viewBox="-60 -80 ${CARD + 120} ${CARD + 140}" width="${(CARD + 120) / PX}in" height="${(CARD + 140) / PX}in">
+<g transform="rotate(-2.5 ${CARD / 2} ${CARD / 2})">${puzzleCard(puzzles[0].p.givens, CARD)}</g>
+${bough(-70, CARD + 28, -8, 150, 777, { scale: 0.9 })}${bough(-50, CARD + 50, -32, 115, 778, { shade: 1, scale: 0.85 })}
+${pinecone(20, CARD + 52, -70, 0.85)}${hollySprig(70, CARD + 10, 10, 1.25)}
+${ornament(CARD + 20, CARD + 18, 30, 'gold')}${ornament(CARD - 28, CARD + 40, 20, 'green')}
+</svg>`;
+  return `${title}${card}`;
+};
+const coverCss = `${FONTS}${extraFonts}
 @page{size:${W}in ${H}in;margin:0}
 *{box-sizing:border-box}
-html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{width:${W}in;height:${H}in;position:relative;overflow:hidden;font-family:"Source Sans 3",Arial,sans-serif;color:#fff8ec;
- background:linear-gradient(to bottom,#0b1733 0,#14295a 45%,#24457d 80%,#2f5590 100%)}
-.land{position:absolute;left:0;bottom:0}
-.moon{position:absolute}
-.snow{position:absolute;inset:0;width:100%;height:100%}
+html,body{margin:0}
+body{width:${W}in;height:${H}in;position:relative;overflow:hidden;font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",Georgia,serif;color:#f7ecd2;
+ background:radial-gradient(ellipse 60% 70% at 74% 48%,#9c1424 0,#7a0d1b 35%,#4f0711 72%,#2a0308 100%),#2a0308}
+body::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 75% at 26% 50%,#ffffff08 0,transparent 70%)}
+.art{position:absolute;left:0;top:0}
 .panel{position:absolute;top:0;height:${H}in}
-.back{left:0;width:${BLEED + TW}in;padding:${BLEED + 0.55}in .6in ${BLEED + 0.4}in ${BLEED + 0.6}in}
-.front{left:${BLEED + TW + spine}in;width:${TW + BLEED}in;padding:${BLEED + 0.5}in ${BLEED + 0.55}in ${BLEED + 0.45}in .55in;text-align:center}
-.spine{left:${BLEED + TW}in;width:${spine}in;background:${C.deep};border-left:2px solid ${C.gold};border-right:2px solid ${C.gold}}
-.spine .t{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);white-space:nowrap;font-family:"Playfair Display",serif;font-weight:700;color:${C.goldL};letter-spacing:.08em;font-size:${Math.min(14, Math.max(6, (spine - 0.125) * 72 * 0.62)).toFixed(1)}pt}
-.spine .t span{color:#fff8ec;font-weight:400;margin-left:.4in}
-.brand{font-family:"Playfair Display",serif;letter-spacing:.3em;font-size:13pt;color:${C.goldL};text-transform:uppercase}
-.script{font-family:"Mountains of Christmas",serif;font-weight:700;font-size:66pt;line-height:.9;color:#fff;margin:.14in 0 0;text-shadow:0 4px 0 #0005}
-h1{font-family:"Playfair Display",serif;font-weight:900;color:${C.goldL};font-size:52pt;line-height:1;margin:.04in 0 .02in;text-shadow:0 3px 0 #0006;letter-spacing:.01em}
-.pb{font-family:"Playfair Display",serif;font-weight:700;font-size:20pt;letter-spacing:.22em;color:#fff8ec}
-.ribbon{display:inline-block;background:${C.red};color:#fff;border:2px solid ${C.goldL};border-radius:99px;padding:.06in .3in;font-size:15pt;font-weight:700;letter-spacing:.03em;margin-top:.12in}
-.hero{width:4.5in;margin:.1in auto 0}
-.badges{display:flex;justify-content:center;gap:.16in;margin-top:.12in;font-size:12pt}
-.badges span{border:1.5px solid ${C.goldL};border-radius:99px;padding:4px 14px;color:${C.goldL};background:#0002}
-.author{position:absolute;left:0;right:0;bottom:${BLEED + 0.45}in;font-family:"Playfair Display",serif;font-size:17pt;letter-spacing:.2em;color:${C.deep};font-weight:700;text-transform:uppercase;z-index:2}
-.back h2{font-family:"Playfair Display",serif;color:${C.goldL};font-size:23pt;line-height:1.15;margin:0 0 .14in}
-.back p{font-size:12pt;line-height:1.45;margin:0 0 .12in}
-.back ul{font-size:11.5pt;line-height:1.45;margin:.05in 0 .12in;padding-left:1.2em}
-.back li{margin:0 0 .05in}
-.back li::marker{color:${C.goldL}}
-.mini{display:flex;gap:.3in;align-items:center;margin:.18in 0 0 .1in}
-.mini .sheet{background:#fffdf7;color:#111;border-radius:4px;padding:.12in;transform:rotate(-2deg);box-shadow:0 6px 18px #0007}
-.mini .cap{font-size:13pt;line-height:1.4}
-.ladder{margin:.32in 0 0 .1in;width:5.6in;border:1.5px solid ${C.goldL};border-radius:10px;background:#0b173388;padding:.08in .2in}
-.ladder div{display:flex;align-items:center;gap:.2in;padding:.045in 0;border-bottom:1px solid #f3d27a33;font-size:12pt}
+.backp{left:0;width:${BLEED + TW}in;padding:${BLEED + 1.55}in .65in 0 ${BLEED + 0.65}in}
+.frontp{left:${BLEED + TW + spine}in;width:${TW + BLEED}in}
+.spine{left:${BLEED + TW}in;width:${spine}in;background:linear-gradient(90deg,#2a0308,#5e0a16 50%,#2a0308)}
+.spine::before,.spine::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,#e9c46a,transparent)}
+.spine::before{top:${BLEED + 0.4}in}.spine::after{bottom:${BLEED + 0.4}in}
+.spine .t{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);white-space:nowrap;font-family:"Playfair Display",serif;font-weight:700;color:#f3d27a;letter-spacing:.14em;font-size:${Math.min(13, Math.max(6, (spine - 0.1) * 72 * 0.55)).toFixed(1)}pt}
+.spine .t span{color:#f7ecd2;font-family:"Cormorant Garamond",serif;font-weight:700;margin-left:.45in}
+.frontp .brand{position:absolute;left:0;right:${BLEED}in;top:${BLEED + 0.98}in;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;letter-spacing:.34em;font-size:12.5pt;color:#f3d27a}
+.frontp .title{position:absolute;left:0;top:${BLEED + 1.12}in}
+.frontp .card{position:absolute;left:${(TW - (CARD + 120) / PX) / 2}in;top:${BLEED + 3.92}in}
+.frontp .tag{position:absolute;left:0;width:${TW}in;bottom:${BLEED + 1.05}in;text-align:center;font-size:17pt;font-weight:700;letter-spacing:.06em;color:#f7ecd2}
+.frontp .tag i{font-weight:500;color:#f3d27a;font-style:italic;letter-spacing:.02em}
+.frontp .tag .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#e9c46a;vertical-align:middle;margin:0 .16in}
+.frontp .author{position:absolute;left:0;width:${TW}in;bottom:${BLEED + 0.42}in;text-align:center;font-family:"Playfair Display",serif;font-weight:400;font-size:17pt;letter-spacing:.32em;color:#f7ecd2}
+.backp h2{font-family:"Playfair Display",serif;font-weight:700;font-size:25pt;line-height:1.15;margin:0 0 .16in;color:#f3d27a}
+.backp h2 i{font-family:"Great Vibes",cursive;font-weight:400;font-size:34pt;color:#f7ecd2;font-style:normal}
+.backp p{font-size:14pt;line-height:1.4;margin:0 0 .14in}
+.backp ul{font-size:13.2pt;line-height:1.38;margin:.04in 0 .1in;padding-left:1.1em}
+.backp li{margin:0 0 .05in}
+.backp li::marker{color:#e9c46a}
+.backp b{color:#fff3d6}
+.row{display:flex;gap:.3in;align-items:center;margin-top:.22in}
+.sheet{background:linear-gradient(135deg,#fffdf6,#f1e7cf);border-radius:5px;padding:.11in;transform:rotate(-2deg);box-shadow:0 10px 26px #000a;flex:none}
+table.np{border-collapse:collapse;border:2px solid #2a2520}
+table.np td{width:.23in;height:.23in;padding:0;border:.6px solid #8a8070;text-align:center;vertical-align:middle;font-family:"Cormorant Garamond",serif;font-size:12pt;font-weight:700;color:#221d18}
+table.np td.bl{border-left:2px solid #2a2520}
+table.np tr.bt td{border-top:2px solid #2a2520}
+.ladder{flex:1;border-top:1.5px solid #e9c46a;border-bottom:1.5px solid #e9c46a;padding:.04in 0}
+.ladder div{display:flex;align-items:center;justify-content:space-between;padding:.05in 0;border-bottom:1px solid #e9c46a40;font-size:13pt}
 .ladder div:last-child{border-bottom:0}
-.ladder .nm{width:.9in;font-weight:700;color:${C.goldL}}
-.ladder .ch{flex:1;font-family:"Playfair Display",serif;font-style:italic}
-.ladder .st{display:flex;gap:3px}
-table.np{border-collapse:collapse;border:2px solid #111}
-table.np td{width:.25in;height:.25in;padding:0;border:.6px solid #666;text-align:center;vertical-align:middle;font-size:10.5pt;font-weight:700;color:#111}
-table.np td.bl{border-left:2px solid #111}
-table.np tr.bt td{border-top:2px solid #111}
-.holly{position:absolute}
-.site{font-family:"Playfair Display",serif;color:${C.pine};font-weight:700;font-size:12pt;letter-spacing:.08em;position:absolute;left:${BLEED + 0.6}in;bottom:${BLEED + 0.5}in}
+.ladder .nm{font-weight:700;color:#f3d27a;width:.8in}
+.ladder .ch{flex:1;font-style:italic}
+.ladder .st{display:flex;gap:2px}
+.age{font-size:13pt;font-style:italic;margin-top:.2in !important;color:#f3d27a}
+.site{position:absolute;left:${BLEED + 0.65}in;bottom:${BLEED + 0.5}in;font-weight:700;font-size:12.5pt;letter-spacing:.12em;color:#f3d27a}
 .barcode{position:absolute;right:.25in;bottom:${BLEED + 0.25}in;width:2in;height:1.2in;background:#fff}
 .guide .barcode{outline:2px dashed #39f}
 .guide .safe{position:absolute;border:1px dashed #6cf;pointer-events:none}
 `;
-const hollySvg = (w, rot) => `<svg viewBox="-30 -20 60 40" width="${w}in" aria-hidden="true">${holly(0, 0, 1.2, rot)}</svg>`;
-const coverBody = (guide) => `<body${guide ? ' class="guide"' : ''}>
-<svg class="snow" viewBox="0 0 100 ${(100 * H / W).toFixed(2)}" preserveAspectRatio="none" aria-hidden="true">${snow(1, H / W, 220)}</svg>
-${landscape(W, 2.5, BLEED + TW + spine)}
-<div class="moon" style="left:${BLEED + TW - 1.7}in;top:${BLEED + 0.35}in">${moon(1.2)}</div>
-<div class="panel back">
-<h2>${puzzles.length} Christmas number puzzles.<br>One pencil. No guessing.</h2>
-<p>Snow is falling, the cocoa is hot and the grids are waiting. Fill every row, column and box with the numbers 1 to 9, one simple rule that keeps you thinking from the first snowflake to the midnight star.</p>
+const starRow = (level) => Array.from({ length: 5 }, (_, i) => `<svg viewBox="0 0 20 20" width="14" height="14">${star(10, 10.6, 9.4, i < level ? '#f3d27a' : 'none').replace('/>', i < level ? '/>' : ' stroke="#f3d27a" stroke-width="1.2"/>')}</svg>`).join('');
+const coverBody = (guide) => `<body${guide ? ' class="guide"' : ''}>${DEFS}${art()}
+<div class="panel backp">
+<h2>${puzzles.length} Christmas number puzzles.<br><i>One pencil, no guessing.</i></h2>
+<p>The cocoa is hot, the tree is lit and the grids are waiting. Fill every row, column and box with the numbers 1 to 9: one simple rule that keeps you thinking from the first snowfall to the midnight star.</p>
 <ul>
 <li><b>${puzzles.length} classic 9 × 9 puzzles</b>, each with its own little holiday scene</li>
-<li><b>Five levels</b> that build step by step: Easy, Medium, Hard, Expert and Master</li>
-<li>Every puzzle has <b>exactly one solution</b>, reachable by logic alone, checked twice by computer</li>
+<li><b>Five levels</b> that build step by step, from gentle to fiendish</li>
+<li><b>Exactly one solution</b> for every puzzle, reached by logic alone and checked twice by computer</li>
 <li><b>One big puzzle per page</b> with large, clear numbers</li>
-<li>A how-to-play guide, a page on every solving technique and <b>full solutions</b></li>
-<li>Big 8.5 × 11 inch pages</li>
+<li>A how-to-play guide, a page on every technique and <b>full solutions</b></li>
 </ul>
-<div class="mini"><div class="sheet">${grid(sample.p, 'p', 'cover')}</div><div class="cap">For ages 8 to adult.<br>A perfect stocking stuffer<br>for puzzle fans of<br>every level.</div></div>
-<div class="ladder">${chapters.map((ch) => `<div><span class="nm">${esc(ch.rank)}</span><span class="ch">${esc(ch.name)}</span><span class="st">${Array.from({ length: 5 }, (_, i) => `<svg viewBox="0 0 20 20" width="15" height="15">${star(10, 10.6, 9.4, i < ch.level ? C.goldL : 'none').replace('/>', i < ch.level ? '/>' : ` stroke="${C.goldL}" stroke-width="1.2"/>`)}</svg>`).join('')}</span></div>`).join('')}</div>
+<div class="row"><div class="sheet">${grid(sample.p, 'p', 'cover')}</div>
+<div class="ladder">${chapters.map((ch) => `<div><span class="nm">${esc(ch.rank)}</span><span class="ch">${esc(ch.name)}</span><span class="st">${starRow(ch.level)}</span></div>`).join('')}</div></div>
+<p class="age">A perfect stocking stuffer for puzzle lovers from age 8 to adult.</p>
 <div class="site">PLAY FREE AT ${BOOK.page.toUpperCase()}</div>
 <div class="barcode"></div>
 </div>
-<div class="panel spine">${spineText ? `<div class="t">NINETIMESNINE CHRISTMAS PUZZLE BOOK<span>${esc(BOOK.author.toUpperCase())}</span></div>` : ''}</div>
-<div class="panel front">
-<div class="brand">${esc(BOOK.brand)}</div>
-<div class="script">Christmas</div>
-<h1>NINETIMESNINE</h1>
-<div class="pb">PUZZLE BOOK</div>
-<div class="ribbon">${puzzles.length} Holiday 9 × 9 Number Puzzles</div>
-<div class="hero">${heroGift()}</div>
-<div class="badges"><span>Easy to Master</span><span>Full Solutions</span><span>Large Print</span></div>
-<div class="author">${esc(BOOK.author)}</div>
+<div class="panel spine">${spineText ? `<div class="t">NINETIMESNINE · CHRISTMAS PUZZLE BOOK<span>${esc(BOOK.author.toUpperCase())}</span></div>` : ''}</div>
+<div class="panel frontp">
+<div class="brand">THE FANTASTICAL LOGIC GRID</div>
+${frontArt()}
+<div class="tag">${puzzles.length} Holiday 9 × 9 Number Puzzles<br><i>Easy to Master</i><span class="dot"></span><i>Full Solutions</i><span class="dot"></span><i>Large Print</i></div>
+<div class="author">${esc(BOOK.author.toUpperCase())}</div>
 </div>
-<div class="holly" style="left:${BLEED + TW + spine + 0.3}in;top:${BLEED + 0.3}in">${hollySvg(1.1, -25)}</div>
-<div class="holly" style="left:${BLEED + TW + spine + TW - 1.4}in;top:${BLEED + 0.3}in">${hollySvg(1.1, 25)}</div>
 ${guide ? `<div class="safe" style="left:${BLEED + 0.25}in;top:${BLEED + 0.25}in;width:${TW - 0.5}in;height:${TH - 0.5}in"></div><div class="safe" style="left:${BLEED + TW + spine + 0.25}in;top:${BLEED + 0.25}in;width:${TW - 0.5}in;height:${TH - 0.5}in"></div>` : ''}
 </body>`;
 const coverHtml = (guide) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cover</title><style>${coverCss}</style></head>${coverBody(guide)}</html>`;
-const cov = await ctx.newPage();
-await cov.setViewportSize({ width: Math.ceil(W * 96), height: Math.ceil(H * 96) });
-await cov.setContent(coverHtml(false), { waitUntil: 'load' });
-await cov.evaluate(() => document.fonts.ready);
 writeFileSync(join(out, 'cover.html'), coverHtml(false));
-const coverPdf = join(out, 'cover.pdf');
-await cov.pdf({ path: coverPdf, width: `${W}in`, height: `${H}in`, printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
-execFileSync('python3', ['-c', `import sys
-from pypdf import PdfReader, PdfWriter
-from pypdf.generic import RectangleObject
-r = PdfReader(sys.argv[1]); w = PdfWriter()
-for p in r.pages:
-    box = RectangleObject([0, 0, float(sys.argv[2]), float(sys.argv[3])])
-    p.mediabox = box; p.cropbox = box; p.trimbox = box; p.bleedbox = box
-    w.add_page(p)
-w.write(sys.argv[1])`, coverPdf, String(W * 72), String(H * 72)]);
-const coverInfo = execFileSync('pdfinfo', [coverPdf], { encoding: 'utf8' });
-if (!/Pages:\s+1\b/.test(coverInfo)) throw new Error('The cover PDF is not one page.');
-const shot = await ctx.newPage({ deviceScaleFactor: 2 });
-await shot.setViewportSize({ width: Math.ceil(W * 96), height: Math.ceil(H * 96) });
+const shot = await (await browser.newContext({ deviceScaleFactor: DPI / PX })).newPage();
+await shot.setViewportSize({ width: Math.ceil(Wpx), height: Math.ceil(Hpx) });
 await shot.setContent(coverHtml(false), { waitUntil: 'load' });
 await shot.evaluate(() => document.fonts.ready);
-await shot.screenshot({ path: join(out, 'cover-front.png'), clip: { x: (BLEED + TW + spine) * 96, y: BLEED * 96, width: TW * 96, height: TH * 96 } });
-await shot.setContent(coverHtml(true), { waitUntil: 'load' });
-await shot.evaluate(() => document.fonts.ready);
-await shot.screenshot({ path: join(out, 'cover-guides.png') });
+const coverPng = join(out, 'cover-300dpi.png');
+await shot.screenshot({ path: coverPng, clip: { x: 0, y: 0, width: Wpx, height: Hpx } });
+// The front panel alone (trimmed) and a guide picture with the safe areas.
+const small = await (await browser.newContext({ deviceScaleFactor: 2 })).newPage();
+await small.setViewportSize({ width: Math.ceil(Wpx), height: Math.ceil(Hpx) });
+await small.setContent(coverHtml(false), { waitUntil: 'load' });
+await small.evaluate(() => document.fonts.ready);
+await small.screenshot({ path: join(out, 'cover-front.png'), clip: { x: fx, y: b, width: TW * PX, height: TH * PX } });
+await small.setContent(coverHtml(true), { waitUntil: 'load' });
+await small.evaluate(() => document.fonts.ready);
+await small.screenshot({ path: join(out, 'cover-guides.png') });
 await browser.close();
+// One PDF page of exactly W x H inches holding the 300 dpi picture.
+const coverPdf = join(out, 'cover.pdf');
+execFileSync('python3', ['-c', `import sys
+from PIL import Image
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import RectangleObject
+im = Image.open(sys.argv[1]).convert('RGB')
+W, H = float(sys.argv[3]), float(sys.argv[4])
+im.save(sys.argv[2], 'PDF', resolution=im.width / W, quality=95, subsampling=0)
+r = PdfReader(sys.argv[2]); w = PdfWriter()
+for p in r.pages:
+    p.scale_to(W * 72, H * 72)
+    box = RectangleObject([0, 0, W * 72, H * 72])
+    p.mediabox = box; p.cropbox = box; p.trimbox = box; p.bleedbox = box
+    w.add_page(p)
+w.write(sys.argv[2])`, coverPng, coverPdf, String(W), String(H)]);
+const coverInfo = execFileSync('pdfinfo', [coverPdf], { encoding: 'utf8' });
+const size = /Page size:\s+([\d.]+) x ([\d.]+)/.exec(coverInfo);
+if (!/Pages:\s+1\b/.test(coverInfo) || Math.abs(size[1] / 72 - W) > 0.002 || Math.abs(size[2] / 72 - H) > 0.002) throw new Error(`The cover PDF is the wrong size: ${size && size.slice(1).join(' x ')} pt.`);
 
 // ---------------------------------------------------------------- record
 const book = {
