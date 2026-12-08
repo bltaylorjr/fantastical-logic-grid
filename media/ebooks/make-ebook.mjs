@@ -40,7 +40,7 @@ import { hintTrail, chapterMaker, x, dots, file, xhtml, CSS, writeEpub } from '.
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
 const imp = (p) => import(pathToFileURL(join(root, p)).href);
-const { generatePuzzle, THEMES, TIERS, getTopics } = await imp('engine/src/index.js');
+const { generateVerifiedPuzzle: generatePuzzle, THEMES, TIERS, getTopics } = await imp('engine/src/index.js');
 const { houseDailyOptions } = await imp('engine/src/house-tuning.js');
 const { storesOf, earning } = await imp('admin/channels-data.js');
 

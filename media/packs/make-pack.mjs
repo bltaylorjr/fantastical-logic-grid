@@ -31,7 +31,7 @@ import { gridTable, esc } from '../../scripts/worksheet.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
 const imp = (p) => import(pathToFileURL(join(root, p)).href);
-const { generatePuzzle, THEMES } = await imp('engine/src/index.js');
+const { generateVerifiedPuzzle: generatePuzzle, THEMES } = await imp('engine/src/index.js');
 const { houseDailyOptions } = await imp('engine/src/house-tuning.js');
 
 // ---------------------------------------------------------------- options

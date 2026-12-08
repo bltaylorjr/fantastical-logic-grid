@@ -3,7 +3,8 @@
 // keep feeling new. Keyed by story key: a theme id for its classic topic, or
 // "theme/topic". topics.js appends these to the end of each list when it
 // loads; appending (never inserting) keeps every saved story id pointing at
-// the same parts. Same rules as every other part: stay in the topic's own
+// the same parts. Leads (one list per category) are appended the same way.
+// Same rules as every other part: stay in the topic's own
 // setting, and never name a grid item or a cast name.
 
 export const MORE_STORIES = {
@@ -149,25 +150,55 @@ export const MORE_STORIES = {
       'The ferry boat\'s deck was packed with {n} {many} waiting for midnight.',
       '{N} {many} played board games until the clock neared midnight.',
       'Streamers covered the hall as {n} {many} found their seats.',
+      'Lanterns lined the old harbor wall, and {n} {many} wrapped up in scarves to wait for the midnight fireworks over the water.',
+      'At the community center, {n} {many} spent the last evening of the year hanging lights, setting tables and practicing the countdown.',
+      '{N} {many} rode the late train into the city, laughing about the year behind them and the plans ahead.',
+      'The ballroom of the Grand Hotel shimmered with mirrors and candles when {n} {many} stepped inside for the last dance of the year.',
+      'A heavy snow kept {n} {many} inside the mountain lodge, so they made their own celebration by the roaring fire.',
+      'On the observation deck high above the city, {n} {many} pressed close to the glass to watch the clock tower below.',
     ],
     incidents: [
       { name: 'Time Capsule', text: 'A time capsule of wishes was sealed by a mystery helper.', prize: 'the time capsule' },
       { name: 'Streamers', text: 'Every streamer in the hall was hung before anyone arrived.', prize: 'the decorating medal' },
       { name: 'Playlist', text: 'The perfect midnight playlist was put together in secret.', prize: 'the music award' },
       { name: 'Pancakes', text: 'Someone made a mountain of pancakes for New Year\'s morning.', prize: 'the pancake prize' },
+      { name: 'Rooftop Key', text: 'The key to the rooftop door went missing an hour before midnight, and someone found it just in time for the fireworks.', prize: 'the rooftop key' },
+      { name: 'Clock Cake', text: 'A tall cake shaped like a clock appeared on the buffet, its icing hands stopped at a minute to midnight.', prize: 'the clock cake' },
+      { name: 'Wish Wall', text: 'Someone covered a whole wall with paper wishes, and every guest found a kind note with their name on it.', prize: 'the wish wall' },
+      { name: 'Snow Path', text: 'Before the first guests arrived, a neat path had been shoveled through the snow all the way to the door.', prize: 'the snow shovel award' },
+      { name: 'Photo Booth', text: 'A homemade photo booth with silly props and a painted backdrop appeared in the corner of the hall.', prize: 'the photo booth' },
+      { name: 'Pond Lights', text: 'Paper boats with candles were folded by hand and set floating on the pond at midnight, each carrying a wish.', prize: 'the pond lights' },
     ],
     mishaps: [
       'Streamers tangled around the guest list.',
       'Everyone was so sleepy after midnight that the details are fuzzy.',
       'The countdown cheers drowned out every conversation.',
       'The party notes were swept up with the confetti.',
+      'A gust of wind scattered the sign-in cards across the snowy terrace.',
+      'The fireworks were so bright that everyone remembers the sky and nothing else.',
+      'The host wrote the party notes in disappearing ink, and by morning the pages were blank.',
+      'Everyone swapped seats at every countdown practice, so nobody remembers who sat where.',
     ],
     endings: [
       '{Fact}! {winner} gets {prize} and the first cheer of the new year.',
       '{Fact}. Everyone hugs {winner} as the clock strikes midnight.',
       'Mystery solved! {Fact}, and the new year begins with a big cheer.',
       '{Fact}, so {winner} gets to make the first wish of the year.',
+      // December 2026: New Year stories were shorter and less varied than
+      // Christmas ones, so they get longer scenes, more events and more leads.
+      '{Fact}, and {winner} gets to press the button that starts the fireworks.',
+      'The secret is out: {Fact}. {winner} raises a glass of sparkling cider to the year ahead.',
+      '{Fact}! The whole room counts down one more time just to cheer for {winner}.',
+      '{Fact}, so {winner} keeps {prize} as a lucky charm for the year ahead.',
     ],
+    leads: {
+      resolution: ['A notebook left by the door read "This year I will {x}," underlined with a flourish.', 'Whoever promised to {x} was seen slipping away just before it happened.'],
+      hat: ['A trail of sparkles led from it to whoever wore the {x} hat.', 'The photographer\'s last picture shows the {x} hat right in the middle of it all.'],
+      snack: ['An empty plate that once held the {x} sat right beside it.', 'The helper kept sneaking back to the table for more of the {x}.'],
+      noise: ['Just before it happened, the sound of the {x} rang out across the room.', 'Whoever had the {x} was standing closest when it happened.'],
+      arrive: ['The helper slipped in through the side door at {x}.', 'The coat check ticket in the helper\'s pocket was stamped {x}.'],
+      age: ['A birthday card in the helper\'s pocket says they are {x} years old.', 'The helper joked that being {x} years old means plenty of New Year parties.'],
+    },
   },
   'holiday/easter': {
     adjs: ['Blossoming', 'Cheerful'],

@@ -49,6 +49,18 @@ This follows the design process step by step:
    fit, the engine tries again with a fresh answer table (up to 60 tries; tries, not the clock, so the same seed gives the same puzzle on every device however fast or busy it is; pass `timeLimitMs` to cap the time as well)
    and returns the closest match, with a note saying how it differs.
 
+7. **Guard it.** Before a puzzle leaves the engine, every game's generator
+   passes through one gate (`src/guard.js`, wired in each `src/*-ops.js`):
+   an exhaustive search that shares no code with the solver
+   (`src/independent.js`) must find exactly one answer and it must be the
+   stored one; the step solver's proof, the game's own answer check and the
+   story and clue checks (every clue names real grid items, the story
+   introduces the whole cast, fills every blank and ends on its question) must
+   all pass. A puzzle that fails is rebuilt from a derived seed
+   (`<seed>~fix1`, `~fix2`, ...), so a repair is the same on every device.
+   Each puzzle carries the result in `puzzle.verified`. Scripts that build
+   books in Node use `generateVerifiedPuzzle()` for the same checks.
+
 ## Player Stories
 
 `theme: 'stories'` plays a story a player wrote and sent through the game's

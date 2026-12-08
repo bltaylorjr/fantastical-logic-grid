@@ -1,5 +1,29 @@
-/* ---------- Puzzle generators ---------- */
-function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* ---------- Puzzle generators ----------
+   Every maker here checks its own puzzle before it reaches a page, the same way
+   the game engine's guard does (engine/src/guard.js), and repairs it if a check
+   fails:
+   - Sudoku: a second, separate count proves exactly one answer and that it is
+     the stored one; a step-by-step solver that only uses human techniques
+     grades it (Easy: singles; Medium: + pointing pairs; Hard: + pairs and
+     triples; Expert: + X-wing) and must finish it, so no puzzle needs guessing.
+     A puzzle that misses its level is rebuilt; the closest one is kept only
+     after 40 tries.
+   - Word search: every word is in the grid exactly once (in any of the eight
+     directions, so the filler letters never spell a second copy), and the
+     answer key's cells spell it. Filler is redrawn, then the grid rebuilt, if not.
+   - Maze: one route between any two cells (a perfect maze), every cell
+     reachable, the way in and out open, and the drawn solution walks from the
+     entrance to the exit through open walls only.
+   This section has no page code, so engine/test/guard-tests.js runs it in Node. */
+let pzRand = Math.random;
+// A seeded random source (mulberry32), so a puzzle can be made again from its seed.
+function pzSeeded(seed) {
+  let a = 0; for (const ch of String(seed)) a = (Math.imul(a ^ ch.charCodeAt(0), 2654435761) + 1) >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function withSeed(seed, fn) { const keep = pzRand; pzRand = pzSeeded(seed); try { return fn(); } finally { pzRand = keep; } }
+function newSeed() { return Math.random().toString(36).slice(2, 10); }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(pzRand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 // Sudoku: full grid by randomized backtracking, then remove clues while the solution stays unique.
 function sdFill(g) {
@@ -25,9 +49,104 @@ function sdCount(g, limit = 2) {
   for (let v = 1; v <= 9; v++) if (sdOk(g, r, c, v)) { g[best] = v; total += sdCount(g, limit); g[best] = 0; if (total >= limit) break; }
   return total;
 }
-function makeSudoku(diff) {
+// A second, separate counter (bit masks, row by row; shares no code with sdCount)
+// that also returns the answer it finds.
+function sdCountRows(givens, limit = 2) {
+  const g = givens.slice(), row = Array(9).fill(0), col = Array(9).fill(0), box = Array(9).fill(0);
+  const bx = (i) => Math.floor(Math.floor(i / 9) / 3) * 3 + Math.floor((i % 9) / 3);
+  for (let i = 0; i < 81; i++) if (g[i]) { const m = 1 << g[i]; if ((row[Math.floor(i / 9)] | col[i % 9] | box[bx(i)]) & m) return { count: 0, first: null }; row[Math.floor(i / 9)] |= m; col[i % 9] |= m; box[bx(i)] |= m; }
+  let count = 0, first = null;
+  const go = (i) => {
+    if (count >= limit) return;
+    while (i < 81 && g[i]) i++;
+    if (i === 81) { count++; if (!first) first = g.slice(); return; }
+    const r = Math.floor(i / 9), c = i % 9, b = bx(i), used = row[r] | col[c] | box[b];
+    for (let d = 1; d <= 9; d++) {
+      const m = 1 << d; if (used & m) continue;
+      g[i] = d; row[r] |= m; col[c] |= m; box[b] |= m;
+      go(i + 1);
+      g[i] = 0; row[r] &= ~m; col[c] &= ~m; box[b] &= ~m;
+      if (count >= limit) return;
+    }
+  };
+  go(0);
+  return { count, first };
+}
+// Human-style Sudoku solver: returns { solved, hardest, steps }. Levels:
+// 1 naked and hidden singles, 2 pointing / box-line pairs, 3 naked and hidden
+// pairs and naked triples, 4 X-wing. No guessing.
+const SD_UNITS = (() => {
+  const u = [];
+  for (let r = 0; r < 9; r++) u.push([...Array(9)].map((_, c) => r * 9 + c));
+  for (let c = 0; c < 9; c++) u.push([...Array(9)].map((_, r) => r * 9 + c));
+  for (let b = 0; b < 9; b++) u.push([...Array(9)].map((_, k) => (Math.floor(b / 3) * 3 + Math.floor(k / 3)) * 9 + (b % 3) * 3 + (k % 3)));
+  return u;
+})();
+const SD_PEERS = [...Array(81)].map((_, i) => [...new Set(SD_UNITS.filter((u) => u.includes(i)).flat())].filter((j) => j !== i));
+function sdGrade(givens) {
+  const v = givens.slice(), cand = Array(81).fill(0x3FE);
+  const bits = (m) => { const o = []; for (let d = 1; d <= 9; d++) if (m & (1 << d)) o.push(d); return o; };
+  const pc = (m) => { let n = 0; while (m) { m &= m - 1; n++; } return n; };
+  const place = (i, d) => { v[i] = d; cand[i] = 0; for (const j of SD_PEERS[i]) cand[j] &= ~(1 << d); };
+  for (let i = 0; i < 81; i++) if (v[i]) { const d = v[i]; v[i] = 0; place(i, d); }
+  let hardest = 0, steps = 0;
+  const elim = (cells, m) => { let ch = false; for (const i of cells) if (!v[i] && cand[i] & m) { cand[i] &= ~m; ch = true; } return ch; };
+  const step = () => {
+    for (let i = 0; i < 81; i++) if (!v[i] && pc(cand[i]) === 1) { place(i, bits(cand[i])[0]); return 1; }
+    for (const u of SD_UNITS) for (let d = 1; d <= 9; d++) { const at = u.filter((i) => !v[i] && cand[i] & (1 << d)); if (at.length === 1 && !u.some((i) => v[i] === d)) { place(at[0], d); return 1; } }
+    // Pointing / box-line: a number's spots in one unit all lie in another unit.
+    for (const u of SD_UNITS) for (let d = 1; d <= 9; d++) {
+      const at = u.filter((i) => !v[i] && cand[i] & (1 << d)); if (at.length < 2) continue;
+      for (const w of SD_UNITS) if (w !== u && at.every((i) => w.includes(i)) && elim(w.filter((i) => !at.includes(i)), 1 << d)) return 2;
+    }
+    // Naked pairs and triples; hidden pairs.
+    for (const u of SD_UNITS) {
+      const open = u.filter((i) => !v[i]);
+      for (const size of [2, 3]) {
+        const pick = (from, k, acc, mask) => {
+          if (acc.length === size) return pc(mask) === size && elim(open.filter((i) => !acc.includes(i)), mask) ? 3 : 0;
+          for (let x = from; x < open.length; x++) { const m = mask | cand[open[x]]; if (pc(m) > size) continue; const r = pick(x + 1, k, [...acc, open[x]], m); if (r) return r; }
+          return 0;
+        };
+        if (pick(0, size, [], 0)) return 3;
+      }
+      for (let a = 1; a <= 9; a++) for (let b = a + 1; b <= 9; b++) {
+        const A = open.filter((i) => cand[i] & (1 << a)), B = open.filter((i) => cand[i] & (1 << b));
+        if (A.length === 2 && B.length === 2 && A[0] === B[0] && A[1] === B[1]) {
+          const keep = (1 << a) | (1 << b); let ch = false;
+          for (const i of A) if (cand[i] & ~keep) { cand[i] &= keep; ch = true; }
+          if (ch) return 3;
+        }
+      }
+    }
+    // X-wing: a number with two spots in each of two rows, in the same two
+    // columns, is out of the rest of those columns (and the same with columns).
+    const ROWS = SD_UNITS.slice(0, 9), COLS = SD_UNITS.slice(9, 18);
+    for (const [lines, crosses, at] of [[ROWS, COLS, (i) => i % 9], [COLS, ROWS, (i) => Math.floor(i / 9)]]) {
+      for (let d = 1; d <= 9; d++) {
+        const two = lines.map((u) => u.filter((i) => !v[i] && cand[i] & (1 << d))).filter((x) => x.length === 2);
+        for (let x = 0; x < two.length; x++) for (let y = x + 1; y < two.length; y++) {
+          const a = two[x].map(at), b = two[y].map(at);
+          if (a[0] !== b[0] || a[1] !== b[1]) continue;
+          const keep = [...two[x], ...two[y]];
+          if (a.map((k) => elim(crosses[k].filter((i) => !keep.includes(i)), 1 << d)).some(Boolean)) return 4;
+        }
+      }
+    }
+    return 0;
+  };
+  for (let n = 0; n < 2000; n++) {
+    if (v.every(Boolean)) break;
+    if (cand.some((m, i) => !v[i] && !m)) return { solved: false, hardest, steps, values: v };
+    const lv = step(); if (!lv) break;
+    steps++; hardest = Math.max(hardest, lv);
+  }
+  return { solved: v.every(Boolean), hardest, steps, values: v };
+}
+const SD_LEVELS = { easy: { clues: 38, hardest: [1, 1] }, medium: { clues: 31, hardest: [1, 2] }, hard: { clues: 27, hardest: [2, 3] }, expert: { clues: 24, hardest: [3, 4] } };
+function sdBuild(diff) {
+  const target = (SD_LEVELS[diff] || SD_LEVELS.medium).clues;
   const sol = new Array(81).fill(0); sdFill(sol);
-  const target = { easy: 38, medium: 31, hard: 27, expert: 24 }[diff] || 31;
   const puz = sol.slice(); let clues = 81;
   for (const i of shuffle([...Array(81).keys()])) {
     if (clues <= target) break;
@@ -36,40 +155,111 @@ function makeSudoku(diff) {
   }
   return { puz, sol };
 }
+// Every check a Sudoku must pass. Returns a list of problems (empty: it passes).
+function sdVerify(puz, sol, diff) {
+  const out = [];
+  if (puz.length !== 81 || sol.length !== 81) return ['the grid is not 9 by 9'];
+  if (puz.some((d, i) => d && d !== sol[i])) out.push('a starting number differs from the answer');
+  for (const u of SD_UNITS) if (new Set(u.map((i) => sol[i])).size !== 9 || u.some((i) => !(sol[i] >= 1 && sol[i] <= 9))) { out.push('the answer breaks a row, column or box'); break; }
+  const c = sdCountRows(puz, 2);
+  if (c.count !== 1) out.push(c.count ? 'more than one answer fits' : 'no answer fits');
+  else if (c.first.some((d, i) => d !== sol[i])) out.push('the one answer is not the stored answer');
+  const g = sdGrade(puz);
+  if (!g.solved) out.push('it cannot be solved without guessing');
+  else if (diff && SD_LEVELS[diff]) { const [lo, hi] = SD_LEVELS[diff].hardest; if (g.hardest < lo || g.hardest > hi) out.push(`its hardest step is level ${g.hardest}, not ${diff}`); }
+  return out;
+}
+function makeSudoku(diff, seed = newSeed()) {
+  return withSeed(seed, () => {
+    let best = null;
+    for (let t = 0; t < 40; t++) {
+      const p = sdBuild(diff);
+      const problems = sdVerify(p.puz, p.sol, diff);
+      if (!problems.length) return { ...p, seed, grade: sdGrade(p.puz), checked: true, tries: t + 1 };
+      // Closest: one answer and no guessing, only the level is off.
+      const fine = problems.every((x) => x.startsWith('its hardest step'));
+      if (fine && !best) best = { ...p, seed, grade: sdGrade(p.puz), checked: true, tries: t + 1, note: problems[0] };
+    }
+    if (best) return best;
+    throw new Error('Could not build a Sudoku that passes its checks. Try again.');
+  });
+}
 
 // Word search
 const WS_DIRS = { easy: [[0, 1], [1, 0]], medium: [[0, 1], [1, 0], [1, 1], [-1, 1]], hard: [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]] };
-function makeWordSearch(words, size, level) {
-  const clean = [...new Set(words.map(w => w.toUpperCase().replace(/[^A-Z]/g, '')).filter(w => w.length >= 2 && w.length <= size))].sort((a, b) => b.length - a.length);
-  for (let attempt = 0; attempt < 30; attempt++) {
-    const g = Array.from({ length: size }, () => Array(size).fill(''));
-    const placed = []; let failed = [];
-    for (const w of clean) {
-      let ok = false;
-      for (let t = 0; t < 300 && !ok; t++) {
-        const [dr, dc] = WS_DIRS[level][Math.floor(Math.random() * WS_DIRS[level].length)];
-        const r0 = Math.floor(Math.random() * size), c0 = Math.floor(Math.random() * size);
-        const r1 = r0 + dr * (w.length - 1), c1 = c0 + dc * (w.length - 1);
-        if (r1 < 0 || r1 >= size || c1 < 0 || c1 >= size) continue;
-        let fits = true;
-        for (let k = 0; k < w.length; k++) { const ch = g[r0 + dr * k][c0 + dc * k]; if (ch && ch !== w[k]) { fits = false; break; } }
-        if (!fits) continue;
-        const cells = [];
-        for (let k = 0; k < w.length; k++) { g[r0 + dr * k][c0 + dc * k] = w[k]; cells.push((r0 + dr * k) * size + c0 + dc * k); }
-        placed.push({ w, cells }); ok = true;
-      }
-      if (!ok) failed.push(w);
-    }
-    if (!failed.length || attempt === 29) {
-      const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (!g[r][c]) g[r][c] = A[Math.floor(Math.random() * 26)];
-      return { grid: g.flat(), size, placed, failed };
-    }
+const WS_ALL = WS_DIRS.hard;
+// Every place a word can be read in the grid, in all eight directions; a
+// palindrome read both ways over the same cells counts once.
+function wsFind(grid, size, w) {
+  const seen = new Set(), out = [];
+  for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) for (const [dr, dc] of WS_ALL) {
+    const r1 = r + dr * (w.length - 1), c1 = c + dc * (w.length - 1);
+    if (r1 < 0 || r1 >= size || c1 < 0 || c1 >= size) continue;
+    let k = 0; while (k < w.length && grid[(r + dr * k) * size + c + dc * k] === w[k]) k++;
+    if (k < w.length) continue;
+    const cells = [...Array(w.length)].map((_, j) => (r + dr * j) * size + c + dc * j);
+    const key = cells.slice().sort((a, b) => a - b).join(',');
+    if (!seen.has(key)) { seen.add(key); out.push(cells); }
   }
+  return out;
+}
+function wsVerify(ws) {
+  const out = [];
+  for (const p of ws.placed) {
+    if (p.cells.map((i) => ws.grid[i]).join('') !== p.w) out.push(`the answer key cells do not spell ${p.w}`);
+    const n = wsFind(ws.grid, ws.size, p.w).length;
+    if (n !== 1) out.push(`${p.w} is in the grid ${n} times`);
+  }
+  if (ws.grid.some((ch) => !/^[A-Z]$/.test(ch))) out.push('a square is empty');
+  return out;
+}
+function makeWordSearch(words, size, level, seed = newSeed()) {
+  return withSeed(seed, () => {
+    const clean = [...new Set(words.map(w => w.toUpperCase().replace(/[^A-Z]/g, '')).filter(w => w.length >= 2 && w.length <= size))].sort((a, b) => b.length - a.length);
+    // A word inside another word (CAT in CATERPILLAR) would always be found twice; leave it out.
+    const inside = clean.filter((w) => clean.some((x) => x !== w && (x.includes(w) || x.includes([...w].reverse().join('')))));
+    const use = clean.filter((w) => !inside.includes(w));
+    let last = null;
+    for (let attempt = 0; attempt < 30; attempt++) {
+      const g = Array.from({ length: size }, () => Array(size).fill(''));
+      const placed = []; let failed = [];
+      for (const w of use) {
+        let ok = false;
+        for (let t = 0; t < 300 && !ok; t++) {
+          const [dr, dc] = WS_DIRS[level][Math.floor(pzRand() * WS_DIRS[level].length)];
+          const r0 = Math.floor(pzRand() * size), c0 = Math.floor(pzRand() * size);
+          const r1 = r0 + dr * (w.length - 1), c1 = c0 + dc * (w.length - 1);
+          if (r1 < 0 || r1 >= size || c1 < 0 || c1 >= size) continue;
+          let fits = true;
+          for (let k = 0; k < w.length; k++) { const ch = g[r0 + dr * k][c0 + dc * k]; if (ch && ch !== w[k]) { fits = false; break; } }
+          if (!fits) continue;
+          const cells = [];
+          for (let k = 0; k < w.length; k++) { g[r0 + dr * k][c0 + dc * k] = w[k]; cells.push((r0 + dr * k) * size + c0 + dc * k); }
+          placed.push({ w, cells }); ok = true;
+        }
+        if (!ok) failed.push(w);
+      }
+      // Fill the blanks, and redraw the filler until no word shows up twice.
+      const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const flat = g.flat(), blanks = flat.map((ch, i) => (ch ? -1 : i)).filter((i) => i >= 0);
+      for (let fillTry = 0; fillTry < 40; fillTry++) {
+        for (const i of blanks) flat[i] = A[Math.floor(pzRand() * 26)];
+        const ws = { grid: flat.slice(), size, placed, failed: [...failed, ...inside], seed };
+        const problems = wsVerify(ws);
+        if (!problems.length) {
+          if (!failed.length || attempt === 29) return { ...ws, checked: true };
+          last = { ...ws, checked: true };
+          break;
+        }
+      }
+    }
+    if (last) return last;
+    throw new Error('Could not build a word search where every word appears exactly once. Try a bigger grid or fewer words.');
+  });
 }
 
-// Maze: recursive backtracker; returns a PNG data URL of puzzle and solution
-function makeMaze(n, shape) {
+// Maze: recursive backtracker (a perfect maze: one route between any two cells).
+function buildMaze(n, shape) {
   const W = n, H = n; const cell = Array.from({ length: W * H }, () => ({ n: 1, e: 1, s: 1, w: 1, v: 0 }));
   const inside = (x, y) => { if (shape !== 'circle') return true; const cx = (W - 1) / 2, cy = (H - 1) / 2; return ((x - cx) ** 2 + (y - cy) ** 2) <= (W / 2) ** 2; };
   const st = [[Math.floor(W / 2), 0]]; cell[Math.floor(W / 2)].v = 1;
@@ -77,7 +267,7 @@ function makeMaze(n, shape) {
     const [x, y] = st[st.length - 1];
     const nb = [[0, -1, 'n', 's'], [1, 0, 'e', 'w'], [0, 1, 's', 'n'], [-1, 0, 'w', 'e']].filter(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < W && ny < H && inside(nx, ny) && !cell[ny * W + nx].v; });
     if (!nb.length) { st.pop(); continue; }
-    const [dx, dy, a, b] = nb[Math.floor(Math.random() * nb.length)];
+    const [dx, dy, a, b] = nb[Math.floor(pzRand() * nb.length)];
     cell[y * W + x][a] = 0; const nc = cell[(y + dy) * W + x + dx]; nc[b] = 0; nc.v = 1; st.push([x + dx, y + dy]);
   }
   // entrance top middle, exit bottom middle (or lowest inside cell for round)
@@ -88,6 +278,46 @@ function makeMaze(n, shape) {
   while (q.length) { const i = q.shift(); const x = i % W, y = Math.floor(i / W); const c = cell[i];
     [[0, -1, 'n'], [1, 0, 'e'], [0, 1, 's'], [-1, 0, 'w']].forEach(([dx, dy, d]) => { const nx = x + dx, ny = y + dy; if (c[d] || nx < 0 || ny < 0 || nx >= W || ny >= H) return; const j = ny * W + nx; if (!prev.has(j) && cell[j].v) { prev.set(j, i); q.push(j); } }); }
   const path = []; for (let i = ey * W + ex; i !== -1 && i !== undefined; i = prev.get(i)) path.push(i);
+  path.reverse();
+  return { W, H, cell, path, start: sx, exit: ey * W + ex };
+}
+function mzVerify(m) {
+  const { W, H, cell, path, start, exit } = m, out = [];
+  const open = (i, d) => !cell[i][d];
+  const cells = cell.map((c, i) => (c.v ? i : -1)).filter((i) => i >= 0);
+  // Walls agree from both sides, and no opening leads off the grid except the two doors.
+  let edges = 0;
+  for (const i of cells) {
+    const x = i % W, y = Math.floor(i / W);
+    for (const [d, dx, dy, back] of [['e', 1, 0, 'w'], ['s', 0, 1, 'n']]) {
+      const nx = x + dx, ny = y + dy;
+      if (nx >= W || ny >= H || !cell[ny * W + nx].v) { if (open(i, d) && !(d === 's' && i === exit)) out.push('a wall is missing at the edge'); continue; }
+      if (open(i, d) !== open(ny * W + nx, back)) out.push('a wall is drawn on one side only');
+      if (open(i, d)) edges++;
+    }
+  }
+  if (!open(start, 'n') || !open(exit, 's')) out.push('the way in or out is closed');
+  // Perfect maze: connected, and exactly one fewer passage than cells (a tree).
+  const seen = new Set([start]), q = [start];
+  while (q.length) { const i = q.pop(); const x = i % W, y = Math.floor(i / W);
+    for (const [d, dx, dy] of [['n', 0, -1], ['e', 1, 0], ['s', 0, 1], ['w', -1, 0]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue; const j = ny * W + nx; if (open(i, d) && cell[j].v && !seen.has(j)) { seen.add(j); q.push(j); } } }
+  if (seen.size !== cells.length) out.push('some of the maze cannot be reached');
+  if (edges !== cells.length - 1) out.push('the maze has a loop, so it has more than one route');
+  // The solution walks from the door in to the door out through open walls.
+  if (path[0] !== start || path.at(-1) !== exit) out.push('the solution does not join the entrance and the exit');
+  for (let k = 1; k < path.length; k++) {
+    const a = path[k - 1], b = path[k], d = b - a === 1 ? 'e' : a - b === 1 ? 'w' : b - a === W ? 's' : a - b === W ? 'n' : null;
+    if (!d || !open(a, d)) { out.push('the solution goes through a wall'); break; }
+  }
+  return out;
+}
+// Returns PNG data URLs of the puzzle and its solution.
+function makeMaze(n, shape, seed = newSeed()) {
+  const m = withSeed(seed, () => {
+    for (let t = 0; t < 10; t++) { const m = buildMaze(n, shape); if (!mzVerify(m).length) return m; }
+    throw new Error('Could not build a maze that passes its checks. Try another size.');
+  });
+  const { W, H, cell, path } = m;
   const draw = (sol) => {
     const px = Math.max(20, Math.floor(2400 / n)); const pad = px; const cv = document.createElement('canvas');
     cv.width = W * px + pad * 2; cv.height = H * px + pad * 2; const ctx = cv.getContext('2d');
@@ -101,7 +331,7 @@ function makeMaze(n, shape) {
     ctx.stroke();
     return cv.toDataURL('image/png');
   };
-  return { puz: draw(false), sol: draw(true) };
+  return { puz: draw(false), sol: draw(true), seed, checked: true };
 }
 
 /* ---------- Puzzle HTML ---------- */
@@ -201,6 +431,7 @@ async function generatePuzzles(kind, o) {
   for (let k = 0; k < count; k++) {
     busy(`Generating ${kind === 'wordsearch' ? 'word search' : kind} ${k + 1} of ${count}`, k / count); await nextFrame();
     const num = ++S.counters[kind];
+    try {
     if (kind === 'sudoku') {
       const { puz, sol } = makeSudoku(o.diff); const d = o.diff[0].toUpperCase() + o.diff.slice(1);
       blocks.push(`<h2 class="center">Sudoku #${num} · ${d}</h2>` + sudokuHTML(puz, sol, size, false));
@@ -209,12 +440,13 @@ async function generatePuzzles(kind, o) {
       const L = lists[k % lists.length]; const ws = makeWordSearch(L.words, o.wsSize, o.wsDir);
       blocks.push(`<h2 class="center">${esc(L.title)}</h2>` + wordsearchHTML(ws, L.words, size, false));
       answers.push(wordsearchHTML(ws, L.words, Math.max(2.1, o.wsSize * 0.165), true, `Word search #${num}: ${L.title}`));
-      if (ws.failed.length) toast(`Could not fit: ${ws.failed.join(', ')}. Try a bigger grid.`, 5000);
+      if (ws.failed.length) toast(`Left out: ${ws.failed.join(', ')}. A word is left out when it does not fit, or when it sits inside another word on the list (it would be found twice). Try a bigger grid.`, 6000);
     } else {
       const m = makeMaze(o.mzSize, o.mzShape);
       blocks.push(`<h2 class="center">Maze #${num}</h2>` + mazeHTML(m.puz, m.sol, size, false));
       answers.push(mazeHTML(m.puz, m.sol, 2.1, true, `Maze #${num}`));
     }
+    } catch (e) { busy(false); toast(String(e && e.message || e), 6000); S.counters[kind]--; break; }
     // The puzzle and its solution share an id, so a theme set later reaches both.
     const pid = uid(); const tag = h => tagPuzzleHTML(h, pid, theme);
     blocks[blocks.length - 1] = tag(blocks[blocks.length - 1]); answers[answers.length - 1] = tag(answers[answers.length - 1]);
