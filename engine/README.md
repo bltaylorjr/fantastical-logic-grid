@@ -61,6 +61,14 @@ This follows the design process step by step:
    Each puzzle carries the result in `puzzle.verified`. Scripts that build
    books in Node use `generateVerifiedPuzzle()` for the same checks.
 
+8. **Ground the story in real life.** Holiday, occasion and season stories
+   get one true fact line about their setting (`src/story-facts.js`, every
+   fact with the page it was checked against). A fact about one of the
+   puzzle's own categories is preferred, so the story matches the grid; a fact
+   never uses numbers or names a grid item or cast name, so it can never be
+   read as a clue, and it is chosen from a hash of the story id, so the puzzle
+   itself never changes. Pass `storyFacts: false` to leave it out.
+
 ## Player Stories
 
 `theme: 'stories'` plays a story a player wrote and sent through the game's

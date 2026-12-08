@@ -82,7 +82,7 @@ function resolveOptions(opts = {}) {
   const clueCount = opts.clueCount ? Math.max(1, Math.floor(opts.clueCount)) : null;
   const questions = clamp(opts.questions ?? 3, [1, 6]);
   return { tier, seed, rng, theme, topic, scenario, K, N, customSize, weights, clueCount, questions, effort,
-    extraParts: opts.storyParts, storyPrefs: opts.storyPrefs,
+    extraParts: opts.storyParts, storyPrefs: opts.storyPrefs, storyFacts: opts.storyFacts,
     answer: world && Array.isArray(opts.answer) ? opts.answer : null,
     customNames: opts.customNames, customTitle: opts.title, usedStories: opts.usedStories || [], timeLimitMs: opts.timeLimitMs ?? null,
     maxAttempts: opts.maxAttempts ?? 60 };
@@ -307,7 +307,7 @@ function finalize(o, best, elapsedMs) {
   const story = scenario.modeStory ? scenario.modeStory({ rng, goal, model, L, customTitle: o.customTitle })
     : scenario.custom ? customStory({ scenario, goal, model, L, customTitle: o.customTitle, seed: o.seed })
     : buildStory({ rng, scenario, goal, model, L, customTitle: o.customTitle, usedStories: o.usedStories,
-      extraParts: o.extraParts, storyPrefs: prefsFor(o.storyPrefs, theme.id, scenario.key) });
+      extraParts: o.extraParts, storyPrefs: prefsFor(o.storyPrefs, theme.id, scenario.key), facts: o.storyFacts !== false });
   const goalAbout = { cat: model.goal.cat, item: null };
   // buildStory picked the goal item; recover it from the answer for questions.
   goalAbout.item = sol[model.goal.cat][story.goalAnswer.item];
@@ -347,7 +347,7 @@ function finalize(o, best, elapsedMs) {
       ...(c.note ? { note: c.note.replace(/\{one\}/g, scenario.cast.one).replace(/\{many\}/g, scenario.cast.many).replace(/\{low\}/g, c.labels[0]).replace(/\{high\}/g, c.labels.at(-1)) } : {}),
     })),
     grid: gridLayout(cats),
-    story: { id: story.id, parts: story.parts, title: story.title, paragraphs: story.paragraphs, text: story.text, goal: story.goalQuestion, ending: story.ending, wordCount: story.wordCount, ...(story.prize ? { prize: story.prize } : {}), ...(story.beatWords ? { beatWords: story.beatWords } : {}) },
+    story: { id: story.id, parts: story.parts, ...(story.fact ? { fact: story.fact } : {}), title: story.title, paragraphs: story.paragraphs, text: story.text, goal: story.goalQuestion, ending: story.ending, wordCount: story.wordCount, ...(story.prize ? { prize: story.prize } : {}), ...(story.beatWords ? { beatWords: story.beatWords } : {}) },
     clues: clues.map((c, i) => ({ number: i + 1, text: clueText(L, c, rng), type: c.type, typeName: CLUE_TYPES[c.type] || MODE_CLUE_TYPES[c.type], logic: encodeClue(c, itemId) })),
     questions: questions.map((q, i) => ({
       number: i + 1, text: q.text, category: cats[q.askCat].id,
