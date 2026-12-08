@@ -1,0 +1,6902 @@
+[
+ {
+  "blocks": [
+   0,
+   4,
+   20,
+   24
+  ],
+  "solution": ".HAS.BELOWEAGLEGRAVE.TEE.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3
+    ],
+    "answer": "HAS"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "BELOW"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "EAGLE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "GRAVE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     21,
+     22,
+     23
+    ],
+    "answer": "TEE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "HEART"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ALGAE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "SOLVE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15
+    ],
+    "answer": "BEG"
+   },
+   {
+    "n": 5,
+    "cells": [
+     9,
+     14,
+     19
+    ],
+    "answer": "WEE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   3,
+   4,
+   20,
+   21
+  ],
+  "solution": "HAD..ARISELEGALFAILS..TEE",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2
+    ],
+    "answer": "HAD"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "ARISE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "LEGAL"
+   },
+   {
+    "n": 8,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "FAILS"
+   },
+   {
+    "n": 9,
+    "cells": [
+     22,
+     23,
+     24
+    ],
+    "answer": "TEE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "answer": "HALF"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16
+    ],
+    "answer": "AREA"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "DIGIT"
+   },
+   {
+    "n": 5,
+    "cells": [
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "SALE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     9,
+     14,
+     19,
+     24
+    ],
+    "answer": "ELSE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..CAMAWAKEDENIMDRONESEE..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "CAM"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "AWAKE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "DENIM"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "DRONE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "SEE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "CANOE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "AKIN"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "MEME"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "ADDS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "WERE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   4,
+   20,
+   24
+  ],
+  "solution": ".HAS.BELOWEAGLEGRAVE.TEE.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3
+    ],
+    "answer": "HAS"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "BELOW"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "EAGLE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "GRAVE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     21,
+     22,
+     23
+    ],
+    "answer": "TEE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "HEART"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ALGAE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "SOLVE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15
+    ],
+    "answer": "BEG"
+   },
+   {
+    "n": 5,
+    "cells": [
+     9,
+     14,
+     19
+    ],
+    "answer": "WEE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..VANAWARECOLTSTRUSTSEE..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "VAN"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "AWARE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "COLTS"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "TRUST"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "SEE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "VALUE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "ARTS"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "NEST"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "ACTS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "WORE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   3,
+   4,
+   20,
+   21
+  ],
+  "solution": "THE..RANGEAIDEDPLEAD..DRY",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2
+    ],
+    "answer": "THE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "RANGE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "AIDED"
+   },
+   {
+    "n": 8,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "PLEAD"
+   },
+   {
+    "n": 9,
+    "cells": [
+     22,
+     23,
+     24
+    ],
+    "answer": "DRY"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "answer": "TRAP"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16
+    ],
+    "answer": "HAIL"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ENDED"
+   },
+   {
+    "n": 5,
+    "cells": [
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "GEAR"
+   },
+   {
+    "n": 6,
+    "cells": [
+     9,
+     14,
+     19,
+     24
+    ],
+    "answer": "EDDY"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   4,
+   20,
+   24
+  ],
+  "solution": ".HAS.BELOWEAGLEGRAVE.TEE.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3
+    ],
+    "answer": "HAS"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "BELOW"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "EAGLE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "GRAVE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     21,
+     22,
+     23
+    ],
+    "answer": "TEE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "HEART"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ALGAE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "SOLVE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15
+    ],
+    "answer": "BEG"
+   },
+   {
+    "n": 5,
+    "cells": [
+     9,
+     14,
+     19
+    ],
+    "answer": "WEE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   4,
+   9,
+   15,
+   20
+  ],
+  "solution": "TRAP.HAIL.ENDED.GEAR.EDDY",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "answer": "TRAP"
+   },
+   {
+    "n": 5,
+    "cells": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "answer": "HAIL"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ENDED"
+   },
+   {
+    "n": 8,
+    "cells": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "GEAR"
+   },
+   {
+    "n": 9,
+    "cells": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "answer": "EDDY"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10
+    ],
+    "answer": "THE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "RANGE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "AIDED"
+   },
+   {
+    "n": 4,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "PLEAD"
+   },
+   {
+    "n": 7,
+    "cells": [
+     14,
+     19,
+     24
+    ],
+    "answer": "DRY"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   3,
+   4,
+   20,
+   21
+  ],
+  "solution": "GET..RAISEARMEDBLEED..SKY",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2
+    ],
+    "answer": "GET"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "RAISE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ARMED"
+   },
+   {
+    "n": 8,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "BLEED"
+   },
+   {
+    "n": 9,
+    "cells": [
+     22,
+     23,
+     24
+    ],
+    "answer": "SKY"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "answer": "GRAB"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16
+    ],
+    "answer": "EARL"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "TIMES"
+   },
+   {
+    "n": 5,
+    "cells": [
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "SEEK"
+   },
+   {
+    "n": 6,
+    "cells": [
+     9,
+     14,
+     19,
+     24
+    ],
+    "answer": "EDDY"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".ACTS.GLEEARISELENT.LEGS.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "ACTS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "GLEE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ARISE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "LENT"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "LEGS"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "AGREE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "CLING"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "TESTS"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "SEE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "ALL"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..CAMAWAKEDENIMDRONESEE..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "CAM"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "AWAKE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "DENIM"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "DRONE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "SEE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "CANOE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "AKIN"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "MEME"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "ADDS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "WERE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   3,
+   4,
+   20,
+   21
+  ],
+  "solution": "HAD..ARISELEGALFAILS..TEE",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2
+    ],
+    "answer": "HAD"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "ARISE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "LEGAL"
+   },
+   {
+    "n": 8,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "FAILS"
+   },
+   {
+    "n": 9,
+    "cells": [
+     22,
+     23,
+     24
+    ],
+    "answer": "TEE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "answer": "HALF"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16
+    ],
+    "answer": "AREA"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "DIGIT"
+   },
+   {
+    "n": 5,
+    "cells": [
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "SALE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     9,
+     14,
+     19,
+     24
+    ],
+    "answer": "ELSE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..FEDPRIDELARGEARMEDYES..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "FED"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "PRIDE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "LARGE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "ARMED"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "YES"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "FIRMS"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "EDGE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "DEED"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "PLAY"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "RARE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   4,
+   9,
+   15,
+   20
+  ],
+  "solution": "THUS.HALT.ENTER.GRAY.SAME",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "answer": "THUS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "answer": "HALT"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ENTER"
+   },
+   {
+    "n": 8,
+    "cells": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "GRAY"
+   },
+   {
+    "n": 9,
+    "cells": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "answer": "SAME"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10
+    ],
+    "answer": "THE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "HANGS"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ULTRA"
+   },
+   {
+    "n": 4,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "STEAM"
+   },
+   {
+    "n": 7,
+    "cells": [
+     14,
+     19,
+     24
+    ],
+    "answer": "RYE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   4,
+   9,
+   15,
+   20
+  ],
+  "solution": "THAT.HARE.EVENT.ONTO.CASE",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "answer": "THAT"
+   },
+   {
+    "n": 5,
+    "cells": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "answer": "HARE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "EVENT"
+   },
+   {
+    "n": 8,
+    "cells": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "ONTO"
+   },
+   {
+    "n": 9,
+    "cells": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "answer": "CASE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10
+    ],
+    "answer": "THE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "HAVOC"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ARENA"
+   },
+   {
+    "n": 4,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "TENTS"
+   },
+   {
+    "n": 7,
+    "cells": [
+     14,
+     19,
+     24
+    ],
+    "answer": "TOE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   4,
+   9,
+   15,
+   20
+  ],
+  "solution": "TRAP.HAIL.ENDED.GEAR.EDDY",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "answer": "TRAP"
+   },
+   {
+    "n": 5,
+    "cells": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "answer": "HAIL"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ENDED"
+   },
+   {
+    "n": 8,
+    "cells": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "GEAR"
+   },
+   {
+    "n": 9,
+    "cells": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "answer": "EDDY"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10
+    ],
+    "answer": "THE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "RANGE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "AIDED"
+   },
+   {
+    "n": 4,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "PLEAD"
+   },
+   {
+    "n": 7,
+    "cells": [
+     14,
+     19,
+     24
+    ],
+    "answer": "DRY"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   4,
+   9,
+   15,
+   20
+  ],
+  "solution": "THAT.HARE.EVENT.ONTO.CASE",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "answer": "THAT"
+   },
+   {
+    "n": 5,
+    "cells": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "answer": "HARE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "EVENT"
+   },
+   {
+    "n": 8,
+    "cells": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "ONTO"
+   },
+   {
+    "n": 9,
+    "cells": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "answer": "CASE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10
+    ],
+    "answer": "THE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "HAVOC"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ARENA"
+   },
+   {
+    "n": 4,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "TENTS"
+   },
+   {
+    "n": 7,
+    "cells": [
+     14,
+     19,
+     24
+    ],
+    "answer": "TOE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   3,
+   4,
+   20,
+   21
+  ],
+  "solution": "THE..HAVOCARENATENTS..TOE",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2
+    ],
+    "answer": "THE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "HAVOC"
+   },
+   {
+    "n": 7,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ARENA"
+   },
+   {
+    "n": 8,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "TENTS"
+   },
+   {
+    "n": 9,
+    "cells": [
+     22,
+     23,
+     24
+    ],
+    "answer": "TOE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "answer": "THAT"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16
+    ],
+    "answer": "HARE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "EVENT"
+   },
+   {
+    "n": 5,
+    "cells": [
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "ONTO"
+   },
+   {
+    "n": 6,
+    "cells": [
+     9,
+     14,
+     19,
+     24
+    ],
+    "answer": "CASE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   4,
+   20,
+   24
+  ],
+  "solution": ".SEE.SCAREARRAYPULSE.BYE.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3
+    ],
+    "answer": "SEE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "SCARE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ARRAY"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "PULSE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     21,
+     22,
+     23
+    ],
+    "answer": "BYE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "SCRUB"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "EARLY"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "ERASE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15
+    ],
+    "answer": "SAP"
+   },
+   {
+    "n": 5,
+    "cells": [
+     9,
+     14,
+     19
+    ],
+    "answer": "EYE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..SPAMOTORAPARTRENTSEND..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "SPA"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "MOTOR"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "APART"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "RENTS"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "END"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "STAND"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "PORT"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "ARTS"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "MARE"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "OPEN"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   4,
+   9,
+   15,
+   20
+  ],
+  "solution": "THUS.HALT.ENTER.GRAY.SALE",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "answer": "THUS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "answer": "HALT"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ENTER"
+   },
+   {
+    "n": 8,
+    "cells": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "GRAY"
+   },
+   {
+    "n": 9,
+    "cells": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "answer": "SALE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10
+    ],
+    "answer": "THE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "HANGS"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ULTRA"
+   },
+   {
+    "n": 4,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "STEAL"
+   },
+   {
+    "n": 7,
+    "cells": [
+     14,
+     19,
+     24
+    ],
+    "answer": "RYE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".BRAG.ROSEHABITAVID.DONE.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "BRAG"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "ROSE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "HABIT"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "AVID"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "DONE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "BRAVO"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ROBIN"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "ASIDE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "GET"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "HAD"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..REDABOVECAGESTRUNKSEE..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "RED"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "ABOVE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "CAGES"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "TRUNK"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "SEE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ROGUE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "EVEN"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "DESK"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "ACTS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "BARE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".ACTS.WOREVALUEARTS.TEST.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "ACTS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "WORE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "VALUE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "ARTS"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "TEST"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "AWARE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "COLTS"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "TRUST"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "SEE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "VAT"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   3,
+   4,
+   20,
+   21
+  ],
+  "solution": "THE..HANGSULTRASTEAL..RYE",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2
+    ],
+    "answer": "THE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "HANGS"
+   },
+   {
+    "n": 7,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ULTRA"
+   },
+   {
+    "n": 8,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "STEAL"
+   },
+   {
+    "n": 9,
+    "cells": [
+     22,
+     23,
+     24
+    ],
+    "answer": "RYE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "answer": "THUS"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16
+    ],
+    "answer": "HALT"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ENTER"
+   },
+   {
+    "n": 5,
+    "cells": [
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "GRAY"
+   },
+   {
+    "n": 6,
+    "cells": [
+     9,
+     14,
+     19,
+     24
+    ],
+    "answer": "SALE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".ACTS.WOREVALUEARTS.TEST.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "ACTS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "WORE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "VALUE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "ARTS"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "TEST"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "AWARE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "COLTS"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "TRUST"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "SEE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "VAT"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   3,
+   4,
+   20,
+   21
+  ],
+  "solution": "ITS..DENIMERASEAMPLE..SET",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2
+    ],
+    "answer": "ITS"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "DENIM"
+   },
+   {
+    "n": 7,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ERASE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "AMPLE"
+   },
+   {
+    "n": 9,
+    "cells": [
+     22,
+     23,
+     24
+    ],
+    "answer": "SET"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "answer": "IDEA"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16
+    ],
+    "answer": "TERM"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "SNAPS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "ISLE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     9,
+     14,
+     19,
+     24
+    ],
+    "answer": "MEET"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   4,
+   20,
+   24
+  ],
+  "solution": ".SEE.SCAREARRAYPULSE.BYE.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3
+    ],
+    "answer": "SEE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "SCARE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ARRAY"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "PULSE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     21,
+     22,
+     23
+    ],
+    "answer": "BYE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "SCRUB"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "EARLY"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "ERASE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15
+    ],
+    "answer": "SAP"
+   },
+   {
+    "n": 5,
+    "cells": [
+     9,
+     14,
+     19
+    ],
+    "answer": "EYE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   3,
+   4,
+   20,
+   21
+  ],
+  "solution": "GET..RAISEARMEDBLEED..SKY",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2
+    ],
+    "answer": "GET"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "RAISE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ARMED"
+   },
+   {
+    "n": 8,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "BLEED"
+   },
+   {
+    "n": 9,
+    "cells": [
+     22,
+     23,
+     24
+    ],
+    "answer": "SKY"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "answer": "GRAB"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16
+    ],
+    "answer": "EARL"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "TIMES"
+   },
+   {
+    "n": 5,
+    "cells": [
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "SEEK"
+   },
+   {
+    "n": 6,
+    "cells": [
+     9,
+     14,
+     19,
+     24
+    ],
+    "answer": "EDDY"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..ROEIRONYSAUCELINESEND..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "ROE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "IRONY"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "SAUCE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "LINES"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "END"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ROUND"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "ONCE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "EYES"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "ISLE"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "RAIN"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   3,
+   4,
+   20,
+   21
+  ],
+  "solution": "ALL..ROASTMOTTOSPEAR..RYE",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2
+    ],
+    "answer": "ALL"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "ROAST"
+   },
+   {
+    "n": 7,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "MOTTO"
+   },
+   {
+    "n": 8,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "SPEAR"
+   },
+   {
+    "n": 9,
+    "cells": [
+     22,
+     23,
+     24
+    ],
+    "answer": "RYE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "answer": "ARMS"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16
+    ],
+    "answer": "LOOP"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "LATER"
+   },
+   {
+    "n": 5,
+    "cells": [
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "STAY"
+   },
+   {
+    "n": 6,
+    "cells": [
+     9,
+     14,
+     19,
+     24
+    ],
+    "answer": "TORE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   3,
+   4,
+   20,
+   21
+  ],
+  "solution": "HAS..UNCLESTEALHINTS..TEE",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2
+    ],
+    "answer": "HAS"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "UNCLE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "STEAL"
+   },
+   {
+    "n": 8,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "HINTS"
+   },
+   {
+    "n": 9,
+    "cells": [
+     22,
+     23,
+     24
+    ],
+    "answer": "TEE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "answer": "HUSH"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16
+    ],
+    "answer": "ANTI"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "SCENT"
+   },
+   {
+    "n": 5,
+    "cells": [
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "LATE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     9,
+     14,
+     19,
+     24
+    ],
+    "answer": "ELSE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".STAY.PINEDIGITITEM.MERE.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "STAY"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "PINE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "DIGIT"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "ITEM"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "MERE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "SPITE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "TIGER"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "ANIME"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "YET"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "DIM"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..FOEIRONYSAUCELINESEND..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "FOE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "IRONY"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "SAUCE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "LINES"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "END"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "FOUND"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "ONCE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "EYES"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "ISLE"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "RAIN"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".PLAY.HOLECASESUSER.TEST.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "PLAY"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "HOLE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "CASES"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "USER"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "TEST"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "PHASE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "LOSES"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "ALERT"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "YES"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "CUT"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".AWAY.ROLECOMESUSER.BENT.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "AWAY"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "ROLE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "COMES"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "USER"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "BENT"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "AROSE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "WOMEN"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "ALERT"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "YES"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "CUB"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".STAY.PAGEBOXESAKIN.NEST.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "STAY"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "PAGE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "BOXES"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "AKIN"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "NEST"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "SPOKE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "TAXIS"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "AGENT"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "YES"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "BAN"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   3,
+   4,
+   20,
+   21
+  ],
+  "solution": "HIS..UNCLESTOOLHOURS..TEE",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2
+    ],
+    "answer": "HIS"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "UNCLE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "STOOL"
+   },
+   {
+    "n": 8,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "HOURS"
+   },
+   {
+    "n": 9,
+    "cells": [
+     22,
+     23,
+     24
+    ],
+    "answer": "TEE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "answer": "HUSH"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16
+    ],
+    "answer": "INTO"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "SCOUT"
+   },
+   {
+    "n": 5,
+    "cells": [
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "LORE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     9,
+     14,
+     19,
+     24
+    ],
+    "answer": "ELSE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..ACTTABOOABOVEBLUESSET..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "ACT"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "TABOO"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ABOVE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "BLUES"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "SET"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ABOUT"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "COVE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "TOES"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "TABS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "ABLE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   3,
+   4,
+   20,
+   21
+  ],
+  "solution": "HIS..UNCLESTOOLHOURS..TEE",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2
+    ],
+    "answer": "HIS"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "UNCLE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "STOOL"
+   },
+   {
+    "n": 8,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "HOURS"
+   },
+   {
+    "n": 9,
+    "cells": [
+     22,
+     23,
+     24
+    ],
+    "answer": "TEE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "answer": "HUSH"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16
+    ],
+    "answer": "INTO"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "SCOUT"
+   },
+   {
+    "n": 5,
+    "cells": [
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "LORE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     9,
+     14,
+     19,
+     24
+    ],
+    "answer": "ELSE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..FIRTRADEHILLSUPSETSEE..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "FIR"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "TRADE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "HILLS"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "UPSET"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "SEE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "FALSE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "IDLE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "REST"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "THUS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "RIPE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".THUS.RAREGAUGEACNE.SETS.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "THUS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "RARE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "GAUGE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "ACNE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "SETS"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "TRACE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "HAUNT"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "URGES"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "SEE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "GAS"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..CUTAROSEWOMENALERTYES..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "CUT"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "AROSE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "WOMEN"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "ALERT"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "YES"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "COMES"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "USER"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "TENT"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "AWAY"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "ROLE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".STAY.PAGEBOXESAKIN.NEST.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "STAY"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "PAGE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "BOXES"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "AKIN"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "NEST"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "SPOKE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "TAXIS"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "AGENT"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "YES"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "BAN"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".TABS.ABLEABOUTCOVE.TOES.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "TABS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "ABLE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ABOUT"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "COVE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "TOES"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "TABOO"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ABOVE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "BLUES"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "SET"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "ACT"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..SPATUTORAPARTMONKSEND..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "SPA"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "TUTOR"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "APART"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "MONKS"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "END"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "STAND"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "PORK"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "ARTS"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "TAME"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "UPON"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".ISLE.RAINFOUNDONCE.EYES.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "ISLE"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "RAIN"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "FOUND"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "ONCE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "EYES"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "IRONY"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "SAUCE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "LINES"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "END"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "FOE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..LOWSTOVETIGERALONEYES..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "LOW"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "STOVE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "TIGER"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "ALONE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "YES"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "LOGOS"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "OVEN"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "WERE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "STAY"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "TILE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   1,
+   23,
+   24
+  ],
+  "solution": "..MANSPIKETAXISAGENTYES..",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     3,
+     4
+    ],
+    "answer": "MAN"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "SPIKE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "TAXIS"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "AGENT"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22
+    ],
+    "answer": "YES"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "MIXES"
+   },
+   {
+    "n": 2,
+    "cells": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "answer": "AKIN"
+   },
+   {
+    "n": 3,
+    "cells": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "answer": "NEST"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15,
+     20
+    ],
+    "answer": "STAY"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "PAGE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".BODY.RAREBASISAKIN.DESK.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "BODY"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "RARE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "BASIS"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "AKIN"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "DESK"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "BRAKE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "OASIS"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "DRINK"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "YES"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "BAD"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   3,
+   4,
+   20,
+   21
+  ],
+  "solution": "THE..RADARARGUEPEERS..SAT",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2
+    ],
+    "answer": "THE"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "RADAR"
+   },
+   {
+    "n": 7,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "ARGUE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "PEERS"
+   },
+   {
+    "n": 9,
+    "cells": [
+     22,
+     23,
+     24
+    ],
+    "answer": "SAT"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "answer": "TRAP"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16
+    ],
+    "answer": "HARE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "EDGES"
+   },
+   {
+    "n": 5,
+    "cells": [
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "AURA"
+   },
+   {
+    "n": 6,
+    "cells": [
+     9,
+     14,
+     19,
+     24
+    ],
+    "answer": "REST"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   4,
+   9,
+   15,
+   20
+  ],
+  "solution": "ARMS.LOOP.LATER.STAY.TORE",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "answer": "ARMS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "answer": "LOOP"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "LATER"
+   },
+   {
+    "n": 8,
+    "cells": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "STAY"
+   },
+   {
+    "n": 9,
+    "cells": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "answer": "TORE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10
+    ],
+    "answer": "ALL"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "ROAST"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "MOTTO"
+   },
+   {
+    "n": 4,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "SPEAR"
+   },
+   {
+    "n": 7,
+    "cells": [
+     14,
+     19,
+     24
+    ],
+    "answer": "RYE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".SANG.TREEFROSTEAST.EYES.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "SANG"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "TREE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "FROST"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "EAST"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "EYES"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "STRAY"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "AROSE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "NESTS"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "GET"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "FEE"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   4,
+   9,
+   15,
+   20
+  ],
+  "solution": "IDEA.TALL.STEPS.ECHO.STAY",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "answer": "IDEA"
+   },
+   {
+    "n": 5,
+    "cells": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "answer": "TALL"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "STEPS"
+   },
+   {
+    "n": 8,
+    "cells": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "ECHO"
+   },
+   {
+    "n": 9,
+    "cells": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "answer": "STAY"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10
+    ],
+    "answer": "ITS"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "DATES"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "ELECT"
+   },
+   {
+    "n": 4,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "ALPHA"
+   },
+   {
+    "n": 7,
+    "cells": [
+     14,
+     19,
+     24
+    ],
+    "answer": "SOY"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".BODY.RAREBASISAKIN.DESK.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "BODY"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "RARE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "BASIS"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "AKIN"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "DESK"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "BRAKE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "OASIS"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "DRINK"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "YES"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "BAD"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".THUS.RIPEFALSEIDLE.REST.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "THUS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "RIPE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "FALSE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "IDLE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "REST"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "TRADE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "HILLS"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "UPSET"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "SEE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "FIR"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".AWAY.SORETIMESIDEA.PENS.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "AWAY"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "SORE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "TIMES"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "IDEA"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "PENS"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "ASIDE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "WOMEN"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "AREAS"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "YES"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "TIP"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   5,
+   19,
+   24
+  ],
+  "solution": ".THUS.RIPEFALSEIDLE.REST.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "answer": "THUS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "RIPE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "FALSE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "answer": "IDLE"
+   },
+   {
+    "n": 8,
+    "cells": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "answer": "REST"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "TRADE"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "HILLS"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "UPSET"
+   },
+   {
+    "n": 4,
+    "cells": [
+     4,
+     9,
+     14
+    ],
+    "answer": "SEE"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     15,
+     20
+    ],
+    "answer": "FIR"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   0,
+   4,
+   20,
+   24
+  ],
+  "solution": ".OFF.TROLLAGREERACED.NET.",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     2,
+     3
+    ],
+    "answer": "OFF"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "answer": "TROLL"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "AGREE"
+   },
+   {
+    "n": 7,
+    "cells": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "RACED"
+   },
+   {
+    "n": 8,
+    "cells": [
+     21,
+     22,
+     23
+    ],
+    "answer": "NET"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "ORGAN"
+   },
+   {
+    "n": 2,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "FORCE"
+   },
+   {
+    "n": 3,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "FLEET"
+   },
+   {
+    "n": 4,
+    "cells": [
+     5,
+     10,
+     15
+    ],
+    "answer": "TAR"
+   },
+   {
+    "n": 5,
+    "cells": [
+     9,
+     14,
+     19
+    ],
+    "answer": "LED"
+   }
+  ]
+ },
+ {
+  "blocks": [
+   4,
+   9,
+   15,
+   20
+  ],
+  "solution": "ARMS.LOOP.LATER.STAY.TORE",
+  "across": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "answer": "ARMS"
+   },
+   {
+    "n": 5,
+    "cells": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "answer": "LOOP"
+   },
+   {
+    "n": 6,
+    "cells": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "answer": "LATER"
+   },
+   {
+    "n": 8,
+    "cells": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "answer": "STAY"
+   },
+   {
+    "n": 9,
+    "cells": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "answer": "TORE"
+   }
+  ],
+  "down": [
+   {
+    "n": 1,
+    "cells": [
+     0,
+     5,
+     10
+    ],
+    "answer": "ALL"
+   },
+   {
+    "n": 2,
+    "cells": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "answer": "ROAST"
+   },
+   {
+    "n": 3,
+    "cells": [
+     2,
+     7,
+     12,
+     17,
+     22
+    ],
+    "answer": "MOTTO"
+   },
+   {
+    "n": 4,
+    "cells": [
+     3,
+     8,
+     13,
+     18,
+     23
+    ],
+    "answer": "SPEAR"
+   },
+   {
+    "n": 7,
+    "cells": [
+     14,
+     19,
+     24
+    ],
+    "answer": "RYE"
+   }
+  ]
+ }
+]

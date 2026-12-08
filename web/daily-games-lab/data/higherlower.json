@@ -1,0 +1,2462 @@
+[
+ {
+  "id": 1,
+  "category": "Mountain heights",
+  "measure": "height above sea level",
+  "unit": "m",
+  "source": "Wikipedia: Seven Summits / national surveys",
+  "items": [
+   {
+    "name": "Kilimanjaro",
+    "value": 5895
+   },
+   {
+    "name": "Mount Everest",
+    "value": 8849
+   },
+   {
+    "name": "Mount Kosciuszko",
+    "value": 2228
+   },
+   {
+    "name": "Aconcagua",
+    "value": 6961
+   },
+   {
+    "name": "Mount Elbrus",
+    "value": 5642
+   },
+   {
+    "name": "Mount Fuji",
+    "value": 3776
+   },
+   {
+    "name": "Denali",
+    "value": 6190
+   },
+   {
+    "name": "Mount Vinson",
+    "value": 4892
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "category": "Mountain heights",
+  "measure": "height above sea level",
+  "unit": "m",
+  "source": "Wikipedia articles / national surveys",
+  "items": [
+   {
+    "name": "Ben Nevis",
+    "value": 1345
+   },
+   {
+    "name": "Matterhorn",
+    "value": 4478
+   },
+   {
+    "name": "Mount Olympus (Greece)",
+    "value": 2918
+   },
+   {
+    "name": "Mount Washington (New Hampshire)",
+    "value": 1917
+   },
+   {
+    "name": "Yr Wyddfa (Snowdon)",
+    "value": 1085
+   },
+   {
+    "name": "Mount Kinabalu",
+    "value": 4095
+   },
+   {
+    "name": "Mount Kenya",
+    "value": 5199
+   },
+   {
+    "name": "Aoraki / Mount Cook",
+    "value": 3724
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "category": "Planet sizes",
+  "measure": "equatorial diameter",
+  "unit": "km",
+  "source": "NASA Planetary Fact Sheet",
+  "items": [
+   {
+    "name": "Earth",
+    "value": 12756
+   },
+   {
+    "name": "Mars",
+    "value": 6792
+   },
+   {
+    "name": "Saturn",
+    "value": 120536
+   },
+   {
+    "name": "Mercury",
+    "value": 4879
+   },
+   {
+    "name": "Neptune",
+    "value": 49528
+   },
+   {
+    "name": "Jupiter",
+    "value": 142984
+   },
+   {
+    "name": "Venus",
+    "value": 12104
+   },
+   {
+    "name": "Uranus",
+    "value": 51118
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "category": "Big moons of the Solar System",
+  "measure": "mean diameter",
+  "unit": "km",
+  "source": "NASA / Wikipedia: List of natural satellites",
+  "items": [
+   {
+    "name": "Europa",
+    "value": 3122
+   },
+   {
+    "name": "Ganymede",
+    "value": 5268
+   },
+   {
+    "name": "The Moon",
+    "value": 3475
+   },
+   {
+    "name": "Titania",
+    "value": 1577
+   },
+   {
+    "name": "Callisto",
+    "value": 4821
+   },
+   {
+    "name": "Io",
+    "value": 3643
+   },
+   {
+    "name": "Titan",
+    "value": 5150
+   },
+   {
+    "name": "Triton",
+    "value": 2707
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "category": "Atomic numbers",
+  "measure": "atomic number",
+  "unit": "",
+  "source": "Periodic table (IUPAC)",
+  "items": [
+   {
+    "name": "Iron",
+    "value": 26
+   },
+   {
+    "name": "Gold",
+    "value": 79
+   },
+   {
+    "name": "Helium",
+    "value": 2
+   },
+   {
+    "name": "Silver",
+    "value": 47
+   },
+   {
+    "name": "Carbon",
+    "value": 6
+   },
+   {
+    "name": "Uranium",
+    "value": 92
+   },
+   {
+    "name": "Sodium",
+    "value": 11
+   },
+   {
+    "name": "Oxygen",
+    "value": 8
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "category": "Atomic numbers",
+  "measure": "atomic number",
+  "unit": "",
+  "source": "Periodic table (IUPAC)",
+  "items": [
+   {
+    "name": "Calcium",
+    "value": 20
+   },
+   {
+    "name": "Hydrogen",
+    "value": 1
+   },
+   {
+    "name": "Lead",
+    "value": 82
+   },
+   {
+    "name": "Neon",
+    "value": 10
+   },
+   {
+    "name": "Iodine",
+    "value": 53
+   },
+   {
+    "name": "Copper",
+    "value": 29
+   },
+   {
+    "name": "Mercury",
+    "value": 80
+   },
+   {
+    "name": "Nitrogen",
+    "value": 7
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "category": "Atomic numbers",
+  "measure": "atomic number",
+  "unit": "",
+  "source": "Periodic table (IUPAC)",
+  "items": [
+   {
+    "name": "Zinc",
+    "value": 30
+   },
+   {
+    "name": "Plutonium",
+    "value": 94
+   },
+   {
+    "name": "Chlorine",
+    "value": 17
+   },
+   {
+    "name": "Tin",
+    "value": 50
+   },
+   {
+    "name": "Magnesium",
+    "value": 12
+   },
+   {
+    "name": "Platinum",
+    "value": 78
+   },
+   {
+    "name": "Aluminium",
+    "value": 13
+   },
+   {
+    "name": "Krypton",
+    "value": 36
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "category": "Melting points of metals",
+  "measure": "melting point",
+  "unit": "°C",
+  "source": "Wikipedia element articles (rounded to nearest °C)",
+  "items": [
+   {
+    "name": "Silver",
+    "value": 962
+   },
+   {
+    "name": "Tungsten",
+    "value": 3422
+   },
+   {
+    "name": "Tin",
+    "value": 232
+   },
+   {
+    "name": "Iron",
+    "value": 1538
+   },
+   {
+    "name": "Lead",
+    "value": 327
+   },
+   {
+    "name": "Platinum",
+    "value": 1768
+   },
+   {
+    "name": "Zinc",
+    "value": 420
+   },
+   {
+    "name": "Copper",
+    "value": 1085
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "category": "Boiling points",
+  "measure": "boiling point at sea-level pressure",
+  "unit": "°C",
+  "source": "Wikipedia substance articles (rounded to nearest °C)",
+  "items": [
+   {
+    "name": "Water",
+    "value": 100
+   },
+   {
+    "name": "Nitrogen",
+    "value": -196
+   },
+   {
+    "name": "Mercury",
+    "value": 357
+   },
+   {
+    "name": "Ethanol",
+    "value": 78
+   },
+   {
+    "name": "Helium",
+    "value": -269
+   },
+   {
+    "name": "Acetone",
+    "value": 56
+   },
+   {
+    "name": "Oxygen",
+    "value": -183
+   },
+   {
+    "name": "Methanol",
+    "value": 65
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "category": "Skyscraper heights",
+  "measure": "architectural height",
+  "unit": "m",
+  "source": "CTBUH Skyscraper Center (rounded)",
+  "items": [
+   {
+    "name": "Taipei 101",
+    "value": 508
+   },
+   {
+    "name": "Chrysler Building",
+    "value": 319
+   },
+   {
+    "name": "Burj Khalifa",
+    "value": 828
+   },
+   {
+    "name": "Willis Tower",
+    "value": 442
+   },
+   {
+    "name": "Shanghai Tower",
+    "value": 632
+   },
+   {
+    "name": "Empire State Building",
+    "value": 381
+   },
+   {
+    "name": "One World Trade Center",
+    "value": 541
+   },
+   {
+    "name": "Petronas Towers",
+    "value": 452
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "category": "Tall towers",
+  "measure": "height to tip",
+  "unit": "m",
+  "source": "Wikipedia: List of tallest towers",
+  "items": [
+   {
+    "name": "CN Tower",
+    "value": 553
+   },
+   {
+    "name": "Space Needle",
+    "value": 184
+   },
+   {
+    "name": "Tokyo Skytree",
+    "value": 634
+   },
+   {
+    "name": "Berlin TV Tower",
+    "value": 368
+   },
+   {
+    "name": "Kuala Lumpur Tower",
+    "value": 421
+   },
+   {
+    "name": "Sky Tower (Auckland)",
+    "value": 328
+   },
+   {
+    "name": "Ostankino Tower",
+    "value": 540
+   },
+   {
+    "name": "Oriental Pearl Tower",
+    "value": 468
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "category": "Bridge spans",
+  "measure": "length of main span",
+  "unit": "m",
+  "source": "Wikipedia: List of longest suspension bridge spans / bridge articles",
+  "items": [
+   {
+    "name": "Golden Gate Bridge",
+    "value": 1280
+   },
+   {
+    "name": "Sydney Harbour Bridge",
+    "value": 503
+   },
+   {
+    "name": "Akashi Kaikyō Bridge",
+    "value": 1991
+   },
+   {
+    "name": "Mackinac Bridge",
+    "value": 1158
+   },
+   {
+    "name": "Great Belt East Bridge",
+    "value": 1624
+   },
+   {
+    "name": "Brooklyn Bridge",
+    "value": 486
+   },
+   {
+    "name": "Humber Bridge",
+    "value": 1410
+   },
+   {
+    "name": "Tsing Ma Bridge",
+    "value": 1377
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "category": "US statehood",
+  "measure": "year admitted to the Union",
+  "unit": "",
+  "source": "Wikipedia: List of U.S. states by date of admission",
+  "items": [
+   {
+    "name": "Texas",
+    "value": 1845
+   },
+   {
+    "name": "Delaware",
+    "value": 1787
+   },
+   {
+    "name": "Hawaii",
+    "value": 1959
+   },
+   {
+    "name": "Ohio",
+    "value": 1803
+   },
+   {
+    "name": "Utah",
+    "value": 1896
+   },
+   {
+    "name": "California",
+    "value": 1850
+   },
+   {
+    "name": "Kentucky",
+    "value": 1792
+   },
+   {
+    "name": "Colorado",
+    "value": 1876
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "category": "US statehood",
+  "measure": "year admitted to the Union",
+  "unit": "",
+  "source": "Wikipedia: List of U.S. states by date of admission",
+  "items": [
+   {
+    "name": "Kansas",
+    "value": 1861
+   },
+   {
+    "name": "Vermont",
+    "value": 1791
+   },
+   {
+    "name": "Arizona",
+    "value": 1912
+   },
+   {
+    "name": "Louisiana",
+    "value": 1812
+   },
+   {
+    "name": "Florida",
+    "value": 1845
+   },
+   {
+    "name": "Maine",
+    "value": 1820
+   },
+   {
+    "name": "Oklahoma",
+    "value": 1907
+   },
+   {
+    "name": "Idaho",
+    "value": 1890
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "category": "US statehood",
+  "measure": "year admitted to the Union",
+  "unit": "",
+  "source": "Wikipedia: List of U.S. states by date of admission",
+  "items": [
+   {
+    "name": "Wisconsin",
+    "value": 1848
+   },
+   {
+    "name": "Alaska",
+    "value": 1959
+   },
+   {
+    "name": "Indiana",
+    "value": 1816
+   },
+   {
+    "name": "Washington",
+    "value": 1889
+   },
+   {
+    "name": "Tennessee",
+    "value": 1796
+   },
+   {
+    "name": "New Mexico",
+    "value": 1912
+   },
+   {
+    "name": "Michigan",
+    "value": 1837
+   },
+   {
+    "name": "Nevada",
+    "value": 1864
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "category": "Summer Olympics",
+  "measure": "year the city first hosted the Summer Olympics",
+  "unit": "",
+  "source": "International Olympic Committee",
+  "items": [
+   {
+    "name": "Tokyo",
+    "value": 1964
+   },
+   {
+    "name": "Athens",
+    "value": 1896
+   },
+   {
+    "name": "Sydney",
+    "value": 2000
+   },
+   {
+    "name": "Stockholm",
+    "value": 1912
+   },
+   {
+    "name": "Barcelona",
+    "value": 1992
+   },
+   {
+    "name": "Helsinki",
+    "value": 1952
+   },
+   {
+    "name": "Rio de Janeiro",
+    "value": 2016
+   },
+   {
+    "name": "Mexico City",
+    "value": 1968
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "category": "Winter Olympics",
+  "measure": "year the city first hosted the Winter Olympics",
+  "unit": "",
+  "source": "International Olympic Committee",
+  "items": [
+   {
+    "name": "Calgary",
+    "value": 1988
+   },
+   {
+    "name": "Chamonix",
+    "value": 1924
+   },
+   {
+    "name": "Vancouver",
+    "value": 2010
+   },
+   {
+    "name": "Sapporo",
+    "value": 1972
+   },
+   {
+    "name": "Lake Placid",
+    "value": 1932
+   },
+   {
+    "name": "Lillehammer",
+    "value": 1994
+   },
+   {
+    "name": "Squaw Valley",
+    "value": 1960
+   },
+   {
+    "name": "Salt Lake City",
+    "value": 2002
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "category": "FIFA World Cup hosts",
+  "measure": "year the country first hosted the men's World Cup",
+  "unit": "",
+  "source": "FIFA",
+  "items": [
+   {
+    "name": "England",
+    "value": 1966
+   },
+   {
+    "name": "Uruguay",
+    "value": 1930
+   },
+   {
+    "name": "Qatar",
+    "value": 2022
+   },
+   {
+    "name": "Sweden",
+    "value": 1958
+   },
+   {
+    "name": "United States",
+    "value": 1994
+   },
+   {
+    "name": "Argentina",
+    "value": 1978
+   },
+   {
+    "name": "South Africa",
+    "value": 2010
+   },
+   {
+    "name": "Chile",
+    "value": 1962
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "category": "Disney animated films",
+  "measure": "year released",
+  "unit": "",
+  "source": "Walt Disney Animation Studios filmography",
+  "items": [
+   {
+    "name": "The Lion King",
+    "value": 1994
+   },
+   {
+    "name": "Snow White and the Seven Dwarfs",
+    "value": 1937
+   },
+   {
+    "name": "Frozen",
+    "value": 2013
+   },
+   {
+    "name": "Cinderella",
+    "value": 1950
+   },
+   {
+    "name": "Aladdin",
+    "value": 1992
+   },
+   {
+    "name": "The Jungle Book",
+    "value": 1967
+   },
+   {
+    "name": "Moana",
+    "value": 2016
+   },
+   {
+    "name": "Sleeping Beauty",
+    "value": 1959
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "category": "Pixar films",
+  "measure": "year released",
+  "unit": "",
+  "source": "Pixar filmography",
+  "items": [
+   {
+    "name": "Finding Nemo",
+    "value": 2003
+   },
+   {
+    "name": "Toy Story",
+    "value": 1995
+   },
+   {
+    "name": "Coco",
+    "value": 2017
+   },
+   {
+    "name": "Ratatouille",
+    "value": 2007
+   },
+   {
+    "name": "A Bug's Life",
+    "value": 1998
+   },
+   {
+    "name": "Up",
+    "value": 2009
+   },
+   {
+    "name": "Monsters, Inc.",
+    "value": 2001
+   },
+   {
+    "name": "Inside Out",
+    "value": 2015
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "category": "Classic films",
+  "measure": "year released",
+  "unit": "",
+  "source": "Wikipedia film articles (original release)",
+  "items": [
+   {
+    "name": "Star Wars",
+    "value": 1977
+   },
+   {
+    "name": "The Wizard of Oz",
+    "value": 1939
+   },
+   {
+    "name": "Jurassic Park",
+    "value": 1993
+   },
+   {
+    "name": "Casablanca",
+    "value": 1942
+   },
+   {
+    "name": "E.T. the Extra-Terrestrial",
+    "value": 1982
+   },
+   {
+    "name": "Psycho",
+    "value": 1960
+   },
+   {
+    "name": "Titanic",
+    "value": 1997
+   },
+   {
+    "name": "Jaws",
+    "value": 1975
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "category": "Classic films",
+  "measure": "year released",
+  "unit": "",
+  "source": "Wikipedia film articles (original release)",
+  "items": [
+   {
+    "name": "Back to the Future",
+    "value": 1985
+   },
+   {
+    "name": "King Kong",
+    "value": 1933
+   },
+   {
+    "name": "Spirited Away",
+    "value": 2001
+   },
+   {
+    "name": "Singin' in the Rain",
+    "value": 1952
+   },
+   {
+    "name": "Avatar",
+    "value": 2009
+   },
+   {
+    "name": "Seven Samurai",
+    "value": 1954
+   },
+   {
+    "name": "Raiders of the Lost Ark",
+    "value": 1981
+   },
+   {
+    "name": "The Sound of Music",
+    "value": 1965
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "category": "Classic novels",
+  "measure": "year first published",
+  "unit": "",
+  "source": "Wikipedia novel articles (first book publication)",
+  "items": [
+   {
+    "name": "Jane Eyre",
+    "value": 1847
+   },
+   {
+    "name": "Pride and Prejudice",
+    "value": 1813
+   },
+   {
+    "name": "Nineteen Eighty-Four",
+    "value": 1949
+   },
+   {
+    "name": "Dracula",
+    "value": 1897
+   },
+   {
+    "name": "Frankenstein",
+    "value": 1818
+   },
+   {
+    "name": "To Kill a Mockingbird",
+    "value": 1960
+   },
+   {
+    "name": "The Great Gatsby",
+    "value": 1925
+   },
+   {
+    "name": "Moby-Dick",
+    "value": 1851
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "category": "Classic novels",
+  "measure": "year first published",
+  "unit": "",
+  "source": "Wikipedia novel articles (first book publication)",
+  "items": [
+   {
+    "name": "Robinson Crusoe",
+    "value": 1719
+   },
+   {
+    "name": "Les Misérables",
+    "value": 1862
+   },
+   {
+    "name": "Don Quixote (Part One)",
+    "value": 1605
+   },
+   {
+    "name": "The Hobbit",
+    "value": 1937
+   },
+   {
+    "name": "A Christmas Carol",
+    "value": 1843
+   },
+   {
+    "name": "Things Fall Apart",
+    "value": 1958
+   },
+   {
+    "name": "Gulliver's Travels",
+    "value": 1726
+   },
+   {
+    "name": "One Hundred Years of Solitude",
+    "value": 1967
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "category": "Children's books",
+  "measure": "year first published",
+  "unit": "",
+  "source": "Wikipedia book articles",
+  "items": [
+   {
+    "name": "The Little Prince",
+    "value": 1943
+   },
+   {
+    "name": "Alice's Adventures in Wonderland",
+    "value": 1865
+   },
+   {
+    "name": "Harry Potter and the Philosopher's Stone",
+    "value": 1997
+   },
+   {
+    "name": "Winnie-the-Pooh",
+    "value": 1926
+   },
+   {
+    "name": "Charlotte's Web",
+    "value": 1952
+   },
+   {
+    "name": "The Wonderful Wizard of Oz",
+    "value": 1900
+   },
+   {
+    "name": "Matilda",
+    "value": 1988
+   },
+   {
+    "name": "The Very Hungry Caterpillar",
+    "value": 1969
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "category": "Composers",
+  "measure": "year born",
+  "unit": "",
+  "source": "Wikipedia biographies",
+  "items": [
+   {
+    "name": "Ludwig van Beethoven",
+    "value": 1770
+   },
+   {
+    "name": "Antonio Vivaldi",
+    "value": 1678
+   },
+   {
+    "name": "Igor Stravinsky",
+    "value": 1882
+   },
+   {
+    "name": "Wolfgang Amadeus Mozart",
+    "value": 1756
+   },
+   {
+    "name": "Frédéric Chopin",
+    "value": 1810
+   },
+   {
+    "name": "Joseph Haydn",
+    "value": 1732
+   },
+   {
+    "name": "Claude Debussy",
+    "value": 1862
+   },
+   {
+    "name": "Johann Sebastian Bach",
+    "value": 1685
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "category": "Painters",
+  "measure": "year born",
+  "unit": "",
+  "source": "Wikipedia biographies",
+  "items": [
+   {
+    "name": "Vincent van Gogh",
+    "value": 1853
+   },
+   {
+    "name": "Leonardo da Vinci",
+    "value": 1452
+   },
+   {
+    "name": "Frida Kahlo",
+    "value": 1907
+   },
+   {
+    "name": "Rembrandt",
+    "value": 1606
+   },
+   {
+    "name": "Claude Monet",
+    "value": 1840
+   },
+   {
+    "name": "Michelangelo",
+    "value": 1475
+   },
+   {
+    "name": "Pablo Picasso",
+    "value": 1881
+   },
+   {
+    "name": "Katsushika Hokusai",
+    "value": 1760
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "category": "Scientists",
+  "measure": "year born",
+  "unit": "",
+  "source": "Wikipedia biographies",
+  "items": [
+   {
+    "name": "Charles Darwin",
+    "value": 1809
+   },
+   {
+    "name": "Galileo Galilei",
+    "value": 1564
+   },
+   {
+    "name": "Stephen Hawking",
+    "value": 1942
+   },
+   {
+    "name": "Michael Faraday",
+    "value": 1791
+   },
+   {
+    "name": "Albert Einstein",
+    "value": 1879
+   },
+   {
+    "name": "Nicolaus Copernicus",
+    "value": 1473
+   },
+   {
+    "name": "Marie Curie",
+    "value": 1867
+   },
+   {
+    "name": "Nikola Tesla",
+    "value": 1856
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "category": "Writers",
+  "measure": "year born",
+  "unit": "",
+  "source": "Wikipedia biographies",
+  "items": [
+   {
+    "name": "Charles Dickens",
+    "value": 1812
+   },
+   {
+    "name": "William Shakespeare",
+    "value": 1564
+   },
+   {
+    "name": "J. K. Rowling",
+    "value": 1965
+   },
+   {
+    "name": "Jane Austen",
+    "value": 1775
+   },
+   {
+    "name": "Agatha Christie",
+    "value": 1890
+   },
+   {
+    "name": "Miguel de Cervantes",
+    "value": 1547
+   },
+   {
+    "name": "Mark Twain",
+    "value": 1835
+   },
+   {
+    "name": "Leo Tolstoy",
+    "value": 1828
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "category": "Famous landmarks",
+  "measure": "year opened or completed",
+  "unit": "",
+  "source": "Wikipedia landmark articles",
+  "items": [
+   {
+    "name": "Eiffel Tower",
+    "value": 1889
+   },
+   {
+    "name": "Sydney Opera House",
+    "value": 1973
+   },
+   {
+    "name": "Brooklyn Bridge",
+    "value": 1883
+   },
+   {
+    "name": "Mount Rushmore",
+    "value": 1941
+   },
+   {
+    "name": "Statue of Liberty",
+    "value": 1886
+   },
+   {
+    "name": "Tower Bridge",
+    "value": 1894
+   },
+   {
+    "name": "Empire State Building",
+    "value": 1931
+   },
+   {
+    "name": "Golden Gate Bridge",
+    "value": 1937
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "category": "Famous landmarks",
+  "measure": "year opened or completed",
+  "unit": "",
+  "source": "Wikipedia landmark articles",
+  "items": [
+   {
+    "name": "Space Needle",
+    "value": 1962
+   },
+   {
+    "name": "Suez Canal",
+    "value": 1869
+   },
+   {
+    "name": "Taipei 101",
+    "value": 2004
+   },
+   {
+    "name": "Arc de Triomphe",
+    "value": 1836
+   },
+   {
+    "name": "Panama Canal",
+    "value": 1914
+   },
+   {
+    "name": "Big Ben (Elizabeth Tower)",
+    "value": 1859
+   },
+   {
+    "name": "Sydney Harbour Bridge",
+    "value": 1932
+   },
+   {
+    "name": "Atomium",
+    "value": 1958
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "category": "Metro systems",
+  "measure": "year first line opened",
+  "unit": "",
+  "source": "Wikipedia metro system articles",
+  "items": [
+   {
+    "name": "Paris Métro",
+    "value": 1900
+   },
+   {
+    "name": "London Underground",
+    "value": 1863
+   },
+   {
+    "name": "Moscow Metro",
+    "value": 1935
+   },
+   {
+    "name": "Budapest Metro",
+    "value": 1896
+   },
+   {
+    "name": "Hong Kong MTR",
+    "value": 1979
+   },
+   {
+    "name": "New York City Subway",
+    "value": 1904
+   },
+   {
+    "name": "Dubai Metro",
+    "value": 2009
+   },
+   {
+    "name": "Mexico City Metro",
+    "value": 1969
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "category": "National parks",
+  "measure": "year established as a national park",
+  "unit": "",
+  "source": "Wikipedia national park articles",
+  "items": [
+   {
+    "name": "Kruger (South Africa)",
+    "value": 1926
+   },
+   {
+    "name": "Yellowstone (USA)",
+    "value": 1872
+   },
+   {
+    "name": "Everglades (USA)",
+    "value": 1947
+   },
+   {
+    "name": "Rocky Mountain (USA)",
+    "value": 1915
+   },
+   {
+    "name": "Lake District (UK)",
+    "value": 1951
+   },
+   {
+    "name": "Royal National Park (Australia)",
+    "value": 1879
+   },
+   {
+    "name": "Grand Canyon (USA)",
+    "value": 1919
+   },
+   {
+    "name": "Yosemite (USA)",
+    "value": 1890
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "category": "Space milestones",
+  "measure": "launch year",
+  "unit": "",
+  "source": "NASA / Wikipedia mission articles",
+  "items": [
+   {
+    "name": "Apollo 11",
+    "value": 1969
+   },
+   {
+    "name": "Sputnik 1",
+    "value": 1957
+   },
+   {
+    "name": "Hubble Space Telescope",
+    "value": 1990
+   },
+   {
+    "name": "Voyager 1",
+    "value": 1977
+   },
+   {
+    "name": "James Webb Space Telescope",
+    "value": 2021
+   },
+   {
+    "name": "Vostok 1 (Gagarin)",
+    "value": 1961
+   },
+   {
+    "name": "First ISS module (Zarya)",
+    "value": 1998
+   },
+   {
+    "name": "First Space Shuttle flight",
+    "value": 1981
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "category": "Transport milestones",
+  "measure": "year it happened",
+  "unit": "",
+  "source": "Wikipedia articles",
+  "items": [
+   {
+    "name": "Wright brothers' first powered flight",
+    "value": 1903
+   },
+   {
+    "name": "Channel Tunnel opens",
+    "value": 1994
+   },
+   {
+    "name": "Stephenson's Rocket wins Rainhill Trials",
+    "value": 1829
+   },
+   {
+    "name": "First Shinkansen bullet train",
+    "value": 1964
+   },
+   {
+    "name": "Ford Model T introduced",
+    "value": 1908
+   },
+   {
+    "name": "Concorde's first passenger flights",
+    "value": 1976
+   },
+   {
+    "name": "Lindbergh flies solo across the Atlantic",
+    "value": 1927
+   },
+   {
+    "name": "Boeing 747's first passenger flight",
+    "value": 1970
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "category": "Gadgets and websites",
+  "measure": "year first launched",
+  "unit": "",
+  "source": "Wikipedia product articles (first release)",
+  "items": [
+   {
+    "name": "Game Boy",
+    "value": 1989
+   },
+   {
+    "name": "Sony Walkman",
+    "value": 1979
+   },
+   {
+    "name": "YouTube",
+    "value": 2005
+   },
+   {
+    "name": "Apple Macintosh",
+    "value": 1984
+   },
+   {
+    "name": "iPhone",
+    "value": 2007
+   },
+   {
+    "name": "Compact Disc (CD)",
+    "value": 1982
+   },
+   {
+    "name": "Wikipedia",
+    "value": 2001
+   },
+   {
+    "name": "Sony PlayStation",
+    "value": 1994
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "category": "How many?",
+  "measure": "number",
+  "unit": "",
+  "source": "Standard definitions",
+  "items": [
+   {
+    "name": "Cards in a standard deck (no jokers)",
+    "value": 52
+   },
+   {
+    "name": "Bones in the adult human body",
+    "value": 206
+   },
+   {
+    "name": "Letters in the English alphabet",
+    "value": 26
+   },
+   {
+    "name": "Keys on a standard piano",
+    "value": 88
+   },
+   {
+    "name": "Spaces on a Monopoly board",
+    "value": 40
+   },
+   {
+    "name": "Squares on a chessboard",
+    "value": 64
+   },
+   {
+    "name": "Dominoes in a double-six set",
+    "value": 28
+   },
+   {
+    "name": "Teeth in a full adult set",
+    "value": 32
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "category": "How many?",
+  "measure": "number",
+  "unit": "",
+  "source": "Standard definitions",
+  "items": [
+   {
+    "name": "Holes on a standard golf course",
+    "value": 18
+   },
+   {
+    "name": "Squares on a Scrabble board",
+    "value": 225
+   },
+   {
+    "name": "Lines in a sonnet",
+    "value": 14
+   },
+   {
+    "name": "Days in a leap year",
+    "value": 366
+   },
+   {
+    "name": "Pieces in a chess set",
+    "value": 32
+   },
+   {
+    "name": "Stripes on the US flag",
+    "value": 13
+   },
+   {
+    "name": "Strings on a concert (pedal) harp",
+    "value": 47
+   },
+   {
+    "name": "Dots on a standard die",
+    "value": 21
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "category": "Team sizes",
+  "measure": "players per side on the field",
+  "unit": "",
+  "source": "Official rules of each sport",
+  "items": [
+   {
+    "name": "Soccer",
+    "value": 11
+   },
+   {
+    "name": "Basketball",
+    "value": 5
+   },
+   {
+    "name": "Australian rules football",
+    "value": 18
+   },
+   {
+    "name": "Volleyball",
+    "value": 6
+   },
+   {
+    "name": "Rugby union",
+    "value": 15
+   },
+   {
+    "name": "Baseball",
+    "value": 9
+   },
+   {
+    "name": "Netball",
+    "value": 7
+   },
+   {
+    "name": "Rugby league",
+    "value": 13
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "category": "Letters in alphabets",
+  "measure": "letters in the standard alphabet",
+  "unit": "",
+  "source": "Standard alphabets of each language",
+  "items": [
+   {
+    "name": "English",
+    "value": 26
+   },
+   {
+    "name": "Turkish",
+    "value": 29
+   },
+   {
+    "name": "Russian",
+    "value": 33
+   },
+   {
+    "name": "Hebrew",
+    "value": 22
+   },
+   {
+    "name": "Spanish",
+    "value": 27
+   },
+   {
+    "name": "Italian",
+    "value": 21
+   },
+   {
+    "name": "Arabic",
+    "value": 28
+   },
+   {
+    "name": "Greek",
+    "value": 24
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "category": "US state areas",
+  "measure": "total area (land + water)",
+  "unit": "sq mi",
+  "source": "U.S. Census Bureau (2010)",
+  "items": [
+   {
+    "name": "Florida",
+    "value": 65758
+   },
+   {
+    "name": "Alaska",
+    "value": 665384
+   },
+   {
+    "name": "Rhode Island",
+    "value": 1545
+   },
+   {
+    "name": "California",
+    "value": 163695
+   },
+   {
+    "name": "Hawaii",
+    "value": 10932
+   },
+   {
+    "name": "Texas",
+    "value": 268596
+   },
+   {
+    "name": "New York",
+    "value": 54555
+   },
+   {
+    "name": "Montana",
+    "value": 147040
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "category": "Video games",
+  "measure": "year first released",
+  "unit": "",
+  "source": "Wikipedia game articles (original release)",
+  "items": [
+   {
+    "name": "Pac-Man",
+    "value": 1980
+   },
+   {
+    "name": "Super Mario Bros.",
+    "value": 1985
+   },
+   {
+    "name": "Space Invaders",
+    "value": 1978
+   },
+   {
+    "name": "The Sims",
+    "value": 2000
+   },
+   {
+    "name": "Sonic the Hedgehog",
+    "value": 1991
+   },
+   {
+    "name": "Angry Birds",
+    "value": 2009
+   },
+   {
+    "name": "Pokémon Red and Green",
+    "value": 1996
+   },
+   {
+    "name": "Wii Sports",
+    "value": 2006
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "category": "History",
+  "measure": "year it happened",
+  "unit": "",
+  "source": "Wikipedia history articles",
+  "items": [
+   {
+    "name": "Columbus reaches the Americas",
+    "value": 1492
+   },
+   {
+    "name": "Battle of Hastings",
+    "value": 1066
+   },
+   {
+    "name": "Fall of the Berlin Wall",
+    "value": 1989
+   },
+   {
+    "name": "Magna Carta sealed",
+    "value": 1215
+   },
+   {
+    "name": "US Declaration of Independence",
+    "value": 1776
+   },
+   {
+    "name": "First Moon landing",
+    "value": 1969
+   },
+   {
+    "name": "Storming of the Bastille",
+    "value": 1789
+   },
+   {
+    "name": "Great Fire of London",
+    "value": 1666
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "category": "History",
+  "measure": "year it happened",
+  "unit": "",
+  "source": "Wikipedia history articles",
+  "items": [
+   {
+    "name": "Battle of Waterloo",
+    "value": 1815
+   },
+   {
+    "name": "Fall of Constantinople",
+    "value": 1453
+   },
+   {
+    "name": "Mayflower reaches America",
+    "value": 1620
+   },
+   {
+    "name": "Luther's Ninety-five Theses",
+    "value": 1517
+   },
+   {
+    "name": "Treaty of Versailles",
+    "value": 1919
+   },
+   {
+    "name": "Spanish Armada",
+    "value": 1588
+   },
+   {
+    "name": "First Fleet reaches Australia",
+    "value": 1788
+   },
+   {
+    "name": "First circumnavigation completed",
+    "value": 1522
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "category": "Famous companies",
+  "measure": "year founded",
+  "unit": "",
+  "source": "Wikipedia company articles",
+  "items": [
+   {
+    "name": "Apple",
+    "value": 1976
+   },
+   {
+    "name": "Nintendo",
+    "value": 1889
+   },
+   {
+    "name": "Google",
+    "value": 1998
+   },
+   {
+    "name": "LEGO",
+    "value": 1932
+   },
+   {
+    "name": "Ford Motor Company",
+    "value": 1903
+   },
+   {
+    "name": "IKEA",
+    "value": 1943
+   },
+   {
+    "name": "The Walt Disney Company",
+    "value": 1923
+   },
+   {
+    "name": "Samsung",
+    "value": 1938
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "category": "Cartoon and comic characters",
+  "measure": "year of first appearance",
+  "unit": "",
+  "source": "Wikipedia character articles",
+  "items": [
+   {
+    "name": "Spider-Man",
+    "value": 1962
+   },
+   {
+    "name": "Mickey Mouse",
+    "value": 1928
+   },
+   {
+    "name": "Garfield",
+    "value": 1978
+   },
+   {
+    "name": "Superman",
+    "value": 1938
+   },
+   {
+    "name": "Pikachu",
+    "value": 1996
+   },
+   {
+    "name": "Peanuts (Charlie Brown)",
+    "value": 1950
+   },
+   {
+    "name": "Bugs Bunny",
+    "value": 1940
+   },
+   {
+    "name": "Asterix",
+    "value": 1959
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "category": "Famous paintings",
+  "measure": "year painted",
+  "unit": "",
+  "source": "Wikipedia painting articles",
+  "items": [
+   {
+    "name": "The Starry Night (Van Gogh)",
+    "value": 1889
+   },
+   {
+    "name": "Las Meninas (Velázquez)",
+    "value": 1656
+   },
+   {
+    "name": "Guernica (Picasso)",
+    "value": 1937
+   },
+   {
+    "name": "Liberty Leading the People (Delacroix)",
+    "value": 1830
+   },
+   {
+    "name": "Campbell's Soup Cans (Warhol)",
+    "value": 1962
+   },
+   {
+    "name": "The Scream (Munch)",
+    "value": 1893
+   },
+   {
+    "name": "Nighthawks (Hopper)",
+    "value": 1942
+   },
+   {
+    "name": "The Persistence of Memory (Dalí)",
+    "value": 1931
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "category": "Musicals",
+  "measure": "year of original stage premiere",
+  "unit": "",
+  "source": "Wikipedia musical articles",
+  "items": [
+   {
+    "name": "Cats",
+    "value": 1981
+   },
+   {
+    "name": "Oklahoma!",
+    "value": 1943
+   },
+   {
+    "name": "Wicked",
+    "value": 2003
+   },
+   {
+    "name": "West Side Story",
+    "value": 1957
+   },
+   {
+    "name": "The Phantom of the Opera",
+    "value": 1986
+   },
+   {
+    "name": "Fiddler on the Roof",
+    "value": 1964
+   },
+   {
+    "name": "The Lion King (Broadway)",
+    "value": 1997
+   },
+   {
+    "name": "Chicago",
+    "value": 1975
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "category": "TV shows",
+  "measure": "year first aired",
+  "unit": "",
+  "source": "Wikipedia series articles",
+  "items": [
+   {
+    "name": "The Simpsons",
+    "value": 1989
+   },
+   {
+    "name": "I Love Lucy",
+    "value": 1951
+   },
+   {
+    "name": "Peppa Pig",
+    "value": 2004
+   },
+   {
+    "name": "Doctor Who",
+    "value": 1963
+   },
+   {
+    "name": "Friends",
+    "value": 1994
+   },
+   {
+    "name": "Sesame Street",
+    "value": 1969
+   },
+   {
+    "name": "SpongeBob SquarePants",
+    "value": 1999
+   },
+   {
+    "name": "The Muppet Show",
+    "value": 1976
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "category": "Independence",
+  "measure": "year of independence (commonly cited)",
+  "unit": "",
+  "source": "Wikipedia country articles",
+  "items": [
+   {
+    "name": "India",
+    "value": 1947
+   },
+   {
+    "name": "United States",
+    "value": 1776
+   },
+   {
+    "name": "Singapore",
+    "value": 1965
+   },
+   {
+    "name": "Brazil",
+    "value": 1822
+   },
+   {
+    "name": "Finland",
+    "value": 1917
+   },
+   {
+    "name": "Ghana",
+    "value": 1957
+   },
+   {
+    "name": "Nigeria",
+    "value": 1960
+   },
+   {
+    "name": "Jamaica",
+    "value": 1962
+   }
+  ]
+ },
+ {
+  "id": 51,
+  "category": "Stars on flags",
+  "measure": "number of stars on the flag",
+  "unit": "",
+  "source": "Wikipedia flag articles (current flags; EU flag included)",
+  "items": [
+   {
+    "name": "Brazil",
+    "value": 27
+   },
+   {
+    "name": "China",
+    "value": 5
+   },
+   {
+    "name": "United States",
+    "value": 50
+   },
+   {
+    "name": "Philippines",
+    "value": 3
+   },
+   {
+    "name": "European Union",
+    "value": 12
+   },
+   {
+    "name": "Australia",
+    "value": 6
+   },
+   {
+    "name": "New Zealand",
+    "value": 4
+   },
+   {
+    "name": "Venezuela",
+    "value": 8
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "category": "Famous sports events",
+  "measure": "year first held",
+  "unit": "",
+  "source": "Wikipedia event articles",
+  "items": [
+   {
+    "name": "Tour de France",
+    "value": 1903
+   },
+   {
+    "name": "Wimbledon",
+    "value": 1877
+   },
+   {
+    "name": "Rugby World Cup",
+    "value": 1987
+   },
+   {
+    "name": "FIFA World Cup",
+    "value": 1930
+   },
+   {
+    "name": "Super Bowl",
+    "value": 1967
+   },
+   {
+    "name": "Modern Olympic Games",
+    "value": 1896
+   },
+   {
+    "name": "Cricket World Cup",
+    "value": 1975
+   },
+   {
+    "name": "Indianapolis 500",
+    "value": 1911
+   }
+  ]
+ },
+ {
+  "id": 53,
+  "category": "Roman numerals",
+  "measure": "value",
+  "unit": "",
+  "source": "Standard Roman numeral notation",
+  "items": [
+   {
+    "name": "XLII",
+    "value": 42
+   },
+   {
+    "name": "MCMXC",
+    "value": 1990
+   },
+   {
+    "name": "XIX",
+    "value": 19
+   },
+   {
+    "name": "CD",
+    "value": 400
+   },
+   {
+    "name": "LXXVII",
+    "value": 77
+   },
+   {
+    "name": "MDCLXVI",
+    "value": 1666
+   },
+   {
+    "name": "CXC",
+    "value": 190
+   },
+   {
+    "name": "DCCC",
+    "value": 800
+   }
+  ]
+ },
+ {
+  "id": 54,
+  "category": "Units of length",
+  "measure": "length in metres",
+  "unit": "m",
+  "source": "International definitions (exact)",
+  "items": [
+   {
+    "name": "Foot",
+    "value": 0.3048
+   },
+   {
+    "name": "Mile",
+    "value": 1609.344
+   },
+   {
+    "name": "Inch",
+    "value": 0.0254
+   },
+   {
+    "name": "Nautical mile",
+    "value": 1852
+   },
+   {
+    "name": "Yard",
+    "value": 0.9144
+   },
+   {
+    "name": "Furlong",
+    "value": 201.168
+   },
+   {
+    "name": "Fathom",
+    "value": 1.8288
+   },
+   {
+    "name": "Chain",
+    "value": 20.1168
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "category": "Sports measurements",
+  "measure": "official length or height",
+  "unit": "m",
+  "source": "Official rules of each sport",
+  "items": [
+   {
+    "name": "Basketball hoop height",
+    "value": 3.05
+   },
+   {
+    "name": "Marathon distance",
+    "value": 42195
+   },
+   {
+    "name": "Tennis court length",
+    "value": 23.77
+   },
+   {
+    "name": "Running track lap",
+    "value": 400
+   },
+   {
+    "name": "Volleyball net height (men)",
+    "value": 2.43
+   },
+   {
+    "name": "Olympic swimming pool length",
+    "value": 50
+   },
+   {
+    "name": "Cricket pitch length",
+    "value": 20.12
+   },
+   {
+    "name": "Soccer penalty spot distance",
+    "value": 11
+   }
+  ]
+ },
+ {
+  "id": 56,
+  "category": "Famous albums",
+  "measure": "year released",
+  "unit": "",
+  "source": "Wikipedia album articles",
+  "items": [
+   {
+    "name": "Thriller (Michael Jackson)",
+    "value": 1982
+   },
+   {
+    "name": "Abbey Road (The Beatles)",
+    "value": 1969
+   },
+   {
+    "name": "Nevermind (Nirvana)",
+    "value": 1991
+   },
+   {
+    "name": "Rumours (Fleetwood Mac)",
+    "value": 1977
+   },
+   {
+    "name": "21 (Adele)",
+    "value": 2011
+   },
+   {
+    "name": "Sgt. Pepper's Lonely Hearts Club Band",
+    "value": 1967
+   },
+   {
+    "name": "The Dark Side of the Moon (Pink Floyd)",
+    "value": 1973
+   },
+   {
+    "name": "Back in Black (AC/DC)",
+    "value": 1980
+   }
+  ]
+ },
+ {
+  "id": 57,
+  "category": "Science milestones",
+  "measure": "year it happened",
+  "unit": "",
+  "source": "Wikipedia articles",
+  "items": [
+   {
+    "name": "Darwin's On the Origin of Species",
+    "value": 1859
+   },
+   {
+    "name": "Newton's Principia",
+    "value": 1687
+   },
+   {
+    "name": "Structure of DNA described",
+    "value": 1953
+   },
+   {
+    "name": "Copernicus's De revolutionibus",
+    "value": 1543
+   },
+   {
+    "name": "Einstein's special relativity",
+    "value": 1905
+   },
+   {
+    "name": "Mendeleev's periodic table",
+    "value": 1869
+   },
+   {
+    "name": "Fleming discovers penicillin",
+    "value": 1928
+   },
+   {
+    "name": "Galileo's Sidereus Nuncius",
+    "value": 1610
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "category": "US presidents",
+  "measure": "year first took office",
+  "unit": "",
+  "source": "Wikipedia: List of presidents of the United States",
+  "items": [
+   {
+    "name": "Abraham Lincoln",
+    "value": 1861
+   },
+   {
+    "name": "George Washington",
+    "value": 1789
+   },
+   {
+    "name": "John F. Kennedy",
+    "value": 1961
+   },
+   {
+    "name": "Theodore Roosevelt",
+    "value": 1901
+   },
+   {
+    "name": "Barack Obama",
+    "value": 2009
+   },
+   {
+    "name": "Thomas Jefferson",
+    "value": 1801
+   },
+   {
+    "name": "Ronald Reagan",
+    "value": 1981
+   },
+   {
+    "name": "Franklin D. Roosevelt",
+    "value": 1933
+   }
+  ]
+ },
+ {
+  "id": 59,
+  "category": "Classical music premieres",
+  "measure": "year first performed",
+  "unit": "",
+  "source": "Wikipedia work articles",
+  "items": [
+   {
+    "name": "The Nutcracker (Tchaikovsky)",
+    "value": 1892
+   },
+   {
+    "name": "Messiah (Handel)",
+    "value": 1742
+   },
+   {
+    "name": "Boléro (Ravel)",
+    "value": 1928
+   },
+   {
+    "name": "The Magic Flute (Mozart)",
+    "value": 1791
+   },
+   {
+    "name": "The Rite of Spring (Stravinsky)",
+    "value": 1913
+   },
+   {
+    "name": "Symphony No. 9 (Beethoven)",
+    "value": 1824
+   },
+   {
+    "name": "Rhapsody in Blue (Gershwin)",
+    "value": 1924
+   },
+   {
+    "name": "Carmen (Bizet)",
+    "value": 1875
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "category": "First ascents",
+  "measure": "year of first recorded ascent",
+  "unit": "",
+  "source": "Wikipedia mountain articles",
+  "items": [
+   {
+    "name": "Matterhorn",
+    "value": 1865
+   },
+   {
+    "name": "Mount Everest",
+    "value": 1953
+   },
+   {
+    "name": "Mont Blanc",
+    "value": 1786
+   },
+   {
+    "name": "Mount Vinson",
+    "value": 1966
+   },
+   {
+    "name": "Kilimanjaro",
+    "value": 1889
+   },
+   {
+    "name": "Annapurna",
+    "value": 1950
+   },
+   {
+    "name": "Denali",
+    "value": 1913
+   },
+   {
+    "name": "Aconcagua",
+    "value": 1897
+   }
+  ]
+ }
+]

@@ -1,0 +1,1562 @@
+[
+ {
+  "id": 1,
+  "questions": [
+   {
+    "q": "In what year was Magna Carta sealed by King John?",
+    "answer": 1215,
+    "unit": "",
+    "explain": "Sealed at Runnymede in June 1215.",
+    "source": "British Library"
+   },
+   {
+    "q": "How many squares are on a standard Scrabble board?",
+    "answer": 225,
+    "unit": "squares",
+    "explain": "A 15 x 15 grid.",
+    "source": "Scrabble rules"
+   },
+   {
+    "q": "How many letters are in the traditional Italian alphabet, not counting letters used only in foreign words?",
+    "answer": 21,
+    "unit": "letters",
+    "explain": "J, K, W, X and Y appear only in foreign words.",
+    "source": "Italian orthography"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "questions": [
+   {
+    "q": "How many hearts does an octopus have?",
+    "answer": 3,
+    "unit": "hearts",
+    "explain": "Two pump blood through the gills, one through the body.",
+    "source": "Marine biology"
+   },
+   {
+    "q": "How many teeth does an adult dog have?",
+    "answer": 42,
+    "unit": "teeth",
+    "explain": "Puppies have 28 baby teeth.",
+    "source": "Veterinary anatomy"
+   },
+   {
+    "q": "In what year was Pluto reclassified as a dwarf planet?",
+    "answer": 2006,
+    "unit": "",
+    "explain": "The IAU adopted its planet definition in August 2006.",
+    "source": "IAU"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "questions": [
+   {
+    "q": "What is the Sun's effective surface temperature, in kelvin?",
+    "answer": 5772,
+    "unit": "K",
+    "explain": "The IAU nominal value is 5,772 K (about 5,500 °C).",
+    "source": "IAU 2015 Resolution B3"
+   },
+   {
+    "q": "How far apart are the bases on an MLB diamond, in feet?",
+    "answer": 90,
+    "unit": "feet",
+    "explain": "The four bases form a 90-foot square.",
+    "source": "MLB Official Rules"
+   },
+   {
+    "q": "How many points does the maple leaf on Canada's flag have?",
+    "answer": 11,
+    "unit": "points",
+    "explain": "The stylised leaf has 11 points.",
+    "source": "Government of Canada"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "questions": [
+   {
+    "q": "How tall is One World Trade Center in New York, in feet?",
+    "answer": 1776,
+    "unit": "feet",
+    "explain": "1,776 ft, a nod to the year of US independence.",
+    "source": "CTBUH"
+   },
+   {
+    "q": "How many cantons make up Switzerland?",
+    "answer": 26,
+    "unit": "cantons",
+    "explain": "26 cantons, the newest being Jura (1979).",
+    "source": "Swiss Federal Constitution"
+   },
+   {
+    "q": "What is the highest possible score with three darts?",
+    "answer": 180,
+    "unit": "points",
+    "explain": "Three treble 20s: 3 x 60 = 180.",
+    "source": "Darts rules"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "questions": [
+   {
+    "q": "What is the Earth's circumference at the equator, in kilometres?",
+    "answer": 40075,
+    "unit": "km",
+    "explain": "About 40,075 km, under the WGS 84 reference ellipsoid.",
+    "source": "WGS 84"
+   },
+   {
+    "q": "How long is a marathon, in kilometres?",
+    "answer": 42.195,
+    "unit": "km",
+    "explain": "Fixed in 1921, based on the 1908 London Olympic route.",
+    "source": "World Athletics"
+   },
+   {
+    "q": "How many players per side are in the water in water polo, including the goalkeeper?",
+    "answer": 7,
+    "unit": "players",
+    "explain": "Six field players plus one goalkeeper.",
+    "source": "World Aquatics rules"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "questions": [
+   {
+    "q": "How many intersections are on a standard 19x19 Go board?",
+    "answer": 361,
+    "unit": "points",
+    "explain": "19 x 19 = 361 points where stones can be placed.",
+    "source": "Go rules"
+   },
+   {
+    "q": "How many teeth are in a full set of adult human teeth, including wisdom teeth?",
+    "answer": 32,
+    "unit": "teeth",
+    "explain": "8 incisors, 4 canines, 8 premolars and 12 molars.",
+    "source": "Dental anatomy"
+   },
+   {
+    "q": "How many Platonic solids are there?",
+    "answer": 5,
+    "unit": "solids",
+    "explain": "Tetrahedron, cube, octahedron, dodecahedron and icosahedron.",
+    "source": "Euclid's Elements"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "questions": [
+   {
+    "q": "How many cards are in a classic game of Clue (Cluedo)?",
+    "answer": 21,
+    "unit": "cards",
+    "explain": "6 suspects, 6 weapons and 9 rooms.",
+    "source": "Hasbro Clue rules"
+   },
+   {
+    "q": "What number does the Roman numeral MCMLXXXIV represent?",
+    "answer": 1984,
+    "unit": "",
+    "explain": "M (1000) + CM (900) + LXXX (80) + IV (4).",
+    "source": "Roman numerals"
+   },
+   {
+    "q": "How many cards are in a standard tarot deck?",
+    "answer": 78,
+    "unit": "cards",
+    "explain": "22 Major Arcana plus 56 Minor Arcana.",
+    "source": "Tarot tradition"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "questions": [
+   {
+    "q": "What is standard gravity at Earth's surface, in m/s² (two decimals)?",
+    "answer": 9.81,
+    "unit": "m/s²",
+    "explain": "Standard gravity is defined as 9.80665 m/s².",
+    "source": "CGPM 1901"
+   },
+   {
+    "q": "What is the Earth's equatorial diameter, in kilometres?",
+    "answer": 12756,
+    "unit": "km",
+    "explain": "About 12,756 km; the planet bulges slightly at the equator.",
+    "source": "NASA"
+   },
+   {
+    "q": "How many people signed the US Declaration of Independence?",
+    "answer": 56,
+    "unit": "signers",
+    "explain": "John Hancock signed first and largest.",
+    "source": "US National Archives"
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "questions": [
+   {
+    "q": "What is the diameter of a standard audio CD, in millimetres?",
+    "answer": 120,
+    "unit": "mm",
+    "explain": "12 cm across, with a 15 mm centre hole.",
+    "source": "IEC 60908 (Red Book)"
+   },
+   {
+    "q": "How many books are in the Protestant Bible?",
+    "answer": 66,
+    "unit": "books",
+    "explain": "39 in the Old Testament and 27 in the New Testament.",
+    "source": "Protestant canon"
+   },
+   {
+    "q": "What is the speed of light in a vacuum, in km per second (whole number)?",
+    "answer": 299792,
+    "unit": "km/s",
+    "explain": "Exactly 299,792.458 km/s by definition.",
+    "source": "SI definition"
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "questions": [
+   {
+    "q": "What is the freezing point of water in kelvin?",
+    "answer": 273.15,
+    "unit": "K",
+    "explain": "0 °C = 273.15 K; absolute zero is 0 K.",
+    "source": "SI / BIPM"
+   },
+   {
+    "q": "How many crewed Apollo missions landed on the Moon?",
+    "answer": 6,
+    "unit": "missions",
+    "explain": "Apollo 11, 12, 14, 15, 16 and 17; Apollo 13 was aborted.",
+    "source": "NASA"
+   },
+   {
+    "q": "How many numbered symphonies did Joseph Haydn write?",
+    "answer": 104,
+    "unit": "symphonies",
+    "explain": "Ending with No. 104, the 'London' Symphony (1795).",
+    "source": "Grove Music"
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "questions": [
+   {
+    "q": "How wide is a regulation soccer goal, in yards?",
+    "answer": 8,
+    "unit": "yards",
+    "explain": "8 yards (7.32 m) wide and 8 feet (2.44 m) high.",
+    "source": "IFAB Laws of the Game"
+   },
+   {
+    "q": "How many metres is one nautical mile?",
+    "answer": 1852,
+    "unit": "m",
+    "explain": "Defined internationally as exactly 1,852 m in 1929.",
+    "source": "International Hydrographic Organization"
+   },
+   {
+    "q": "In what year AD did Mount Vesuvius bury Pompeii?",
+    "answer": 79,
+    "unit": "AD",
+    "explain": "The eruption of AD 79 buried Pompeii and Herculaneum.",
+    "source": "Britannica"
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "questions": [
+   {
+    "q": "How many amendments have been made to the US Constitution?",
+    "answer": 27,
+    "unit": "amendments",
+    "explain": "The 27th was ratified in 1992, more than 200 years after it was proposed.",
+    "source": "US National Archives"
+   },
+   {
+    "q": "What is the frequency of standard concert pitch A above middle C, in hertz?",
+    "answer": 440,
+    "unit": "Hz",
+    "explain": "A4 = 440 Hz is the international standard tuning pitch.",
+    "source": "ISO 16"
+   },
+   {
+    "q": "How many trillion kilometres are in one light-year (two decimals)?",
+    "answer": 9.46,
+    "unit": "trillion km",
+    "explain": "About 9.4607 trillion km, the distance light travels in a Julian year.",
+    "source": "IAU"
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "questions": [
+   {
+    "q": "How many states does Mexico have, not counting Mexico City?",
+    "answer": 31,
+    "unit": "states",
+    "explain": "31 states plus Mexico City make 32 federal entities.",
+    "source": "Mexican Constitution"
+   },
+   {
+    "q": "What is the sum of the interior angles of a hexagon, in degrees?",
+    "answer": 720,
+    "unit": "°",
+    "explain": "(n - 2) x 180 = 4 x 180 = 720°.",
+    "source": "Geometry"
+   },
+   {
+    "q": "How many baby (primary) teeth does a child normally have?",
+    "answer": 20,
+    "unit": "teeth",
+    "explain": "Primary teeth: 8 incisors, 4 canines and 8 molars.",
+    "source": "Dental anatomy"
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "questions": [
+   {
+    "q": "In what year did the Brooklyn Bridge open?",
+    "answer": 1883,
+    "unit": "",
+    "explain": "Opened on 24 May 1883.",
+    "source": "NYC DOT"
+   },
+   {
+    "q": "How many US states share a border with Canada?",
+    "answer": 13,
+    "unit": "states",
+    "explain": "Includes Alaska, plus Ohio and Pennsylvania via Lake Erie.",
+    "source": "US-Canada border geography"
+   },
+   {
+    "q": "How many discs fill a standard Connect Four grid completely?",
+    "answer": 42,
+    "unit": "discs",
+    "explain": "The grid is 7 columns by 6 rows; 21 discs per player.",
+    "source": "Hasbro Connect 4"
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "questions": [
+   {
+    "q": "What is 10 factorial (10!)?",
+    "answer": 3628800,
+    "unit": "",
+    "explain": "10 x 9 x 8 x ... x 1 = 3,628,800.",
+    "source": "Mathematics"
+   },
+   {
+    "q": "How many cells are in a standard Sudoku grid?",
+    "answer": 81,
+    "unit": "cells",
+    "explain": "A 9 x 9 grid made of nine 3 x 3 boxes.",
+    "source": "Sudoku rules"
+   },
+   {
+    "q": "How many stars appear on the flag of Australia?",
+    "answer": 6,
+    "unit": "stars",
+    "explain": "The large Commonwealth Star plus five Southern Cross stars.",
+    "source": "Australian Flags Act"
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "questions": [
+   {
+    "q": "What is standard atmospheric pressure at sea level, in kilopascals?",
+    "answer": 101.325,
+    "unit": "kPa",
+    "explain": "1 atm is defined as exactly 101,325 Pa.",
+    "source": "SI / BIPM"
+   },
+   {
+    "q": "How long is a cricket pitch between the stumps, in yards?",
+    "answer": 22,
+    "unit": "yards",
+    "explain": "22 yards (20.12 m), the length of one traditional chain.",
+    "source": "MCC Laws of Cricket"
+   },
+   {
+    "q": "In what year was Sputnik 1, the first artificial satellite, launched?",
+    "answer": 1957,
+    "unit": "",
+    "explain": "Launched by the USSR on 4 October 1957.",
+    "source": "NASA"
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "questions": [
+   {
+    "q": "In what year was the Battle of Hastings fought?",
+    "answer": 1066,
+    "unit": "",
+    "explain": "William of Normandy defeated Harold II on 14 October 1066.",
+    "source": "Britannica"
+   },
+   {
+    "q": "How many justices sit on the US Supreme Court?",
+    "answer": 9,
+    "unit": "justices",
+    "explain": "One Chief Justice and eight Associate Justices, fixed since 1869.",
+    "source": "Judiciary Act of 1869"
+   },
+   {
+    "q": "How many leap years occur in every 400-year Gregorian cycle?",
+    "answer": 97,
+    "unit": "leap years",
+    "explain": "Every 4th year, minus century years not divisible by 400.",
+    "source": "Gregorian calendar"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "questions": [
+   {
+    "q": "How many regions is Italy divided into?",
+    "answer": 20,
+    "unit": "regions",
+    "explain": "20 regions, five of which have special autonomous status.",
+    "source": "Italian Constitution"
+   },
+   {
+    "q": "How tall is the Gateway Arch in St. Louis, in feet?",
+    "answer": 630,
+    "unit": "feet",
+    "explain": "It is also exactly 630 ft wide at its base.",
+    "source": "US National Park Service"
+   },
+   {
+    "q": "How many Earth days does Venus take to rotate once on its axis?",
+    "answer": 243,
+    "unit": "days",
+    "explain": "Venus spins so slowly that its day is longer than its 225-day year.",
+    "source": "NASA"
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "questions": [
+   {
+    "q": "How many spokes are on the Ashoka Chakra wheel on India's flag?",
+    "answer": 24,
+    "unit": "spokes",
+    "explain": "The navy-blue wheel at the centre has 24 spokes.",
+    "source": "Flag Code of India"
+   },
+   {
+    "q": "How many spaces are around the edge of a standard Monopoly board?",
+    "answer": 40,
+    "unit": "spaces",
+    "explain": "Including the four corners: GO, Jail, Free Parking and Go to Jail.",
+    "source": "Hasbro Monopoly rules"
+   },
+   {
+    "q": "In what year BC was Rome traditionally founded?",
+    "answer": 753,
+    "unit": "BC",
+    "explain": "Legend dates the founding by Romulus to 21 April 753 BC.",
+    "source": "Roman tradition (Varro)"
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "questions": [
+   {
+    "q": "How many inches is one 'hand', used to measure horse height?",
+    "answer": 4,
+    "unit": "inches",
+    "explain": "A hand is exactly 4 inches (10.16 cm).",
+    "source": "UK Weights and Measures"
+   },
+   {
+    "q": "How many different three-letter codons are possible in DNA's genetic code?",
+    "answer": 64,
+    "unit": "codons",
+    "explain": "4 bases in 3 positions: 4 x 4 x 4 = 64.",
+    "source": "Molecular biology"
+   },
+   {
+    "q": "How many minutes are in a week?",
+    "answer": 10080,
+    "unit": "minutes",
+    "explain": "7 x 24 x 60 = 10,080.",
+    "source": "Arithmetic"
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "questions": [
+   {
+    "q": "How many stars are on the flag of the European Union?",
+    "answer": 12,
+    "unit": "stars",
+    "explain": "Twelve stars symbolising unity; the number never changes.",
+    "source": "European Union"
+   },
+   {
+    "q": "How tall is the Burj Khalifa, in metres?",
+    "answer": 828,
+    "unit": "m",
+    "explain": "The world's tallest building since its 2010 opening.",
+    "source": "CTBUH"
+   },
+   {
+    "q": "What is the atomic number of uranium?",
+    "answer": 92,
+    "unit": "",
+    "explain": "Uranium (U) has 92 protons.",
+    "source": "IUPAC periodic table"
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "questions": [
+   {
+    "q": "How tall is the Statue of Liberty's copper figure from heel to torch tip, in feet?",
+    "answer": 151,
+    "unit": "feet",
+    "explain": "151 ft 1 in; about 305 ft from the ground including the pedestal.",
+    "source": "US National Park Service"
+   },
+   {
+    "q": "How many different 4-digit PINs are possible using digits 0-9?",
+    "answer": 10000,
+    "unit": "PINs",
+    "explain": "10^4 = 10,000, from 0000 to 9999.",
+    "source": "Combinatorics"
+   },
+   {
+    "q": "How many standard amino acids are encoded by the universal genetic code?",
+    "answer": 20,
+    "unit": "amino acids",
+    "explain": "20 standard amino acids build human proteins (rare extras aside).",
+    "source": "Biochemistry"
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "questions": [
+   {
+    "q": "How many square feet are in one acre?",
+    "answer": 43560,
+    "unit": "sq ft",
+    "explain": "An acre was a furlong by a chain: 660 ft x 66 ft.",
+    "source": "NIST"
+   },
+   {
+    "q": "How many tiles are in a standard double-six domino set?",
+    "answer": 28,
+    "unit": "tiles",
+    "explain": "Every pairing of 0 to 6, doubles included: 28 tiles.",
+    "source": "Domino rules"
+   },
+   {
+    "q": "How many players does each team have on the field in men's field lacrosse?",
+    "answer": 10,
+    "unit": "players",
+    "explain": "A goalie, 3 defenders, 3 midfielders and 3 attackers.",
+    "source": "World Lacrosse rules"
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "questions": [
+   {
+    "q": "How far is the penalty mark from the goal line in soccer, in yards?",
+    "answer": 12,
+    "unit": "yards",
+    "explain": "12 yards, or 11 metres.",
+    "source": "IFAB Laws of the Game"
+   },
+   {
+    "q": "How many Pokemon were in the original Pokemon Red and Green games?",
+    "answer": 151,
+    "unit": "Pokemon",
+    "explain": "From Bulbasaur (#1) to Mew (#151).",
+    "source": "Pokemon Red/Green (1996)"
+   },
+   {
+    "q": "In what year was the Hubble Space Telescope launched?",
+    "answer": 1990,
+    "unit": "",
+    "explain": "Carried into orbit by Space Shuttle Discovery in April 1990.",
+    "source": "NASA"
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "questions": [
+   {
+    "q": "How many sheets of paper are in a ream?",
+    "answer": 500,
+    "unit": "sheets",
+    "explain": "A modern ream is 500 sheets.",
+    "source": "Paper trade standard"
+   },
+   {
+    "q": "How far is the pitcher's rubber from home plate in MLB, in feet?",
+    "answer": 60.5,
+    "unit": "feet",
+    "explain": "60 feet 6 inches, set in 1893.",
+    "source": "MLB Official Rules"
+   },
+   {
+    "q": "How many people have walked on the Moon?",
+    "answer": 12,
+    "unit": "people",
+    "explain": "Twelve astronauts on six Apollo landings, 1969-1972.",
+    "source": "NASA"
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "questions": [
+   {
+    "q": "In what year was the Statue of Liberty dedicated?",
+    "answer": 1886,
+    "unit": "",
+    "explain": "Dedicated on 28 October 1886.",
+    "source": "US National Park Service"
+   },
+   {
+    "q": "How many tablespoons are in one US cup?",
+    "answer": 16,
+    "unit": "tablespoons",
+    "explain": "16 tbsp = 1 cup = 8 US fluid ounces.",
+    "source": "US customary units"
+   },
+   {
+    "q": "How many tiles are in a standard English-language Scrabble set?",
+    "answer": 100,
+    "unit": "tiles",
+    "explain": "98 lettered tiles plus 2 blanks.",
+    "source": "Scrabble rules"
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "questions": [
+   {
+    "q": "How many keys are on a standard modern piano?",
+    "answer": 88,
+    "unit": "keys",
+    "explain": "52 white keys and 36 black keys.",
+    "source": "Standard piano design"
+   },
+   {
+    "q": "How many pairs of cranial nerves do humans have?",
+    "answer": 12,
+    "unit": "pairs",
+    "explain": "From the olfactory nerve (I) to the hypoglossal nerve (XII).",
+    "source": "Gray's Anatomy"
+   },
+   {
+    "q": "How long is the main span of San Francisco's Golden Gate Bridge, in metres?",
+    "answer": 1280,
+    "unit": "m",
+    "explain": "4,200 ft (1,280 m), the world's longest main span when it opened in 1937.",
+    "source": "Golden Gate Bridge District"
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "questions": [
+   {
+    "q": "In what year did the Sydney Opera House officially open?",
+    "answer": 1973,
+    "unit": "",
+    "explain": "Opened by Queen Elizabeth II on 20 October 1973.",
+    "source": "Sydney Opera House"
+   },
+   {
+    "q": "How many bones are in one human foot, including the ankle?",
+    "answer": 26,
+    "unit": "bones",
+    "explain": "7 tarsals, 5 metatarsals and 14 phalanges.",
+    "source": "Gray's Anatomy"
+   },
+   {
+    "q": "How many grams are in one troy ounce (one decimal)?",
+    "answer": 31.1,
+    "unit": "g",
+    "explain": "Exactly 31.1034768 g; used for precious metals.",
+    "source": "NIST"
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "questions": [
+   {
+    "q": "How many states does Brazil have, not counting the Federal District?",
+    "answer": 26,
+    "unit": "states",
+    "explain": "26 states plus the Federal District containing Brasilia.",
+    "source": "Brazilian Constitution"
+   },
+   {
+    "q": "How many voting members are in the US House of Representatives?",
+    "answer": 435,
+    "unit": "members",
+    "explain": "Fixed at 435 by the Permanent Apportionment Act of 1929.",
+    "source": "US House of Representatives"
+   },
+   {
+    "q": "What is the atomic number of gold?",
+    "answer": 79,
+    "unit": "",
+    "explain": "Gold (Au) has 79 protons.",
+    "source": "IUPAC periodic table"
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "questions": [
+   {
+    "q": "What is the Earth's mean radius, in kilometres?",
+    "answer": 6371,
+    "unit": "km",
+    "explain": "The IUGG mean radius is 6,371 km.",
+    "source": "IUGG"
+   },
+   {
+    "q": "How many federal states (Lander) does Germany have?",
+    "answer": 16,
+    "unit": "states",
+    "explain": "16 states, including the city-states of Berlin, Hamburg and Bremen.",
+    "source": "German Basic Law"
+   },
+   {
+    "q": "How many strings does a standard concert pedal harp have?",
+    "answer": 47,
+    "unit": "strings",
+    "explain": "47 strings spanning about six and a half octaves, with 7 pedals.",
+    "source": "Grove Music"
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "questions": [
+   {
+    "q": "In what year was the Battle of Waterloo fought?",
+    "answer": 1815,
+    "unit": "",
+    "explain": "Napoleon was defeated on 18 June 1815.",
+    "source": "Britannica"
+   },
+   {
+    "q": "How many fluid ounces are in an imperial (UK) pint?",
+    "answer": 20,
+    "unit": "fl oz",
+    "explain": "A US pint has 16 US fluid ounces.",
+    "source": "UK Weights and Measures"
+   },
+   {
+    "q": "How many coloured stickers are on a standard 3x3 Rubik's Cube?",
+    "answer": 54,
+    "unit": "stickers",
+    "explain": "6 faces x 9 stickers each.",
+    "source": "Rubik's Cube design"
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "questions": [
+   {
+    "q": "What is the maximum score in a single game of ten-pin bowling?",
+    "answer": 300,
+    "unit": "points",
+    "explain": "A perfect game: 12 strikes in a row.",
+    "source": "USBC rules"
+   },
+   {
+    "q": "How many vertebrae are in a giraffe's neck?",
+    "answer": 7,
+    "unit": "vertebrae",
+    "explain": "Like nearly all mammals, giraffes have 7 neck vertebrae; each is just very long.",
+    "source": "Zoology"
+   },
+   {
+    "q": "How many prefectures does Japan have?",
+    "answer": 47,
+    "unit": "prefectures",
+    "explain": "43 prefectures plus Tokyo, Hokkaido, Osaka and Kyoto.",
+    "source": "Government of Japan"
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "questions": [
+   {
+    "q": "How many pounds are in one stone?",
+    "answer": 14,
+    "unit": "pounds",
+    "explain": "A stone is 14 lb, about 6.35 kg.",
+    "source": "UK Weights and Measures"
+   },
+   {
+    "q": "How tall is the Christ the Redeemer statue in Rio, excluding its pedestal, in metres?",
+    "answer": 30,
+    "unit": "m",
+    "explain": "30 m tall on an 8 m pedestal; its arms span 28 m.",
+    "source": "Britannica"
+   },
+   {
+    "q": "What is the highest valid TCP/UDP port number?",
+    "answer": 65535,
+    "unit": "",
+    "explain": "Ports are 16-bit numbers: 0 to 65,535.",
+    "source": "IETF RFC 793"
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "questions": [
+   {
+    "q": "How many million kilometres is one astronomical unit (Earth-Sun distance)?",
+    "answer": 149.6,
+    "unit": "million km",
+    "explain": "Defined as exactly 149,597,870.7 km in 2012.",
+    "source": "IAU 2012"
+   },
+   {
+    "q": "In what year was the Bastille stormed, starting the French Revolution?",
+    "answer": 1789,
+    "unit": "",
+    "explain": "The storming took place on 14 July 1789.",
+    "source": "Britannica"
+   },
+   {
+    "q": "How many raised dot positions are in a standard braille cell?",
+    "answer": 6,
+    "unit": "dots",
+    "explain": "Two columns of three, giving 63 possible dot patterns.",
+    "source": "Braille system"
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "questions": [
+   {
+    "q": "How many houses come in a standard Monopoly set?",
+    "answer": 32,
+    "unit": "houses",
+    "explain": "32 houses and 12 hotels; the limited supply is part of the strategy.",
+    "source": "Hasbro Monopoly rules"
+   },
+   {
+    "q": "In what year was Johann Sebastian Bach born?",
+    "answer": 1685,
+    "unit": "",
+    "explain": "Born in Eisenach on 21 March 1685 (Old Style).",
+    "source": "Grove Music"
+   },
+   {
+    "q": "How many eyes does a honey bee have?",
+    "answer": 5,
+    "unit": "eyes",
+    "explain": "Two large compound eyes and three small ocelli.",
+    "source": "Entomology"
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "questions": [
+   {
+    "q": "At what temperature does water boil at sea level, in degrees Fahrenheit?",
+    "answer": 212,
+    "unit": "°F",
+    "explain": "212 °F equals 100 °C at standard atmospheric pressure.",
+    "source": "Physics tables"
+   },
+   {
+    "q": "How many different 5-card poker hands can be dealt from a standard 52-card deck?",
+    "answer": 2598960,
+    "unit": "hands",
+    "explain": "52 choose 5 = 2,598,960.",
+    "source": "Combinatorics"
+   },
+   {
+    "q": "How many pairs of ribs does a typical human have?",
+    "answer": 12,
+    "unit": "pairs",
+    "explain": "Per side: 7 true ribs, 3 false ribs and 2 floating ribs.",
+    "source": "Gray's Anatomy"
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "questions": [
+   {
+    "q": "In what year was the US Declaration of Independence adopted?",
+    "answer": 1776,
+    "unit": "",
+    "explain": "Adopted by the Continental Congress on 4 July 1776.",
+    "source": "US National Archives"
+   },
+   {
+    "q": "How many hurdles are in the men's 110 m hurdles race?",
+    "answer": 10,
+    "unit": "hurdles",
+    "explain": "Ten hurdles, each 1.067 m (42 in) high.",
+    "source": "World Athletics"
+   },
+   {
+    "q": "How many floors does the Empire State Building have?",
+    "answer": 102,
+    "unit": "floors",
+    "explain": "102 floors; it was the world's tallest building from 1931 to 1970.",
+    "source": "Empire State Building official site"
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "questions": [
+   {
+    "q": "How many Brandenburg Concertos did Bach write?",
+    "answer": 6,
+    "unit": "concertos",
+    "explain": "Dedicated to the Margrave of Brandenburg in 1721.",
+    "source": "Grove Music"
+   },
+   {
+    "q": "In what year did the Great Fire of London take place?",
+    "answer": 1666,
+    "unit": "",
+    "explain": "It burned from 2 to 6 September 1666.",
+    "source": "Museum of London"
+   },
+   {
+    "q": "How many tiles are in a standard Chinese mahjong set, including flowers and seasons?",
+    "answer": 144,
+    "unit": "tiles",
+    "explain": "136 suit and honour tiles plus 8 flower and season tiles.",
+    "source": "Mahjong rules"
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "questions": [
+   {
+    "q": "What is the average distance from the Earth to the Moon, in kilometres?",
+    "answer": 384400,
+    "unit": "km",
+    "explain": "Mean distance 384,400 km; light covers it in about 1.3 s.",
+    "source": "NASA"
+   },
+   {
+    "q": "How far is it from the foul line to the head pin in ten-pin bowling, in feet?",
+    "answer": 60,
+    "unit": "feet",
+    "explain": "60 feet from the foul line to the centre of the head pin.",
+    "source": "USBC specifications"
+   },
+   {
+    "q": "At what altitude does the FAI place the Kármán line, the edge of space, in kilometres?",
+    "answer": 100,
+    "unit": "km",
+    "explain": "The FAI uses 100 km for spaceflight records; NASA and the US military use 80 km.",
+    "source": "FAI"
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "questions": [
+   {
+    "q": "What was the mass of NASA's Curiosity Mars rover, in kilograms?",
+    "answer": 899,
+    "unit": "kg",
+    "explain": "899 kg (1,982 lb), landed on Mars in August 2012.",
+    "source": "NASA/JPL MSL press kit"
+   },
+   {
+    "q": "How many stars are on the national flag of Brazil?",
+    "answer": 27,
+    "unit": "stars",
+    "explain": "One for each state plus the Federal District.",
+    "source": "Brazilian flag law"
+   },
+   {
+    "q": "How long is a sheet of A4 paper, in millimetres?",
+    "answer": 297,
+    "unit": "mm",
+    "explain": "A4 is 210 x 297 mm.",
+    "source": "ISO 216"
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "questions": [
+   {
+    "q": "How many faces does an icosahedron have?",
+    "answer": 20,
+    "unit": "faces",
+    "explain": "20 equilateral triangles meeting five at each vertex.",
+    "source": "Geometry"
+   },
+   {
+    "q": "What is the melting point of pure iron, in degrees Celsius?",
+    "answer": 1538,
+    "unit": "°C",
+    "explain": "Iron melts at about 1,538 °C.",
+    "source": "CRC Handbook"
+   },
+   {
+    "q": "How many letters are in the modern Russian alphabet?",
+    "answer": 33,
+    "unit": "letters",
+    "explain": "33 Cyrillic letters, including the hard and soft signs.",
+    "source": "Russian orthography"
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "questions": [
+   {
+    "q": "How many players does each team have on the field in rugby union?",
+    "answer": 15,
+    "unit": "players",
+    "explain": "8 forwards and 7 backs.",
+    "source": "World Rugby Laws"
+   },
+   {
+    "q": "How many bones are in the adult human body?",
+    "answer": 206,
+    "unit": "bones",
+    "explain": "Babies have around 300 bones; many fuse together during growth.",
+    "source": "Gray's Anatomy"
+   },
+   {
+    "q": "In what year was Mount Everest first summited?",
+    "answer": 1953,
+    "unit": "",
+    "explain": "Edmund Hillary and Tenzing Norgay reached the top on 29 May 1953.",
+    "source": "Britannica"
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "questions": [
+   {
+    "q": "In what year did Constantinople fall to the Ottomans?",
+    "answer": 1453,
+    "unit": "",
+    "explain": "Taken by Sultan Mehmed II on 29 May 1453.",
+    "source": "Britannica"
+   },
+   {
+    "q": "How many years did the Hundred Years' War actually last?",
+    "answer": 116,
+    "unit": "years",
+    "explain": "It ran from 1337 to 1453.",
+    "source": "Britannica"
+   },
+   {
+    "q": "How many basic letters are in the Korean Hangul alphabet?",
+    "answer": 24,
+    "unit": "letters",
+    "explain": "14 basic consonants and 10 basic vowels.",
+    "source": "National Institute of Korean Language"
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "questions": [
+   {
+    "q": "What was the original character limit of a tweet?",
+    "answer": 140,
+    "unit": "characters",
+    "explain": "Doubled to 280 in 2017.",
+    "source": "Twitter"
+   },
+   {
+    "q": "How many letters are in the Greek alphabet?",
+    "answer": 24,
+    "unit": "letters",
+    "explain": "From alpha to omega.",
+    "source": "Greek alphabet"
+   },
+   {
+    "q": "In what year was the Eiffel Tower completed?",
+    "answer": 1889,
+    "unit": "",
+    "explain": "Finished for the 1889 Exposition Universelle in Paris.",
+    "source": "Eiffel Tower official site"
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "questions": [
+   {
+    "q": "What is the melting point of pure gold, in degrees Celsius (whole number)?",
+    "answer": 1064,
+    "unit": "°C",
+    "explain": "1,064.18 °C, a fixed point on the ITS-90 temperature scale.",
+    "source": "ITS-90"
+   },
+   {
+    "q": "How many dots and dashes in total make up the Morse code for SOS?",
+    "answer": 9,
+    "unit": "signals",
+    "explain": "··· --- ···: three dots, three dashes, three dots.",
+    "source": "ITU Morse code"
+   },
+   {
+    "q": "How many Earth days does Mercury take to orbit the Sun?",
+    "answer": 88,
+    "unit": "days",
+    "explain": "Mercury, the closest planet, completes a year in 88 Earth days.",
+    "source": "NASA"
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "questions": [
+   {
+    "q": "How many players does each team have on the field in Australian rules football?",
+    "answer": 18,
+    "unit": "players",
+    "explain": "18 per side on the field, making 36 players on the oval.",
+    "source": "AFL Laws of the Game"
+   },
+   {
+    "q": "In what year did the Wright brothers make their first powered flight?",
+    "answer": 1903,
+    "unit": "",
+    "explain": "At Kitty Hawk, North Carolina, on 17 December 1903.",
+    "source": "Smithsonian"
+   },
+   {
+    "q": "How many sonnets did Shakespeare publish in his 1609 collection?",
+    "answer": 154,
+    "unit": "sonnets",
+    "explain": "Shakespeare's Sonnets, numbered 1 to 154.",
+    "source": "Folger Shakespeare Library"
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "questions": [
+   {
+    "q": "How many lines are in a villanelle?",
+    "answer": 19,
+    "unit": "lines",
+    "explain": "Five tercets and a closing quatrain.",
+    "source": "Poetic forms"
+   },
+   {
+    "q": "How tall is the Shanghai Tower, in metres?",
+    "answer": 632,
+    "unit": "m",
+    "explain": "China's tallest building, completed in 2015.",
+    "source": "CTBUH"
+   },
+   {
+    "q": "How many bits are in an IPv6 address?",
+    "answer": 128,
+    "unit": "bits",
+    "explain": "Four times the 32 bits of an IPv4 address.",
+    "source": "IETF RFC 8200"
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "questions": [
+   {
+    "q": "How tall is Toronto's CN Tower, in metres (one decimal)?",
+    "answer": 553.3,
+    "unit": "m",
+    "explain": "553.33 m; the world's tallest freestanding structure until 2007.",
+    "source": "CTBUH"
+   },
+   {
+    "q": "How many balls are on a snooker table at the start of a frame, including the cue ball?",
+    "answer": 22,
+    "unit": "balls",
+    "explain": "15 reds, 6 colours and the white cue ball.",
+    "source": "WPBSA rules"
+   },
+   {
+    "q": "How many constellations are officially recognised by the IAU?",
+    "answer": 88,
+    "unit": "constellations",
+    "explain": "The IAU fixed the list of 88 constellations in 1922.",
+    "source": "IAU"
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "questions": [
+   {
+    "q": "In what year did Apollo 11 land on the Moon?",
+    "answer": 1969,
+    "unit": "",
+    "explain": "Armstrong and Aldrin landed on 20 July 1969.",
+    "source": "NASA"
+   },
+   {
+    "q": "How heavy is the shot used in men's senior shot put, in kilograms?",
+    "answer": 7.26,
+    "unit": "kg",
+    "explain": "7.26 kg, i.e. 16 lb; the women's shot is 4 kg.",
+    "source": "World Athletics Technical Rules"
+   },
+   {
+    "q": "How many pairs of spinal nerves does the human body have?",
+    "answer": 31,
+    "unit": "pairs",
+    "explain": "8 cervical, 12 thoracic, 5 lumbar, 5 sacral and 1 coccygeal pair.",
+    "source": "Gray's Anatomy"
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "questions": [
+   {
+    "q": "How tall is Taipei 101, in metres?",
+    "answer": 508,
+    "unit": "m",
+    "explain": "World's tallest building from 2004 until the Burj Khalifa opened in 2010.",
+    "source": "CTBUH"
+   },
+   {
+    "q": "How many compartments does a cow's stomach have?",
+    "answer": 4,
+    "unit": "compartments",
+    "explain": "Rumen, reticulum, omasum and abomasum.",
+    "source": "Animal physiology"
+   },
+   {
+    "q": "How many numbered piano sonatas did Beethoven write?",
+    "answer": 32,
+    "unit": "sonatas",
+    "explain": "Including the 'Moonlight' (No. 14) and the 'Hammerklavier' (No. 29).",
+    "source": "Grove Music"
+   }
+  ]
+ },
+ {
+  "id": 51,
+  "questions": [
+   {
+    "q": "How many teeth does an adult cat have?",
+    "answer": 30,
+    "unit": "teeth",
+    "explain": "Kittens have 26 baby teeth.",
+    "source": "Veterinary anatomy"
+   },
+   {
+    "q": "In what year was Wolfgang Amadeus Mozart born?",
+    "answer": 1756,
+    "unit": "",
+    "explain": "Born in Salzburg on 27 January 1756.",
+    "source": "Grove Music"
+   },
+   {
+    "q": "How many triangular points are on a backgammon board?",
+    "answer": 24,
+    "unit": "points",
+    "explain": "Four quadrants of six points each.",
+    "source": "Backgammon rules"
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "questions": [
+   {
+    "q": "How many chemical elements fill the first seven rows (periods) of the periodic table?",
+    "answer": 118,
+    "unit": "elements",
+    "explain": "Row 7 was completed in 2016 when IUPAC named the last four, ending with oganesson.",
+    "source": "IUPAC"
+   },
+   {
+    "q": "How many colours can 24-bit colour display?",
+    "answer": 16777216,
+    "unit": "colours",
+    "explain": "2^24 = 16,777,216: 256 levels each of red, green and blue.",
+    "source": "Computing standard"
+   },
+   {
+    "q": "How many diagonals does a hexagon have?",
+    "answer": 9,
+    "unit": "diagonals",
+    "explain": "n(n-3)/2 = 6 x 3 / 2 = 9.",
+    "source": "Geometry"
+   }
+  ]
+ },
+ {
+  "id": 53,
+  "questions": [
+   {
+    "q": "How many feet are in a mile?",
+    "answer": 5280,
+    "unit": "feet",
+    "explain": "A statute mile is 5,280 ft.",
+    "source": "NIST"
+   },
+   {
+    "q": "For how many years did Louis XIV reign as King of France?",
+    "answer": 72,
+    "unit": "years",
+    "explain": "From 1643 to 1715 (72 years, 110 days), the longest verified reign of any sovereign monarch.",
+    "source": "Britannica"
+   },
+   {
+    "q": "How many calories (kcal) does one gram of fat provide?",
+    "answer": 9,
+    "unit": "kcal",
+    "explain": "Carbohydrate and protein provide about 4 kcal per gram.",
+    "source": "Atwater system"
+   }
+  ]
+ },
+ {
+  "id": 54,
+  "questions": [
+   {
+    "q": "How many different legal first moves does White have in chess?",
+    "answer": 20,
+    "unit": "moves",
+    "explain": "16 pawn moves (one or two squares) plus 4 knight moves.",
+    "source": "FIDE Laws of Chess"
+   },
+   {
+    "q": "What is the speed of sound in dry air at 20 °C, in metres per second?",
+    "answer": 343,
+    "unit": "m/s",
+    "explain": "About 343 m/s, roughly 1 km every 3 seconds.",
+    "source": "Physics tables"
+   },
+   {
+    "q": "What is each interior angle of a regular pentagon, in degrees?",
+    "answer": 108,
+    "unit": "°",
+    "explain": "540° in total divided by 5 corners.",
+    "source": "Geometry"
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "questions": [
+   {
+    "q": "How many Earth years does Neptune take to orbit the Sun (nearest whole year)?",
+    "answer": 165,
+    "unit": "years",
+    "explain": "About 164.8 years; in 2011 it completed its first orbit since discovery.",
+    "source": "NASA"
+   },
+   {
+    "q": "In what year were the first modern Olympic Games held?",
+    "answer": 1896,
+    "unit": "",
+    "explain": "Held in Athens in April 1896.",
+    "source": "IOC"
+   },
+   {
+    "q": "How many prime numbers are there below 100?",
+    "answer": 25,
+    "unit": "primes",
+    "explain": "From 2, 3, 5, 7 up to 97.",
+    "source": "Mathematics"
+   }
+  ]
+ },
+ {
+  "id": 56,
+  "questions": [
+   {
+    "q": "What is the Moon's mean diameter, in kilometres?",
+    "answer": 3474.8,
+    "unit": "km",
+    "explain": "Mean radius 1,737.4 km; about 27% of Earth's diameter.",
+    "source": "NASA"
+   },
+   {
+    "q": "How many milligrams are in one metric carat?",
+    "answer": 200,
+    "unit": "mg",
+    "explain": "The metric carat, used for gemstones, was set at 200 mg in 1907.",
+    "source": "BIPM"
+   },
+   {
+    "q": "How many bones are in one human hand, including the wrist?",
+    "answer": 27,
+    "unit": "bones",
+    "explain": "8 carpals, 5 metacarpals and 14 phalanges.",
+    "source": "Gray's Anatomy"
+   }
+  ]
+ },
+ {
+  "id": 57,
+  "questions": [
+   {
+    "q": "How long is an American football field including both end zones, in yards?",
+    "answer": 120,
+    "unit": "yards",
+    "explain": "100 yards between goal lines plus two 10-yard end zones.",
+    "source": "NFL rulebook"
+   },
+   {
+    "q": "How many standard 750 ml bottles fit in a Nebuchadnezzar of champagne?",
+    "answer": 20,
+    "unit": "bottles",
+    "explain": "A Nebuchadnezzar holds 15 litres.",
+    "source": "Champagne bottle sizes"
+   },
+   {
+    "q": "How many electoral votes are there in a US presidential election?",
+    "answer": 538,
+    "unit": "votes",
+    "explain": "435 representatives + 100 senators + 3 for Washington, D.C.",
+    "source": "US National Archives"
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "questions": [
+   {
+    "q": "For how many years did Queen Elizabeth II reign?",
+    "answer": 70,
+    "unit": "years",
+    "explain": "From February 1952 to September 2022, the longest in British history.",
+    "source": "Royal Household"
+   },
+   {
+    "q": "How many lobes do a pair of human lungs have in total?",
+    "answer": 5,
+    "unit": "lobes",
+    "explain": "The right lung has 3 lobes; the left has 2 to make room for the heart.",
+    "source": "Gray's Anatomy"
+   },
+   {
+    "q": "How tall is Seattle's Space Needle, in feet?",
+    "answer": 605,
+    "unit": "feet",
+    "explain": "Built for the 1962 World's Fair; 605 ft (184 m).",
+    "source": "CTBUH"
+   }
+  ]
+ },
+ {
+  "id": 59,
+  "questions": [
+   {
+    "q": "How many seconds are in a 365-day year?",
+    "answer": 31536000,
+    "unit": "seconds",
+    "explain": "365 x 86,400 = 31,536,000.",
+    "source": "Arithmetic"
+   },
+   {
+    "q": "What is the maximum standard break in snooker?",
+    "answer": 147,
+    "unit": "points",
+    "explain": "15 reds each with a black, then all six colours.",
+    "source": "WPBSA rules"
+   },
+   {
+    "q": "How many atoms are in one molecule of glucose (C6H12O6)?",
+    "answer": 24,
+    "unit": "atoms",
+    "explain": "6 carbon + 12 hydrogen + 6 oxygen atoms.",
+    "source": "Chemistry"
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "questions": [
+   {
+    "q": "How many squares of any size (1x1 up to 8x8) are on a chessboard?",
+    "answer": 204,
+    "unit": "squares",
+    "explain": "Sum of squares 1² + 2² + ... + 8² = 204.",
+    "source": "Mathematics"
+   },
+   {
+    "q": "How many players does each team have on the court in indoor volleyball?",
+    "answer": 6,
+    "unit": "players",
+    "explain": "Six players rotate positions each time their team wins back the serve.",
+    "source": "FIVB rules"
+   },
+   {
+    "q": "In what year did the Berlin Wall fall?",
+    "answer": 1989,
+    "unit": "",
+    "explain": "The border opened on 9 November 1989.",
+    "source": "Britannica"
+   }
+  ]
+ }
+]

@@ -266,8 +266,9 @@ if (!indexHtml.includes('http-equiv="Content-Security-Policy"')) {
 }
 // The Suggest a storyline page (storyline/), the Report a Problem page
 // (report/), the Account page (account/) and the admin's Book maker
-// (book-maker/) get the same policy; they have no inline scripts.
-for (const dir of ['storyline', 'report', 'account', 'book-maker']) {
+// (book-maker/) get the same policy; they have no inline scripts. So does the
+// hidden Daily Games Lab (daily-games-lab/), a test page for new daily games.
+for (const dir of ['storyline', 'report', 'account', 'book-maker', 'daily-games-lab']) {
   const f = join(out, dir, 'index.html');
   const page = readFileSync(f, 'utf8');
   const policy = CSP.replace(/script-src [^;]*/, "script-src 'self'");
@@ -289,8 +290,9 @@ const files = [];
 const walk = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) walk(p); else files.push(relative(out, p).split('\\').join('/')); } };
 walk(out);
 // The Kokoro voice engine (about 28 MB) and the Crossword dictionary (about 5 MB)
-// are cached when first used, not on install.
-const shell = ['./', ...files.filter((f) => f !== 'sw.js' && f !== 'engine/crossword-words.js' && !f.endsWith('icon-1024.png') && !f.startsWith('icons/screens/') && !/^vendor\/(ort|kokoro|modern-screenshot)\//.test(f) && f !== 'kokoro-worker.js' && !f.startsWith('media/'))];
+// are cached when first used, not on install. The hidden Daily Games Lab is a
+// test page, so players never download it.
+const shell = ['./', ...files.filter((f) => f !== 'sw.js' && f !== 'engine/crossword-words.js' && !f.startsWith('daily-games-lab/') && !f.endsWith('icon-1024.png') && !f.startsWith('icons/screens/') && !/^vendor\/(ort|kokoro|modern-screenshot)\//.test(f) && f !== 'kokoro-worker.js' && !f.startsWith('media/'))];
 const hash = createHash('sha256');
 for (const f of files.sort()) hash.update(f).update(readFileSync(join(out, f)));
 const version = hash.digest('hex').slice(0, 10);

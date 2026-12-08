@@ -18,7 +18,7 @@ import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const SKIP = /^(fantastical|storyline|report)\//;
+const SKIP = /^(fantastical|storyline|report|daily-games-lab)\//;
 
 async function readPublished(base) {
   const sources = [process.env.FLG_CLOUD_URL && `${process.env.FLG_CLOUD_URL.replace(/\/+$/, '')}/v1/site/design`, `${base}/site-design.json`].filter(Boolean);

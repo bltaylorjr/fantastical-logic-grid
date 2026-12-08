@@ -1,0 +1,5582 @@
+[
+ {
+  "id": 1,
+  "questions": [
+   {
+    "q": "Which famous ship sank in 1912 after hitting an iceberg?",
+    "choices": [
+     "Bismarck",
+     "Titanic",
+     "Lusitania",
+     "Mayflower"
+    ],
+    "answer": 1,
+    "fact": "The Titanic sank on its maiden voyage from Southampton to New York."
+   },
+   {
+    "q": "Which word means the same as \"big\"?",
+    "choices": [
+     "Tiny",
+     "Narrow",
+     "Large",
+     "Slow"
+    ],
+    "answer": 2,
+    "fact": "A word with a similar meaning to another is called a synonym."
+   },
+   {
+    "q": "What is the Roman numeral for 50?",
+    "choices": [
+     "X",
+     "L",
+     "D",
+     "C"
+    ],
+    "answer": 1,
+    "fact": "In Roman numerals, C is 100, D is 500 and M is 1,000."
+   },
+   {
+    "q": "Who wrote \"Little Women\"?",
+    "choices": [
+     "Louisa May Alcott",
+     "Harriet Beecher Stowe",
+     "Emily Dickinson",
+     "Edith Wharton"
+    ],
+    "answer": 0,
+    "fact": "\"Little Women\" follows the four March sisters."
+   },
+   {
+    "q": "Which art movement took its name from Monet's \"Impression, Sunrise\"?",
+    "choices": [
+     "Expressionism",
+     "Impressionism",
+     "Surrealism",
+     "Fauvism"
+    ],
+    "answer": 1,
+    "fact": "Monet's painting shows the port of Le Havre."
+   },
+   {
+    "q": "Which Italian inventor is known as a pioneer of long-distance radio?",
+    "choices": [
+     "Alessandro Volta",
+     "Enrico Fermi",
+     "Galileo Galilei",
+     "Guglielmo Marconi"
+    ],
+    "answer": 3,
+    "fact": "Marconi shared the 1909 Nobel Prize in Physics."
+   },
+   {
+    "q": "Who composed \"The Rite of Spring\"?",
+    "choices": [
+     "Maurice Ravel",
+     "Claude Debussy",
+     "Sergei Rachmaninoff",
+     "Igor Stravinsky"
+    ],
+    "answer": 3,
+    "fact": "Its 1913 Paris premiere caused an uproar in the audience."
+   },
+   {
+    "q": "What is the name of the giant shield volcano on Mars?",
+    "choices": [
+     "Olympus Mons",
+     "Maxwell Montes",
+     "Valles Marineris",
+     "Mauna Kea"
+    ],
+    "answer": 0,
+    "fact": "Olympus Mons is the tallest known volcano in the solar system."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "questions": [
+   {
+    "q": "What force pulls objects toward the ground on Earth?",
+    "choices": [
+     "Gravity",
+     "Static electricity",
+     "Magnetism",
+     "Friction"
+    ],
+    "answer": 0,
+    "fact": "Near Earth's surface, gravity makes falling objects speed up by about 9.8 m/s every second."
+   },
+   {
+    "q": "Which tree grows acorns?",
+    "choices": [
+     "Pine",
+     "Oak",
+     "Elm",
+     "Maple"
+    ],
+    "answer": 1,
+    "fact": "Acorns are an important food for squirrels, jays and deer."
+   },
+   {
+    "q": "Which U.S. state is made up entirely of islands?",
+    "choices": [
+     "Alaska",
+     "Rhode Island",
+     "Hawaii",
+     "Florida"
+    ],
+    "answer": 2,
+    "fact": "Hawaii became the 50th U.S. state in 1959."
+   },
+   {
+    "q": "Who was the Roman god of war?",
+    "choices": [
+     "Mars",
+     "Jupiter",
+     "Mercury",
+     "Neptune"
+    ],
+    "answer": 0,
+    "fact": "The Greeks called the god of war Ares."
+   },
+   {
+    "q": "The noodle soup pho comes from which country?",
+    "choices": [
+     "Japan",
+     "Vietnam",
+     "Thailand",
+     "Cambodia"
+    ],
+    "answer": 1,
+    "fact": "Pho is usually served with beef or chicken and fresh herbs."
+   },
+   {
+    "q": "In chess, what is the move where the king and a rook move together?",
+    "choices": [
+     "Promotion",
+     "En passant",
+     "Castling",
+     "Fianchetto"
+    ],
+    "answer": 2,
+    "fact": "Castling is the only chess move in which a player moves two pieces."
+   },
+   {
+    "q": "How many pairs of ribs does a typical human have?",
+    "choices": [
+     "12",
+     "14",
+     "11",
+     "10"
+    ],
+    "answer": 0,
+    "fact": "The lowest two pairs are called floating ribs."
+   },
+   {
+    "q": "Which American painter created \"Nighthawks\"?",
+    "choices": [
+     "Andrew Wyeth",
+     "Grant Wood",
+     "Edward Hopper",
+     "Norman Rockwell"
+    ],
+    "answer": 2,
+    "fact": "\"Nighthawks\" (1942) is at the Art Institute of Chicago."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "questions": [
+   {
+    "q": "What is a named pattern of stars in the sky, like Orion, called?",
+    "choices": [
+     "Constellation",
+     "Nebula",
+     "Galaxy",
+     "Comet"
+    ],
+    "answer": 0,
+    "fact": "The International Astronomical Union recognizes 88 official constellations."
+   },
+   {
+    "q": "Which way does a magnetic compass needle point?",
+    "choices": [
+     "North",
+     "East",
+     "Toward the Sun",
+     "Toward the Moon"
+    ],
+    "answer": 0,
+    "fact": "It points to magnetic north, which is not exactly the geographic North Pole."
+   },
+   {
+    "q": "Who composed the music for the ballet \"The Nutcracker\"?",
+    "choices": [
+     "Igor Stravinsky",
+     "Sergei Prokofiev",
+     "Johann Strauss II",
+     "Pyotr Ilyich Tchaikovsky"
+    ],
+    "answer": 3,
+    "fact": "\"The Nutcracker\" premiered in St. Petersburg in 1892."
+   },
+   {
+    "q": "The angles of a flat triangle always add up to how many degrees?",
+    "choices": [
+     "360",
+     "270",
+     "90",
+     "180"
+    ],
+    "answer": 3,
+    "fact": "On a curved surface, like a sphere, a triangle's angles can add up to more."
+   },
+   {
+    "q": "Which city is the seat of Switzerland's federal government?",
+    "choices": [
+     "Zurich",
+     "Geneva",
+     "Basel",
+     "Bern"
+    ],
+    "answer": 3,
+    "fact": "Switzerland's constitution names no official capital; Bern is the \"federal city\"."
+   },
+   {
+    "q": "Which ancient people developed cuneiform writing?",
+    "choices": [
+     "Minoans",
+     "Egyptians",
+     "Sumerians",
+     "Phoenicians"
+    ],
+    "answer": 2,
+    "fact": "Cuneiform was written by pressing a reed stylus into wet clay."
+   },
+   {
+    "q": "Which mammal has the longest pregnancy?",
+    "choices": [
+     "African elephant",
+     "Giraffe",
+     "Blue whale",
+     "Rhinoceros"
+    ],
+    "answer": 0,
+    "fact": "An African elephant pregnancy lasts about 22 months."
+   },
+   {
+    "q": "What are the tiny air sacs in the lungs called?",
+    "choices": [
+     "Alveoli",
+     "Bronchi",
+     "Villi",
+     "Nephrons"
+    ],
+    "answer": 0,
+    "fact": "Oxygen passes from air into the blood through the alveoli."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "questions": [
+   {
+    "q": "Which sport is played at the Wimbledon Championships?",
+    "choices": [
+     "Tennis",
+     "Rugby",
+     "Golf",
+     "Cricket"
+    ],
+    "answer": 0,
+    "fact": "Wimbledon was first held in 1877."
+   },
+   {
+    "q": "Ketchup is mainly made from which food?",
+    "choices": [
+     "Beets",
+     "Red peppers",
+     "Carrots",
+     "Tomatoes"
+    ],
+    "answer": 3,
+    "fact": "Botanically, a tomato is a fruit because it contains seeds."
+   },
+   {
+    "q": "Who wrote \"The Adventures of Tom Sawyer\"?",
+    "choices": [
+     "Jack London",
+     "Edgar Allan Poe",
+     "Herman Melville",
+     "Mark Twain"
+    ],
+    "answer": 3,
+    "fact": "Mark Twain was the pen name of Samuel Clemens."
+   },
+   {
+    "q": "What does the pH scale measure?",
+    "choices": [
+     "Temperature",
+     "Acidity or alkalinity",
+     "Air pressure",
+     "Density"
+    ],
+    "answer": 1,
+    "fact": "Pure water at 25 °C has a neutral pH of 7."
+   },
+   {
+    "q": "What is a comparison using \"like\" or \"as\" called?",
+    "choices": [
+     "Personification",
+     "Metaphor",
+     "Irony",
+     "Simile"
+    ],
+    "answer": 3,
+    "fact": "\"Brave as a lion\" is a simile."
+   },
+   {
+    "q": "What treasure did Jason and the Argonauts seek?",
+    "choices": [
+     "A golden apple",
+     "The Holy Grail",
+     "The Golden Fleece",
+     "Poseidon's trident"
+    ],
+    "answer": 2,
+    "fact": "Jason's ship was named the Argo."
+   },
+   {
+    "q": "In which country did the Meiji Restoration take place in 1868?",
+    "choices": [
+     "China",
+     "Korea",
+     "Thailand",
+     "Japan"
+    ],
+    "answer": 3,
+    "fact": "The Meiji Restoration returned power to the emperor and sped modernization."
+   },
+   {
+    "q": "Which nerve carries visual information from the eye to the brain?",
+    "choices": [
+     "Vagus nerve",
+     "Trigeminal nerve",
+     "Facial nerve",
+     "Optic nerve"
+    ],
+    "answer": 3,
+    "fact": "The optic nerve is the second cranial nerve."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "questions": [
+   {
+    "q": "What is the opposite of \"ancient\"?",
+    "choices": [
+     "Antique",
+     "Old",
+     "Historic",
+     "Modern"
+    ],
+    "answer": 3,
+    "fact": "A word with the opposite meaning is called an antonym."
+   },
+   {
+    "q": "How many musicians perform in a quartet?",
+    "choices": [
+     "4",
+     "2",
+     "5",
+     "3"
+    ],
+    "answer": 0,
+    "fact": "A string quartet has two violins, a viola and a cello."
+   },
+   {
+    "q": "What is the square root of 81?",
+    "choices": [
+     "7",
+     "8",
+     "18",
+     "9"
+    ],
+    "answer": 3,
+    "fact": "81 is also 3 to the fourth power."
+   },
+   {
+    "q": "Who wrote \"A Christmas Carol\"?",
+    "choices": [
+     "Lewis Carroll",
+     "Oscar Wilde",
+     "Thomas Hardy",
+     "Charles Dickens"
+    ],
+    "answer": 3,
+    "fact": "\"A Christmas Carol\" was published in December 1843."
+   },
+   {
+    "q": "Which planet spins on its side, with an axial tilt of about 98°?",
+    "choices": [
+     "Neptune",
+     "Venus",
+     "Uranus",
+     "Saturn"
+    ],
+    "answer": 2,
+    "fact": "Its tilt gives each pole about 42 years of continuous sunlight."
+   },
+   {
+    "q": "How long is an Olympic-size swimming pool?",
+    "choices": [
+     "25 meters",
+     "100 meters",
+     "50 meters",
+     "75 meters"
+    ],
+    "answer": 2,
+    "fact": "Races in 25-meter pools are called \"short course\"."
+   },
+   {
+    "q": "What is the lightest noble gas?",
+    "choices": [
+     "Argon",
+     "Neon",
+     "Krypton",
+     "Helium"
+    ],
+    "answer": 3,
+    "fact": "Helium was first detected in the Sun's spectrum in 1868."
+   },
+   {
+    "q": "Which Japanese artist made \"The Great Wave off Kanagawa\"?",
+    "choices": [
+     "Utagawa Hiroshige",
+     "Kitagawa Utamaro",
+     "Sesshū Tōyō",
+     "Katsushika Hokusai"
+    ],
+    "answer": 3,
+    "fact": "\"The Great Wave\" is a woodblock print from the early 1830s."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "questions": [
+   {
+    "q": "Which is the only group of mammals capable of true flight?",
+    "choices": [
+     "Sugar gliders",
+     "Flying squirrels",
+     "Bats",
+     "Colugos"
+    ],
+    "answer": 2,
+    "fact": "Flying squirrels, sugar gliders and colugos can only glide."
+   },
+   {
+    "q": "Who is the king of the gods in Greek mythology?",
+    "choices": [
+     "Apollo",
+     "Poseidon",
+     "Hades",
+     "Zeus"
+    ],
+    "answer": 3,
+    "fact": "Zeus was said to rule the gods from Mount Olympus."
+   },
+   {
+    "q": "In a web address, what does \"www\" stand for?",
+    "choices": [
+     "World Wide Web",
+     "Wide World Web",
+     "World Wired Web",
+     "Web World Wide"
+    ],
+    "answer": 0,
+    "fact": "Tim Berners-Lee proposed the World Wide Web in 1989."
+   },
+   {
+    "q": "What is the capital of Spain?",
+    "choices": [
+     "Barcelona",
+     "Seville",
+     "Madrid",
+     "Valencia"
+    ],
+    "answer": 2,
+    "fact": "Madrid lies close to the geographic center of Spain."
+   },
+   {
+    "q": "Which pasta shape's name means \"little ears\" in Italian?",
+    "choices": [
+     "Farfalle",
+     "Penne",
+     "Fusilli",
+     "Orecchiette"
+    ],
+    "answer": 3,
+    "fact": "\"Farfalle\" means \"butterflies\" in Italian."
+   },
+   {
+    "q": "Which dome-shaped muscle under the lungs drives breathing?",
+    "choices": [
+     "Diaphragm",
+     "Latissimus dorsi",
+     "Pectoralis major",
+     "Rectus abdominis"
+    ],
+    "answer": 0,
+    "fact": "Hiccups are involuntary spasms of the diaphragm."
+   },
+   {
+    "q": "Which element has the chemical symbol W?",
+    "choices": [
+     "Tin",
+     "Titanium",
+     "Tungsten",
+     "Tellurium"
+    ],
+    "answer": 2,
+    "fact": "The symbol W comes from wolfram, another name for tungsten."
+   },
+   {
+    "q": "Who led the first expedition to reach the South Pole?",
+    "choices": [
+     "Robert Falcon Scott",
+     "Roald Amundsen",
+     "Ernest Shackleton",
+     "Richard Byrd"
+    ],
+    "answer": 1,
+    "fact": "Amundsen's team reached the pole on December 14, 1911."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "questions": [
+   {
+    "q": "Which brothers made the first powered airplane flights in 1903?",
+    "choices": [
+     "Wright brothers",
+     "Grimm brothers",
+     "Lumière brothers",
+     "Montgolfier brothers"
+    ],
+    "answer": 0,
+    "fact": "The first flight at Kitty Hawk, North Carolina, lasted 12 seconds."
+   },
+   {
+    "q": "What mythical creature is a horse with a single horn?",
+    "choices": [
+     "Pegasus",
+     "Centaur",
+     "Griffin",
+     "Unicorn"
+    ],
+    "answer": 3,
+    "fact": "The unicorn is the national animal of Scotland."
+   },
+   {
+    "q": "Mount Kilimanjaro is in which country?",
+    "choices": [
+     "Kenya",
+     "Ethiopia",
+     "Tanzania",
+     "Uganda"
+    ],
+    "answer": 2,
+    "fact": "Kilimanjaro is the highest mountain in Africa."
+   },
+   {
+    "q": "Which composer wrote the \"Moonlight Sonata\"?",
+    "choices": [
+     "Wolfgang Amadeus Mozart",
+     "Frédéric Chopin",
+     "Ludwig van Beethoven",
+     "Johann Sebastian Bach"
+    ],
+    "answer": 2,
+    "fact": "The nickname \"Moonlight\" was given to the sonata after Beethoven's death."
+   },
+   {
+    "q": "In Mary Shelley's novel, what is Frankenstein's first name?",
+    "choices": [
+     "Victor",
+     "Igor",
+     "Henry",
+     "Robert"
+    ],
+    "answer": 0,
+    "fact": "\"Frankenstein\" was first published in 1818."
+   },
+   {
+    "q": "What is a group of crows called?",
+    "choices": [
+     "A gaggle",
+     "A pride",
+     "A parliament",
+     "A murder"
+    ],
+    "answer": 3,
+    "fact": "A group of owls is called a parliament."
+   },
+   {
+    "q": "What is the point in Earth's orbit closest to the Sun called?",
+    "choices": [
+     "Aphelion",
+     "Apogee",
+     "Perigee",
+     "Perihelion"
+    ],
+    "answer": 3,
+    "fact": "Earth reaches perihelion in early January."
+   },
+   {
+    "q": "What is the small dot over a lowercase \"i\" or \"j\" called?",
+    "choices": [
+     "Serif",
+     "Macron",
+     "Tittle",
+     "Umlaut"
+    ],
+    "answer": 2,
+    "fact": "A serif is a small stroke at the end of a letter's main lines."
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "questions": [
+   {
+    "q": "How many centimeters are in a meter?",
+    "choices": [
+     "1,000",
+     "12",
+     "10",
+     "100"
+    ],
+    "answer": 3,
+    "fact": "A millimeter is one-thousandth of a meter."
+   },
+   {
+    "q": "Which vegetable are French fries made from?",
+    "choices": [
+     "Onion",
+     "Potato",
+     "Turnip",
+     "Carrot"
+    ],
+    "answer": 1,
+    "fact": "Potatoes were first domesticated in the Andes of South America."
+   },
+   {
+    "q": "How many players per team are on a basketball court at once?",
+    "choices": [
+     "5",
+     "4",
+     "6",
+     "7"
+    ],
+    "answer": 0,
+    "fact": "Basketball was invented by James Naismith in 1891."
+   },
+   {
+    "q": "What is a painting of arranged objects such as fruit or flowers called?",
+    "choices": [
+     "Portrait",
+     "Landscape",
+     "Still life",
+     "Mural"
+    ],
+    "answer": 2,
+    "fact": "Dutch painters of the 1600s were famous for still lifes."
+   },
+   {
+    "q": "What is the medical name for the collarbone?",
+    "choices": [
+     "Clavicle",
+     "Patella",
+     "Scapula",
+     "Sternum"
+    ],
+    "answer": 0,
+    "fact": "The scapula is the shoulder blade."
+   },
+   {
+    "q": "What does the Spanish word \"biblioteca\" mean?",
+    "choices": [
+     "Bakery",
+     "Bookstore",
+     "Library",
+     "Bible"
+    ],
+    "answer": 2,
+    "fact": "A Spanish \"librería\" is a bookstore."
+   },
+   {
+    "q": "Which law says gas pressure times volume is constant at a fixed temperature?",
+    "choices": [
+     "Charles's law",
+     "Hooke's law",
+     "Avogadro's law",
+     "Boyle's law"
+    ],
+    "answer": 3,
+    "fact": "Robert Boyle published the relationship in 1662."
+   },
+   {
+    "q": "Whose 1858 essay on natural selection prompted Darwin to make his own theory public?",
+    "choices": [
+     "Thomas Huxley",
+     "Alfred Russel Wallace",
+     "Joseph Hooker",
+     "Charles Lyell"
+    ],
+    "answer": 1,
+    "fact": "Wallace's and Darwin's papers were read together at the Linnean Society on July 1, 1858."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "questions": [
+   {
+    "q": "What is the main ingredient of guacamole?",
+    "choices": [
+     "Eggplant",
+     "Chickpeas",
+     "Peas",
+     "Avocado"
+    ],
+    "answer": 3,
+    "fact": "Guacamole dates back to the Aztecs in what is now Mexico."
+   },
+   {
+    "q": "What is 6 × 9?",
+    "choices": [
+     "56",
+     "54",
+     "63",
+     "45"
+    ],
+    "answer": 1,
+    "fact": "Each multiple of 9 up to 90 has digits that add up to 9, as 5 + 4 does."
+   },
+   {
+    "q": "What is the highest standard female singing voice?",
+    "choices": [
+     "Mezzo-soprano",
+     "Alto",
+     "Contralto",
+     "Soprano"
+    ],
+    "answer": 3,
+    "fact": "Contralto is the lowest female voice type."
+   },
+   {
+    "q": "In which country is the city of Marrakesh?",
+    "choices": [
+     "Egypt",
+     "Algeria",
+     "Tunisia",
+     "Morocco"
+    ],
+    "answer": 3,
+    "fact": "Marrakesh's old medina is a UNESCO World Heritage Site."
+   },
+   {
+    "q": "What is the brightest star in the night sky?",
+    "choices": [
+     "Vega",
+     "Canopus",
+     "Sirius",
+     "Polaris"
+    ],
+    "answer": 2,
+    "fact": "Sirius lies in the constellation Canis Major."
+   },
+   {
+    "q": "Which goddess was born fully armed from the head of Zeus?",
+    "choices": [
+     "Artemis",
+     "Athena",
+     "Aphrodite",
+     "Hera"
+    ],
+    "answer": 1,
+    "fact": "Athena was the Greek goddess of wisdom and strategy in war."
+   },
+   {
+    "q": "In \"Moby-Dick,\" what is the name of Captain Ahab's ship?",
+    "choices": [
+     "Nautilus",
+     "Hispaniola",
+     "Pequod",
+     "Endurance"
+    ],
+    "answer": 2,
+    "fact": "The Pequod sails from Nantucket."
+   },
+   {
+    "q": "Marcel Duchamp's 1917 work \"Fountain\" is linked to which art movement?",
+    "choices": [
+     "Cubism",
+     "Dada",
+     "Art Nouveau",
+     "Futurism"
+    ],
+    "answer": 1,
+    "fact": "\"Fountain\" was a porcelain urinal signed \"R. Mutt\"."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "questions": [
+   {
+    "q": "In which sport do players hit a shuttlecock over a net?",
+    "choices": [
+     "Tennis",
+     "Volleyball",
+     "Badminton",
+     "Squash"
+    ],
+    "answer": 2,
+    "fact": "Traditional shuttlecocks are made with goose or duck feathers."
+   },
+   {
+    "q": "Which ancient Roman town was buried by Mount Vesuvius in AD 79?",
+    "choices": [
+     "Carthage",
+     "Pompeii",
+     "Athens",
+     "Sparta"
+    ],
+    "answer": 1,
+    "fact": "Volcanic ash preserved Pompeii's buildings and streets for centuries."
+   },
+   {
+    "q": "What are words that sound alike but differ in meaning, like \"flower\" and \"flour\"?",
+    "choices": [
+     "Synonyms",
+     "Acronyms",
+     "Antonyms",
+     "Homophones"
+    ],
+    "answer": 3,
+    "fact": "\"There\", \"their\" and \"they're\" are also homophones."
+   },
+   {
+    "q": "What is the main ingredient of traditional hummus?",
+    "choices": [
+     "Chickpeas",
+     "Black beans",
+     "Lentils",
+     "Peas"
+    ],
+    "answer": 0,
+    "fact": "Hummus is blended with tahini, a paste made from sesame seeds."
+   },
+   {
+    "q": "What does \"USB\" stand for?",
+    "choices": [
+     "Universal Signal Bridge",
+     "Universal Serial Bus",
+     "Unified Serial Band",
+     "United System Board"
+    ],
+    "answer": 1,
+    "fact": "USB connectors carry both data and power."
+   },
+   {
+    "q": "What is a baby swan called?",
+    "choices": [
+     "Poult",
+     "Gosling",
+     "Eyas",
+     "Cygnet"
+    ],
+    "answer": 3,
+    "fact": "A male swan is a cob and a female swan is a pen."
+   },
+   {
+    "q": "Who composed \"Boléro\"?",
+    "choices": [
+     "Camille Saint-Saëns",
+     "Maurice Ravel",
+     "Claude Debussy",
+     "Erik Satie"
+    ],
+    "answer": 1,
+    "fact": "\"Boléro\" repeats one melody over a steady snare-drum rhythm."
+   },
+   {
+    "q": "In Greek myth, which mortal weaver was turned into a spider?",
+    "choices": [
+     "Echo",
+     "Io",
+     "Arachne",
+     "Daphne"
+    ],
+    "answer": 2,
+    "fact": "Arachnids take their name from Arachne."
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "questions": [
+   {
+    "q": "Which organs do humans use to breathe?",
+    "choices": [
+     "Lungs",
+     "Kidneys",
+     "Stomach",
+     "Liver"
+    ],
+    "answer": 0,
+    "fact": "The right lung has three lobes and the left lung has two."
+   },
+   {
+    "q": "Which nurse was known as \"The Lady with the Lamp\"?",
+    "choices": [
+     "Florence Nightingale",
+     "Mary Seacole",
+     "Clara Barton",
+     "Edith Cavell"
+    ],
+    "answer": 0,
+    "fact": "She cared for wounded soldiers during the Crimean War."
+   },
+   {
+    "q": "Who wrote \"Pride and Prejudice\"?",
+    "choices": [
+     "Charlotte Brontë",
+     "Emily Brontë",
+     "Jane Austen",
+     "George Eliot"
+    ],
+    "answer": 2,
+    "fact": "\"Pride and Prejudice\" was published in 1813."
+   },
+   {
+    "q": "In which country is the Inca citadel of Machu Picchu?",
+    "choices": [
+     "Chile",
+     "Bolivia",
+     "Mexico",
+     "Peru"
+    ],
+    "answer": 3,
+    "fact": "Machu Picchu was built by the Inca in the 15th century."
+   },
+   {
+    "q": "Which subatomic particle carries a negative electric charge?",
+    "choices": [
+     "Neutron",
+     "Photon",
+     "Proton",
+     "Electron"
+    ],
+    "answer": 3,
+    "fact": "An electron has about 1/1836 of the mass of a proton."
+   },
+   {
+    "q": "How many players does a rugby union team have on the field?",
+    "choices": [
+     "13",
+     "15",
+     "7",
+     "11"
+    ],
+    "answer": 1,
+    "fact": "A rugby league team has 13 players on the field."
+   },
+   {
+    "q": "Which programming language was created by Guido van Rossum?",
+    "choices": [
+     "Perl",
+     "Python",
+     "Ruby",
+     "Java"
+    ],
+    "answer": 1,
+    "fact": "Python was first released in 1991."
+   },
+   {
+    "q": "Which spacecraft was the first to cross the heliopause into interstellar space?",
+    "choices": [
+     "Voyager 1",
+     "Voyager 2",
+     "New Horizons",
+     "Pioneer 10"
+    ],
+    "answer": 0,
+    "fact": "Voyager 1 crossed the heliopause in 2012."
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "questions": [
+   {
+    "q": "What are the three primary colors in traditional painting?",
+    "choices": [
+     "Red, yellow, blue",
+     "Orange, green, purple",
+     "Red, green, blue",
+     "Black, white, gray"
+    ],
+    "answer": 0,
+    "fact": "Red, green and blue are the primary colors for mixing light, not paint."
+   },
+   {
+    "q": "What is 100 divided by 4?",
+    "choices": [
+     "40",
+     "20",
+     "50",
+     "25"
+    ],
+    "answer": 3,
+    "fact": "Four quarters make one whole."
+   },
+   {
+    "q": "Which Egyptian boy-king's tomb was found nearly intact in 1922?",
+    "choices": [
+     "Tutankhamun",
+     "Akhenaten",
+     "Khufu",
+     "Ramesses II"
+    ],
+    "answer": 0,
+    "fact": "Howard Carter found the tomb in the Valley of the Kings."
+   },
+   {
+    "q": "What do you call animals that are mainly active at night?",
+    "choices": [
+     "Diurnal",
+     "Nocturnal",
+     "Arboreal",
+     "Crepuscular"
+    ],
+    "answer": 1,
+    "fact": "Crepuscular animals are most active at dawn and dusk."
+   },
+   {
+    "q": "Who wrote \"The Old Man and the Sea\"?",
+    "choices": [
+     "Herman Melville",
+     "John Steinbeck",
+     "Jack London",
+     "Ernest Hemingway"
+    ],
+    "answer": 3,
+    "fact": "Hemingway won the Pulitzer Prize for it in 1953."
+   },
+   {
+    "q": "Which scientist set out the three laws of motion in 1687?",
+    "choices": [
+     "Johannes Kepler",
+     "Isaac Newton",
+     "Galileo Galilei",
+     "Albert Einstein"
+    ],
+    "answer": 1,
+    "fact": "Newton published his laws of motion in the \"Principia\"."
+   },
+   {
+    "q": "In snooker, what is the score of a standard maximum break?",
+    "choices": [
+     "147",
+     "180",
+     "150",
+     "100"
+    ],
+    "answer": 0,
+    "fact": "A 147 needs 15 reds, each with a black, followed by all six colors."
+   },
+   {
+    "q": "Classic basil pesto comes from which Italian region?",
+    "choices": [
+     "Tuscany",
+     "Sicily",
+     "Liguria",
+     "Lombardy"
+    ],
+    "answer": 2,
+    "fact": "Pesto alla genovese is named after Genoa, Liguria's capital."
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "questions": [
+   {
+    "q": "What is the plural of \"tooth\"?",
+    "choices": [
+     "Tooths",
+     "Toothes",
+     "Teeth",
+     "Teethes"
+    ],
+    "answer": 2,
+    "fact": "\"Teeth\" is an irregular plural, like \"feet\" and \"geese\"."
+   },
+   {
+    "q": "Which instrument makes tiny things like cells look bigger?",
+    "choices": [
+     "Telescope",
+     "Stethoscope",
+     "Microscope",
+     "Periscope"
+    ],
+    "answer": 2,
+    "fact": "Robert Hooke coined the word \"cell\" after viewing cork under a microscope."
+   },
+   {
+    "q": "Which artist painted melting clocks in \"The Persistence of Memory\"?",
+    "choices": [
+     "Joan Miró",
+     "Pablo Picasso",
+     "Salvador Dalí",
+     "René Magritte"
+    ],
+    "answer": 2,
+    "fact": "Dalí painted \"The Persistence of Memory\" in 1931."
+   },
+   {
+    "q": "Which is the largest instrument in the standard orchestral string family?",
+    "choices": [
+     "Double bass",
+     "Violin",
+     "Cello",
+     "Viola"
+    ],
+    "answer": 0,
+    "fact": "The double bass is usually played standing up or on a high stool."
+   },
+   {
+    "q": "What was the first artificial satellite to orbit Earth?",
+    "choices": [
+     "Telstar 1",
+     "Vostok 1",
+     "Sputnik 1",
+     "Explorer 1"
+    ],
+    "answer": 2,
+    "fact": "The Soviet Union launched Sputnik 1 on October 4, 1957."
+   },
+   {
+    "q": "What comes next in the Fibonacci sequence 1, 1, 2, 3, 5, 8, ...?",
+    "choices": [
+     "13",
+     "12",
+     "16",
+     "11"
+    ],
+    "answer": 0,
+    "fact": "Each Fibonacci number is the sum of the two before it."
+   },
+   {
+    "q": "What was the name of Odysseus's home island?",
+    "choices": [
+     "Delos",
+     "Rhodes",
+     "Crete",
+     "Ithaca"
+    ],
+    "answer": 3,
+    "fact": "Odysseus's voyage home after the Trojan War took ten years."
+   },
+   {
+    "q": "Which river forms much of the border between Texas and Mexico?",
+    "choices": [
+     "Brazos River",
+     "Colorado River",
+     "Rio Grande",
+     "Pecos River"
+    ],
+    "answer": 2,
+    "fact": "In Mexico the river is called the Río Bravo del Norte."
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "questions": [
+   {
+    "q": "Sight, hearing, smell, taste and which other sense make up the traditional five?",
+    "choices": [
+     "Speech",
+     "Memory",
+     "Breathing",
+     "Touch"
+    ],
+    "answer": 3,
+    "fact": "Aristotle wrote about these five senses more than 2,300 years ago."
+   },
+   {
+    "q": "What do we call the Moon when its whole face is lit up?",
+    "choices": [
+     "Crescent moon",
+     "Full moon",
+     "New moon",
+     "Half moon"
+    ],
+    "answer": 1,
+    "fact": "The Moon goes from one full moon to the next in about 29.5 days."
+   },
+   {
+    "q": "What does the prefix \"bi-\" mean, as in \"bicycle\"?",
+    "choices": [
+     "Two",
+     "Around",
+     "Half",
+     "Many"
+    ],
+    "answer": 0,
+    "fact": "The prefix \"tri-\" means three, as in \"tricycle\"."
+   },
+   {
+    "q": "In tennis, what is a legal serve the receiver fails to touch called?",
+    "choices": [
+     "Let",
+     "Ace",
+     "Volley",
+     "Fault"
+    ],
+    "answer": 1,
+    "fact": "A \"let\" is called when a serve clips the net and lands in."
+   },
+   {
+    "q": "Who wrote \"One Hundred Years of Solitude\"?",
+    "choices": [
+     "Jorge Luis Borges",
+     "Mario Vargas Llosa",
+     "Gabriel García Márquez",
+     "Isabel Allende"
+    ],
+    "answer": 2,
+    "fact": "The novel follows the Buendía family in the town of Macondo."
+   },
+   {
+    "q": "Which empire built the temple complex of Angkor Wat?",
+    "choices": [
+     "Ottoman Empire",
+     "Khmer Empire",
+     "Mughal Empire",
+     "Ming dynasty"
+    ],
+    "answer": 1,
+    "fact": "An image of Angkor Wat appears on Cambodia's national flag."
+   },
+   {
+    "q": "Which Renaissance artist painted \"The School of Athens\"?",
+    "choices": [
+     "Raphael",
+     "Leonardo da Vinci",
+     "Michelangelo",
+     "Titian"
+    ],
+    "answer": 0,
+    "fact": "The fresco is in the Vatican's Apostolic Palace."
+   },
+   {
+    "q": "Which European capital lies on the Vltava River?",
+    "choices": [
+     "Budapest",
+     "Bratislava",
+     "Prague",
+     "Vienna"
+    ],
+    "answer": 2,
+    "fact": "Prague's Charles Bridge crosses the Vltava."
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "questions": [
+   {
+    "q": "What is 12 × 12?",
+    "choices": [
+     "132",
+     "124",
+     "144",
+     "154"
+    ],
+    "answer": 2,
+    "fact": "A group of 144 things is called a gross."
+   },
+   {
+    "q": "What is the colorful arc that sunlight and raindrops can make in the sky?",
+    "choices": [
+     "Rainbow",
+     "Eclipse",
+     "Mirage",
+     "Aurora"
+    ],
+    "answer": 0,
+    "fact": "A rainbow always appears on the opposite side of the sky from the Sun."
+   },
+   {
+    "q": "Tofu is made from which beans?",
+    "choices": [
+     "Chickpeas",
+     "Lentils",
+     "Soybeans",
+     "Kidney beans"
+    ],
+    "answer": 2,
+    "fact": "Tofu is made by curdling soy milk, much like making cheese."
+   },
+   {
+    "q": "Which creature in Greek myth was half man, half bull?",
+    "choices": [
+     "Centaur",
+     "Minotaur",
+     "Cyclops",
+     "Satyr"
+    ],
+    "answer": 1,
+    "fact": "The Minotaur lived in the Labyrinth on Crete."
+   },
+   {
+    "q": "What is the term for gradually getting louder?",
+    "choices": [
+     "Crescendo",
+     "Diminuendo",
+     "Staccato",
+     "Legato"
+    ],
+    "answer": 0,
+    "fact": "Diminuendo means gradually getting softer."
+   },
+   {
+    "q": "Which inventor of dynamite funded a famous set of prizes?",
+    "choices": [
+     "Thomas Edison",
+     "Alfred Nobel",
+     "Michael Faraday",
+     "Alessandro Volta"
+    ],
+    "answer": 1,
+    "fact": "The first Nobel Prizes were awarded in 1901."
+   },
+   {
+    "q": "What is the largest artery in the human body?",
+    "choices": [
+     "Pulmonary artery",
+     "Aorta",
+     "Carotid artery",
+     "Femoral artery"
+    ],
+    "answer": 1,
+    "fact": "The aorta carries blood out of the heart's left ventricle."
+   },
+   {
+    "q": "What is an organism that makes its own food from light or chemicals called?",
+    "choices": [
+     "Detritivore",
+     "Autotroph",
+     "Saprotroph",
+     "Heterotroph"
+    ],
+    "answer": 1,
+    "fact": "Plants and algae are autotrophs."
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "questions": [
+   {
+    "q": "\"Bonjour\" is a greeting in which language?",
+    "choices": [
+     "French",
+     "Italian",
+     "Spanish",
+     "Portuguese"
+    ],
+    "answer": 0,
+    "fact": "\"Bonjour\" combines \"bon\" (good) and \"jour\" (day)."
+   },
+   {
+    "q": "What do painters call the board they hold to mix paints on?",
+    "choices": [
+     "Palette",
+     "Easel",
+     "Canvas",
+     "Chisel"
+    ],
+    "answer": 0,
+    "fact": "An easel is the stand that holds a canvas upright."
+   },
+   {
+    "q": "What is the central core of an atom called?",
+    "choices": [
+     "Ion",
+     "Nucleus",
+     "Orbital",
+     "Electron"
+    ],
+    "answer": 1,
+    "fact": "The nucleus holds almost all of an atom's mass."
+   },
+   {
+    "q": "Who was Britain's prime minister for most of World War II?",
+    "choices": [
+     "Clement Attlee",
+     "Stanley Baldwin",
+     "Winston Churchill",
+     "Neville Chamberlain"
+    ],
+    "answer": 2,
+    "fact": "Churchill became prime minister in May 1940."
+   },
+   {
+    "q": "Which country hosted the first FIFA World Cup in 1930?",
+    "choices": [
+     "Italy",
+     "Uruguay",
+     "Brazil",
+     "Argentina"
+    ],
+    "answer": 1,
+    "fact": "Uruguay also won that first tournament."
+   },
+   {
+    "q": "The Atlas Mountains are mainly in which region?",
+    "choices": [
+     "Eastern Europe",
+     "Northwest Africa",
+     "South America",
+     "Central Asia"
+    ],
+    "answer": 1,
+    "fact": "The Atlas Mountains stretch across Morocco, Algeria and Tunisia."
+   },
+   {
+    "q": "What is Mr. Darcy's first name in \"Pride and Prejudice\"?",
+    "choices": [
+     "Charles",
+     "George",
+     "Edward",
+     "Fitzwilliam"
+    ],
+    "answer": 3,
+    "fact": "Charles Bingley is Darcy's close friend."
+   },
+   {
+    "q": "Which layer of the eye contains the light-sensing rods and cones?",
+    "choices": [
+     "Lens",
+     "Retina",
+     "Iris",
+     "Cornea"
+    ],
+    "answer": 1,
+    "fact": "Cones detect color, while rods work best in dim light."
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "questions": [
+   {
+    "q": "How many legs does a spider have?",
+    "choices": [
+     "6",
+     "8",
+     "10",
+     "12"
+    ],
+    "answer": 1,
+    "fact": "Spiders are arachnids; insects, by contrast, have six legs."
+   },
+   {
+    "q": "Which instrument is played by hitting it with sticks?",
+    "choices": [
+     "Drum",
+     "Flute",
+     "Harmonica",
+     "Cello"
+    ],
+    "answer": 0,
+    "fact": "Timpani, or kettledrums, can be tuned to play specific notes."
+   },
+   {
+    "q": "What is 3 cubed?",
+    "choices": [
+     "9",
+     "6",
+     "27",
+     "81"
+    ],
+    "answer": 2,
+    "fact": "3 cubed means 3 × 3 × 3."
+   },
+   {
+    "q": "Kimchi is a traditional dish from which country?",
+    "choices": [
+     "Korea",
+     "Vietnam",
+     "Thailand",
+     "Japan"
+    ],
+    "answer": 0,
+    "fact": "Kimchi is usually made from fermented cabbage or radish."
+   },
+   {
+    "q": "What does \"RAM\" stand for in computing?",
+    "choices": [
+     "Rapid access module",
+     "Random-access memory",
+     "Remote access memory",
+     "Read-and-modify"
+    ],
+    "answer": 1,
+    "fact": "Data in ordinary RAM is lost when the power is switched off."
+   },
+   {
+    "q": "Which Egyptian god had the head of a jackal?",
+    "choices": [
+     "Horus",
+     "Ra",
+     "Anubis",
+     "Thoth"
+    ],
+    "answer": 2,
+    "fact": "Anubis was linked with mummification and the afterlife."
+   },
+   {
+    "q": "Which astronomer showed that planets move in elliptical orbits?",
+    "choices": [
+     "Johannes Kepler",
+     "Nicolaus Copernicus",
+     "Tycho Brahe",
+     "Galileo Galilei"
+    ],
+    "answer": 0,
+    "fact": "Kepler published his first two laws of planetary motion in 1609."
+   },
+   {
+    "q": "In fencing, which weapon allows valid hits anywhere on the body?",
+    "choices": [
+     "Foil",
+     "Épée",
+     "Sabre",
+     "Rapier"
+    ],
+    "answer": 1,
+    "fact": "In foil the target is the torso; in sabre it is everything above the waist except the hands."
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "questions": [
+   {
+    "q": "In the fairy tale, who climbs a magic beanstalk?",
+    "choices": [
+     "Hansel",
+     "Jack",
+     "Aladdin",
+     "Pinocchio"
+    ],
+    "answer": 1,
+    "fact": "At the top of the beanstalk, Jack finds a giant's castle."
+   },
+   {
+    "q": "In which country were the ancient Olympic Games held?",
+    "choices": [
+     "Greece",
+     "Persia",
+     "Italy",
+     "Egypt"
+    ],
+    "answer": 0,
+    "fact": "The ancient Games were held at Olympia, traditionally from 776 BC."
+   },
+   {
+    "q": "Morse code was designed for use with which invention?",
+    "choices": [
+     "Electric telegraph",
+     "Typewriter",
+     "Telephone",
+     "Radio"
+    ],
+    "answer": 0,
+    "fact": "In Morse code, SOS is three dots, three dashes and three dots."
+   },
+   {
+    "q": "What is 15% of 200?",
+    "choices": [
+     "35",
+     "15",
+     "30",
+     "20"
+    ],
+    "answer": 2,
+    "fact": "10% of 200 is 20 and 5% is 10, giving 30."
+   },
+   {
+    "q": "Lake Titicaca lies on the border of Peru and which country?",
+    "choices": [
+     "Argentina",
+     "Chile",
+     "Bolivia",
+     "Ecuador"
+    ],
+    "answer": 2,
+    "fact": "At about 3,800 m above sea level, Titicaca is one of the highest large lakes."
+   },
+   {
+    "q": "In Japanese cuisine, what is raw sliced fish served without rice called?",
+    "choices": [
+     "Sashimi",
+     "Maki",
+     "Nigiri",
+     "Tempura"
+    ],
+    "answer": 0,
+    "fact": "Nigiri is a slice of fish laid over a mound of pressed rice."
+   },
+   {
+    "q": "Which Greek Muse presided over epic poetry?",
+    "choices": [
+     "Clio",
+     "Urania",
+     "Thalia",
+     "Calliope"
+    ],
+    "answer": 3,
+    "fact": "Clio was the Muse of history."
+   },
+   {
+    "q": "The word \"algebra\" comes from which language?",
+    "choices": [
+     "Latin",
+     "Arabic",
+     "Sanskrit",
+     "Greek"
+    ],
+    "answer": 1,
+    "fact": "It comes from \"al-jabr\" in a 9th-century book by al-Khwarizmi."
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "questions": [
+   {
+    "q": "Which of these birds cannot fly?",
+    "choices": [
+     "Seagull",
+     "Puffin",
+     "Penguin",
+     "Pelican"
+    ],
+    "answer": 2,
+    "fact": "Penguins use their wings as flippers to \"fly\" underwater."
+   },
+   {
+    "q": "Who painted the \"Mona Lisa\"?",
+    "choices": [
+     "Raphael",
+     "Vincent van Gogh",
+     "Leonardo da Vinci",
+     "Michelangelo"
+    ],
+    "answer": 2,
+    "fact": "The Mona Lisa hangs in the Louvre in Paris."
+   },
+   {
+    "q": "How many chambers does the human heart have?",
+    "choices": [
+     "3",
+     "6",
+     "4",
+     "2"
+    ],
+    "answer": 2,
+    "fact": "The two upper chambers are called atria and the two lower ones ventricles."
+   },
+   {
+    "q": "What is the hardest natural mineral?",
+    "choices": [
+     "Corundum",
+     "Quartz",
+     "Diamond",
+     "Topaz"
+    ],
+    "answer": 2,
+    "fact": "Diamond scores 10, the top of the Mohs hardness scale."
+   },
+   {
+    "q": "Who composed \"The Four Seasons\"?",
+    "choices": [
+     "Johann Sebastian Bach",
+     "Claudio Monteverdi",
+     "Antonio Vivaldi",
+     "George Frideric Handel"
+    ],
+    "answer": 2,
+    "fact": "Vivaldi was nicknamed \"the Red Priest\"."
+   },
+   {
+    "q": "What gas makes up most of the Sun?",
+    "choices": [
+     "Carbon",
+     "Helium",
+     "Oxygen",
+     "Hydrogen"
+    ],
+    "answer": 3,
+    "fact": "The Sun fuses hydrogen into helium in its core."
+   },
+   {
+    "q": "In which language was the word \"robot\" coined?",
+    "choices": [
+     "Czech",
+     "German",
+     "Russian",
+     "Polish"
+    ],
+    "answer": 0,
+    "fact": "Karel Čapek's 1920 play \"R.U.R.\" introduced the word \"robot\"."
+   },
+   {
+    "q": "What is the main ingredient of the Greek dip tzatziki?",
+    "choices": [
+     "Eggplant",
+     "Fish roe",
+     "Chickpeas",
+     "Yogurt"
+    ],
+    "answer": 3,
+    "fact": "Tzatziki usually also includes cucumber, garlic and olive oil."
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "questions": [
+   {
+    "q": "Which state of matter keeps its own fixed shape?",
+    "choices": [
+     "Gas",
+     "Liquid",
+     "Steam",
+     "Solid"
+    ],
+    "answer": 3,
+    "fact": "Liquids take the shape of whatever container holds them."
+   },
+   {
+    "q": "Which color do you get by mixing red and white paint?",
+    "choices": [
+     "Pink",
+     "Brown",
+     "Purple",
+     "Orange"
+    ],
+    "answer": 0,
+    "fact": "Adding white to a color to lighten it is called making a tint."
+   },
+   {
+    "q": "What is the green pigment that lets plants capture sunlight?",
+    "choices": [
+     "Chlorophyll",
+     "Carotene",
+     "Hemoglobin",
+     "Melanin"
+    ],
+    "answer": 0,
+    "fact": "Chlorophyll absorbs red and blue light and reflects green."
+   },
+   {
+    "q": "Which sea lies between southern Europe and North Africa?",
+    "choices": [
+     "Mediterranean Sea",
+     "Black Sea",
+     "Caspian Sea",
+     "Red Sea"
+    ],
+    "answer": 0,
+    "fact": "The Strait of Gibraltar connects it to the Atlantic Ocean."
+   },
+   {
+    "q": "What is the only even prime number?",
+    "choices": [
+     "6",
+     "4",
+     "2",
+     "0"
+    ],
+    "answer": 2,
+    "fact": "Every other even number can be divided by 2."
+   },
+   {
+    "q": "What is the closest star to the Sun?",
+    "choices": [
+     "Betelgeuse",
+     "Sirius",
+     "Polaris",
+     "Proxima Centauri"
+    ],
+    "answer": 3,
+    "fact": "Proxima Centauri is about 4.2 light-years away."
+   },
+   {
+    "q": "How many players per side, including the goalkeeper, are in the pool in water polo?",
+    "choices": [
+     "7",
+     "5",
+     "8",
+     "6"
+    ],
+    "answer": 0,
+    "fact": "Water polo was first played in Britain in the 1800s."
+   },
+   {
+    "q": "Who wrote \"Things Fall Apart\"?",
+    "choices": [
+     "Wole Soyinka",
+     "Ben Okri",
+     "Ngũgĩ wa Thiong'o",
+     "Chinua Achebe"
+    ],
+    "answer": 3,
+    "fact": "The 1958 novel takes its title from a poem by W.B. Yeats."
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "questions": [
+   {
+    "q": "Which ancient people built the pyramids at Giza?",
+    "choices": [
+     "Egyptians",
+     "Greeks",
+     "Aztecs",
+     "Romans"
+    ],
+    "answer": 0,
+    "fact": "The Great Pyramid was built for the pharaoh Khufu."
+   },
+   {
+    "q": "What is the largest organ of the human body?",
+    "choices": [
+     "Liver",
+     "Lungs",
+     "Skin",
+     "Brain"
+    ],
+    "answer": 2,
+    "fact": "The liver is the largest internal organ, but the skin is larger."
+   },
+   {
+    "q": "To which instrument family does the clarinet belong?",
+    "choices": [
+     "Percussion",
+     "Woodwind",
+     "Strings",
+     "Brass"
+    ],
+    "answer": 1,
+    "fact": "The clarinet produces sound with a single reed."
+   },
+   {
+    "q": "Who received the first U.S. patent for the telephone, in 1876?",
+    "choices": [
+     "Guglielmo Marconi",
+     "Thomas Edison",
+     "Nikola Tesla",
+     "Alexander Graham Bell"
+    ],
+    "answer": 3,
+    "fact": "Bell was born in Edinburgh, Scotland, in 1847."
+   },
+   {
+    "q": "What did Prometheus steal from the gods to give to humans?",
+    "choices": [
+     "Ambrosia",
+     "Wine",
+     "Fire",
+     "Gold"
+    ],
+    "answer": 2,
+    "fact": "As punishment, an eagle ate his liver every day."
+   },
+   {
+    "q": "A true fresco is painted onto what surface?",
+    "choices": [
+     "Wet plaster",
+     "Glass",
+     "Wooden panels",
+     "Canvas"
+    ],
+    "answer": 0,
+    "fact": "\"Fresco\" means \"fresh\" in Italian."
+   },
+   {
+    "q": "Single malt Scotch whisky is made from which malted grain?",
+    "choices": [
+     "Barley",
+     "Wheat",
+     "Corn",
+     "Rye"
+    ],
+    "answer": 0,
+    "fact": "Scotch whisky must be aged for at least three years in oak casks."
+   },
+   {
+    "q": "Who wrote \"Madame Bovary\"?",
+    "choices": [
+     "Gustave Flaubert",
+     "Stendhal",
+     "Émile Zola",
+     "Honoré de Balzac"
+    ],
+    "answer": 0,
+    "fact": "\"Madame Bovary\" first appeared as a magazine serial in 1856."
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "questions": [
+   {
+    "q": "Which seafaring raiders from Scandinavia sailed longships?",
+    "choices": [
+     "Mongols",
+     "Aztecs",
+     "Romans",
+     "Vikings"
+    ],
+    "answer": 3,
+    "fact": "The Viking Leif Erikson reached North America around the year 1000."
+   },
+   {
+    "q": "In which sport do players use a bat and two wickets?",
+    "choices": [
+     "Polo",
+     "Baseball",
+     "Cricket",
+     "Hockey"
+    ],
+    "answer": 2,
+    "fact": "Each wicket has three stumps topped by two bails."
+   },
+   {
+    "q": "What is the hottest planet in our solar system?",
+    "choices": [
+     "Mercury",
+     "Jupiter",
+     "Venus",
+     "Mars"
+    ],
+    "answer": 2,
+    "fact": "Venus's thick carbon dioxide atmosphere traps heat."
+   },
+   {
+    "q": "Which vitamin does your skin make when exposed to sunlight?",
+    "choices": [
+     "Vitamin D",
+     "Vitamin A",
+     "Vitamin C",
+     "Vitamin K"
+    ],
+    "answer": 0,
+    "fact": "Vitamin D helps the body absorb calcium."
+   },
+   {
+    "q": "Which strait separates Asia from North America?",
+    "choices": [
+     "Bosporus",
+     "Bering Strait",
+     "Strait of Magellan",
+     "Strait of Hormuz"
+    ],
+    "answer": 1,
+    "fact": "The Bering Strait links the Pacific Ocean with the Arctic Ocean."
+   },
+   {
+    "q": "What do the interior angles of any quadrilateral add up to?",
+    "choices": [
+     "360°",
+     "180°",
+     "540°",
+     "720°"
+    ],
+    "answer": 0,
+    "fact": "Any quadrilateral can be split into two triangles."
+   },
+   {
+    "q": "What is the emission of electrons from metal hit by light called?",
+    "choices": [
+     "Seebeck effect",
+     "Doppler effect",
+     "Photoelectric effect",
+     "Hall effect"
+    ],
+    "answer": 2,
+    "fact": "Einstein's 1921 Nobel Prize was awarded for explaining it."
+   },
+   {
+    "q": "Wild axolotls are native to lakes near which city?",
+    "choices": [
+     "Lima",
+     "Bogotá",
+     "Mexico City",
+     "Havana"
+    ],
+    "answer": 2,
+    "fact": "Axolotls can regrow lost limbs."
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "questions": [
+   {
+    "q": "How many strings does a standard guitar have?",
+    "choices": [
+     "8",
+     "6",
+     "5",
+     "4"
+    ],
+    "answer": 1,
+    "fact": "Standard guitar tuning, low to high, is E A D G B E."
+   },
+   {
+    "q": "Which Greek god ruled the sea?",
+    "choices": [
+     "Apollo",
+     "Hermes",
+     "Ares",
+     "Poseidon"
+    ],
+    "answer": 3,
+    "fact": "The Romans called the god of the sea Neptune."
+   },
+   {
+    "q": "What is the past tense of \"swim\"?",
+    "choices": [
+     "Swimmed",
+     "Swimming",
+     "Swam",
+     "Swammed"
+    ],
+    "answer": 2,
+    "fact": "\"Swum\" is the past participle, as in \"I have swum.\""
+   },
+   {
+    "q": "Johannes Gutenberg is famous for developing what in the 1400s?",
+    "choices": [
+     "Movable-type printing press",
+     "Mechanical clock",
+     "Telescope",
+     "Microscope"
+    ],
+    "answer": 0,
+    "fact": "The Gutenberg Bible was printed in the 1450s."
+   },
+   {
+    "q": "Which painting technique builds images from small dots of color?",
+    "choices": [
+     "Art Nouveau",
+     "Fauvism",
+     "Cubism",
+     "Pointillism"
+    ],
+    "answer": 3,
+    "fact": "Georges Seurat pioneered pointillism in the 1880s."
+   },
+   {
+    "q": "Mole poblano is a traditional sauce from which country?",
+    "choices": [
+     "Mexico",
+     "Argentina",
+     "Peru",
+     "Spain"
+    ],
+    "answer": 0,
+    "fact": "Many recipes for mole poblano include chili peppers and chocolate."
+   },
+   {
+    "q": "Which 1805 naval battle cost Admiral Nelson his life?",
+    "choices": [
+     "Battle of Trafalgar",
+     "Battle of the Nile",
+     "Battle of Copenhagen",
+     "Battle of Jutland"
+    ],
+    "answer": 0,
+    "fact": "Nelson's Column in London's Trafalgar Square commemorates him."
+   },
+   {
+    "q": "Which hormone from the pineal gland helps regulate sleep?",
+    "choices": [
+     "Adrenaline",
+     "Cortisol",
+     "Melatonin",
+     "Serotonin"
+    ],
+    "answer": 2,
+    "fact": "Melatonin levels rise when it gets dark."
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "questions": [
+   {
+    "q": "What is a group of fish swimming together called?",
+    "choices": [
+     "Pride",
+     "School",
+     "Herd",
+     "Flock"
+    ],
+    "answer": 1,
+    "fact": "Swimming in a school helps protect fish from predators."
+   },
+   {
+    "q": "What kind of animal is Winnie-the-Pooh?",
+    "choices": [
+     "Donkey",
+     "Rabbit",
+     "Pig",
+     "Bear"
+    ],
+    "answer": 3,
+    "fact": "Pooh was partly named after Winnipeg, a black bear at London Zoo."
+   },
+   {
+    "q": "What is the longest river in South America?",
+    "choices": [
+     "Magdalena",
+     "Paraná",
+     "Orinoco",
+     "Amazon"
+    ],
+    "answer": 3,
+    "fact": "The Amazon carries more water than any other river on Earth."
+   },
+   {
+    "q": "How many lines does a standard music staff have?",
+    "choices": [
+     "4",
+     "7",
+     "5",
+     "6"
+    ],
+    "answer": 2,
+    "fact": "Notes sit on the five lines and in the four spaces between them."
+   },
+   {
+    "q": "James Watt made major improvements to which machine?",
+    "choices": [
+     "Printing press",
+     "Steam engine",
+     "Telegraph",
+     "Spinning jenny"
+    ],
+    "answer": 1,
+    "fact": "The watt, a unit of power, is named after him."
+   },
+   {
+    "q": "What is the SI unit of electric current?",
+    "choices": [
+     "Ohm",
+     "Watt",
+     "Ampere",
+     "Volt"
+    ],
+    "answer": 2,
+    "fact": "The ampere is named after French physicist André-Marie Ampère."
+   },
+   {
+    "q": "Who was condemned to roll a boulder uphill forever?",
+    "choices": [
+     "Tantalus",
+     "Ixion",
+     "Prometheus",
+     "Sisyphus"
+    ],
+    "answer": 3,
+    "fact": "Albert Camus wrote an essay called \"The Myth of Sisyphus\"."
+   },
+   {
+    "q": "A phrase like \"deafening silence\" is an example of what?",
+    "choices": [
+     "Tautology",
+     "Oxymoron",
+     "Simile",
+     "Alliteration"
+    ],
+    "answer": 1,
+    "fact": "\"Oxymoron\" comes from Greek words meaning \"sharp\" and \"dull\"."
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "questions": [
+   {
+    "q": "How many players does a soccer team have on the field at once?",
+    "choices": [
+     "9",
+     "11",
+     "12",
+     "10"
+    ],
+    "answer": 1,
+    "fact": "One of the eleven players is the goalkeeper."
+   },
+   {
+    "q": "What kind of object is the Sun?",
+    "choices": [
+     "A moon",
+     "A planet",
+     "A comet",
+     "A star"
+    ],
+    "answer": 3,
+    "fact": "Sunlight takes about 8 minutes to reach Earth."
+   },
+   {
+    "q": "What is the value of pi rounded to two decimal places?",
+    "choices": [
+     "3.16",
+     "3.41",
+     "3.14",
+     "3.12"
+    ],
+    "answer": 2,
+    "fact": "Pi is the ratio of a circle's circumference to its diameter."
+   },
+   {
+    "q": "Which author created the detective Hercule Poirot?",
+    "choices": [
+     "Arthur Conan Doyle",
+     "Dorothy L. Sayers",
+     "Agatha Christie",
+     "P.D. James"
+    ],
+    "answer": 2,
+    "fact": "Poirot first appeared in \"The Mysterious Affair at Styles\" (1920)."
+   },
+   {
+    "q": "Who was the chief sun god of ancient Egypt, often shown with a falcon head?",
+    "choices": [
+     "Set",
+     "Osiris",
+     "Ra",
+     "Ptah"
+    ],
+    "answer": 2,
+    "fact": "Ra was often shown wearing a sun disk on his head."
+   },
+   {
+    "q": "How many compartments does a cow's stomach have?",
+    "choices": [
+     "4",
+     "6",
+     "2",
+     "3"
+    ],
+    "answer": 0,
+    "fact": "The rumen is the largest of the four compartments."
+   },
+   {
+    "q": "Who was the first emperor of a unified China?",
+    "choices": [
+     "Kublai Khan",
+     "Liu Bang",
+     "Qin Shi Huang",
+     "Sun Yat-sen"
+    ],
+    "answer": 2,
+    "fact": "He was buried with the Terracotta Army near present-day Xi'an."
+   },
+   {
+    "q": "What is the capital of the Australian state of Tasmania?",
+    "choices": [
+     "Hobart",
+     "Launceston",
+     "Devonport",
+     "Darwin"
+    ],
+    "answer": 0,
+    "fact": "Hobart was founded in 1804."
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "questions": [
+   {
+    "q": "Which language is mainly spoken in Brazil?",
+    "choices": [
+     "Italian",
+     "Spanish",
+     "French",
+     "Portuguese"
+    ],
+    "answer": 3,
+    "fact": "Brazil was a Portuguese colony until it became independent in 1822."
+   },
+   {
+    "q": "Who was the first person to walk on the Moon?",
+    "choices": [
+     "John Glenn",
+     "Yuri Gagarin",
+     "Neil Armstrong",
+     "Buzz Aldrin"
+    ],
+    "answer": 2,
+    "fact": "Armstrong stepped onto the Moon on July 20, 1969, during Apollo 11."
+   },
+   {
+    "q": "In baseball, how many players does the fielding team have on the field?",
+    "choices": [
+     "11",
+     "10",
+     "8",
+     "9"
+    ],
+    "answer": 3,
+    "fact": "The nine fielding positions include the pitcher and the catcher."
+   },
+   {
+    "q": "Which large stringed instrument has pedals and is plucked?",
+    "choices": [
+     "Lute",
+     "Banjo",
+     "Harp",
+     "Mandolin"
+    ],
+    "answer": 2,
+    "fact": "A modern concert harp has seven pedals."
+   },
+   {
+    "q": "What is 5 factorial (5!)?",
+    "choices": [
+     "60",
+     "25",
+     "720",
+     "120"
+    ],
+    "answer": 3,
+    "fact": "5! means 5 × 4 × 3 × 2 × 1."
+   },
+   {
+    "q": "Which noble gas glows reddish-orange in classic advertising signs?",
+    "choices": [
+     "Neon",
+     "Argon",
+     "Krypton",
+     "Xenon"
+    ],
+    "answer": 0,
+    "fact": "Other \"neon\" sign colors usually come from different gases or coatings."
+   },
+   {
+    "q": "Who developed the first smallpox vaccine, in 1796?",
+    "choices": [
+     "Edward Jenner",
+     "Louis Pasteur",
+     "Robert Koch",
+     "Jonas Salk"
+    ],
+    "answer": 0,
+    "fact": "Jenner used material from cowpox sores."
+   },
+   {
+    "q": "Who described a theoretical \"universal machine\" in 1936?",
+    "choices": [
+     "Charles Babbage",
+     "Alan Turing",
+     "John von Neumann",
+     "Claude Shannon"
+    ],
+    "answer": 1,
+    "fact": "It is now known as the universal Turing machine."
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "questions": [
+   {
+    "q": "Pizza Margherita comes from which country?",
+    "choices": [
+     "Greece",
+     "Italy",
+     "Spain",
+     "France"
+    ],
+    "answer": 1,
+    "fact": "Its red tomato, white mozzarella and green basil match the Italian flag."
+   },
+   {
+    "q": "Which Dutch painter famously cut off part of his own ear?",
+    "choices": [
+     "Vincent van Gogh",
+     "Rembrandt",
+     "Piet Mondrian",
+     "Johannes Vermeer"
+    ],
+    "answer": 0,
+    "fact": "Van Gogh painted \"The Starry Night\" in 1889."
+   },
+   {
+    "q": "What is the capital of Egypt?",
+    "choices": [
+     "Cairo",
+     "Giza",
+     "Luxor",
+     "Alexandria"
+    ],
+    "answer": 0,
+    "fact": "Cairo lies on the banks of the Nile."
+   },
+   {
+    "q": "How many holes are played in a standard round of golf?",
+    "choices": [
+     "12",
+     "9",
+     "18",
+     "20"
+    ],
+    "answer": 2,
+    "fact": "St Andrews' Old Course was cut to 18 holes in 1764, setting the standard."
+   },
+   {
+    "q": "Who wrote \"Jane Eyre\"?",
+    "choices": [
+     "Elizabeth Gaskell",
+     "Charlotte Brontë",
+     "Emily Brontë",
+     "Anne Brontë"
+    ],
+    "answer": 1,
+    "fact": "It was first published in 1847 under the pen name Currer Bell."
+   },
+   {
+    "q": "What is the SI unit of force?",
+    "choices": [
+     "Newton",
+     "Joule",
+     "Pascal",
+     "Watt"
+    ],
+    "answer": 0,
+    "fact": "One newton accelerates a 1 kg mass at 1 meter per second squared."
+   },
+   {
+    "q": "Who became the world's first female prime minister, in Ceylon in 1960?",
+    "choices": [
+     "Benazir Bhutto",
+     "Indira Gandhi",
+     "Sirimavo Bandaranaike",
+     "Golda Meir"
+    ],
+    "answer": 2,
+    "fact": "Ceylon is now called Sri Lanka."
+   },
+   {
+    "q": "What did Alessandro Volta invent around 1800?",
+    "choices": [
+     "Dynamo",
+     "Light bulb",
+     "Telegraph",
+     "Electric battery"
+    ],
+    "answer": 3,
+    "fact": "The volt, the unit of electric potential, is named after him."
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "questions": [
+   {
+    "q": "What is a baby kangaroo called?",
+    "choices": [
+     "Calf",
+     "Joey",
+     "Pup",
+     "Kit"
+    ],
+    "answer": 1,
+    "fact": "A newborn joey crawls into its mother's pouch to keep growing."
+   },
+   {
+    "q": "What does \"gracias\" mean in Spanish?",
+    "choices": [
+     "Goodbye",
+     "Please",
+     "Thank you",
+     "Hello"
+    ],
+    "answer": 2,
+    "fact": "In Spanish, \"por favor\" means \"please\"."
+   },
+   {
+    "q": "Marzipan is made mainly from sugar and which nut?",
+    "choices": [
+     "Peanuts",
+     "Hazelnuts",
+     "Walnuts",
+     "Almonds"
+    ],
+    "answer": 3,
+    "fact": "The German city of Lübeck is famous for its marzipan."
+   },
+   {
+    "q": "Which Hindu god has an elephant's head?",
+    "choices": [
+     "Shiva",
+     "Hanuman",
+     "Ganesha",
+     "Vishnu"
+    ],
+    "answer": 2,
+    "fact": "Ganesha is widely honored as the remover of obstacles."
+   },
+   {
+    "q": "What is the interval from one note to the next note of the same name called?",
+    "choices": [
+     "Fifth",
+     "Scale",
+     "Octave",
+     "Chord"
+    ],
+    "answer": 2,
+    "fact": "A note one octave higher has double the frequency."
+   },
+   {
+    "q": "Who painted \"Girl with a Pearl Earring\"?",
+    "choices": [
+     "Rembrandt",
+     "Jan van Eyck",
+     "Johannes Vermeer",
+     "Frans Hals"
+    ],
+    "answer": 2,
+    "fact": "Vermeer lived and worked in the Dutch city of Delft."
+   },
+   {
+    "q": "How many prime numbers are there between 1 and 20?",
+    "choices": [
+     "10",
+     "9",
+     "8",
+     "7"
+    ],
+    "answer": 2,
+    "fact": "They are 2, 3, 5, 7, 11, 13, 17 and 19."
+   },
+   {
+    "q": "The shores of which body of water are the lowest land on Earth?",
+    "choices": [
+     "Dead Sea",
+     "Salton Sea",
+     "Caspian Sea",
+     "Lake Assal"
+    ],
+    "answer": 0,
+    "fact": "The Dead Sea's shores lie more than 400 meters below sea level."
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "questions": [
+   {
+    "q": "What is the joint in the middle of your leg called?",
+    "choices": [
+     "Elbow",
+     "Knee",
+     "Ankle",
+     "Wrist"
+    ],
+    "answer": 1,
+    "fact": "The kneecap's medical name is the patella."
+   },
+   {
+    "q": "Which is the largest planet in our solar system?",
+    "choices": [
+     "Saturn",
+     "Jupiter",
+     "Neptune",
+     "Earth"
+    ],
+    "answer": 1,
+    "fact": "Jupiter is more than twice as massive as all the other planets combined."
+   },
+   {
+    "q": "In Orwell's \"Animal Farm,\" which animals end up ruling the farm?",
+    "choices": [
+     "Dogs",
+     "Pigs",
+     "Sheep",
+     "Horses"
+    ],
+    "answer": 1,
+    "fact": "Orwell's 1945 fable satirizes the Russian Revolution and Stalin's rule."
+   },
+   {
+    "q": "Who developed the theory of general relativity?",
+    "choices": [
+     "Max Planck",
+     "Niels Bohr",
+     "Albert Einstein",
+     "Isaac Newton"
+    ],
+    "answer": 2,
+    "fact": "Einstein published his general theory of relativity in 1915."
+   },
+   {
+    "q": "What does \"DNA\" stand for?",
+    "choices": [
+     "Deoxyribose nitrate acid",
+     "Dinucleic amino acid",
+     "Dextronucleic acid",
+     "Deoxyribonucleic acid"
+    ],
+    "answer": 3,
+    "fact": "DNA's double-helix structure was described in 1953."
+   },
+   {
+    "q": "From which language does the word \"kindergarten\" come?",
+    "choices": [
+     "Danish",
+     "Dutch",
+     "French",
+     "German"
+    ],
+    "answer": 3,
+    "fact": "\"Kindergarten\" means \"children's garden\"."
+   },
+   {
+    "q": "Which Frankish king did Pope Leo III crown emperor on Christmas Day, 800?",
+    "choices": [
+     "Clovis I",
+     "Charlemagne",
+     "Otto I",
+     "Charles V"
+    ],
+    "answer": 1,
+    "fact": "Charlemagne is buried in Aachen Cathedral, in present-day Germany."
+   },
+   {
+    "q": "What is the highest possible score with three darts?",
+    "choices": [
+     "160",
+     "170",
+     "150",
+     "180"
+    ],
+    "answer": 3,
+    "fact": "A 180 requires three darts in the treble 20."
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "questions": [
+   {
+    "q": "What do you call a flat shape with eight sides?",
+    "choices": [
+     "Decagon",
+     "Octagon",
+     "Hexagon",
+     "Pentagon"
+    ],
+    "answer": 1,
+    "fact": "Stop signs in many countries are octagons."
+   },
+   {
+    "q": "What did the Greeks hide soldiers inside to get into Troy?",
+    "choices": [
+     "A wooden horse",
+     "A wine barrel",
+     "A giant statue",
+     "A golden chest"
+    ],
+    "answer": 0,
+    "fact": "The Trojan Horse story is told in Virgil's \"Aeneid\"."
+   },
+   {
+    "q": "Which blood vessels carry blood back to the heart?",
+    "choices": [
+     "Nerves",
+     "Arteries",
+     "Tendons",
+     "Veins"
+    ],
+    "answer": 3,
+    "fact": "Arteries carry blood away from the heart."
+   },
+   {
+    "q": "What is the name of the galaxy we live in?",
+    "choices": [
+     "Sombrero",
+     "Milky Way",
+     "Andromeda",
+     "Triangulum"
+    ],
+    "answer": 1,
+    "fact": "The Andromeda Galaxy is our nearest large spiral neighbor."
+   },
+   {
+    "q": "How many semitones are in an octave?",
+    "choices": [
+     "12",
+     "8",
+     "10",
+     "7"
+    ],
+    "answer": 0,
+    "fact": "Western music divides the octave into 12 semitones."
+   },
+   {
+    "q": "Which artist painted \"Guernica\"?",
+    "choices": [
+     "Salvador Dalí",
+     "Francisco Goya",
+     "Pablo Picasso",
+     "Joan Miró"
+    ],
+    "answer": 2,
+    "fact": "\"Guernica\" (1937) depicts the bombing of a Basque town."
+   },
+   {
+    "q": "Which sauce is an emulsion of egg yolk, butter and lemon juice?",
+    "choices": [
+     "Velouté",
+     "Hollandaise",
+     "Mayonnaise",
+     "Béchamel"
+    ],
+    "answer": 1,
+    "fact": "Hollandaise is the sauce on eggs Benedict."
+   },
+   {
+    "q": "Which computer scientist created the C programming language at Bell Labs?",
+    "choices": [
+     "Ken Thompson",
+     "Bjarne Stroustrup",
+     "Dennis Ritchie",
+     "Niklaus Wirth"
+    ],
+    "answer": 2,
+    "fact": "Ritchie developed C in the early 1970s; it was soon used to rewrite the Unix operating system."
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "questions": [
+   {
+    "q": "What is the largest living land animal?",
+    "choices": [
+     "Giraffe",
+     "African elephant",
+     "White rhinoceros",
+     "Hippopotamus"
+    ],
+    "answer": 1,
+    "fact": "An elephant's large ears help it release body heat."
+   },
+   {
+    "q": "Which is the largest ocean on Earth?",
+    "choices": [
+     "Indian Ocean",
+     "Arctic Ocean",
+     "Pacific Ocean",
+     "Atlantic Ocean"
+    ],
+    "answer": 2,
+    "fact": "The Pacific covers about a third of Earth's surface."
+   },
+   {
+    "q": "Which metal is liquid at room temperature?",
+    "choices": [
+     "Tin",
+     "Mercury",
+     "Aluminum",
+     "Lead"
+    ],
+    "answer": 1,
+    "fact": "Mercury freezes at about −39 °C."
+   },
+   {
+    "q": "Feta cheese comes from which country?",
+    "choices": [
+     "Greece",
+     "Italy",
+     "France",
+     "Switzerland"
+    ],
+    "answer": 0,
+    "fact": "Feta has protected status in the EU as a Greek cheese."
+   },
+   {
+    "q": "Which famous comet returns about every 75 to 76 years?",
+    "choices": [
+     "Halley's Comet",
+     "Comet Encke",
+     "Hale-Bopp",
+     "Shoemaker-Levy 9"
+    ],
+    "answer": 0,
+    "fact": "Halley's Comet last passed close to the Sun in 1986."
+   },
+   {
+    "q": "What is 1/3 + 1/6?",
+    "choices": [
+     "2/3",
+     "2/9",
+     "1/9",
+     "1/2"
+    ],
+    "answer": 3,
+    "fact": "1/3 equals 2/6, and 2/6 + 1/6 = 3/6."
+   },
+   {
+    "q": "What is the study of word origins called?",
+    "choices": [
+     "Phonetics",
+     "Entomology",
+     "Morphology",
+     "Etymology"
+    ],
+    "answer": 3,
+    "fact": "\"Etymology\" comes from the Greek \"etymon\", meaning \"true sense\"."
+   },
+   {
+    "q": "Which Chinese dynasty built Beijing's Forbidden City?",
+    "choices": [
+     "Ming",
+     "Song",
+     "Tang",
+     "Qing"
+    ],
+    "answer": 0,
+    "fact": "Construction was completed in 1420 under the Yongle Emperor."
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "questions": [
+   {
+    "q": "In the fairy tale, what does Cinderella leave behind at the ball?",
+    "choices": [
+     "A ring",
+     "A necklace",
+     "A glass slipper",
+     "A crown"
+    ],
+    "answer": 2,
+    "fact": "In Charles Perrault's 1697 version of the tale, the slipper is made of glass."
+   },
+   {
+    "q": "How many rings are on the Olympic flag?",
+    "choices": [
+     "4",
+     "7",
+     "6",
+     "5"
+    ],
+    "answer": 3,
+    "fact": "Pierre de Coubertin designed the Olympic rings in 1913."
+   },
+   {
+    "q": "Which artist painted a famous series of \"Water Lilies\"?",
+    "choices": [
+     "Claude Monet",
+     "Pierre-Auguste Renoir",
+     "Édouard Manet",
+     "Edgar Degas"
+    ],
+    "answer": 0,
+    "fact": "Monet painted the water lilies in his garden at Giverny."
+   },
+   {
+    "q": "Which goddess was the wife of Zeus?",
+    "choices": [
+     "Athena",
+     "Demeter",
+     "Hera",
+     "Artemis"
+    ],
+    "answer": 2,
+    "fact": "Hera's Roman equivalent is Juno."
+   },
+   {
+    "q": "Which organ produces insulin?",
+    "choices": [
+     "Liver",
+     "Kidney",
+     "Pancreas",
+     "Gallbladder"
+    ],
+    "answer": 2,
+    "fact": "Insulin helps cells take in glucose from the blood."
+   },
+   {
+    "q": "What does \"HTML\" stand for?",
+    "choices": [
+     "HyperText Machine Logic",
+     "Hyperlink Text Mode Language",
+     "High Transfer Machine Language",
+     "HyperText Markup Language"
+    ],
+    "answer": 3,
+    "fact": "HTML describes the structure of web pages."
+   },
+   {
+    "q": "What is the relative minor key of C major?",
+    "choices": [
+     "E minor",
+     "C minor",
+     "A minor",
+     "D minor"
+    ],
+    "answer": 2,
+    "fact": "C major and A minor share a key signature with no sharps or flats."
+   },
+   {
+    "q": "Which bird has the largest wingspan of any living bird?",
+    "choices": [
+     "Marabou stork",
+     "Wandering albatross",
+     "Golden eagle",
+     "Andean condor"
+    ],
+    "answer": 1,
+    "fact": "The wandering albatross's wingspan can exceed 3 meters."
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "questions": [
+   {
+    "q": "Which European country is shaped like a boot?",
+    "choices": [
+     "Spain",
+     "Italy",
+     "Greece",
+     "Portugal"
+    ],
+    "answer": 1,
+    "fact": "Italy's boot-shaped peninsula juts into the Mediterranean Sea."
+   },
+   {
+    "q": "How many points is a touchdown worth in American football?",
+    "choices": [
+     "3",
+     "7",
+     "2",
+     "6"
+    ],
+    "answer": 3,
+    "fact": "After a touchdown, a team can try for one or two extra points."
+   },
+   {
+    "q": "Which French military leader crowned himself emperor in 1804?",
+    "choices": [
+     "Louis XIV",
+     "Louis XVI",
+     "Napoleon Bonaparte",
+     "Charles de Gaulle"
+    ],
+    "answer": 2,
+    "fact": "Napoleon was finally defeated at the Battle of Waterloo in 1815."
+   },
+   {
+    "q": "Mozzarella is what kind of food?",
+    "choices": [
+     "Cheese",
+     "Bread",
+     "Pasta",
+     "Sausage"
+    ],
+    "answer": 0,
+    "fact": "Traditional mozzarella di bufala is made from water buffalo milk."
+   },
+   {
+    "q": "What does the tempo marking \"allegro\" mean?",
+    "choices": [
+     "Slow",
+     "Fast and lively",
+     "Gradually louder",
+     "Very soft"
+    ],
+    "answer": 1,
+    "fact": "In everyday Italian, \"allegro\" means cheerful."
+   },
+   {
+    "q": "What is a triangle with three sides of different lengths called?",
+    "choices": [
+     "Isosceles",
+     "Right",
+     "Scalene",
+     "Equilateral"
+    ],
+    "answer": 2,
+    "fact": "An isosceles triangle has at least two equal sides."
+   },
+   {
+    "q": "Who formulated the uncertainty principle in quantum mechanics?",
+    "choices": [
+     "Erwin Schrödinger",
+     "Niels Bohr",
+     "Werner Heisenberg",
+     "Max Planck"
+    ],
+    "answer": 2,
+    "fact": "Heisenberg published the uncertainty principle in 1927."
+   },
+   {
+    "q": "Who painted \"The Garden of Earthly Delights\"?",
+    "choices": [
+     "Jan van Eyck",
+     "Hieronymus Bosch",
+     "Pieter Bruegel the Elder",
+     "Albrecht Dürer"
+    ],
+    "answer": 1,
+    "fact": "The painting hangs in the Prado Museum in Madrid."
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "questions": [
+   {
+    "q": "Who wrote \"Charlie and the Chocolate Factory\"?",
+    "choices": [
+     "Beatrix Potter",
+     "Enid Blyton",
+     "Roald Dahl",
+     "Dr. Seuss"
+    ],
+    "answer": 2,
+    "fact": "The book was first published in 1964."
+   },
+   {
+    "q": "Which planet is closest to the Sun?",
+    "choices": [
+     "Venus",
+     "Mercury",
+     "Mars",
+     "Earth"
+    ],
+    "answer": 1,
+    "fact": "A year on Mercury lasts about 88 Earth days."
+   },
+   {
+    "q": "Which blood cells carry oxygen around the body?",
+    "choices": [
+     "White blood cells",
+     "Platelets",
+     "Red blood cells",
+     "Plasma cells"
+    ],
+    "answer": 2,
+    "fact": "Red blood cells get their color from the iron-rich protein hemoglobin."
+   },
+   {
+    "q": "\"NASA\" is what kind of word, built from initials and said as a word?",
+    "choices": [
+     "Palindrome",
+     "Homophone",
+     "Acronym",
+     "Onomatopoeia"
+    ],
+    "answer": 2,
+    "fact": "NASA stands for National Aeronautics and Space Administration."
+   },
+   {
+    "q": "Who invented the phonograph in 1877?",
+    "choices": [
+     "Emile Berliner",
+     "Thomas Edison",
+     "Nikola Tesla",
+     "Alexander Graham Bell"
+    ],
+    "answer": 1,
+    "fact": "Edison's first phonograph recorded sound on tinfoil wrapped around a cylinder."
+   },
+   {
+    "q": "Which Greek hero performed the Twelve Labors?",
+    "choices": [
+     "Achilles",
+     "Jason",
+     "Perseus",
+     "Heracles"
+    ],
+    "answer": 3,
+    "fact": "The Romans called Heracles \"Hercules\"."
+   },
+   {
+    "q": "The Okavango Delta is in which country?",
+    "choices": [
+     "Zambia",
+     "Botswana",
+     "Namibia",
+     "Angola"
+    ],
+    "answer": 1,
+    "fact": "The Okavango River drains inland into the Kalahari rather than reaching the sea."
+   },
+   {
+    "q": "What is the sum of the interior angles of a pentagon?",
+    "choices": [
+     "720°",
+     "480°",
+     "360°",
+     "540°"
+    ],
+    "answer": 3,
+    "fact": "A pentagon can be divided into three triangles."
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "questions": [
+   {
+    "q": "At what temperature does pure water freeze on the Celsius scale?",
+    "choices": [
+     "0 °C",
+     "32 °C",
+     "10 °C",
+     "100 °C"
+    ],
+    "answer": 0,
+    "fact": "On the Fahrenheit scale, water freezes at 32 degrees."
+   },
+   {
+    "q": "In \"Alice's Adventures in Wonderland,\" what does Alice follow down a hole?",
+    "choices": [
+     "A dormouse",
+     "A black cat",
+     "A caterpillar",
+     "A white rabbit"
+    ],
+    "answer": 3,
+    "fact": "Lewis Carroll's book was first published in 1865."
+   },
+   {
+    "q": "Which planet is farthest from the Sun?",
+    "choices": [
+     "Uranus",
+     "Neptune",
+     "Jupiter",
+     "Saturn"
+    ],
+    "answer": 1,
+    "fact": "Neptune was discovered in 1846 after its position was predicted mathematically."
+   },
+   {
+    "q": "In which country did the Industrial Revolution begin?",
+    "choices": [
+     "France",
+     "Great Britain",
+     "Germany",
+     "United States"
+    ],
+    "answer": 1,
+    "fact": "It began in the 1700s, driven by textile mills and steam power."
+   },
+   {
+    "q": "What does the Latin abbreviation \"etc.\" (et cetera) mean?",
+    "choices": [
+     "That is",
+     "And the rest",
+     "For example",
+     "Note well"
+    ],
+    "answer": 1,
+    "fact": "\"E.g.\" and \"i.e.\" also abbreviate Latin phrases."
+   },
+   {
+    "q": "Which Mexican painter is famous for her self-portraits and La Casa Azul?",
+    "choices": [
+     "Remedios Varo",
+     "Leonora Carrington",
+     "Frida Kahlo",
+     "Tina Modotti"
+    ],
+    "answer": 2,
+    "fact": "Kahlo was married to the muralist Diego Rivera."
+   },
+   {
+    "q": "Who wrote an algorithm for Charles Babbage's Analytical Engine in 1843?",
+    "choices": [
+     "Ada Lovelace",
+     "Mary Somerville",
+     "Hedy Lamarr",
+     "Grace Hopper"
+    ],
+    "answer": 0,
+    "fact": "Her notes described how the engine could compute Bernoulli numbers."
+   },
+   {
+    "q": "Which scientist is known as the father of modern taxonomy?",
+    "choices": [
+     "Carl Linnaeus",
+     "Charles Darwin",
+     "Gregor Mendel",
+     "Alfred Russel Wallace"
+    ],
+    "answer": 0,
+    "fact": "Linnaeus popularized two-part scientific names like Homo sapiens."
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "questions": [
+   {
+    "q": "What is the hardest substance in the human body?",
+    "choices": [
+     "Cartilage",
+     "Bone",
+     "Tooth enamel",
+     "Fingernail"
+    ],
+    "answer": 2,
+    "fact": "Enamel is mostly made of a mineral called hydroxyapatite."
+   },
+   {
+    "q": "In which sport can a batter hit a home run?",
+    "choices": [
+     "Soccer",
+     "Golf",
+     "Basketball",
+     "Baseball"
+    ],
+    "answer": 3,
+    "fact": "A home run lets the batter circle all the bases and score."
+   },
+   {
+    "q": "Who was the Roman goddess of love?",
+    "choices": [
+     "Juno",
+     "Diana",
+     "Minerva",
+     "Venus"
+    ],
+    "answer": 3,
+    "fact": "Her Greek counterpart was Aphrodite."
+   },
+   {
+    "q": "In 4/4 time, how many beats does a whole note last?",
+    "choices": [
+     "4",
+     "1",
+     "8",
+     "2"
+    ],
+    "answer": 0,
+    "fact": "A half note lasts two beats in 4/4 time."
+   },
+   {
+    "q": "Which spice is made from the dried inner bark of a tree?",
+    "choices": [
+     "Black pepper",
+     "Nutmeg",
+     "Clove",
+     "Cinnamon"
+    ],
+    "answer": 3,
+    "fact": "Cinnamon sticks are curled strips of dried inner bark."
+   },
+   {
+    "q": "Which element has the chemical symbol K?",
+    "choices": [
+     "Krypton",
+     "Potassium",
+     "Phosphorus",
+     "Calcium"
+    ],
+    "answer": 1,
+    "fact": "The symbol K comes from \"kalium\", the Latin name for potassium."
+   },
+   {
+    "q": "In what year did Constantinople fall to the Ottoman Turks?",
+    "choices": [
+     "1453",
+     "1492",
+     "1571",
+     "1204"
+    ],
+    "answer": 0,
+    "fact": "Sultan Mehmed II led the conquest."
+   },
+   {
+    "q": "What is the deepest lake in the world?",
+    "choices": [
+     "Lake Tanganyika",
+     "Caspian Sea",
+     "Lake Baikal",
+     "Lake Superior"
+    ],
+    "answer": 2,
+    "fact": "Lake Baikal, in Siberia, is more than 1,600 meters deep."
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "questions": [
+   {
+    "q": "In \"Charlotte's Web,\" what kind of animal is Charlotte?",
+    "choices": [
+     "Rat",
+     "Goose",
+     "Pig",
+     "Spider"
+    ],
+    "answer": 3,
+    "fact": "E.B. White's novel was published in 1952."
+   },
+   {
+    "q": "Which African animal has black-and-white stripes all over its body?",
+    "choices": [
+     "Penguin",
+     "Zebra",
+     "Tiger",
+     "Panda"
+    ],
+    "answer": 1,
+    "fact": "Each zebra's stripe pattern is unique."
+   },
+   {
+    "q": "In which part of the body is the smallest bone?",
+    "choices": [
+     "Nose",
+     "Finger",
+     "Ear",
+     "Toe"
+    ],
+    "answer": 2,
+    "fact": "The stapes, in the middle ear, is the smallest bone in the body."
+   },
+   {
+    "q": "Michelangelo's famous marble statue in Florence depicts which biblical figure?",
+    "choices": [
+     "Abraham",
+     "David",
+     "Noah",
+     "Moses"
+    ],
+    "answer": 1,
+    "fact": "Michelangelo carved David from a single block of marble."
+   },
+   {
+    "q": "What is the formula for the area of a circle?",
+    "choices": [
+     "2πr",
+     "πd",
+     "πr²",
+     "2πr²"
+    ],
+    "answer": 2,
+    "fact": "The circumference of a circle is 2πr."
+   },
+   {
+    "q": "Which clef is also called the G clef?",
+    "choices": [
+     "Tenor clef",
+     "Bass clef",
+     "Treble clef",
+     "Alto clef"
+    ],
+    "answer": 2,
+    "fact": "The bass clef is also called the F clef."
+   },
+   {
+    "q": "\"Brunch\" and \"smog\" are examples of what kind of word?",
+    "choices": [
+     "Portmanteau",
+     "Eponym",
+     "Oxymoron",
+     "Palindrome"
+    ],
+    "answer": 0,
+    "fact": "Lewis Carroll used \"portmanteau\" this way in \"Through the Looking-Glass\"."
+   },
+   {
+    "q": "Triton is the largest moon of which planet?",
+    "choices": [
+     "Jupiter",
+     "Uranus",
+     "Saturn",
+     "Neptune"
+    ],
+    "answer": 3,
+    "fact": "Triton orbits in the opposite direction to Neptune's rotation."
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "questions": [
+   {
+    "q": "In basketball, how many points is a shot from beyond the arc worth?",
+    "choices": [
+     "2",
+     "3",
+     "1",
+     "4"
+    ],
+    "answer": 1,
+    "fact": "The NBA introduced the three-point line in the 1979–80 season."
+   },
+   {
+    "q": "What is the main ingredient of an omelet?",
+    "choices": [
+     "Flour",
+     "Rice",
+     "Eggs",
+     "Potatoes"
+    ],
+    "answer": 2,
+    "fact": "The word \"omelette\" comes from French."
+   },
+   {
+    "q": "What is the name of King Arthur's sword?",
+    "choices": [
+     "Excalibur",
+     "Gram",
+     "Durendal",
+     "Joyeuse"
+    ],
+    "answer": 0,
+    "fact": "Durendal was the sword of Roland, a hero of French legend."
+   },
+   {
+    "q": "What kind of animal is a Komodo dragon?",
+    "choices": [
+     "Turtle",
+     "Snake",
+     "Crocodile",
+     "Lizard"
+    ],
+    "answer": 3,
+    "fact": "Komodo dragons live wild only on a few Indonesian islands."
+   },
+   {
+    "q": "What does \"CPU\" stand for in computing?",
+    "choices": [
+     "Core power unit",
+     "Central program utility",
+     "Computer power unit",
+     "Central processing unit"
+    ],
+    "answer": 3,
+    "fact": "The CPU carries out a program's instructions."
+   },
+   {
+    "q": "What does the Latin phrase \"carpe diem\" mean?",
+    "choices": [
+     "Live forever",
+     "Seize the day",
+     "Love conquers all",
+     "Know thyself"
+    ],
+    "answer": 1,
+    "fact": "The phrase comes from the Roman poet Horace."
+   },
+   {
+    "q": "Which of the Seven Wonders was a giant statue of the sun god Helios?",
+    "choices": [
+     "Mausoleum at Halicarnassus",
+     "Statue of Zeus at Olympia",
+     "Lighthouse of Alexandria",
+     "Colossus of Rhodes"
+    ],
+    "answer": 3,
+    "fact": "An earthquake toppled the Colossus in the 3rd century BC."
+   },
+   {
+    "q": "What is the sum of the whole numbers from 1 to 100?",
+    "choices": [
+     "5,000",
+     "4,950",
+     "10,100",
+     "5,050"
+    ],
+    "answer": 3,
+    "fact": "A young Carl Friedrich Gauss is said to have found this sum quickly."
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "questions": [
+   {
+    "q": "Which organ pumps blood around the body?",
+    "choices": [
+     "Lungs",
+     "Heart",
+     "Kidneys",
+     "Liver"
+    ],
+    "answer": 1,
+    "fact": "A resting adult heart usually beats 60 to 100 times a minute."
+   },
+   {
+    "q": "Which boy who never grows up lives in Neverland?",
+    "choices": [
+     "Oliver Twist",
+     "Pinocchio",
+     "Tom Sawyer",
+     "Peter Pan"
+    ],
+    "answer": 3,
+    "fact": "Peter Pan was created by the Scottish writer J.M. Barrie."
+   },
+   {
+    "q": "What is the chemical formula for table salt?",
+    "choices": [
+     "KCl",
+     "CaCO3",
+     "NaOH",
+     "NaCl"
+    ],
+    "answer": 3,
+    "fact": "Table salt is sodium chloride, made of sodium and chloride ions."
+   },
+   {
+    "q": "The cold soup gazpacho comes from which country?",
+    "choices": [
+     "Russia",
+     "Spain",
+     "Greece",
+     "Poland"
+    ],
+    "answer": 1,
+    "fact": "Gazpacho is a tomato-based soup from Andalusia."
+   },
+   {
+    "q": "In which sport is the Stanley Cup awarded?",
+    "choices": [
+     "Basketball",
+     "American football",
+     "Baseball",
+     "Ice hockey"
+    ],
+    "answer": 3,
+    "fact": "The Stanley Cup was first awarded in 1893."
+   },
+   {
+    "q": "Who was the Greek god of the underworld?",
+    "choices": [
+     "Dionysus",
+     "Hades",
+     "Ares",
+     "Hephaestus"
+    ],
+    "answer": 1,
+    "fact": "Hades' Roman counterpart was Pluto."
+   },
+   {
+    "q": "What is the capital of Burkina Faso?",
+    "choices": [
+     "Niamey",
+     "Lomé",
+     "Bamako",
+     "Ouagadougou"
+    ],
+    "answer": 3,
+    "fact": "Burkina Faso was called Upper Volta until 1984."
+   },
+   {
+    "q": "What will the Sun finally become after shedding its outer layers?",
+    "choices": [
+     "Pulsar",
+     "White dwarf",
+     "Black hole",
+     "Neutron star"
+    ],
+    "answer": 1,
+    "fact": "The Sun is not massive enough to become a black hole or neutron star."
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "questions": [
+   {
+    "q": "Which instrument has 88 black and white keys?",
+    "choices": [
+     "Trumpet",
+     "Harp",
+     "Violin",
+     "Piano"
+    ],
+    "answer": 3,
+    "fact": "A standard piano has 52 white keys and 36 black keys."
+   },
+   {
+    "q": "Which color do you get by mixing blue and yellow paint?",
+    "choices": [
+     "Orange",
+     "Pink",
+     "Purple",
+     "Green"
+    ],
+    "answer": 3,
+    "fact": "Green is a secondary color on the traditional color wheel."
+   },
+   {
+    "q": "Who led the Soviet Union during World War II?",
+    "choices": [
+     "Joseph Stalin",
+     "Leon Trotsky",
+     "Nikita Khrushchev",
+     "Vladimir Lenin"
+    ],
+    "answer": 0,
+    "fact": "Stalin led the Soviet Union from the 1920s until his death in 1953."
+   },
+   {
+    "q": "Which of these words is a palindrome?",
+    "choices": [
+     "Reader",
+     "Rocket",
+     "Racecar",
+     "Rewind"
+    ],
+    "answer": 2,
+    "fact": "A palindrome reads the same forward and backward, like \"level\"."
+   },
+   {
+    "q": "What is 2 to the power of 10?",
+    "choices": [
+     "1,000",
+     "2,048",
+     "512",
+     "1,024"
+    ],
+    "answer": 3,
+    "fact": "That is why a kilobyte was traditionally counted as 1,024 bytes."
+   },
+   {
+    "q": "Phobos and Deimos are moons of which planet?",
+    "choices": [
+     "Jupiter",
+     "Neptune",
+     "Mars",
+     "Saturn"
+    ],
+    "answer": 2,
+    "fact": "Phobos is slowly spiraling closer to Mars."
+   },
+   {
+    "q": "In Norse myth, which wolf is fated to kill Odin at Ragnarök?",
+    "choices": [
+     "Fenrir",
+     "Jörmungandr",
+     "Garmr",
+     "Sleipnir"
+    ],
+    "answer": 0,
+    "fact": "Jörmungandr is the giant sea serpent of Norse myth."
+   },
+   {
+    "q": "What is absolute zero on the Celsius scale?",
+    "choices": [
+     "−273.15 °C",
+     "−237.15 °C",
+     "−327.15 °C",
+     "−173.15 °C"
+    ],
+    "answer": 0,
+    "fact": "Absolute zero is 0 kelvin, the lowest possible temperature."
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "questions": [
+   {
+    "q": "What is the capital of the United Kingdom?",
+    "choices": [
+     "Edinburgh",
+     "London",
+     "Dublin",
+     "Manchester"
+    ],
+    "answer": 1,
+    "fact": "The River Thames flows through central London."
+   },
+   {
+    "q": "Who wrote \"Romeo and Juliet\"?",
+    "choices": [
+     "Jane Austen",
+     "Mark Twain",
+     "Charles Dickens",
+     "William Shakespeare"
+    ],
+    "answer": 3,
+    "fact": "The play is set in the Italian city of Verona."
+   },
+   {
+    "q": "What is the change from caterpillar to butterfly called?",
+    "choices": [
+     "Mitosis",
+     "Photosynthesis",
+     "Hibernation",
+     "Metamorphosis"
+    ],
+    "answer": 3,
+    "fact": "Inside the chrysalis, the caterpillar's body is reorganized into a butterfly."
+   },
+   {
+    "q": "How long is a marathon?",
+    "choices": [
+     "26 km",
+     "42.195 km",
+     "40 km",
+     "50 km"
+    ],
+    "answer": 1,
+    "fact": "A marathon is about 26.2 miles."
+   },
+   {
+    "q": "Who discovered penicillin in 1928?",
+    "choices": [
+     "Alexander Fleming",
+     "Louis Pasteur",
+     "Edward Jenner",
+     "Joseph Lister"
+    ],
+    "answer": 0,
+    "fact": "Fleming noticed a mold killing bacteria in a culture dish."
+   },
+   {
+    "q": "Which dance is typically written in 3/4 time?",
+    "choices": [
+     "Polka",
+     "Waltz",
+     "Tango",
+     "March"
+    ],
+    "answer": 1,
+    "fact": "A waltz has three beats in each bar, with the first beat stressed."
+   },
+   {
+    "q": "What does \"chiaroscuro\" describe in painting?",
+    "choices": [
+     "Painting on wet plaster",
+     "Decorating with gold leaf",
+     "Strong contrast of light and dark",
+     "Building images from dots"
+    ],
+    "answer": 2,
+    "fact": "Caravaggio was a master of dramatic chiaroscuro."
+   },
+   {
+    "q": "Manchego cheese comes from which country?",
+    "choices": [
+     "Spain",
+     "Italy",
+     "Portugal",
+     "Mexico"
+    ],
+    "answer": 0,
+    "fact": "Manchego is made from the milk of Manchega sheep in La Mancha."
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "questions": [
+   {
+    "q": "What do you call an animal that eats only plants?",
+    "choices": [
+     "Carnivore",
+     "Insectivore",
+     "Herbivore",
+     "Omnivore"
+    ],
+    "answer": 2,
+    "fact": "Cows, deer and rabbits are all herbivores."
+   },
+   {
+    "q": "What is the chemical formula for water?",
+    "choices": [
+     "H2O",
+     "CO2",
+     "O2",
+     "NaCl"
+    ],
+    "answer": 0,
+    "fact": "Each water molecule has two hydrogen atoms and one oxygen atom."
+   },
+   {
+    "q": "What is the capital of Australia?",
+    "choices": [
+     "Perth",
+     "Canberra",
+     "Melbourne",
+     "Sydney"
+    ],
+    "answer": 1,
+    "fact": "Canberra was purpose-built as a compromise between Sydney and Melbourne."
+   },
+   {
+    "q": "Which queen of Egypt allied with Mark Antony against Rome?",
+    "choices": [
+     "Hatshepsut",
+     "Nefertiti",
+     "Cleopatra",
+     "Boudica"
+    ],
+    "answer": 2,
+    "fact": "Cleopatra VII was the last active ruler of Ptolemaic Egypt."
+   },
+   {
+    "q": "In cricket, what does \"LBW\" stand for?",
+    "choices": [
+     "Leg before wicket",
+     "Left behind wicket",
+     "Long ball wide",
+     "Low bounce wide"
+    ],
+    "answer": 0,
+    "fact": "LBW is one of the ways a batter can be dismissed."
+   },
+   {
+    "q": "Which novel features the teenage narrator Holden Caulfield?",
+    "choices": [
+     "The Catcher in the Rye",
+     "The Outsiders",
+     "A Separate Peace",
+     "On the Road"
+    ],
+    "answer": 0,
+    "fact": "J.D. Salinger published \"The Catcher in the Rye\" in 1951."
+   },
+   {
+    "q": "Who painted \"Las Meninas\"?",
+    "choices": [
+     "Diego Velázquez",
+     "El Greco",
+     "Bartolomé Murillo",
+     "Francisco Goya"
+    ],
+    "answer": 0,
+    "fact": "Velázquez included himself at his easel in the painting."
+   },
+   {
+    "q": "What is the smallest perfect number?",
+    "choices": [
+     "12",
+     "28",
+     "6",
+     "1"
+    ],
+    "answer": 2,
+    "fact": "6 equals 1 + 2 + 3, the sum of its proper divisors."
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "questions": [
+   {
+    "q": "Which Norse god carries a mighty hammer?",
+    "choices": [
+     "Thor",
+     "Freya",
+     "Loki",
+     "Odin"
+    ],
+    "answer": 0,
+    "fact": "Thor's hammer is called Mjölnir."
+   },
+   {
+    "q": "How many letters are in the English alphabet?",
+    "choices": [
+     "28",
+     "24",
+     "30",
+     "26"
+    ],
+    "answer": 3,
+    "fact": "The five vowel letters are A, E, I, O and U."
+   },
+   {
+    "q": "How many bones are in a typical adult human body?",
+    "choices": [
+     "156",
+     "306",
+     "256",
+     "206"
+    ],
+    "answer": 3,
+    "fact": "Babies are born with more bones, and some of them fuse as they grow."
+   },
+   {
+    "q": "Who was the first human to travel into space?",
+    "choices": [
+     "Alan Shepard",
+     "Neil Armstrong",
+     "Yuri Gagarin",
+     "John Glenn"
+    ],
+    "answer": 2,
+    "fact": "Gagarin orbited Earth aboard Vostok 1 on April 12, 1961."
+   },
+   {
+    "q": "Gouda cheese originally comes from which country?",
+    "choices": [
+     "Netherlands",
+     "Denmark",
+     "Germany",
+     "Belgium"
+    ],
+    "answer": 0,
+    "fact": "Gouda is named after a city in the province of South Holland."
+   },
+   {
+    "q": "Who composed the opera \"The Magic Flute\"?",
+    "choices": [
+     "Giacomo Puccini",
+     "Richard Wagner",
+     "Giuseppe Verdi",
+     "Wolfgang Amadeus Mozart"
+    ],
+    "answer": 3,
+    "fact": "\"The Magic Flute\" premiered in Vienna in 1791."
+   },
+   {
+    "q": "In Dante's \"Divine Comedy,\" who guides Dante through Hell?",
+    "choices": [
+     "Virgil",
+     "Beatrice",
+     "Homer",
+     "Ovid"
+    ],
+    "answer": 0,
+    "fact": "Beatrice guides Dante through Paradise."
+   },
+   {
+    "q": "What is Euler's number e, to two decimal places?",
+    "choices": [
+     "1.62",
+     "3.14",
+     "1.41",
+     "2.72"
+    ],
+    "answer": 3,
+    "fact": "e is the base of the natural logarithm."
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "questions": [
+   {
+    "q": "Which instrument is used to measure temperature?",
+    "choices": [
+     "Thermometer",
+     "Barometer",
+     "Compass",
+     "Odometer"
+    ],
+    "answer": 0,
+    "fact": "A barometer measures air pressure."
+   },
+   {
+    "q": "Which frozen continent surrounds the South Pole?",
+    "choices": [
+     "Antarctica",
+     "Siberia",
+     "Iceland",
+     "Greenland"
+    ],
+    "answer": 0,
+    "fact": "Antarctica is the coldest continent on Earth."
+   },
+   {
+    "q": "Which wall, dividing a German city, fell in 1989?",
+    "choices": [
+     "Berlin Wall",
+     "Hadrian's Wall",
+     "Western Wall",
+     "Antonine Wall"
+    ],
+    "answer": 0,
+    "fact": "The Berlin Wall had divided East and West Berlin since 1961."
+   },
+   {
+    "q": "In chess, which piece can move only diagonally?",
+    "choices": [
+     "Rook",
+     "Knight",
+     "King",
+     "Bishop"
+    ],
+    "answer": 3,
+    "fact": "Each player starts with one bishop on a light square and one on a dark square."
+   },
+   {
+    "q": "What is the largest moon of Saturn?",
+    "choices": [
+     "Ganymede",
+     "Titan",
+     "Phobos",
+     "Europa"
+    ],
+    "answer": 1,
+    "fact": "Titan has a thick atmosphere made mostly of nitrogen."
+   },
+   {
+    "q": "Which fruit is used in a classic tarte Tatin?",
+    "choices": [
+     "Peaches",
+     "Apples",
+     "Cherries",
+     "Pears"
+    ],
+    "answer": 1,
+    "fact": "A tarte Tatin is baked upside down and then turned out."
+   },
+   {
+    "q": "Who composed the \"Brandenburg Concertos\"?",
+    "choices": [
+     "George Frideric Handel",
+     "Antonio Vivaldi",
+     "Johann Sebastian Bach",
+     "Georg Philipp Telemann"
+    ],
+    "answer": 2,
+    "fact": "Bach dedicated them to the Margrave of Brandenburg in 1721."
+   },
+   {
+    "q": "What is the study of fungi called?",
+    "choices": [
+     "Ornithology",
+     "Entomology",
+     "Herpetology",
+     "Mycology"
+    ],
+    "answer": 3,
+    "fact": "Entomology is the study of insects."
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "questions": [
+   {
+    "q": "About how long does Earth take to orbit the Sun once?",
+    "choices": [
+     "365 days",
+     "24 hours",
+     "30 days",
+     "100 days"
+    ],
+    "answer": 0,
+    "fact": "The extra quarter of a day is why a leap day is added about every four years."
+   },
+   {
+    "q": "Which is the largest continent by area?",
+    "choices": [
+     "Europe",
+     "Asia",
+     "North America",
+     "Africa"
+    ],
+    "answer": 1,
+    "fact": "Asia covers about 30% of Earth's land area."
+   },
+   {
+    "q": "What is the Japanese art of paper folding called?",
+    "choices": [
+     "Calligraphy",
+     "Ikebana",
+     "Bonsai",
+     "Origami"
+    ],
+    "answer": 3,
+    "fact": "Ikebana is the Japanese art of flower arranging."
+   },
+   {
+    "q": "What is the colored part of the eye called?",
+    "choices": [
+     "Iris",
+     "Cornea",
+     "Retina",
+     "Pupil"
+    ],
+    "answer": 0,
+    "fact": "The pupil is the opening in the center of the iris."
+   },
+   {
+    "q": "Which alphabet is used to write Russian?",
+    "choices": [
+     "Arabic",
+     "Cyrillic",
+     "Greek",
+     "Latin"
+    ],
+    "answer": 1,
+    "fact": "Cyrillic is named after the 9th-century missionary Saint Cyril."
+   },
+   {
+    "q": "In Norse myth, to which hall are warriors chosen by Odin taken?",
+    "choices": [
+     "Midgard",
+     "Valhalla",
+     "Muspelheim",
+     "Jotunheim"
+    ],
+    "answer": 1,
+    "fact": "Valkyries were said to choose which slain warriors went to Valhalla."
+   },
+   {
+    "q": "How many sharps are in the key signature of D major?",
+    "choices": [
+     "1",
+     "2",
+     "4",
+     "3"
+    ],
+    "answer": 1,
+    "fact": "The two sharps in D major are F♯ and C♯."
+   },
+   {
+    "q": "In calculus, what is the derivative of x²?",
+    "choices": [
+     "2x²",
+     "x²/2",
+     "x",
+     "2x"
+    ],
+    "answer": 3,
+    "fact": "The power rule gives the derivative of xⁿ as nxⁿ⁻¹."
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "questions": [
+   {
+    "q": "Raisins are dried versions of which fruit?",
+    "choices": [
+     "Grapes",
+     "Apricots",
+     "Figs",
+     "Plums"
+    ],
+    "answer": 0,
+    "fact": "Dried plums are called prunes."
+   },
+   {
+    "q": "Which explorer sailed west from Spain in 1492 and reached the Americas?",
+    "choices": [
+     "Ferdinand Magellan",
+     "Christopher Columbus",
+     "James Cook",
+     "Vasco da Gama"
+    ],
+    "answer": 1,
+    "fact": "Columbus's fleet included the Niña, the Pinta and the Santa María."
+   },
+   {
+    "q": "What is the largest living species of bird?",
+    "choices": [
+     "Emu",
+     "Andean condor",
+     "Wandering albatross",
+     "Common ostrich"
+    ],
+    "answer": 3,
+    "fact": "Ostriches cannot fly, but they can run at around 70 km/h."
+   },
+   {
+    "q": "Which gas makes up most of Earth's atmosphere?",
+    "choices": [
+     "Argon",
+     "Carbon dioxide",
+     "Nitrogen",
+     "Oxygen"
+    ],
+    "answer": 2,
+    "fact": "Nitrogen makes up about 78% of dry air."
+   },
+   {
+    "q": "Who solved the riddle of the Sphinx?",
+    "choices": [
+     "Theseus",
+     "Jason",
+     "Heracles",
+     "Oedipus"
+    ],
+    "answer": 3,
+    "fact": "The riddle asked what walks on four legs, then two, then three."
+   },
+   {
+    "q": "Which small organ stores bile?",
+    "choices": [
+     "Appendix",
+     "Pancreas",
+     "Gallbladder",
+     "Spleen"
+    ],
+    "answer": 2,
+    "fact": "Bile is made by the liver and helps digest fats."
+   },
+   {
+    "q": "What does the German loanword \"schadenfreude\" mean?",
+    "choices": [
+     "Joy at another's misfortune",
+     "Longing to travel",
+     "Cozy contentment",
+     "Fear of missing out"
+    ],
+    "answer": 0,
+    "fact": "It combines \"Schaden\" (harm) and \"Freude\" (joy)."
+   },
+   {
+    "q": "Who narrates F. Scott Fitzgerald's \"The Great Gatsby\"?",
+    "choices": [
+     "George Wilson",
+     "Tom Buchanan",
+     "Nick Carraway",
+     "Jay Gatsby"
+    ],
+    "answer": 2,
+    "fact": "\"The Great Gatsby\" was published in 1925."
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "questions": [
+   {
+    "q": "The Tour de France is a famous race in which sport?",
+    "choices": [
+     "Sailing",
+     "Motor racing",
+     "Cycling",
+     "Running"
+    ],
+    "answer": 2,
+    "fact": "The Tour de France was first held in 1903."
+   },
+   {
+    "q": "In \"The Wonderful Wizard of Oz,\" what is the name of Dorothy's dog?",
+    "choices": [
+     "Rex",
+     "Fido",
+     "Toto",
+     "Spot"
+    ],
+    "answer": 2,
+    "fact": "L. Frank Baum's book was first published in 1900."
+   },
+   {
+    "q": "Which artist painted \"The Scream\"?",
+    "choices": [
+     "Edvard Munch",
+     "Wassily Kandinsky",
+     "Gustav Klimt",
+     "Egon Schiele"
+    ],
+    "answer": 0,
+    "fact": "Munch made several versions of \"The Scream\", the first in 1893."
+   },
+   {
+    "q": "What is the smallest country in the world by area?",
+    "choices": [
+     "Vatican City",
+     "San Marino",
+     "Liechtenstein",
+     "Monaco"
+    ],
+    "answer": 0,
+    "fact": "Vatican City is entirely surrounded by the city of Rome."
+   },
+   {
+    "q": "From which language does the word \"tsunami\" come?",
+    "choices": [
+     "Japanese",
+     "Hawaiian",
+     "Korean",
+     "Indonesian"
+    ],
+    "answer": 0,
+    "fact": "\"Tsunami\" means \"harbor wave\" in Japanese."
+   },
+   {
+    "q": "Who wrote the \"Ninety-five Theses\" in 1517?",
+    "choices": [
+     "John Calvin",
+     "Erasmus",
+     "Henry VIII",
+     "Martin Luther"
+    ],
+    "answer": 3,
+    "fact": "Luther's theses helped spark the Protestant Reformation."
+   },
+   {
+    "q": "Which planet has the shortest day in our solar system?",
+    "choices": [
+     "Earth",
+     "Saturn",
+     "Mercury",
+     "Jupiter"
+    ],
+    "answer": 3,
+    "fact": "Jupiter spins once in just under 10 hours."
+   },
+   {
+    "q": "The aria \"Nessun dorma\" comes from which opera?",
+    "choices": [
+     "La Bohème",
+     "Madama Butterfly",
+     "Tosca",
+     "Turandot"
+    ],
+    "answer": 3,
+    "fact": "Puccini died before he could finish \"Turandot\"."
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "questions": [
+   {
+    "q": "Which of these materials is attracted to a magnet?",
+    "choices": [
+     "Wood",
+     "Plastic",
+     "Iron",
+     "Glass"
+    ],
+    "answer": 2,
+    "fact": "Iron, nickel and cobalt are the common magnetic metals."
+   },
+   {
+    "q": "What is 7 × 8?",
+    "choices": [
+     "56",
+     "58",
+     "54",
+     "64"
+    ],
+    "answer": 0,
+    "fact": "A memory trick: 5, 6, 7, 8 gives 56 = 7 × 8."
+   },
+   {
+    "q": "Which Greek hero's only weak spot was his heel?",
+    "choices": [
+     "Achilles",
+     "Perseus",
+     "Heracles",
+     "Odysseus"
+    ],
+    "answer": 0,
+    "fact": "The Achilles tendon is named after him."
+   },
+   {
+    "q": "Risotto is traditionally made with which ingredient?",
+    "choices": [
+     "Barley",
+     "Couscous",
+     "Pasta",
+     "Rice"
+    ],
+    "answer": 3,
+    "fact": "Arborio and Carnaroli are popular rice varieties for risotto."
+   },
+   {
+    "q": "What is the longest bone in the human body?",
+    "choices": [
+     "Fibula",
+     "Femur",
+     "Humerus",
+     "Tibia"
+    ],
+    "answer": 1,
+    "fact": "The femur is the thigh bone."
+   },
+   {
+    "q": "In which country did judo originate?",
+    "choices": [
+     "Korea",
+     "China",
+     "Japan",
+     "Brazil"
+    ],
+    "answer": 2,
+    "fact": "Kanō Jigorō founded judo in 1882."
+   },
+   {
+    "q": "Which African country was formerly known as Abyssinia?",
+    "choices": [
+     "Ethiopia",
+     "Sudan",
+     "Somalia",
+     "Eritrea"
+    ],
+    "answer": 0,
+    "fact": "Addis Ababa is the capital of Ethiopia."
+   },
+   {
+    "q": "What kind of animal is New Zealand's tuatara?",
+    "choices": [
+     "Mammal",
+     "Amphibian",
+     "Bird",
+     "Reptile"
+    ],
+    "answer": 3,
+    "fact": "Tuataras are the only living members of the reptile order Rhynchocephalia."
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "questions": [
+   {
+    "q": "Which gas do humans need to breathe in to stay alive?",
+    "choices": [
+     "Neon",
+     "Carbon dioxide",
+     "Helium",
+     "Oxygen"
+    ],
+    "answer": 3,
+    "fact": "Oxygen makes up about 21% of Earth's air."
+   },
+   {
+    "q": "How many degrees are in a right angle?",
+    "choices": [
+     "90",
+     "45",
+     "180",
+     "360"
+    ],
+    "answer": 0,
+    "fact": "Two right angles together make a straight line of 180 degrees."
+   },
+   {
+    "q": "In tennis, what is a score of zero called?",
+    "choices": [
+     "Duck",
+     "Blank",
+     "Nil",
+     "Love"
+    ],
+    "answer": 3,
+    "fact": "In cricket, a batter out for zero is said to score a \"duck\"."
+   },
+   {
+    "q": "Michelangelo painted the ceiling of which chapel?",
+    "choices": [
+     "Brancacci Chapel",
+     "Sistine Chapel",
+     "Sainte-Chapelle",
+     "Scrovegni Chapel"
+    ],
+    "answer": 1,
+    "fact": "Michelangelo painted the ceiling between 1508 and 1512."
+   },
+   {
+    "q": "What is the only marsupial native to the United States and Canada?",
+    "choices": [
+     "Raccoon",
+     "Skunk",
+     "Armadillo",
+     "Virginia opossum"
+    ],
+    "answer": 3,
+    "fact": "Opossums may \"play dead\" when threatened."
+   },
+   {
+    "q": "Which spice comes from the dried stigmas of a crocus flower?",
+    "choices": [
+     "Paprika",
+     "Cardamom",
+     "Turmeric",
+     "Saffron"
+    ],
+    "answer": 3,
+    "fact": "It takes many thousands of crocus flowers to make a kilogram of saffron."
+   },
+   {
+    "q": "The Rosetta Stone was key to deciphering which writing system?",
+    "choices": [
+     "Linear B",
+     "Egyptian hieroglyphs",
+     "Cuneiform",
+     "Maya script"
+    ],
+    "answer": 1,
+    "fact": "Jean-François Champollion announced his breakthrough in 1822."
+   },
+   {
+    "q": "Which Russian author wrote \"Dead Souls\"?",
+    "choices": [
+     "Nikolai Gogol",
+     "Alexander Pushkin",
+     "Ivan Turgenev",
+     "Mikhail Bulgakov"
+    ],
+    "answer": 0,
+    "fact": "\"Dead Souls\" was first published in 1842."
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "questions": [
+   {
+    "q": "Which creature in Greek myth had snakes for hair?",
+    "choices": [
+     "Cyclops",
+     "Medusa",
+     "Siren",
+     "Minotaur"
+    ],
+    "answer": 1,
+    "fact": "Anyone who looked at Medusa was said to turn to stone."
+   },
+   {
+    "q": "Which wall was built to protect ancient Chinese states from northern invaders?",
+    "choices": [
+     "Hadrian's Wall",
+     "Berlin Wall",
+     "Great Wall of China",
+     "Western Wall"
+    ],
+    "answer": 2,
+    "fact": "Many of today's surviving sections were built during the Ming dynasty."
+   },
+   {
+    "q": "What was the main language of ancient Rome?",
+    "choices": [
+     "Etruscan",
+     "Latin",
+     "Italian",
+     "Gaelic"
+    ],
+    "answer": 1,
+    "fact": "Latin gave rise to the Romance languages, including Spanish and French."
+   },
+   {
+    "q": "How many planets are in our solar system?",
+    "choices": [
+     "8",
+     "10",
+     "9",
+     "7"
+    ],
+    "answer": 0,
+    "fact": "Pluto was reclassified as a dwarf planet in 2006."
+   },
+   {
+    "q": "How many symphonies did Beethoven complete?",
+    "choices": [
+     "9",
+     "12",
+     "7",
+     "5"
+    ],
+    "answer": 0,
+    "fact": "Beethoven's Ninth Symphony includes the \"Ode to Joy\"."
+   },
+   {
+    "q": "Which artist is famous for paintings of Campbell's Soup cans?",
+    "choices": [
+     "Jasper Johns",
+     "Roy Lichtenstein",
+     "Keith Haring",
+     "Andy Warhol"
+    ],
+    "answer": 3,
+    "fact": "Warhol was a leading figure of the Pop Art movement."
+   },
+   {
+    "q": "Which bone in the neck does not form a joint with any other bone?",
+    "choices": [
+     "Patella",
+     "Coccyx",
+     "Stapes",
+     "Hyoid"
+    ],
+    "answer": 3,
+    "fact": "The hyoid bone supports the tongue."
+   },
+   {
+    "q": "What is the golden ratio, approximately?",
+    "choices": [
+     "1.732",
+     "1.618",
+     "1.414",
+     "2.236"
+    ],
+    "answer": 1,
+    "fact": "Ratios of consecutive Fibonacci numbers get closer and closer to it."
+   }
+  ]
+ },
+ {
+  "id": 51,
+  "questions": [
+   {
+    "q": "The Statue of Liberty stands in which city?",
+    "choices": [
+     "Washington, D.C.",
+     "Boston",
+     "New York",
+     "Philadelphia"
+    ],
+    "answer": 2,
+    "fact": "The statue was a gift from France, dedicated in 1886."
+   },
+   {
+    "q": "Who wrote the \"Harry Potter\" books?",
+    "choices": [
+     "Roald Dahl",
+     "J.K. Rowling",
+     "C.S. Lewis",
+     "Philip Pullman"
+    ],
+    "answer": 1,
+    "fact": "The first Harry Potter book was published in 1997."
+   },
+   {
+    "q": "Koalas feed almost entirely on the leaves of which tree?",
+    "choices": [
+     "Acacia",
+     "Bamboo",
+     "Eucalyptus",
+     "Oak"
+    ],
+    "answer": 2,
+    "fact": "Koalas sleep for most of the day, which helps them save energy."
+   },
+   {
+    "q": "The rice dish paella comes from which country?",
+    "choices": [
+     "Spain",
+     "Mexico",
+     "Italy",
+     "Portugal"
+    ],
+    "answer": 0,
+    "fact": "Paella originated in the Valencia region."
+   },
+   {
+    "q": "What is a word that imitates a sound, like \"buzz\" or \"sizzle\"?",
+    "choices": [
+     "Hyperbole",
+     "Onomatopoeia",
+     "Alliteration",
+     "Metaphor"
+    ],
+    "answer": 1,
+    "fact": "\"Cuckoo\" and \"hiccup\" are also onomatopoeic words."
+   },
+   {
+    "q": "What is the SI unit of frequency?",
+    "choices": [
+     "Joule",
+     "Hertz",
+     "Newton",
+     "Pascal"
+    ],
+    "answer": 1,
+    "fact": "One hertz equals one cycle per second."
+   },
+   {
+    "q": "What is the final event of the men's decathlon?",
+    "choices": [
+     "Javelin throw",
+     "1500 meters",
+     "400 meters",
+     "Pole vault"
+    ],
+    "answer": 1,
+    "fact": "The decathlon is held over two consecutive days."
+   },
+   {
+    "q": "Which Titan was condemned to hold up the sky?",
+    "choices": [
+     "Hyperion",
+     "Atlas",
+     "Cronus",
+     "Prometheus"
+    ],
+    "answer": 1,
+    "fact": "Atlas was a son of the Titan Iapetus and a brother of Prometheus."
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "questions": [
+   {
+    "q": "Which country has a red maple leaf on its flag?",
+    "choices": [
+     "Canada",
+     "Lebanon",
+     "Japan",
+     "Switzerland"
+    ],
+    "answer": 0,
+    "fact": "Canada adopted its maple leaf flag in 1965."
+   },
+   {
+    "q": "What is a preserved body from ancient Egypt called?",
+    "choices": [
+     "Skeleton",
+     "Mummy",
+     "Fossil",
+     "Statue"
+    ],
+    "answer": 1,
+    "fact": "Egyptian embalmers dried bodies using a salt called natron."
+   },
+   {
+    "q": "What is a \"shooting star\" really?",
+    "choices": [
+     "A distant planet",
+     "An exploding star",
+     "A comet",
+     "A meteor"
+    ],
+    "answer": 3,
+    "fact": "Meteors are small space rocks burning up in Earth's atmosphere."
+   },
+   {
+    "q": "What does the Italian musical term \"forte\" mean?",
+    "choices": [
+     "Slow",
+     "Loud",
+     "Fast",
+     "Soft"
+    ],
+    "answer": 1,
+    "fact": "\"Piano\" means soft, which gave the pianoforte its name."
+   },
+   {
+    "q": "How many chromosomes does a typical human body cell contain?",
+    "choices": [
+     "48",
+     "23",
+     "44",
+     "46"
+    ],
+    "answer": 3,
+    "fact": "Human egg and sperm cells each carry 23 chromosomes."
+   },
+   {
+    "q": "In which city is James Joyce's \"Ulysses\" set?",
+    "choices": [
+     "Trieste",
+     "Paris",
+     "Dublin",
+     "London"
+    ],
+    "answer": 2,
+    "fact": "The novel takes place on June 16, 1904, now celebrated as Bloomsday."
+   },
+   {
+    "q": "The Webb Ellis Cup is awarded in which sport?",
+    "choices": [
+     "Soccer",
+     "Cricket",
+     "Rugby league",
+     "Rugby union"
+    ],
+    "answer": 3,
+    "fact": "It is the trophy for the Rugby World Cup."
+   },
+   {
+    "q": "In Greek myth, who killed the Minotaur?",
+    "choices": [
+     "Jason",
+     "Perseus",
+     "Theseus",
+     "Bellerophon"
+    ],
+    "answer": 2,
+    "fact": "Ariadne helped Theseus escape the Labyrinth with a ball of thread."
+   }
+  ]
+ },
+ {
+  "id": 53,
+  "questions": [
+   {
+    "q": "What kind of word names a person, place or thing?",
+    "choices": [
+     "Adverb",
+     "Adjective",
+     "Verb",
+     "Noun"
+    ],
+    "answer": 3,
+    "fact": "Proper nouns, like \"London\", begin with a capital letter."
+   },
+   {
+    "q": "What is the largest animal alive today?",
+    "choices": [
+     "Whale shark",
+     "African elephant",
+     "Blue whale",
+     "Giraffe"
+    ],
+    "answer": 2,
+    "fact": "Blue whales can grow to around 30 meters (about 100 feet) long."
+   },
+   {
+    "q": "At sea level, water boils at what temperature in Fahrenheit?",
+    "choices": [
+     "100 °F",
+     "212 °F",
+     "180 °F",
+     "200 °F"
+    ],
+    "answer": 1,
+    "fact": "212 °F is the same as 100 °C."
+   },
+   {
+    "q": "What is the winged horse of Greek mythology called?",
+    "choices": [
+     "Pegasus",
+     "Bucephalus",
+     "Arion",
+     "Sleipnir"
+    ],
+    "answer": 0,
+    "fact": "Pegasus sprang from the body of Medusa when Perseus beheaded her."
+   },
+   {
+    "q": "Roquefort cheese comes from which country?",
+    "choices": [
+     "France",
+     "Switzerland",
+     "Italy",
+     "Spain"
+    ],
+    "answer": 0,
+    "fact": "Roquefort is made from sheep's milk and aged in caves."
+   },
+   {
+    "q": "Who painted \"The Birth of Venus\"?",
+    "choices": [
+     "Sandro Botticelli",
+     "Raphael",
+     "Titian",
+     "Caravaggio"
+    ],
+    "answer": 0,
+    "fact": "\"The Birth of Venus\" hangs in the Uffizi Gallery in Florence."
+   },
+   {
+    "q": "Who composed the opera \"The Barber of Seville\" (1816)?",
+    "choices": [
+     "Gaetano Donizetti",
+     "Giuseppe Verdi",
+     "Wolfgang Amadeus Mozart",
+     "Gioachino Rossini"
+    ],
+    "answer": 3,
+    "fact": "Mozart's \"The Marriage of Figaro\" features several of the same characters."
+   },
+   {
+    "q": "How many faces does a regular dodecahedron have?",
+    "choices": [
+     "20",
+     "12",
+     "10",
+     "8"
+    ],
+    "answer": 1,
+    "fact": "A regular icosahedron has 20 faces."
+   }
+  ]
+ },
+ {
+  "id": 54,
+  "questions": [
+   {
+    "q": "Which planet is famous for its wide, bright rings?",
+    "choices": [
+     "Venus",
+     "Saturn",
+     "Mercury",
+     "Mars"
+    ],
+    "answer": 1,
+    "fact": "Saturn's rings are made mostly of chunks of ice, with some rock and dust."
+   },
+   {
+    "q": "What do honeybees make from flower nectar?",
+    "choices": [
+     "Honey",
+     "Sap",
+     "Pollen",
+     "Silk"
+    ],
+    "answer": 0,
+    "fact": "Bees store honey in hexagonal wax cells to feed the colony."
+   },
+   {
+    "q": "How many teeth does a typical adult have, counting wisdom teeth?",
+    "choices": [
+     "36",
+     "24",
+     "28",
+     "32"
+    ],
+    "answer": 3,
+    "fact": "Children have 20 primary, or baby, teeth."
+   },
+   {
+    "q": "Which Shakespeare play contains the line \"To be, or not to be\"?",
+    "choices": [
+     "Othello",
+     "Hamlet",
+     "Macbeth",
+     "King Lear"
+    ],
+    "answer": 1,
+    "fact": "Hamlet is the Prince of Denmark."
+   },
+   {
+    "q": "What is the capital of New Zealand?",
+    "choices": [
+     "Wellington",
+     "Christchurch",
+     "Dunedin",
+     "Auckland"
+    ],
+    "answer": 0,
+    "fact": "Wellington sits at the southern tip of New Zealand's North Island."
+   },
+   {
+    "q": "How many edges does a cube have?",
+    "choices": [
+     "6",
+     "8",
+     "10",
+     "12"
+    ],
+    "answer": 3,
+    "fact": "A cube also has 6 faces and 8 vertices."
+   },
+   {
+    "q": "Which Italian cheese is traditionally used in tiramisu?",
+    "choices": [
+     "Ricotta",
+     "Gorgonzola",
+     "Mascarpone",
+     "Pecorino"
+    ],
+    "answer": 2,
+    "fact": "Tiramisu layers coffee-soaked ladyfingers with mascarpone cream."
+   },
+   {
+    "q": "How many players per team are on the field in Australian rules football?",
+    "choices": [
+     "18",
+     "15",
+     "11",
+     "20"
+    ],
+    "answer": 0,
+    "fact": "Australian rules football is played on a large oval field."
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "questions": [
+   {
+    "q": "What is the perimeter of a square with 5 cm sides?",
+    "choices": [
+     "15 cm",
+     "25 cm",
+     "20 cm",
+     "10 cm"
+    ],
+    "answer": 2,
+    "fact": "The same square has an area of 25 square centimeters."
+   },
+   {
+    "q": "Who was the first President of the United States?",
+    "choices": [
+     "John Adams",
+     "Abraham Lincoln",
+     "Thomas Jefferson",
+     "George Washington"
+    ],
+    "answer": 3,
+    "fact": "Washington took office as president in 1789."
+   },
+   {
+    "q": "Which planet has a giant storm called the Great Red Spot?",
+    "choices": [
+     "Neptune",
+     "Jupiter",
+     "Mars",
+     "Saturn"
+    ],
+    "answer": 1,
+    "fact": "The Great Red Spot is a storm wider than Earth."
+   },
+   {
+    "q": "What is the bending of light as it passes from air into water called?",
+    "choices": [
+     "Refraction",
+     "Diffraction",
+     "Reflection",
+     "Absorption"
+    ],
+    "answer": 0,
+    "fact": "Refraction makes a straw look bent in a glass of water."
+   },
+   {
+    "q": "Who sculpted \"The Thinker\"?",
+    "choices": [
+     "Auguste Rodin",
+     "Donatello",
+     "Michelangelo",
+     "Constantin Brâncuși"
+    ],
+    "answer": 0,
+    "fact": "\"The Thinker\" began as part of Rodin's \"The Gates of Hell\"."
+   },
+   {
+    "q": "Who wrote \"The Canterbury Tales\"?",
+    "choices": [
+     "William Langland",
+     "Edmund Spenser",
+     "John Milton",
+     "Geoffrey Chaucer"
+    ],
+    "answer": 3,
+    "fact": "Chaucer's pilgrims travel to Thomas Becket's shrine at Canterbury."
+   },
+   {
+    "q": "What is the capital of Mongolia?",
+    "choices": [
+     "Almaty",
+     "Ulaanbaatar",
+     "Bishkek",
+     "Tashkent"
+    ],
+    "answer": 1,
+    "fact": "Ulaanbaatar is often described as the coldest national capital."
+   },
+   {
+    "q": "In baseball, how far apart are the bases?",
+    "choices": [
+     "80 feet",
+     "90 feet",
+     "100 feet",
+     "60 feet"
+    ],
+    "answer": 1,
+    "fact": "The pitcher's rubber is 60 feet 6 inches from home plate."
+   }
+  ]
+ },
+ {
+  "id": 56,
+  "questions": [
+   {
+    "q": "What is the fastest land animal?",
+    "choices": [
+     "Lion",
+     "Horse",
+     "Pronghorn",
+     "Cheetah"
+    ],
+    "answer": 3,
+    "fact": "A cheetah can sprint at around 100 km/h (over 60 mph) in short bursts."
+   },
+   {
+    "q": "What kind of food is a baguette?",
+    "choices": [
+     "Cheese",
+     "Soup",
+     "Bread",
+     "Sausage"
+    ],
+    "answer": 2,
+    "fact": "In 2022, UNESCO added the craft of the French baguette to its heritage list."
+   },
+   {
+    "q": "What does \"RSVP\" on an invitation ask you to do?",
+    "choices": [
+     "Dress formally",
+     "Arrive early",
+     "Reply",
+     "Bring a gift"
+    ],
+    "answer": 2,
+    "fact": "RSVP stands for the French \"répondez s'il vous plaît\"."
+   },
+   {
+    "q": "Which organs filter the blood to make urine?",
+    "choices": [
+     "Liver",
+     "Spleen",
+     "Kidneys",
+     "Pancreas"
+    ],
+    "answer": 2,
+    "fact": "Most people have two kidneys, each about the size of a fist."
+   },
+   {
+    "q": "The Hundred Years' War was fought mainly between England and which country?",
+    "choices": [
+     "Spain",
+     "France",
+     "Scotland",
+     "Netherlands"
+    ],
+    "answer": 1,
+    "fact": "Despite its name, the war lasted 116 years, from 1337 to 1453."
+   },
+   {
+    "q": "What is the most abundant element in Earth's crust by mass?",
+    "choices": [
+     "Aluminum",
+     "Oxygen",
+     "Iron",
+     "Silicon"
+    ],
+    "answer": 1,
+    "fact": "Oxygen makes up nearly half of the crust's mass."
+   },
+   {
+    "q": "What is the boundary around a black hole from which nothing can escape?",
+    "choices": [
+     "Accretion disk",
+     "Event horizon",
+     "Singularity",
+     "Photon sphere"
+    ],
+    "answer": 1,
+    "fact": "Not even light can escape from inside the event horizon."
+   },
+   {
+    "q": "The Strait of Malacca separates the Malay Peninsula from which island?",
+    "choices": [
+     "Borneo",
+     "Sumatra",
+     "Java",
+     "Sulawesi"
+    ],
+    "answer": 1,
+    "fact": "The strait links the Andaman Sea with the South China Sea."
+   }
+  ]
+ },
+ {
+  "id": 57,
+  "questions": [
+   {
+    "q": "What is the capital of France?",
+    "choices": [
+     "Marseille",
+     "Lyon",
+     "Paris",
+     "Nice"
+    ],
+    "answer": 2,
+    "fact": "The Eiffel Tower in Paris was completed in 1889."
+   },
+   {
+    "q": "How many sides does a hexagon have?",
+    "choices": [
+     "7",
+     "5",
+     "8",
+     "6"
+    ],
+    "answer": 3,
+    "fact": "Honeybees build the cells of their honeycomb as hexagons."
+   },
+   {
+    "q": "In what year did World War II end?",
+    "choices": [
+     "1950",
+     "1945",
+     "1939",
+     "1918"
+    ],
+    "answer": 1,
+    "fact": "Japan formally surrendered on September 2, 1945."
+   },
+   {
+    "q": "How many players per team are on an indoor volleyball court?",
+    "choices": [
+     "5",
+     "6",
+     "9",
+     "7"
+    ],
+    "answer": 1,
+    "fact": "Beach volleyball is usually played with two players per side."
+   },
+   {
+    "q": "Which part of the brain is chiefly responsible for balance and coordination?",
+    "choices": [
+     "Amygdala",
+     "Frontal lobe",
+     "Cerebellum",
+     "Hippocampus"
+    ],
+    "answer": 2,
+    "fact": "\"Cerebellum\" means \"little brain\" in Latin."
+   },
+   {
+    "q": "Éclairs are made with what kind of pastry?",
+    "choices": [
+     "Filo pastry",
+     "Choux pastry",
+     "Shortcrust pastry",
+     "Puff pastry"
+    ],
+    "answer": 1,
+    "fact": "Choux pastry puffs up from steam as it bakes."
+   },
+   {
+    "q": "Which particle did James Chadwick discover in 1932?",
+    "choices": [
+     "Muon",
+     "Electron",
+     "Neutron",
+     "Proton"
+    ],
+    "answer": 2,
+    "fact": "Chadwick won the 1935 Nobel Prize in Physics for the discovery."
+   },
+   {
+    "q": "Who wrote the epic poem \"Paradise Lost\"?",
+    "choices": [
+     "John Donne",
+     "Geoffrey Chaucer",
+     "Edmund Spenser",
+     "John Milton"
+    ],
+    "answer": 3,
+    "fact": "Milton was blind by the time he composed \"Paradise Lost\"."
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "questions": [
+   {
+    "q": "What do giant pandas mainly eat?",
+    "choices": [
+     "Insects",
+     "Bamboo",
+     "Fish",
+     "Eucalyptus leaves"
+    ],
+    "answer": 1,
+    "fact": "Bamboo makes up about 99% of a giant panda's diet."
+   },
+   {
+    "q": "What is the highest mountain on Earth above sea level?",
+    "choices": [
+     "Mont Blanc",
+     "Kilimanjaro",
+     "Mount Everest",
+     "K2"
+    ],
+    "answer": 2,
+    "fact": "Everest lies on the border between Nepal and China."
+   },
+   {
+    "q": "In Greek myth, who flew too close to the Sun on wings of wax?",
+    "choices": [
+     "Perseus",
+     "Icarus",
+     "Daedalus",
+     "Theseus"
+    ],
+    "answer": 1,
+    "fact": "Icarus's father, Daedalus, made the wings."
+   },
+   {
+    "q": "Who wrote \"The Cat in the Hat\"?",
+    "choices": [
+     "Dr. Seuss",
+     "Shel Silverstein",
+     "Eric Carle",
+     "Maurice Sendak"
+    ],
+    "answer": 0,
+    "fact": "Dr. Seuss was the pen name of Theodor Seuss Geisel."
+   },
+   {
+    "q": "Which blood type is known as the universal donor for red cells?",
+    "choices": [
+     "B positive",
+     "AB positive",
+     "O negative",
+     "A negative"
+    ],
+    "answer": 2,
+    "fact": "AB positive is known as the universal recipient."
+   },
+   {
+    "q": "What is the highest possible score in a game of ten-pin bowling?",
+    "choices": [
+     "200",
+     "300",
+     "250",
+     "400"
+    ],
+    "answer": 1,
+    "fact": "A perfect game requires 12 strikes in a row."
+   },
+   {
+    "q": "The fish stew bouillabaisse comes from which French city?",
+    "choices": [
+     "Marseille",
+     "Strasbourg",
+     "Bordeaux",
+     "Lyon"
+    ],
+    "answer": 0,
+    "fact": "Bouillabaisse is traditionally made with several kinds of local fish."
+   },
+   {
+    "q": "Which 1648 peace settlement ended the Thirty Years' War?",
+    "choices": [
+     "Treaty of Utrecht",
+     "Peace of Westphalia",
+     "Peace of Augsburg",
+     "Treaty of Versailles"
+    ],
+    "answer": 1,
+    "fact": "The settlement was negotiated in the cities of Münster and Osnabrück."
+   }
+  ]
+ },
+ {
+  "id": 59,
+  "questions": [
+   {
+    "q": "In baseball, how many strikes make a strikeout?",
+    "choices": [
+     "5",
+     "4",
+     "2",
+     "3"
+    ],
+    "answer": 3,
+    "fact": "Four balls give the batter a walk to first base."
+   },
+   {
+    "q": "Popcorn is made from which grain?",
+    "choices": [
+     "Corn",
+     "Oats",
+     "Wheat",
+     "Rice"
+    ],
+    "answer": 0,
+    "fact": "Popcorn kernels burst when the water inside them turns to steam."
+   },
+   {
+    "q": "What is the probability of rolling a 6 on a fair six-sided die?",
+    "choices": [
+     "1/12",
+     "1/2",
+     "1/3",
+     "1/6"
+    ],
+    "answer": 3,
+    "fact": "Each of the six faces is equally likely to land on top."
+   },
+   {
+    "q": "What is the tallest living animal?",
+    "choices": [
+     "Ostrich",
+     "Giraffe",
+     "African elephant",
+     "Moose"
+    ],
+    "answer": 1,
+    "fact": "A giraffe's neck has seven vertebrae, the same number as a human neck."
+   },
+   {
+    "q": "Which three-headed dog guards the gates of the Greek underworld?",
+    "choices": [
+     "Orthrus",
+     "Cerberus",
+     "Ladon",
+     "Hydra"
+    ],
+    "answer": 1,
+    "fact": "Orthrus, a two-headed dog, was Cerberus's brother."
+   },
+   {
+    "q": "Who wrote \"War and Peace\"?",
+    "choices": [
+     "Leo Tolstoy",
+     "Anton Chekhov",
+     "Alexander Pushkin",
+     "Fyodor Dostoevsky"
+    ],
+    "answer": 0,
+    "fact": "\"War and Peace\" is set during the Napoleonic Wars."
+   },
+   {
+    "q": "What is Avogadro's number, approximately?",
+    "choices": [
+     "3.14 × 10²³",
+     "6.022 × 10²³",
+     "1.602 × 10¹⁹",
+     "9.81 × 10²³"
+    ],
+    "answer": 1,
+    "fact": "It is the number of particles in one mole of a substance."
+   },
+   {
+    "q": "What is the capital of Bhutan?",
+    "choices": [
+     "Dhaka",
+     "Kathmandu",
+     "Paro",
+     "Thimphu"
+    ],
+    "answer": 3,
+    "fact": "Bhutan is a landlocked kingdom in the eastern Himalayas."
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "questions": [
+   {
+    "q": "What is the name of Sherlock Holmes's friend and assistant?",
+    "choices": [
+     "Inspector Lestrade",
+     "Professor Moriarty",
+     "Dr. Watson",
+     "Mycroft Holmes"
+    ],
+    "answer": 2,
+    "fact": "Holmes and Watson first appeared in \"A Study in Scarlet\" in 1887."
+   },
+   {
+    "q": "Which is the longest river in Africa?",
+    "choices": [
+     "Nile",
+     "Niger",
+     "Congo",
+     "Zambezi"
+    ],
+    "answer": 0,
+    "fact": "The Nile flows north and empties into the Mediterranean Sea."
+   },
+   {
+    "q": "What is the chemical symbol for gold?",
+    "choices": [
+     "Gd",
+     "Au",
+     "Ag",
+     "Go"
+    ],
+    "answer": 1,
+    "fact": "\"Au\" comes from aurum, the Latin word for gold."
+   },
+   {
+    "q": "Which U.S. president issued the Emancipation Proclamation?",
+    "choices": [
+     "George Washington",
+     "Andrew Johnson",
+     "Abraham Lincoln",
+     "Ulysses S. Grant"
+    ],
+    "answer": 2,
+    "fact": "Lincoln issued the proclamation on January 1, 1863."
+   },
+   {
+    "q": "What is the largest species of fish?",
+    "choices": [
+     "Manta ray",
+     "Whale shark",
+     "Basking shark",
+     "Great white shark"
+    ],
+    "answer": 1,
+    "fact": "Whale sharks are filter feeders that eat plankton."
+   },
+   {
+    "q": "A right triangle has legs of 5 and 12. How long is its hypotenuse?",
+    "choices": [
+     "17",
+     "14",
+     "13",
+     "15"
+    ],
+    "answer": 2,
+    "fact": "5, 12 and 13 form a Pythagorean triple."
+   },
+   {
+    "q": "Which compound gives turmeric its yellow color?",
+    "choices": [
+     "Curcumin",
+     "Anthocyanin",
+     "Lycopene",
+     "Capsaicin"
+    ],
+    "answer": 0,
+    "fact": "Capsaicin is the compound that makes chili peppers hot."
+   },
+   {
+    "q": "In golf, what is a score of three under par on one hole called?",
+    "choices": [
+     "Albatross",
+     "Eagle",
+     "Birdie",
+     "Condor"
+    ],
+    "answer": 0,
+    "fact": "An albatross is also known as a double eagle."
+   }
+  ]
+ }
+]
