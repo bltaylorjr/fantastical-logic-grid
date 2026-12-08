@@ -88,4 +88,4 @@ KDP reviews a paperback in up to 72 hours (often less), then the book appears on
 
 ## Advertising
 
-The book's page on the website is https://thelogicgrid.com/christmas-puzzle-book/ (cover, look inside, Amazon button). Once Amazon shows the book, put its Amazon address in `store.json` (`amazonUrl`) so the button goes straight to it; until then it searches Amazon for the title. The social ads are the `christmas-book` campaign in the admin Marketing section.
+The book's page on the website is https://thelogicgrid.com/christmas-puzzle-book/ (cover, look inside, Amazon button). Its Amazon page is https://www.amazon.com/dp/B0HV3M61DS (ASIN B0HV3M61DS), set in `store.json` (`amazonUrl`); the button goes straight to it. The social ads are the `christmas-book` campaign in the admin Marketing section.
