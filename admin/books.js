@@ -24,6 +24,18 @@
 //   flagged ones replaced, saved). In Book Studio the whole-book path then
 //   applies the chosen publisher's specs, checks every page and setting, and
 //   makes the submission packet (h.makeSubmission).
+// - Topics: every holiday, season and special occasion on its own (Christmas,
+//   New Year's Eve, Summer, a wedding...) or mixed, and every general theme
+//   (mystery, sports...), any story or one. One topic's stories come from the
+//   Logic Grid's engine, which is the only game that writes them. Levels: one,
+//   or a mix (the ones ticked, a section each, easiest first, or mixed through
+//   the book). No limit on how many puzzles: they are made 200 at a time.
+// - The puzzle check: every Logic Grid puzzle gets the engine's deep check
+//   (engine/src/verify.js) on its printed page when it is made (one that fails
+//   is replaced), and the whole book is checked again before any print file is
+//   made (Print the inside here; every export in Book Studio, studioCheck):
+//   the story matches its grid and clues, there is exactly one answer, and the
+//   answer key is right. Anything wrong stops the file and is listed.
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -52,8 +64,9 @@ export const MAX_PAGES = 2000;
 // The page count asked for (settings.pages): blank Notes pages fill the book up
 // to it. 0 means as many pages as the puzzles need.
 export const targetPages = (b) => { const n = Math.round(Number(b?.settings?.pages) || 0); return n > 0 ? Math.max(MIN_PAGES, Math.min(MAX_PAGES, n)) : 0; };
-// Most puzzles one book holds (the server's limit) and one type the maker makes at once.
-const MAX_PUZZLES = 1000;
+// Most puzzles one book holds (the server's limit: one a page, at most) and the
+// most the maker makes in one go (more are made in turns, so there is no limit).
+const MAX_PUZZLES = 2000;
 const MAX_EACH = 200;
 // The inside margin (gutter) grows with the page count (KDP's table).
 export const gutterFor = (pages) => (pages <= 150 ? 0.375 : pages <= 300 ? 0.5 : pages <= 500 ? 0.625 : pages <= 700 ? 0.75 : 0.875);
@@ -438,7 +451,8 @@ function sectionRow(s, i) {
       <div class="field"><label for="bk-l-${i}">Level</label><select id="bk-l-${i}" data-f="difficulty">${levels.map((l) => `<option value="${e(l.id)}"${l.id === level?.id ? ' selected' : ''}>${e(l.name)}</option>`).join('')}</select></div>
       ${sizes.length ? `<div class="field"><label for="bk-s-${i}">Size</label><select id="bk-s-${i}" data-f="size">${sizes.map((n) => `<option value="${n}"${Number(s.size) === n ? ' selected' : ''}>${n}×${n}</option>`).join('')}</select></div>` : ''}
       ${g?.themes?.length ? `<div class="field"><label for="bk-t-${i}">Story theme</label><select id="bk-t-${i}" data-f="theme">${g.themes.map((t) => `<option value="${e(t.id)}"${t.id === (s.theme || 'surprise') ? ' selected' : ''}>${e(t.name)}</option>`).join('')}</select></div>` : ''}
-      <div class="field"><label for="bk-c-${i}">Puzzles</label><input id="bk-c-${i}" data-f="count" type="number" min="1" max="200" value="${Number(s.count) || 10}"></div>
+      ${g?.topics?.[s.theme]?.length ? `<div class="field"><label for="bk-st-${i}">Story</label><select id="bk-st-${i}" data-f="topic"><option value="">Any (mixed)</option>${g.topics[s.theme].map((t) => `<option value="${e(t.id)}"${t.id === s.topic ? ' selected' : ''}>${e(t.name)}</option>`).join('')}</select></div>` : ''}
+      <div class="field"><label for="bk-c-${i}">Puzzles</label><input id="bk-c-${i}" data-f="count" type="number" min="1" step="1" value="${Number(s.count) || 10}"></div>
       <button class="btn small danger" type="button" data-act="del-sec" aria-label="Remove this section">Remove</button>
     </div>
   </li>`;
@@ -449,9 +463,11 @@ function puzzleList() {
   if (!book.puzzles.length) return '<p class="muted">No puzzles yet. Set up the sections above, then choose Make the puzzles.</p>';
   const list = ordered(book);
   const checks = list.filter((p) => p.scan !== 'clear').length;
-  return `<p>${list.length} puzzles${checks ? ` · <span class="badge warn">${checks} to look at</span>` : ' · <span class="badge ok">Scan: all clear</span>'}</p>
+  const failed = new Set((book.verified?.problems || []).map((x) => x.fp));
+  return `<p>${list.length} puzzles${checks ? ` · <span class="badge warn">${checks} to look at</span>` : ' · <span class="badge ok">Scan: all clear</span>'} <button class="btn small" type="button" id="bk-verify"${busy ? ' disabled' : ''}>Check every puzzle</button></p>
+    ${checkSummary(book.verified)}
     <ol class="bk-puzzles">${list.map((p, k) => `<li data-fp="${e(p.fp)}"><b>${k + 1}. ${e(p.title)}</b> <span class="muted">${e(p.gameName)} · ${e(p.level)} · ${e(p.size || '')}</span>
-      ${p.scan === 'clear' ? '<span class="badge ok">Clear</span>' : `<span class="badge ${p.scan === 'problem' ? 'bad' : 'warn'}">${p.scan === 'problem' ? 'Problem' : 'Check'}</span> <span class="muted">${(p.findings || []).map((f) => `${e(f.term)} (${e(f.type)})`).join(', ')}</span>`}
+      ${failed.has(p.fp) ? '<span class="badge bad">Failed the puzzle check</span> ' : ''}${p.scan === 'clear' ? '<span class="badge ok">Clear</span>' : `<span class="badge ${p.scan === 'problem' ? 'bad' : 'warn'}">${p.scan === 'problem' ? 'Problem' : 'Check'}</span> <span class="muted">${(p.findings || []).map((f) => `${e(f.term)} (${e(f.type)})`).join(', ')}</span>`}
       ${book.status === 'draft' && h.can('admin') ? '<button class="btn small" type="button" data-act="replace">Replace</button> <button class="btn small link" type="button" data-act="remove">Remove</button>' : ''}</li>`).join('')}</ol>`;
 }
 
@@ -481,9 +497,45 @@ function levelFor(g, want) {
   const at = LEVEL_ORDER.indexOf(want);
   return lv.slice().sort((a, b) => Math.abs(LEVEL_ORDER.indexOf(a.id) - at) - Math.abs(LEVEL_ORDER.indexOf(b.id) - at))[0] || lv[0];
 }
+// One story topic of a theme (holiday > New Year's Eve): only games with their own topics (the Logic Grid).
+const subTopics = (theme) => games.find((g) => g.topics)?.topics?.[theme] || [];
+const subName = (theme, sub) => subTopics(theme).find((t) => t.id === sub)?.name || '';
+// Whether a game can make puzzles for the topic chosen.
+const fitsTopic = (g, t = topic) => !!themeFor(g, t.theme) && (!t.sub || !!g.topics?.[t.theme]?.some((x) => x.id === t.sub));
+// The book's topic in words: "New Year's Eve", "Holiday", "Mystery: Museum Heist".
+function bookTopicName(t = topic) {
+  const sub = t.sub ? subName(t.theme, t.sub) : '';
+  if (!sub) return topicName(t.theme);
+  return TOPIC_GROUPS.some((x) => x.theme === t.theme) ? sub : `${topicName(t.theme)}: ${sub}`;
+}
+// The groups of the Topic list: each holiday, season and special occasion on
+// its own or mixed; then every other theme (with a Story list for its topics).
+const TOPIC_GROUPS = [
+  { theme: 'holiday', label: 'Holidays', mixed: 'Mixed holidays' },
+  { theme: 'seasons', label: 'Seasons', mixed: 'All four seasons, mixed' },
+  { theme: 'occasion', label: 'Special occasions', mixed: 'Mixed special occasions' },
+];
+function topicOptions() {
+  const e = h.esc;
+  const at = topic.sub ? `${topic.theme}/${topic.sub}` : topic.theme;
+  const opt = (v, name) => `<option value="${e(v)}"${v === at || (v === topic.theme && !TOPIC_GROUPS.some((x) => x.theme === v) && topic.sub) ? ' selected' : ''}>${e(name)}</option>`;
+  const list = topicList();
+  const groups = TOPIC_GROUPS.filter((x) => list.some((t) => t.id === x.theme)).map((x) => `<optgroup label="${e(x.label)}">${opt(x.theme, x.mixed)}${subTopics(x.theme).map((s) => opt(`${x.theme}/${s.id}`, s.name)).join('')}</optgroup>`);
+  const general = list.filter((t) => !TOPIC_GROUPS.some((x) => x.theme === t.id));
+  return groups.join('') + (general.length ? `<optgroup label="General">${general.map((t) => opt(t.id, t.name)).join('')}</optgroup>` : '');
+}
+// Every level a mixed book can use: the Logic Grid's own (the other games take the nearest).
+const mixLevels = () => {
+  const lv = games.find((g) => g.id === 'flg')?.levels;
+  return lv?.length ? lv.map((l) => ({ id: l.id, name: l.name })) : Object.entries(LEVEL_NAMES).map(([id, name]) => ({ id, name }));
+};
+// The levels to make: one, or the ticked ones of a mix, easiest first.
+const topicLevels = (t = topic) => (t.level === 'mix' ? LEVEL_ORDER.filter((id) => (t.levels || []).includes(id)) : [t.level]);
+// n puzzles shared out over the levels, as evenly as they go (the first levels get one more).
+const shareOut = (n, k) => [...Array(k)].map((_, i) => Math.floor(n / k) + (i < n % k ? 1 : 0));
 function topicDefaults() {
   const theme = topicList()[0]?.id || 'mystery';
-  return { theme, games: games.filter((g) => themeFor(g, theme)).map((g) => g.id), level: 'easy', count: 5, pages: 0, pub: h.publishers?.[0]?.id || '' };
+  return { theme, sub: '', games: games.filter((g) => themeFor(g, theme)).map((g) => g.id), level: 'easy', levels: ['easy', 'medium', 'hard', 'expert'], order: 'together', count: 5, pages: 0, pub: h.publishers?.[0]?.id || '' };
 }
 const LEVEL_NAMES = { basic: 'Basic', easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert', master: 'Master' };
 
@@ -504,25 +556,33 @@ function topicCard() {
   const e = h.esc;
   topic ||= topicDefaults();
   const types = games.map((g) => {
-    const ok = !!themeFor(g, topic.theme);
-    return `<label class="check"><input type="checkbox" data-tp-game="${e(g.id)}"${topic.games.includes(g.id) ? ' checked' : ''}${ok ? '' : ' disabled'}> ${e(g.name)}${ok ? '' : ' <span class="muted">(no puzzles for this topic)</span>'}</label>`;
+    const ok = fitsTopic(g);
+    return `<label class="check"><input type="checkbox" data-tp-game="${e(g.id)}"${topic.games.includes(g.id) ? ' checked' : ''}${ok ? '' : ' disabled'}> ${e(g.name)}${ok ? '' : ` <span class="muted">(${themeFor(g, topic.theme) ? 'tells mixed stories only' : 'no puzzles for this topic'})</span>`}</label>`;
   }).join('');
-  const all = games.filter((g) => themeFor(g, topic.theme)).length;
+  const all = games.filter((g) => fitsTopic(g)).length;
+  const general = !TOPIC_GROUPS.some((x) => x.theme === topic.theme);
+  const stories = general ? subTopics(topic.theme) : [];
+  const mix = topic.level === 'mix';
+  const levels = topicLevels();
   const range = pubRange(topic.pub);
   return `<div class="bk-topic stack">
     <h3>Make it from a topic</h3>
     <p class="muted">Pick a topic and the puzzle types. Find puzzles to review gives you more than you need, so you can tick the ones to keep. Make the whole book for me does it all${h.makeSubmission ? ': it checks every page and setting for the publisher and makes the file to submit' : ''}.</p>
     <div class="row">
-      <div class="field"><label for="bk-tp-theme">Topic</label><select id="bk-tp-theme" data-tp="theme">${topicList().map((t) => `<option value="${e(t.id)}"${t.id === topic.theme ? ' selected' : ''}>${e(t.name)}</option>`).join('')}</select></div>
-      <div class="field"><label for="bk-tp-level">Level</label><select id="bk-tp-level" data-tp="level">${Object.entries(LEVEL_NAMES).map(([id, n]) => `<option value="${id}"${id === topic.level ? ' selected' : ''}>${n}</option>`).join('')}</select></div>
-      <div class="field"><label for="bk-tp-count">Puzzles of each type</label><input id="bk-tp-count" data-tp="count" type="number" min="1" max="${MAX_EACH}" value="${Number(topic.count) || 5}"></div>
+      <div class="field"><label for="bk-tp-theme">Topic</label><select id="bk-tp-theme" data-tp="theme">${topicOptions()}</select></div>
+      ${stories.length ? `<div class="field"><label for="bk-tp-sub">Story</label><select id="bk-tp-sub" data-tp="sub"><option value="">Any ${e(topicName(topic.theme).toLowerCase())} story (mixed)</option>${stories.map((t) => `<option value="${e(t.id)}"${t.id === topic.sub ? ' selected' : ''}>${e(t.name)}</option>`).join('')}</select></div>` : ''}
+      <div class="field"><label for="bk-tp-level">Level</label><select id="bk-tp-level" data-tp="level">${Object.entries(LEVEL_NAMES).map(([id, n]) => `<option value="${id}"${id === topic.level ? ' selected' : ''}>${n}</option>`).join('')}<option value="mix"${mix ? ' selected' : ''}>Mixed levels</option></select></div>
+      <div class="field"><label for="bk-tp-count">Puzzles of each type</label><input id="bk-tp-count" data-tp="count" type="number" min="1" step="1" value="${Number(topic.count) || 5}" aria-describedby="bk-tp-count-help"></div>
+      <div class="field"><label for="bk-tp-order">Order</label><select id="bk-tp-order" data-tp="order"><option value="together"${topic.order !== 'mixed' ? ' selected' : ''}>In sections (${mix ? 'each level, easiest first' : 'each type'})</option><option value="mixed"${topic.order === 'mixed' ? ' selected' : ''}>Mixed through the book</option></select></div>
       ${h.publishers?.length ? `<div class="field"><label for="bk-tp-pub">Publisher</label><select id="bk-tp-pub" data-tp="pub">${h.publishers.map((p) => `<option value="${e(p.id)}"${p.id === topic.pub ? ' selected' : ''}>${e(p.name)}</option>`).join('')}</select></div>` : ''}
       <div class="field"><label for="bk-tp-pages">Pages (optional)</label><input id="bk-tp-pages" data-tp="pages" type="number" min="${range.min}" max="${range.max}" step="2" placeholder="As needed" value="${topic.pages || ''}" aria-describedby="bk-tp-pages-help"></div>
     </div>
+    ${mix ? `<fieldset class="bk-fs"><legend>Levels in the mix (${levels.length})</legend><div class="row">${mixLevels().map((l) => `<label class="check"><input type="checkbox" data-tp-level="${e(l.id)}"${levels.includes(l.id) ? ' checked' : ''}> ${e(l.name)}</label>`).join('')}</div></fieldset>` : ''}
+    <p class="muted" id="bk-tp-count-help">No limit on puzzles: ${mix ? `each type's puzzles are shared out over the ${levels.length} levels` : 'set as many as the book needs'}. ${topic.sub ? `Every story is ${e(bookTopicName())}: only The Logic Grid writes stories for one topic, so the other types are off.` : ''} Every Logic Grid puzzle is checked (story, clues, one answer, answer key) as it is made and again before the print file.</p>
     <p class="muted" id="bk-tp-pages-help">Pages: Make the whole book for me adds puzzles of these types until the book nearly reaches this many pages, then fills the rest with Notes pages. ${range.name ? `${e(range.name)} takes ${range.min}–${range.max} pages at ${e(book.trim)} in on ${e(book.paper)} paper.` : `Up to ${MAX_PAGES} pages.`}</p>
-    <fieldset class="bk-fs"><legend>Puzzle types (${topic.games.length} of ${all} for this topic) <button class="btn small link" type="button" id="bk-tp-all">All</button> <button class="btn small link" type="button" id="bk-tp-none">None</button></legend><div class="row bk-tp-types">${types}</div></fieldset>
-    <div class="row"><button class="btn" type="button" id="bk-tp-find"${busy || !topic.games.length ? ' disabled' : ''}>Find puzzles to review</button>
-      <button class="btn primary" type="button" id="bk-tp-auto"${busy || !topic.games.length ? ' disabled' : ''}>Make the whole book for me</button>
+    <fieldset class="bk-fs"><legend>Puzzle types (${topic.games.filter((id) => fitsTopic(games.find((g) => g.id === id) || {})).length} of ${all} for this topic) <button class="btn small link" type="button" id="bk-tp-all">All</button> <button class="btn small link" type="button" id="bk-tp-none">None</button></legend><div class="row bk-tp-types">${types}</div></fieldset>
+    <div class="row"><button class="btn" type="button" id="bk-tp-find"${busy || !topic.games.length || !levels.length ? ' disabled' : ''}>Find puzzles to review</button>
+      <button class="btn primary" type="button" id="bk-tp-auto"${busy || !topic.games.length || !levels.length ? ' disabled' : ''}>Make the whole book for me</button>
       <span id="bk-tp-progress" class="muted" role="status"></span></div>
     ${found ? foundList() : ''}
   </div>`;
@@ -534,7 +594,7 @@ function foundList() {
   const picked = found.filter((p) => p.pick).length;
   const byGame = games.filter((g) => found.some((p) => p.game === g.id));
   return `<div class="stack" id="bk-found">
-    <p><b>${found.length} puzzles found for ${e(topicName(topic.theme))}</b> · <span id="bk-found-n">${picked} ticked</span>. Untick any you do not want, then put the ticked ones in the book.</p>
+    <p><b>${found.length} puzzles found for ${e(bookTopicName())}</b> · <span id="bk-found-n">${picked} ticked</span>. Untick any you do not want, then put the ticked ones in the book.</p>
     ${byGame.map((g) => `<h4>${e(g.name)}</h4><ul class="bk-puzzles">${found.map((p, k) => [p, k]).filter(([p]) => p.game === g.id).map(([p, k]) => `<li><label class="check"><input type="checkbox" data-pick="${k}"${p.pick ? ' checked' : ''}${p.scan === 'problem' ? ' disabled' : ''}> <b>${e(p.title)}</b></label> <span class="muted">${e(p.level)} · ${e(p.size || '')}</span>
       ${p.scan === 'clear' ? '<span class="badge ok">Clear</span>' : `<span class="badge ${p.scan === 'problem' ? 'bad' : 'warn'}">${p.scan === 'problem' ? 'Problem: left out' : 'Check'}</span> <span class="muted">${(p.findings || []).map((f) => `${e(f.term)} (${e(f.type)})`).join(', ')}</span>`}</li>`).join('')}</ul>`).join('')}
     <div class="row"><button class="btn primary" type="button" id="bk-tp-use"${picked ? '' : ' disabled'}>${useLabel(picked)}</button><button class="btn small link" type="button" id="bk-tp-clear">Start over</button></div>
@@ -555,6 +615,8 @@ async function scanAll(items) {
 // Makes puzzles for the topic: `count` of each ticked type (`extra` more to choose from).
 // `ids`: the types to make (all the topic's ticked ones by default); `keep`: puzzles
 // already in the book, never made again.
+// Each type's puzzles are shared out over the levels (a mix), and made up to
+// 200 at a time, so a book can have as many as it needs.
 async function makeForTopic(count, extra = 0, ids = topic.games, keep = []) {
   const progress = () => $('#bk-tp-progress');
   const { used } = await h.api('books/used');
@@ -562,23 +624,42 @@ async function makeForTopic(count, extra = 0, ids = topic.games, keep = []) {
   const stories = used.map((u) => u.story).filter(Boolean);
   for (const p of keep) { avoid.add(p.fp); if (p.story) stories.push(p.story); }
   const made = [];
+  let repaired = 0;
+  const wanted = topicLevels();
   for (const id of ids) {
     const g = games.find((x) => x.id === id);
+    if (!g || !fitsTopic(g)) continue;
     const theme = themeFor(g, topic.theme);
-    if (!g || !theme) continue;
-    const lv = levelFor(g, topic.level);
-    if (progress()) progress().textContent = `Making ${g.name}…`;
-    const r = await ask({ type: 'flg-book-make', game: id, difficulty: lv?.id, size: lv?.sizes?.[0], theme, count: Math.min(MAX_EACH, count + extra), avoid: [...avoid], usedStories: stories.slice(-500), seed: `${book.title}-${topic.theme}-${id}-${Date.now().toString(36)}` });
-    if (r.css) book.css[id] = r.css;
-    r.items.forEach((it, k) => { avoid.add(it.fp); if (it.story) stories.push(it.story); made.push({ ...it, theme, difficulty: lv?.id, sizeN: lv?.sizes?.[0], pick: k < count }); });
+    const sub = topic.sub || '';
+    // The game's own levels for the ones asked for (two may land on the same one).
+    const plan = new Map();
+    shareOut(count, wanted.length).forEach((n, i) => {
+      if (!n) return;
+      const lv = levelFor(g, wanted[i]);
+      if (!lv) return;
+      plan.set(lv.id, { lv, n: (plan.get(lv.id)?.n || 0) + n });
+    });
+    for (const { lv, n } of plan.values()) {
+      const need = n + extra;
+      let got = 0;
+      while (got < need) {
+        if (progress()) progress().textContent = `Making ${g.name}${plan.size > 1 || topic.level === 'mix' ? `, ${lv.name}` : ''}: ${got} of ${need}…`;
+        const r = await ask({ type: 'flg-book-make', game: id, difficulty: lv.id, size: lv.sizes?.[0], theme, ...(sub ? { topic: sub } : {}), count: Math.min(MAX_EACH, need - got), avoid: [...avoid], usedStories: stories.slice(-500), seed: `${book.title}-${topic.theme}-${sub}-${id}-${lv.id}-${got}-${Date.now().toString(36)}` });
+        if (r.css) book.css[id] = r.css;
+        repaired += Number(r.repaired) || 0;
+        r.items.forEach((it) => { avoid.add(it.fp); if (it.story) stories.push(it.story); made.push({ ...it, theme, sub, difficulty: lv.id, sizeN: lv.sizes?.[0], pick: got < n }); got++; });
+        if (!r.items.length) break;
+      }
+    }
   }
+  if (repaired) h.toast(`${repaired} puzzle${repaired === 1 ? '' : 's'} failed the puzzle check and ${repaired === 1 ? 'was' : 'were'} replaced with new ones.`);
   if (progress()) progress().textContent = 'Checking every puzzle for trademarks and protected names…';
   const byFp = await scanAll(made);
   for (const p of made) { const x = byFp.get(p.fp); p.scan = x?.verdict || 'clear'; p.findings = x?.findings || []; delete p.text; }
   // A puzzle the scan calls a problem never goes in: tick the next one of its type instead.
   for (const p of made.filter((x) => x.pick && x.scan === 'problem')) {
     p.pick = false;
-    const next = made.find((x) => x.game === p.game && !x.pick && x.scan !== 'problem' && !x.tried);
+    const next = made.find((x) => x.game === p.game && x.difficulty === p.difficulty && !x.pick && x.scan !== 'problem' && !x.tried);
     if (next) next.pick = true;
     p.tried = true;
   }
@@ -586,18 +667,27 @@ async function makeForTopic(count, extra = 0, ids = topic.games, keep = []) {
 }
 
 // The ticked puzzles become the book's sections (one per type) and puzzles.
+// Sections: one for each type and level (types in the order picked, levels easiest first).
+const sectionKey = (p) => `${p.game}|${p.difficulty}`;
 function useFound(list) {
   const picked = list.filter((p) => p.pick && p.scan !== 'problem');
   const ids = [...new Set(picked.map((p) => p.game))];
+  const keys = [...new Set(picked.map(sectionKey))].sort((a, b) => {
+    const [ga, la] = a.split('|'), [gb, lb] = b.split('|');
+    return ids.indexOf(ga) - ids.indexOf(gb) || LEVEL_ORDER.indexOf(la) - LEVEL_ORDER.indexOf(lb);
+  });
   book.settings.kind = ids.length > 1 ? 'mix' : 'one';
   book.settings.topic = topic.theme;
-  book.settings.sections = ids.map((id) => {
-    const p = picked.find((x) => x.game === id);
-    return { game: id, difficulty: p.difficulty, size: p.sizeN, theme: p.theme, count: picked.filter((x) => x.game === id).length };
+  book.settings.sub = topic.sub || '';
+  book.settings.order = topic.order === 'mixed' ? 'mixed' : 'together';
+  book.settings.sections = keys.map((k) => {
+    const p = picked.find((x) => sectionKey(x) === k);
+    return { game: p.game, difficulty: p.difficulty, size: p.sizeN, theme: p.theme, ...(p.sub ? { topic: p.sub } : {}), count: picked.filter((x) => sectionKey(x) === k).length };
   });
-  book.puzzles = picked.map(({ pick, tried, theme, difficulty, sizeN, ...p }) => ({ ...p, section: ids.indexOf(p.game) }));
+  book.puzzles = picked.map(({ pick, tried, theme, sub, difficulty, sizeN, ...p }) => ({ ...p, section: keys.indexOf(sectionKey({ game: p.game, difficulty })) }));
+  book.verified = null;
   // A book still called the default gets the topic's name.
-  const name = topicName(topic.theme);
+  const name = bookTopicName();
   if (book.title === 'Logic Puzzles' || book.settings.autoTitle) { book.title = `${name} Puzzle Book`.slice(0, 120); book.settings.autoTitle = true; }
   if (book.subtitle === 'Brand-new puzzles for curious minds' || book.settings.autoTitle) autoSubtitle();
   book.pagesShown = 0;
@@ -623,17 +713,18 @@ async function fillTo(goal, say) {
     const more = Math.min(MAX_PUZZLES - n, Math.floor((goal - content - 1) / per));
     if (more < 1) break;
     const ids = [...new Set(book.puzzles.map((p) => p.game))];
-    const each = Math.min(MAX_EACH, Math.ceil(more / ids.length));
+    const each = Math.ceil(more / ids.length);
     say(`${real} pages so far. Making about ${each * ids.length} more puzzles to reach ${goal}…`);
     let made;
     try { made = await makeForTopic(each, 2, ids, book.puzzles); } catch (err) { h.toast(`${err.message} The book stops at ${real} pages.`); break; }
     const picked = made.filter((p) => p.pick && p.scan !== 'problem');
     if (!picked.length) break;
     for (const p of picked) {
-      const { pick, tried, theme, difficulty, sizeN, ...rest } = p;
-      const at = book.settings.sections.findIndex((s) => s.game === p.game);
+      const { pick, tried, theme, sub, difficulty, sizeN, ...rest } = p;
+      let at = book.settings.sections.findIndex((s) => s.game === p.game && s.difficulty === difficulty);
+      if (at < 0) { book.settings.sections.push({ game: p.game, difficulty, size: sizeN, theme, ...(sub ? { topic: sub } : {}), count: 0 }); at = book.settings.sections.length - 1; }
       book.puzzles.push({ ...rest, section: at });
-      if (at >= 0) book.settings.sections[at].count = (Number(book.settings.sections[at].count) || 0) + 1;
+      book.settings.sections[at].count = (Number(book.settings.sections[at].count) || 0) + 1;
     }
     book.pagesShown = 0;
     real = await showInterior(false);
@@ -663,8 +754,8 @@ async function topicFind() {
   if (busy) return;
   busy = true; render();
   try {
-    const n = Math.max(1, Math.min(MAX_EACH, Number(topic.count) || 5));
-    found = await makeForTopic(n, Math.max(2, Math.ceil(n / 2)));
+    const n = Math.max(1, Math.round(Number(topic.count)) || 5);
+    found = await makeForTopic(n, Math.min(20, Math.max(2, Math.ceil(n / 2))));
     h.toast(`${found.length} puzzles found. Tick the ones to keep.`);
   } catch (err) { h.toast(err.message); } finally { busy = false; render(); }
 }
@@ -677,16 +768,16 @@ async function topicAuto() {
   busy = true; found = null; render();
   const say = (m) => { const p = $('#bk-tp-progress'); if (p) p.textContent = m; };
   try {
-    const n = Math.max(1, Math.min(MAX_EACH, Number(topic.count) || 5));
+    const n = Math.max(1, Math.round(Number(topic.count)) || 5);
     const range = pubRange(topic.pub);
     // The pages asked for (within the publisher's range), else at least its minimum.
     const goal = topic.pages ? Math.max(range.min, Math.min(range.max, topic.pages)) : 0;
     book.settings.pages = goal || (range.min > MIN_PAGES ? range.min : Math.min(range.max, targetPages(book)));
     const made = await makeForTopic(n, 2);
-    const short = topic.games.filter((id) => made.filter((p) => p.game === id && p.pick).length < n);
+    const short = topic.games.filter((id) => fitsTopic(games.find((g) => g.id === id) || {}) && made.filter((p) => p.game === id && p.pick).length < n);
     if (short.length) h.toast(`Some types have fewer than ${n} clear puzzles: ${short.map(gameName).join(', ')}.`);
     useFound(made);
-    if (!book.cover.blurb) book.cover.blurb = `${defaultBlurb(book)} Every story is set in ${topicName(topic.theme)}.`;
+    if (!book.cover.blurb) book.cover.blurb = `${defaultBlurb(book)} Every story is set in ${bookTopicName()}.`;
     // Filling to a page count makes more puzzles, so the buttons stay off until it is done.
     busy = !!goal; render();
     say('Laying out the pages…');
@@ -703,10 +794,119 @@ async function topicAuto() {
     const g = studioBook();
     g.pub = topic.pub;
     g.description = book.cover.blurb;
-    g.keywords = [topicName(topic.theme), 'logic puzzles', ...new Set(book.puzzles.map((p) => p.gameName))].join('\n');
+    g.keywords = [bookTopicName(), 'logic puzzles', ...new Set(book.puzzles.map((p) => p.gameName))].join('\n');
     const out = await h.makeSubmission(g, topic.pub);
     if (out && !out.ready) h.toast(`The book is open in the editor with ${out.errors.length} thing${out.errors.length === 1 ? '' : 's'} to fix before it can be submitted: ${out.errors.join('; ')}.`);
   } catch (err) { h.toast(err.message); } finally { busy = false; if ($('#books-body') && book) render(); }
+}
+
+// ---------- the puzzle check ----------
+
+// What a Logic Grid puzzle must be, from its section: the level, theme and story topic asked for.
+function expectFor(b, p) {
+  const s = b.settings?.sections?.[p.section];
+  if (!s || p.game !== 'flg') return undefined;
+  const theme = s.theme && s.theme !== 'surprise' ? s.theme : '';
+  return { ...(s.difficulty ? { difficulty: s.difficulty } : {}), ...(theme ? { theme } : {}), ...(theme && s.topic ? { topic: s.topic } : {}) };
+}
+const hashText = (t, a = 2166136261) => { for (let i = 0; i < t.length; i++) { a ^= t.charCodeAt(i); a = Math.imul(a, 16777619) >>> 0; } return a; };
+
+/* The deep check of a whole book, before any print file is made. Every Logic
+   Grid puzzle again through the engine's check (engine/src/verify.js) on the
+   page and answer key as they will print (editor: Book Studio's own pages, a
+   Map of puzzle number -> { page, key }): the story matches the grid, clues
+   and topic, the clues give exactly one answer, and the answer key and the big
+   question's answer are right. And the book: no puzzle or story twice, every
+   puzzle and answer on the pages. A Logic Grid puzzle made before the check
+   existed cannot be checked, so it must be replaced; the other games' puzzles
+   are counted as not deep-checked here (their engines prove each has one answer).
+   -> { ok, problems: [{ n, fp, title, msgs }], warnings, checked, unchecked, total } */
+export async function checkPuzzles(b, { editor = null, say = () => {} } = {}) {
+  const list = ordered(b).map((p, k) => ({ ...p, n: k + 1 }));
+  const problems = [];
+  const warnings = [];
+  const add = (p, msg) => { let x = problems.find((q) => q.n === p.n); if (!x) problems.push(x = { n: p.n, fp: p.fp, title: p.title, msgs: [] }); if (!x.msgs.includes(msg)) x.msgs.push(msg); };
+  const seenFp = new Map(), seenStory = new Map(), seenTitle = new Map();
+  for (const p of list) {
+    if (seenFp.has(p.fp)) add(p, `It is the same puzzle as puzzle ${seenFp.get(p.fp)}.`); else seenFp.set(p.fp, p.n);
+    if (p.story) { if (seenStory.has(p.story)) add(p, `It tells the same story as puzzle ${seenStory.get(p.story)}.`); else seenStory.set(p.story, p.n); }
+    const t = String(p.title || '').trim().toLowerCase();
+    if (t && p.game === 'flg') { if (seenTitle.has(t)) warnings.push(`Puzzles ${seenTitle.get(t)} and ${p.n} are both called ${p.title}.`); else seenTitle.set(t, p.n); }
+    if (p.game === 'flg' && !p.check) add(p, 'It was made before the puzzle check existed, so it cannot be checked. Replace it (or make the puzzles again).');
+  }
+  if (editor) for (const n of editor.keys()) if (n > list.length) problems.push({ n, fp: '', title: '', msgs: [`The pages have a puzzle ${n}, but the book has ${list.length}.`] });
+  const items = list.map((p) => {
+    const ed = editor ? editor.get(p.n) : null;
+    if (editor && !ed?.page) add(p, 'It is missing from the pages.');
+    if (editor && !ed?.key) add(p, 'Its answer is missing from the answer pages.');
+    return { fp: p.fp, game: p.game, check: p.check || null, page: editor ? ed?.page || '' : p.page, key: editor ? ed?.key || '' : p.key, expect: expectFor(b, p) };
+  });
+  let unchecked = 0;
+  const STEP = 40;
+  for (let i = 0; i < items.length; i += STEP) {
+    say(i, items.length);
+    const { results } = await ask({ type: 'flg-book-verify', items: items.slice(i, i + STEP) });
+    results.forEach((r, k) => {
+      const p = list[i + k];
+      if (r.ok === null) { if (p.game !== 'flg') unchecked++; return; }
+      if (!r.ok) for (const m of r.problems) add(p, m);
+    });
+  }
+  say(items.length, items.length);
+  problems.sort((x, y) => x.n - y.n);
+  return { ok: problems.length === 0, problems, warnings, checked: list.length - unchecked, unchecked, total: list.length, at: Date.now() };
+}
+// The check's findings as lines of words (for a toast, Book Studio's Publish tab and the report).
+export function checkLines(r, max = 30) {
+  const lines = r.problems.slice(0, max).map((x) => `${x.n ? `Puzzle ${x.n}${x.title ? ` (${x.title})` : ''}: ` : ''}${x.msgs.join(' ')}`);
+  if (r.problems.length > max) lines.push(`…and ${r.problems.length - max} more puzzles.`);
+  return lines;
+}
+function checkSummary(r) {
+  const e = h.esc;
+  if (!r) return '';
+  if (r.ok) return `<p class="note" id="bk-check"><span class="badge ok">Puzzle check passed</span> ${r.checked} of ${r.total} puzzles checked: every story matches its grid and clues, each has exactly one answer, and every answer key is right.${r.unchecked ? ` ${r.unchecked} from other games are proved by their own engines.` : ''}${r.warnings.length ? ` Worth a look: ${e(r.warnings.slice(0, 3).join(' '))}` : ''}</p>`;
+  return `<div class="note" id="bk-check"><p><span class="badge bad">Puzzle check: ${r.problems.length} puzzle${r.problems.length === 1 ? '' : 's'} to fix</span> No print file is made until these are fixed. Replace each one below (or make the puzzles again).</p><ul>${checkLines(r).map((l) => `<li>${e(l)}</li>`).join('')}</ul></div>`;
+}
+// Runs the check on this tab's book. false: stop (the problems are listed).
+async function checkBeforePrint(say) {
+  const r = await checkPuzzles(book, { say: (d, n) => say?.(`Checking every puzzle: ${d} of ${n}…`) });
+  book.verified = r;
+  if (!r.ok) { render(); h.toast(`The puzzle check found ${r.problems.length} puzzle${r.problems.length === 1 ? '' : 's'} to fix first. ${checkLines(r, 2).join(' ')}`); }
+  return r.ok;
+}
+
+/* Book Studio, before every export of a book that came from Grid books: the
+   check on the editor's own pages (pages: the project's pages, each { grid,
+   html }). bookId: the saved book; an unsaved one is checked from this tab's
+   copy when it is the one opened in the editor. */
+let studioSource = null;
+export async function studioCheck(helpers, { bookId, pages }, say = () => {}) {
+  await prepare(helpers);
+  let b = null;
+  if (book && ((bookId && book.id === bookId) || (!bookId && studioSource === book))) b = book;
+  else if (bookId) {
+    const { book: x } = await h.api(`books/${bookId}`);
+    b = { ...x, settings: { sections: [], ...x.settings }, puzzles: x.puzzles.map((p) => ({ fp: p.fp, game: p.game, title: p.title, story: p.story, scan: p.scan, ...(p.content || {}) })) };
+  }
+  if (!b) return { ok: false, problems: [{ n: 0, fp: '', title: '', msgs: ['This book is not saved in Grid books, so its puzzles cannot be checked. Save it there and open it in the editor again.'] }], warnings: [], checked: 0, unchecked: 0, total: 0 };
+  // Each puzzle's pages and its answer, by number, from the editor's pages.
+  const editor = new Map();
+  const at = (n) => { if (!editor.has(n)) editor.set(n, { page: '', key: '' }); return editor.get(n); };
+  const num = (html) => { const m = String(html).replace(/<[^>]*>/g, ' ').match(/Puzzle\s+(\d+)/); return m ? Number(m[1]) : 0; };
+  for (const pg of pages || []) {
+    const html = String(pg.html || '');
+    if (pg.grid === 'puzzle') { const head = html.match(/class="bk-head"[^>]*>([\s\S]*?)<\/div>/); const n = num(head ? head[1] : ''); if (n) at(n).page += html; }
+    if (pg.grid === 'key') for (const part of html.split(/<div class="grid-key"/).slice(1)) { const hd = part.match(/class="bk-keyh"[^>]*>([\s\S]*?)<\/p>/); const n = num(hd ? hd[1] : ''); if (n) at(n).key += part; }
+  }
+  return checkPuzzles(b, { editor, say });
+}
+// Book Studio's Grid books tab may not have been opened yet: what the check needs.
+async function prepare(helpers) {
+  if (!h) h = helpers;
+  if (!data) data = await h.api('books');
+  if (!wired) { wired = true; addEventListener('message', onMessage); wire(); }
+  mountFrames();
 }
 
 function render() {
@@ -868,12 +1068,20 @@ async function makePuzzles(onlySection = null, replaceFp = null) {
     if (replaceFp) avoid.add(replaceFp);
     const made = [];
     const secs = book.settings.sections.map((s, i) => [s, i]).filter(([, i]) => onlySection == null || i === onlySection);
+    let repaired = 0;
+    const planned = keep.length + (replaceFp ? 1 : secs.reduce((n, [s]) => n + Math.max(1, Math.round(Number(s.count)) || 1), 0));
+    if (planned > MAX_PUZZLES) throw new Error(`A book holds up to ${MAX_PUZZLES.toLocaleString()} puzzles (one a page at the most); these sections ask for ${planned.toLocaleString()}.`);
     for (const [s, i] of secs) {
-      const count = replaceFp ? 1 : Math.max(1, Math.min(200, Number(s.count) || 1));
-      if (progress()) progress().textContent = `Making ${gameName(s.game)}…`;
-      const r = await ask({ type: 'flg-book-make', game: s.game, difficulty: s.difficulty, size: s.size, theme: s.theme, count, avoid: [...avoid], usedStories: stories.slice(-500), seed: `${book.title}-${book.volume}-${book.edition}-${i}-${Date.now().toString(36)}` });
-      if (r.css) book.css[s.game] = r.css;
-      for (const it of r.items) { avoid.add(it.fp); if (it.story) stories.push(it.story); made.push({ ...it, section: i }); }
+      // No limit: the maker makes up to 200 at a time.
+      const count = replaceFp ? 1 : Math.max(1, Math.round(Number(s.count)) || 1);
+      for (let got = 0; got < count;) {
+        if (progress()) progress().textContent = `Making ${gameName(s.game)}${count > 1 ? `: ${got} of ${count}` : ''}…`;
+        const r = await ask({ type: 'flg-book-make', game: s.game, difficulty: s.difficulty, size: s.size, theme: s.theme, ...(s.topic ? { topic: s.topic } : {}), count: Math.min(MAX_EACH, count - got), avoid: [...avoid], usedStories: stories.slice(-500), seed: `${book.title}-${book.volume}-${book.edition}-${i}-${got}-${Date.now().toString(36)}` });
+        if (r.css) book.css[s.game] = r.css;
+        repaired += Number(r.repaired) || 0;
+        for (const it of r.items) { avoid.add(it.fp); if (it.story) stories.push(it.story); made.push({ ...it, section: i }); got++; }
+        if (!r.items.length) break;
+      }
     }
     if (progress()) progress().textContent = 'Checking every puzzle for trademarks and protected names…';
     const byFp = await scanAll(made);
@@ -884,8 +1092,9 @@ async function makePuzzles(onlySection = null, replaceFp = null) {
       book.puzzles.splice(at, 1, { ...made[0], section: old.section });
     } else book.puzzles = [...keep, ...made];
     book.pagesShown = 0;
+    book.verified = null;
     changed();
-    h.toast(`${made.length} new puzzle${made.length === 1 ? '' : 's'} made.`);
+    h.toast(`${made.length} new puzzle${made.length === 1 ? '' : 's'} made.${repaired ? ` ${repaired} failed the puzzle check and ${repaired === 1 ? 'was' : 'were'} replaced.` : ''}`);
   } catch (e) {
     h.toast(e.message);
   } finally {
@@ -926,6 +1135,7 @@ async function printCover() {
 // The book for Book Studio's editor (book-studio/src/gridbooks.js): its pages,
 // each game's print styles and the cover picture.
 function studioBook() {
+  studioSource = book;
   const pages = layout(book);
   const { svg } = coverSvg(book, Math.max(pages.length, MIN_PAGES));
   return {
@@ -940,7 +1150,7 @@ function bookBody() {
     id: book.id || undefined, title: book.title, subtitle: book.subtitle, volume: book.volume, edition: book.edition, author: book.author, trim: book.trim, paper: book.paper,
     pages: book.pagesShown || book.pages || 0, settings: book.settings, cover: book.cover, css: book.css,
     puzzles: ordered(book).map((p) => ({ fp: p.fp, game: p.game, title: p.title, story: p.story || '', scan: p.scan === 'clear' ? 'clear' : 'check',
-      content: { gameName: p.gameName, level: p.level, size: p.size, rules: p.rules, page: p.page, key: p.key, section: p.section, findings: p.findings || [] } })),
+      content: { gameName: p.gameName, level: p.level, size: p.size, rules: p.rules, page: p.page, key: p.key, section: p.section, findings: p.findings || [], ...(p.check ? { check: p.check } : {}), ...(p.verify ? { verify: p.verify } : {}) } })),
   };
 }
 
@@ -958,12 +1168,18 @@ function wire() {
     if (t.id === 'bk-tp-auto') { await topicAuto(); return; }
     if (t.id === 'bk-tp-use') { useFound(found); found = null; render(); h.toast('The ticked puzzles are in the book. Save it when you are ready.'); return; }
     if (t.id === 'bk-tp-clear') { found = null; render(); return; }
-    if (t.id === 'bk-tp-all' || t.id === 'bk-tp-none') { topic.games = t.id === 'bk-tp-all' ? games.filter((g) => themeFor(g, topic.theme)).map((g) => g.id) : []; render(); return; }
+    if (t.id === 'bk-tp-all' || t.id === 'bk-tp-none') { topic.games = t.id === 'bk-tp-all' ? games.filter((g) => fitsTopic(g)).map((g) => g.id) : []; render(); return; }
     if (t.id === 'bk-make') { if (book.puzzles.length && !confirm('Make every puzzle again? The ones in the list now are dropped.')) return; await makePuzzles(); return; }
     if (t.dataset.act === 'replace') { await makePuzzles(null, t.closest('[data-fp]').dataset.fp); return; }
-    if (t.dataset.act === 'remove') { const fp = t.closest('[data-fp]').dataset.fp; book.puzzles = book.puzzles.filter((p) => p.fp !== fp); book.pagesShown = 0; changed(); render(); return; }
+    if (t.dataset.act === 'remove') { const fp = t.closest('[data-fp]').dataset.fp; book.puzzles = book.puzzles.filter((p) => p.fp !== fp); book.pagesShown = 0; book.verified = null; changed(); render(); return; }
     if (t.id === 'bk-preview') { try { await showInterior(true); } catch (err) { h.toast(err.message); } return; }
-    if (t.id === 'bk-print') { try { await showInterior(true); frame.contentWindow.postMessage({ type: 'flg-book-print' }, new URL(data.siteUrl).origin); } catch (err) { h.toast(err.message); } return; }
+    if (t.id === 'bk-verify') {
+      if (busy) return;
+      busy = true; render();
+      try { await checkBeforePrint((m) => { const p = $('#bk-progress'); if (p) p.textContent = m; }); if (book.verified?.ok) h.toast(`All ${book.verified.total} puzzles passed the puzzle check.`); } catch (err) { h.toast(`The puzzle check could not run: ${err.message}`); } finally { busy = false; render(); }
+      return;
+    }
+    if (t.id === 'bk-print') { try { if (!(await checkBeforePrint((m) => { const p = $('#bk-progress'); if (p) p.textContent = m; }))) return; await showInterior(true); frame.contentWindow.postMessage({ type: 'flg-book-print' }, new URL(data.siteUrl).origin); } catch (err) { h.toast(err.message); } return; }
     if (t.dataset.tpl) {
       const id = t.dataset.tpl;
       if (id.startsWith('t')) { const own = data.templates.find((x) => `t${x.id}` === id); book.cover = { ...book.cover, ...own.design, saved: id }; } else book.cover = { ...book.cover, template: id, colors: undefined, saved: undefined };
@@ -1009,12 +1225,14 @@ function wire() {
     if (el.id === 'bk-guides') { drawCover(); return; }
     if (el.dataset.tp) {
       const k = el.dataset.tp;
-      topic[k] = k === 'count' ? Math.max(1, Math.min(MAX_EACH, Number(el.value) || 1)) : k === 'pages' ? (Number(el.value) > 0 ? Math.round(Number(el.value)) : 0) : el.value;
+      if (k === 'theme') { const [th, sub] = String(el.value).split('/'); topic.theme = th; topic.sub = sub || ''; } else topic[k] = k === 'count' ? Math.max(1, Math.round(Number(el.value)) || 1) : k === 'pages' ? (Number(el.value) > 0 ? Math.round(Number(el.value)) : 0) : el.value;
       // Pages stay inside the chosen publisher's range.
       if (topic.pages && (k === 'pages' || k === 'pub')) { const r = pubRange(topic.pub); topic.pages = Math.max(r.min, Math.min(r.max, topic.pages)); }
-      if (el.dataset.tp === 'theme') { topic.games = games.filter((g) => themeFor(g, topic.theme)).map((g) => g.id); found = null; }
+      if (k === 'theme' || k === 'sub') { topic.games = games.filter((g) => fitsTopic(g)).map((g) => g.id); found = null; }
+      if (k === 'level' && el.value === 'mix' && !topicLevels().length) topic.levels = ['easy', 'medium', 'hard', 'expert'];
       render(); return;
     }
+    if (el.dataset.tpLevel) { const id = el.dataset.tpLevel; topic.levels = el.checked ? [...new Set([...(topic.levels || []), id])] : (topic.levels || []).filter((x) => x !== id); render(); return; }
     if (el.dataset.tpGame) { const id = el.dataset.tpGame; topic.games = el.checked ? [...new Set([...topic.games, id])] : topic.games.filter((x) => x !== id); render(); return; }
     if (el.dataset.pick && found) {
       found[Number(el.dataset.pick)].pick = el.checked;
@@ -1026,7 +1244,9 @@ function wire() {
     if (sec && el.dataset.f) {
       const s = book.settings.sections[Number(sec.dataset.sec)];
       s[el.dataset.f] = el.type === 'number' || el.dataset.f === 'size' ? Number(el.value) : el.value;
-      if (el.dataset.f === 'game') { const g = games.find((x) => x.id === s.game); s.difficulty = g.levels[0]?.id; s.size = g.levels[0]?.sizes?.[0]; s.theme = 'surprise'; render(); }
+      if (el.dataset.f === 'game') { const g = games.find((x) => x.id === s.game); s.difficulty = g.levels[0]?.id; s.size = g.levels[0]?.sizes?.[0]; s.theme = 'surprise'; delete s.topic; render(); }
+      if (el.dataset.f === 'theme') { delete s.topic; render(); }
+      if (el.dataset.f === 'topic' && !s.topic) delete s.topic;
       if (el.dataset.f === 'difficulty') { const lv = games.find((x) => x.id === s.game)?.levels.find((l) => l.id === s.difficulty); s.size = lv?.sizes?.[0]; render(); }
       changed(); return;
     }

@@ -47,6 +47,8 @@ jobs:
           node-version: 22
       - name: Engine tests (quick run)
         run: node engine/test/run-tests.js --quick
+      - name: Book puzzle deep check (story, clues, one answer, key)
+        run: node engine/test/verify-tests.js --quick
       - name: NINETIMESNINE engine tests
         run: node engine/test/number-place-tests.js
       - name: Grid-kit game engine tests

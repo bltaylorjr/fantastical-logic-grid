@@ -8,9 +8,16 @@
 // Messages (only from the dashboard's own address, the game's Worker):
 //   { type: 'flg-book-games' }                       -> { type: 'flg-book-games', games }
 //        (a theme with a topic is that game's own story set for one of the main themes)
-//   { type: 'flg-book-make', req, game, difficulty, size, theme, count, avoid, usedStories, seed }
+//   { type: 'flg-book-make', req, game, difficulty, size, theme, topic, count, avoid, usedStories, seed }
 //        -> { type: 'flg-book-progress', req, done, count } while it works
-//        -> { type: 'flg-book-made', req, items, css } or { type: 'flg-book-error', req, message }
+//        -> { type: 'flg-book-made', req, items, css, repaired } or { type: 'flg-book-error', req, message }
+//        (topic: one story topic of the theme, such as holiday > newyear: The Logic Grid only.
+//        Every Logic Grid puzzle gets the engine's deep check, verify.js, on the page exactly as
+//        printed; one that fails is never kept and another is made in its place: repaired counts them.)
+//   { type: 'flg-book-verify', req, items: [{ fp, game, check, page, key, expect }] }
+//        -> { type: 'flg-book-verified', req, results: [{ fp, ok, problems, warnings }] }
+//        the same deep check again, before a print file is made (ok null: not a Logic Grid
+//        puzzle, or one made before the check existed)
 //   { type: 'flg-book-show', req, html, css }   draw a finished book (or cover) on this page, every
 //        page's contents shrunk to fit its page -> { type: 'flg-book-shown', req, pages }
 //   { type: 'flg-book-print' }                  print what is shown (Save as PDF for the print file)
@@ -18,7 +25,9 @@
 //        -> { type: 'flg-book-player', req, item, css, pdf, puzzle }
 //   { type: 'flg-puzzle-make', req, options }   one Logic Grid puzzle rebuilt for the Puzzle quality
 //        page (admin/quality.js) -> { type: 'flg-puzzle-made', req, puzzle }
-// Each item: { fp, game, gameName, title, level, size, story, rules, page, key, text }.
+// Each item: { fp, game, gameName, title, level, size, story, rules, page, key, text, check, verify }.
+// check: the puzzle's grid, clues, story and answers (Logic Grid only), kept with the book so
+// it can be checked again; verify: { ok, warnings, checks } from the deep check.
 // page and key are HTML for the puzzle and its answer key; css (per game) is
 // already scoped to .bk-g-<game>, so games never restyle each other.
 import DOMPurify from '../vendor/dompurify/purify.js';
@@ -49,6 +58,8 @@ const NP_LEVELS = [
   { id: 'hard', name: 'Hard', sizes: [9] }, { id: 'expert', name: 'Expert', sizes: [9] }, { id: 'master', name: 'Master', sizes: [9] },
 ];
 const themes = () => [{ id: 'surprise', name: 'Surprise me' }, ...OPTIONS.themes.map((t) => ({ id: t.id, name: t.name }))];
+// The story topics of each theme (Holiday: Christmas, Halloween...), for games that take one.
+const topicsOf = () => Object.fromEntries(OPTIONS.themes.map((t) => [t.id, (t.topics || []).filter((p) => p.id !== 'any').map((p) => ({ id: p.id, name: p.name }))]));
 
 const defs = {};
 async function kitDef(g) {
@@ -128,8 +139,11 @@ const GAMES = {
     name: 'The Fantastical Logic Grid',
     levels: () => OPTIONS.difficulties.map((d) => ({ id: d.id, name: d.name, sizes: [] })),
     themes: true,
-    async make({ difficulty, theme, seed, usedStories }) {
-      return gameLink('flg').call('generate', { difficulty, theme: theme && theme !== 'surprise' ? theme : 'random', seed, usedStories });
+    // One story topic of a theme (Christmas, Summer, a wedding...): only this game's engine takes one.
+    topics: true,
+    async make({ difficulty, theme, topic, seed, usedStories }) {
+      const t = theme && theme !== 'surprise' ? theme : 'random';
+      return gameLink('flg').call('generate', { difficulty, theme: t, ...(t !== 'random' && topic && topic !== 'any' ? { topic } : {}), seed, usedStories });
     },
     fp: (p) => `flg:${hashString(JSON.stringify([p.title, p.clues.map((c) => c.text)])).toString(36)}`,
     async render(p) {
@@ -178,7 +192,7 @@ for (const g of KIT) {
 
 async function gameList() {
   const out = [];
-  for (const [id, g] of Object.entries(GAMES)) out.push({ id, name: g.name, levels: await g.levels(), themes: typeof g.themes === 'function' ? await g.themes() : g.themes ? themes() : [] });
+  for (const [id, g] of Object.entries(GAMES)) out.push({ id, name: g.name, levels: await g.levels(), themes: typeof g.themes === 'function' ? await g.themes() : g.themes ? themes() : [], ...(g.topics ? { topics: topicsOf() } : {}) });
   return out;
 }
 
@@ -195,19 +209,47 @@ function printParts(p, parts) {
   };
 }
 
+// The parts of a Logic Grid puzzle the deep check reads (no solve path, art or
+// notes), kept with the book so it can be checked again before printing.
+function checkData(p) {
+  return {
+    title: p.title, theme: p.theme, topic: { id: p.topic?.id, name: p.topic?.name }, difficulty: { id: p.difficulty?.id, name: p.difficulty?.name },
+    cast: p.cast ? { one: p.cast.one, many: p.cast.many } : undefined,
+    categories: p.categories.map((c) => ({ id: c.id, name: c.name, noun: c.noun, ordinal: c.ordinal, items: c.items.map((it) => ({ id: it.id, label: it.label })) })),
+    story: { title: p.story?.title, paragraphs: p.story?.paragraphs, text: p.story?.text, goal: p.story?.goal, ending: p.story?.ending },
+    clues: p.clues.map((c) => ({ number: c.number, text: c.text, logic: c.logic })),
+    questions: (p.questions || []).map((q) => ({ text: q.text, answer: q.answer, options: q.options })),
+    solution: p.solution, answerKey: p.answerKey,
+  };
+}
+// The engine's deep check (engine/src/verify.js), a few puzzles at a time.
+async function deepCheck(list) {
+  const out = [];
+  for (let i = 0; i < list.length; i += 8) {
+    const { results } = await gameLink('flg').call('verify', { items: list.slice(i, i + 8) });
+    if (!Array.isArray(results) || results.length !== Math.min(8, list.length - i)) throw new Error('The puzzle check did not answer. Try again in a minute.');
+    out.push(...results);
+  }
+  return out;
+}
+
 async function make(m, reply) {
   const g = GAMES[m.game];
   if (!g) throw new Error('That game is not on this site.');
   const count = Math.max(1, Math.min(200, Number(m.count) || 1));
+  const checked = m.game === 'flg';
+  const expect = checked ? { difficulty: m.difficulty, ...(m.theme && m.theme !== 'surprise' ? { theme: m.theme } : {}), ...(m.theme && m.theme !== 'surprise' && m.topic && m.topic !== 'any' ? { topic: m.topic } : {}) } : null;
+  let repaired = 0;
+  const failures = [];
   const avoid = new Set(Array.isArray(m.avoid) ? m.avoid : []);
   const usedStories = Array.isArray(m.usedStories) ? m.usedStories.slice(-500) : [];
   const items = [];
   let css = '';
   const kit = KIT.find((k) => k.id === m.game);
   const def = kit ? await kitDef(kit) : null;
-  for (let tries = 0; items.length < count && tries < count * 4; tries++) {
+  for (let tries = 0; items.length < count && tries < count * 4 + 6; tries++) {
     const seed = `${m.seed || 'book'}-${m.game}-${items.length}-${tries}`;
-    const p = await g.make({ difficulty: m.difficulty, size: Number(m.size) || undefined, theme: m.theme || 'surprise', seed, usedStories, avoid: [...avoid] });
+    const p = await g.make({ difficulty: m.difficulty, size: Number(m.size) || undefined, theme: m.theme || 'surprise', topic: m.topic, seed, usedStories, avoid: [...avoid] });
     const fp0 = String(g.fp(p));
     const fp = fp0.startsWith(`${m.game}:`) ? fp0 : `${m.game}:${fp0}`;
     if (avoid.has(fp)) continue;
@@ -215,12 +257,34 @@ async function make(m, reply) {
     const info = g.meta(p, def);
     if (info.story) usedStories.push(info.story);
     const parts = await g.render(p);
+    const printed = printParts(p, parts);
+    let extra = {};
+    if (checked) {
+      // Self-repair: a puzzle that fails the deep check on its printed page is
+      // left out, and the loop makes another in its place.
+      const check = checkData(p);
+      const [r] = await deepCheck([{ puzzle: check, page: printed.page, key: printed.key, expect }]);
+      if (!r?.ok) { repaired++; failures.push(`${p.title}: ${(r?.problems || ['no answer']).join(' ')}`); continue; }
+      extra = { check, verify: { ok: true, warnings: r.warnings || [], checks: r.checks, at: Date.now() } };
+    }
     if (!css) css = scopeCss(parts.css, `.bk-g-${m.game}`);
-    items.push({ fp, game: m.game, gameName: g.name, ...info, ...printParts(p, parts) });
+    items.push({ fp, game: m.game, gameName: g.name, ...info, ...printed, ...extra });
     reply({ type: 'flg-book-progress', req: m.req, done: items.length, count });
   }
-  if (items.length < count) throw new Error(`Only ${items.length} new ${g.name} puzzles could be made with those choices. Try another level, size or theme.`);
-  return { items, css };
+  if (items.length < count) throw new Error(`Only ${items.length} new ${g.name} puzzles could be made with those choices${failures.length ? ` (${failures.length} failed the puzzle check, first: ${failures[0]})` : ''}. Try another level, size or theme.`);
+  return { items, css, repaired };
+}
+
+// The deep check again, for a whole book before its print file is made.
+async function verifyItems(m) {
+  const list = Array.isArray(m.items) ? m.items.slice(0, 400) : [];
+  const flg = list.filter((it) => it && it.game === 'flg' && it.check && typeof it.check === 'object');
+  const res = flg.length ? await deepCheck(flg.map((it) => ({ puzzle: it.check, page: typeof it.page === 'string' ? it.page : undefined, key: typeof it.key === 'string' ? it.key : undefined, expect: it.expect || undefined }))) : [];
+  const byItem = new Map(flg.map((it, k) => [it, res[k]]));
+  return list.map((it) => {
+    const r = byItem.get(it);
+    return r ? { fp: it.fp, ok: !!r.ok, problems: r.problems || [], warnings: r.warnings || [] } : { fp: it?.fp, ok: null, problems: [], warnings: [] };
+  });
 }
 
 // ---------- showing and printing a finished book ----------
@@ -314,6 +378,7 @@ addEventListener('message', async (e) => {
   try {
     if (m.type === 'flg-book-games') reply({ type: 'flg-book-games', games: await gameList() });
     else if (m.type === 'flg-book-make') reply({ type: 'flg-book-made', req: m.req, ...(await make(m, reply)) });
+    else if (m.type === 'flg-book-verify') reply({ type: 'flg-book-verified', req: m.req, results: await verifyItems(m) });
     else if (m.type === 'flg-book-show') reply({ type: 'flg-book-shown', req: m.req, pages: await show(m) });
     else if (m.type === 'flg-book-print') window.print();
     // The Puzzle quality page's Edit > Rebuild: one Logic Grid puzzle, whole.

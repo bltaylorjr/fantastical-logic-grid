@@ -435,6 +435,43 @@ const SHOTS = process.env.SHOTS;
       const done = await page.evaluate(async () => ({ pub: S.pub, errors: lastIssues.filter((i) => i.sev === 'error').length, pages: S.pages.length, title: S.meta.title, kw: S.meta.keywords, puzzles: (await import('/admin/books.js')).currentBook().puzzles.length }));
       assert(done.pub === 'kdp' && done.errors === 0 && done.pages === 40 && /Mystery/i.test(done.title) && /logic puzzles/.test(done.kw), `the book passes every publisher check (${done.pages} pages, no errors)`);
       assert(done.puzzles > 3, `the book was filled to 40 pages with more puzzles, not only Notes pages (${done.puzzles} puzzles)`);
+      const report = await page.evaluate(() => reportText());
+      assert(/Puzzle check: passed/.test(report), 'the preflight report in the packet says the puzzle check passed');
+
+      // One holiday on its own, with mixed levels: only The Logic Grid writes one
+      // holiday's stories, each level is a section, and every puzzle is checked.
+      await page.click('[data-tab=gridbooks]');
+      await page.click('#bk-back');
+      await page.click('#bk-new', { timeout: 30000 });
+      await page.waitForSelector('#bk-tp-find', { timeout: 60000 });
+      const groups = await page.evaluate(() => [...document.querySelectorAll('#bk-tp-theme optgroup')].map((g) => `${g.label}:${g.children.length}`));
+      assert(groups.length === 4 && /^Holidays:1[0-9]/.test(groups[0]) && /^Seasons:5$/.test(groups[1]) && /^Special occasions:1[0-9]/.test(groups[2]) && /^General:/.test(groups[3]), `Topic offers each holiday, season and occasion on its own or mixed, and general themes (${groups.join(', ')})`);
+      await page.selectOption('#bk-tp-theme', 'holiday/newyear');
+      const open1 = await page.evaluate(() => [...document.querySelectorAll('[data-tp-game]:not(:disabled)')].map((x) => x.dataset.tpGame));
+      assert(open1.join() === 'flg', `one holiday on its own: only The Logic Grid can tell its stories (${open1.join()})`);
+      await page.selectOption('#bk-tp-level', 'mix');
+      const lv = await page.evaluate(() => [...document.querySelectorAll('[data-tp-level]:checked')].map((x) => x.dataset.tpLevel));
+      assert(lv.join() === 'easy,medium,hard,expert', `Mixed levels starts with Easy to Expert ticked (${lv.join()})`);
+      await page.uncheck('[data-tp-level="expert"]');
+      await page.fill('#bk-tp-count', '3'); await page.dispatchEvent('#bk-tp-count', 'change');
+      await page.selectOption('#bk-tp-order', 'mixed');
+      await page.click('#bk-tp-find');
+      await page.waitForSelector('#bk-found [data-pick]', { timeout: 300000 });
+      await page.click('#bk-tp-use');
+      const nb = await page.evaluate(async () => { const b = (await import('/admin/books.js')).currentBook(); return { n: b.puzzles.length, secs: b.settings.sections.map((x) => `${x.difficulty}:${x.topic}:${x.count}`), order: b.settings.order, title: b.title, checked: b.puzzles.every((p) => p.check && p.verify?.ok && p.check.topic.id === 'newyear') }; });
+      assert(nb.n === 3 && nb.secs.join() === 'easy:newyear:1,medium:newyear:1,hard:newyear:1' && nb.order === 'mixed' && /New Year/.test(nb.title), `the puzzles go in a section a level, New Year stories only, mixed through the book (${nb.secs.join(' ')}, "${nb.title}")`);
+      assert(nb.checked, 'every puzzle was checked as it was made (story, clues, one answer, answer key)');
+      await page.click('#bk-verify');
+      await page.waitForSelector('#bk-check .badge.ok', { timeout: 120000 });
+      assert(true, 'Check every puzzle passes a good book');
+      // A puzzle whose answer key is wrong is caught, and nothing is printed.
+      await page.evaluate(async () => { const b = (await import('/admin/books.js')).currentBook(); const r = b.puzzles[1].check.answerKey.rows; [r[0][1], r[1][1]] = [r[1][1], r[0][1]]; b.verified = null; });
+      let printed = false;
+      page.on('dialog', (d) => { printed = true; d.dismiss(); });
+      await page.click('#bk-print');
+      await page.waitForSelector('#bk-check .badge.bad', { timeout: 120000 });
+      const bad = await page.textContent('#bk-check');
+      assert(/Puzzle 2/.test(bad) && /does not match the solution/.test(bad) && !printed, `the puzzle check stops Print the inside and names the puzzle and what is wrong`);
       await page.context().close();
     }
 

@@ -1700,6 +1700,8 @@ function hasColor() {
   return color || $$('#pages .content img').length > 0 || S.pages.some(p => p.bg);
 }
 
+// The puzzle check's findings (auth.js, books from Grid books), shown first on the Publish tab.
+let gridCheckIssues = [];
 async function runChecks(opts = {}) {
   syncPagesFromDom(); const P = PUBLISHERS[S.pub]; const n = pageCount(); const out = [];
   const add = (sev, id, msg, sub, fix, act) => out.push({ sev, id, msg, sub, fix, act });
@@ -1737,6 +1739,8 @@ async function runChecks(opts = {}) {
   const cats = lines(S.meta.categories); if (cats.length > P.categories) add('warn', 'cats', `${cats.length} categories; ${P.short} accepts ${P.categories}`, 'Keep the most specific ones.', null, toDetails);
   // Cover
   if (opts.cover !== false) { try { await ensureCover(); coverIssues().forEach(i => out.push(i)); } catch (e) { add('warn', 'cover-load', 'Cover could not be checked', e.message); } }
+  // The last puzzle check's findings (Grid books), until the pages change.
+  if (gridCheckIssues.length) out.unshift(...gridCheckIssues);
   const rank = { error: 0, warn: 1, info: 2 };
   out.sort((a, b) => rank[a.sev] - rank[b.sev]);
   lastIssues = out; renderIssues(); updateStatus();
@@ -1923,6 +1927,7 @@ function reportText() {
   const P = PUBLISHERS[S.pub];
   return [`Preflight report: ${S.meta.title || 'Untitled'} for ${P.name}`, `Generated ${new Date().toLocaleString()}`, '',
     ...(lastIssues.length ? lastIssues.map(i => `[${i.sev === 'error' ? 'MUST FIX' : i.sev === 'warn' ? 'WARNING' : 'NOTE'}] ${i.msg}\n    ${i.sub || ''}`) : ['No problems found.']), '',
+    ...(typeof gridCheckLast !== 'undefined' && gridCheckLast && gridCheckLast.r.ok ? [`Puzzle check: passed. ${gridCheckLast.r.checked} of ${gridCheckLast.r.total} puzzles checked (story matches its grid and clues, exactly one answer, answer key right).`, ''] : []),
     'Spec values follow the project publisher spec sheet (2026-11-05). Some numbers are safe defaults where the publisher does not publish one; confirm in the publisher\'s calculator.'].join('\n');
 }
 
@@ -1930,10 +1935,12 @@ function reportText() {
 const mayExport = async (kind) => {
   // A copy without AI content prints nothing until every removed spot is filled or left out.
   if (typeof aiGapCount === 'function' && aiGapCount()) { toast(`Fill or leave out the ${aiGapCount()} removed spot${aiGapCount() === 1 ? '' : 's'} first (Project › Fill the removed spots).`, 6000); noaiOpenFill(); return false; }
+  // A book from Grid books: every puzzle passes the puzzle check first (auth.js).
+  if (typeof gridCheckBeforeExport === 'function' && !(await gridCheckBeforeExport())) return false;
   return typeof checkInExport === 'function' ? checkInExport(kind) : true;
 };
 async function exportPacket() {
-  if (!(await mayExport('packet'))) return;
+  if (!(await mayExport('packet'))) return false;
   allowCancel();
   const dpi = +$('#dpi').value; const base = slug(S.meta.title) + '-' + slug(PUBLISHERS[S.pub].short);
   try {
@@ -2059,6 +2066,7 @@ function fitGridBlocks(root) {
 // A book from the Grid books tab: { title, subtitle, author, trim, paper, isbn,
 // pages: [{ kind, head, body, front, fitAll }], css, coverSvg }.
 async function importGridBook(g) {
+  gridCheckIssues = [];
   const p = blankProject();
   p.pub = PUBLISHERS[g.pub] ? g.pub : S.pub || 'kdp';
   const trim = String(g.trim || '6x9');
@@ -2106,7 +2114,11 @@ async function submitGridBook(g, pub) {
     toast(`Almost ready for ${PUBLISHERS[S.pub].short}: ${errors.length} thing${errors.length === 1 ? '' : 's'} to fix on the Publish tab, then Export the submission packet.`, 10000);
     return { ready: false, errors: errors.map(e => e.msg) };
   }
-  await exportPacket();
+  // exportPacket runs the puzzle check first; a puzzle that fails stops it.
+  if ((await exportPacket()) === false) {
+    showTab('publish');
+    return { ready: false, errors: (lastIssues || []).filter(i => i.sev === 'error').map(i => i.msg) };
+  }
   showTab('publish');
   return { ready: true };
 }
@@ -3425,11 +3437,9 @@ function gaVerifyPane() {
 /* ---------- Grid books: the dashboard's Books and covers, inside Book Studio ---------- */
 const GA_ROLES = { publisher: 0.5, viewer: 1, moderator: 2, admin: 3, owner: 4 };
 let gaBooks = null;
-async function gaGridBooks() {
-  try {
-    if (!gaBooks) gaBooks = await import('/admin/books.js');
-    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    await gaBooks.booksView({
+function gaBooksHelpers() {
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return {
       api: adminApi, esc,
       // Anyone who may publish books makes, saves and publishes them here.
       can: (role) => (role === 'admin' && gaMe?.canPublish) || (GA_ROLES[gaMe?.role] || 0) >= (GA_ROLES[role] || 9),
@@ -3445,10 +3455,49 @@ async function gaGridBooks() {
       // Make it from a topic: the publishers to choose from, and the whole path to a submission file.
       publishers: Object.entries(PUBLISHERS).map(([id, p]) => ({ id, name: p.name, pages: (trim, paper) => ({ min: p.minPages, max: p.maxPagesFor ? p.maxPagesFor(trim, paper) : p.maxPages }) })),
       makeSubmission: (book, pub) => submitGridBook(book, pub),
-    });
+  };
+}
+async function gaGridBooks() {
+  try {
+    if (!gaBooks) gaBooks = await import('/admin/books.js');
+    await gaBooks.booksView(gaBooksHelpers());
   } catch (e) {
     $('#books-body').textContent = e.message || 'Grid books did not load. Check your connection and try again.';
   }
+}
+
+/* The puzzle check before every export of a book from Grid books (admin/books.js
+   studioCheck, the engine's engine/src/verify.js): every Logic Grid puzzle on
+   these pages again, story against grid and clues, one answer, the answer key.
+   Anything wrong stops the export and goes to the top of the Publish tab's list.
+   The result is kept until a page changes, so a second export does not wait again. */
+let gridCheckLast = null;
+async function gridCheckBeforeExport() {
+  syncPagesFromDom();
+  const grid = S.pages.filter(p => p.grid === 'puzzle' || p.grid === 'key');
+  if (!grid.length) return true;
+  const sig = JSON.stringify([S.gridBook || '', S.pages.map(p => (p.grid ? p.html : ''))]);
+  if (gridCheckLast && gridCheckLast.sig === sig && gridCheckLast.r.ok) return true;
+  let r;
+  try {
+    if (!gaBooks) gaBooks = await import('/admin/books.js');
+    busy('Checking every puzzle', 0.01);
+    r = await gaBooks.studioCheck(gaBooksHelpers(), { bookId: S.gridBook || '', pages: S.pages.map(p => ({ grid: p.grid || '', html: p.html })) },
+      (done, total) => busy(`Checking every puzzle (${done} of ${total})`, total ? Math.max(0.01, done / total) : 1));
+  } catch (e) {
+    busy(false);
+    toast(`The puzzle check could not run, so nothing was exported: ${e.message || e}`, 8000);
+    return false;
+  }
+  busy(false);
+  gridCheckLast = { sig, r };
+  if (r.ok) { gridCheckIssues = []; toast(`Puzzle check passed: ${r.checked} of ${r.total} puzzles checked.`, 3000); return true; }
+  const lines = gaBooks.checkLines(r, 40);
+  gridCheckIssues = lines.map((l) => ({ sev: 'error', id: 'puzzle-check', msg: l, sub: 'Fix it in Grid books (Replace, then Open in the editor again). No file is made until every puzzle passes.' }));
+  await runChecks();
+  showTab('publish');
+  toast(`The puzzle check found ${r.problems.length} puzzle${r.problems.length === 1 ? '' : 's'} to fix. Nothing was exported; the list is on the Publish tab.`, 9000);
+  return false;
 }
 
 /* Every export asks the server first. Returns false (and says why) when refused. */
