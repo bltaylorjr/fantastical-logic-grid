@@ -4480,7 +4480,11 @@ for (const [key, more] of Object.entries(MORE_STORIES)) {
   const [themeId, topicId] = key.split('/');
   const target = topicId ? (TOPICS[themeId] || []).find((t) => t.id === topicId)?.story : STORYLINES[themeId];
   if (!target) throw new Error(`more-stories.js names an unknown story "${key}"`);
-  for (const [kind, parts] of Object.entries(more)) target[kind].push(...parts);
+  for (const [kind, parts] of Object.entries(more)) {
+    if (Array.isArray(parts)) target[kind].push(...parts);
+    // Leads: one list per category; append to each (new categories get a new list).
+    else for (const [cat, lines] of Object.entries(parts)) (target[kind][cat] ||= []).push(...lines);
+  }
 }
 // And the extra story parts the more-topics-*.js files give existing topics
 // (stories: { 'theme' or 'theme/topic': { openings, incidents, ... } }).

@@ -33,7 +33,7 @@ import { scene } from './scenes.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
 const imp = (p) => import(pathToFileURL(join(root, p)).href);
-const { generatePuzzle, THEMES, TIERS, getTopics } = await imp('engine/src/index.js');
+const { generateVerifiedPuzzle: generatePuzzle, THEMES, TIERS, getTopics } = await imp('engine/src/index.js');
 const { houseDailyOptions } = await imp('engine/src/house-tuning.js');
 const { printingCost, royalty, minimumPrice } = await imp('admin/kdp-calc.js');
 

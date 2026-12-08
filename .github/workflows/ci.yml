@@ -59,6 +59,8 @@ jobs:
         run: node engine/test/mode-tests.js --quick
       - name: Engine doctor (rule-based health checks catch planted faults)
         run: node engine/test/doctor-tests.js
+      - name: Puzzle guard (independent checks and self-repair for every generator, Book Studio's puzzles, New Year stories)
+        run: node engine/test/guard-tests.js --quick
 
   app:
     runs-on: ${{ fromJSON((github.event.pull_request.head.repo.fork && '"ubuntu-latest"') || vars.FLG_RUNNER || '"ubuntu-latest"') }}
