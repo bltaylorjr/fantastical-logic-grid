@@ -64,14 +64,24 @@ export function pickStoryline(rng, scenario, leadCat, usedStories = [], { extraP
     e: rng.pick(S.endings).key,
   });
   const liking = prefs && Object.keys(prefs).length ? prefs : null;
+  // Shuffle, never step (Bobby, 2026-12-08: back-to-back puzzles read like
+  // one story told in steps). Each part kind stays out of the next few
+  // stories after it is used: about half its list, so a part comes back only
+  // after a good spread of others, and the rest are picked at random, so the
+  // parts never settle into a fixed rotation. A part the player liked never
+  // jumps this queue.
+  const sizes = { t: S.adjs.length, o: S.openings.length, i: S.incidents.length, l: S.leads[leadCat].length, e: S.endings.length };
+  const gap = (k) => Math.min(8, Math.max(1, Math.floor((sizes[k] - 1) / 2)));
   const overlap = (c) => {
     const parts = { t: String(c.adj), o: String(c.o), i: String(c.i), l: `${c.leadCat}.${c.lead}`, e: String(c.e) };
     let score = 0;
     recent.forEach((u, idx) => {
-      // The last few stories count far more, so back-to-back stories never
-      // open the same way or turn on the same event.
-      const fresh = recent.length - idx <= 3;
-      for (const k in parts) if (u[k] === parts[k]) score += PART_WEIGHTS[k] * (fresh && (k === 'o' || k === 'i') ? 1000 : 1);
+      const back = recent.length - idx; // 1 = the story just before this one
+      for (const k in parts) {
+        if (u[k] !== parts[k]) continue;
+        const fresh = back <= gap(k) && sizes[k] > 1;
+        score += PART_WEIGHTS[k] * (fresh ? (k === 'o' || k === 'i' ? 1000 : 100) : 1);
+      }
     });
     if (liking) for (const k in parts) score -= 4 * PART_WEIGHTS[k] * Math.max(-1, Math.min(1, (liking[k] && liking[k][parts[k]]) || 0));
     return score;
@@ -86,12 +96,15 @@ export function pickStoryline(rng, scenario, leadCat, usedStories = [], { extraP
     if (sc === 0 && !liking) break;
   }
   if (best) return finish(S, best);
-  // Random picks all hit used storylines: walk every combination in order.
-  for (const e of S.endings)
-    for (let lead = 0; lead < S.leads[leadCat].length; lead++)
-      for (const i of S.incidents)
-        for (const o of S.openings)
-          for (let adj = 0; adj < S.adjs.length; adj++) {
+  // Random picks all hit used storylines: try every combination, in a
+  // shuffled order so the last few stories of a topic do not march through
+  // the parts one after another.
+  const order = (n) => rng.shuffle([...Array(n).keys()]);
+  for (const e of order(S.endings.length).map((x) => S.endings[x]))
+    for (const lead of order(S.leads[leadCat].length))
+      for (const i of order(S.incidents.length).map((x) => S.incidents[x]))
+        for (const o of order(S.openings.length).map((x) => S.openings[x]))
+          for (const adj of order(S.adjs.length)) {
             const c = { adj, o: o.key, i: i.key, m: firstMishap, leadCat, lead, e: e.key };
             const id = makeId(key, c);
             if (!used.has(visible(id))) return finish(S, { ...c, id });

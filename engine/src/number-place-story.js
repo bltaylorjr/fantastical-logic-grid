@@ -151,6 +151,11 @@ export function buildNpStory(seed, usedStories = [], size = 9, themeId = null) {
   let ids = rng.shuffle(themes.flatMap((t) => npStoryIds().filter((id) => id.startsWith(`${t.id}.`))));
   const fresh = ids.filter((id) => !used.has(id));
   if (fresh.length) ids = fresh; // when every story has been told, start over
+  // Shuffled, never in steps (Bobby, 2026-12-08): the next story shares no
+  // title, opening or ending with the one just before it in the same theme.
+  const last = usedStories.length ? String(usedStories.at(-1)).split('.') : null;
+  const differs = (x) => { const p = x.split('.'); return p[0] !== last[0] || (p[1] !== last[1] && p[2] !== last[2] && p[3] !== last[3]); };
+  if (last && last.length === 4) { const apart = ids.filter(differs); if (apart.length) ids = apart; }
   const id = ids[0];
   const [tid, a, b, c] = id.split('.');
   const t = NP_STORY_THEMES.find((x) => x.id === tid);
