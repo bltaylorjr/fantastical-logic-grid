@@ -29,7 +29,7 @@ const OUT = join(ROOT, 'media', 'sample-pack');
 const imp = (p) => import(pathToFileURL(join(ROOT, p)).href);
 const { css, puzzlePage, keyPage } = await imp('scripts/educator-package.mjs');
 const { esc } = await imp('scripts/worksheet.mjs');
-const { generatePuzzle, TIERS } = await imp('engine/src/index.js');
+const { generateVerifiedPuzzle: generatePuzzle, TIERS } = await imp('engine/src/index.js');
 const { checkRequest, bandOf } = await imp('engine/src/classroom.js');
 const { packagePlan } = await imp('engine/src/classroom-build.js');
 const { SEEDS } = await imp('server/src/marketing-seed.js');

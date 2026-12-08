@@ -35,7 +35,7 @@ import { motif, star, flake, holly, C } from './art.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
 const imp = (p) => import(pathToFileURL(join(root, p)).href);
-const { generatePuzzle } = await imp('engine/src/index.js');
+const { generateVerifiedPuzzle: generatePuzzle } = await imp('engine/src/index.js');
 const { checkCustom } = await imp('engine/src/classroom.js');
 const { esc, gridTable } = await imp('scripts/worksheet.mjs');
 const { printingCost, royalty } = await imp('admin/kdp-calc.js');

@@ -7,6 +7,9 @@ import { PLAYER_STORIES_THEME } from './player-stories.js';
 export { generatePuzzle, gridLayout, ENGINE_NAME, ENGINE_VERSION } from './generator.js';
 export { checkMarks, checkAnswers, isSolved, formatPuzzleText } from './play.js';
 export { getHint } from './hints.js';
+// The same build with the guard's independent checks and self-repair (guard.js).
+export { generateVerifiedPuzzle, flgTextProblems } from './flg-ops.js';
+export { verifyWith, buildVerified, GUARD_VERSION } from './guard.js';
 export { THEMES, THEME_GROUPS, TIERS, CLUE_TYPES, SIZE_LIMITS };
 export { STORYLINES } from './storylines.js';
 export { PLAYER_STORIES, PLAYER_STORIES_THEME, getPlayerStory } from './player-stories.js';
