@@ -1,10 +1,10 @@
 // Private test app for puzzle modules: mounts one module on its own page,
 // outside The Logic Grid, so it can be tried before integration. The Game
-// menu (or ?game=np, cm, sc, pg, ml, sk, sf, ll, ib) picks the module.
+// menu (or ?game=np, cm, sc, pg, ml, sk, sf, ll, ib, ag) picks the module.
 import { NP_STORY_THEMES } from '../../engine/src/number-place-story.js';
 
 const themes = NP_STORY_THEMES.map((t) => ({ id: t.id, name: t.name }));
-const KIT = { cm: 'cage-math', sc: 'sum-cross', pg: 'picture-grid', ml: 'more-or-less', sk: 'skyline', sf: 'star-field', ll: 'loop-line', ib: 'island-bridges' };
+const KIT = { cm: 'cage-math', sc: 'sum-cross', pg: 'picture-grid', ml: 'more-or-less', sk: 'skyline', sf: 'star-field', ll: 'loop-line', ib: 'island-bridges', ag: 'anagrams' };
 const params = new URLSearchParams(location.search);
 // ?game= on a normal server; #id in the claude.ai preview, which passes only a plain #name.
 let game = params.get('game') || location.hash.slice(1);

@@ -44,6 +44,7 @@ export const GAMES = {
   ll: { task: 'Draw one closed loop. Each number says how many sides of its square the loop runs along.', done: 'The loop closes, with no loose ends.', bits: 'pieces of the loop' },
   ib: { task: 'Build bridges so every island gets its number and all of them join up.', done: 'The last bridge joins every island.', bits: 'bridges' },
   cw: { task: 'Fill every square so each Across and Down answer matches its clue.', done: 'The last word drops into place.', bits: 'answers' },
+  ag: { task: 'Put every scrambled word back in order.', done: 'Every word is back in order.', bits: 'words' },
 };
 
 // Used for any theme, or any list, that has no lines of its own.

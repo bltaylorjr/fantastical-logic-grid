@@ -118,11 +118,11 @@ const popcount = (x) => { x -= (x >>> 1) & 0x55555555; x = (x & 0x33333333) + ((
 
 // ---------- word roots: no two answers may share one ----------
 
-const tokensOf = (ans) => {
+export const tokensOf = (ans) => {
   const e = lex().info.get(ans);
   return e && e.phrase ? e.phrase.toUpperCase().split(/[^A-Z]+/).filter((t) => t.length >= 3) : [ans];
 };
-function sameRoot(a, b) {
+export function sameRoot(a, b) {
   if (a === b) return true;
   const [s, l] = a.length <= b.length ? [a, b] : [b, a];
   if (s.length >= 4 && l.includes(s)) return true;
@@ -828,7 +828,7 @@ export function checkCrossword(p) {
   return { ok: !failed.length, failed, passed, words: all.length, blocks, avgLength: +(entries.reduce((s, e) => s + e.answer.length, 0) / entries.length).toFixed(2), avgScore: Math.round(entries.reduce((s, e) => s + (answerInfo(e.answer)?.score || 0), 0) / entries.length) };
 }
 
-function clueGivesAway(clue, ans) {
+export function clueGivesAway(clue, ans) {
   const toks = clue.replace(/^\*/, '').toUpperCase().split(/[^A-Z]+/).filter(Boolean);
   return toks.some((t) => tokensOf(ans).some((a) => t.length >= 3 && sameRoot(t, a)));
 }

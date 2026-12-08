@@ -15,6 +15,7 @@ only after the owner approves it.
 | `star-field/` (Star Field) | `engine/src/star-field.js` | Own screen in the app, own page on the website (`<game>/`) |
 | `loop-line/` (Loop Line) | `engine/src/loop-line.js` | Own screen in the app, own page on the website (`<game>/`) |
 | `island-bridges/` (Island Bridges) | `engine/src/island-bridges.js` | Own screen in the app, own page on the website (`<game>/`) |
+| `anagrams/` (Anagrams) | `engine/src/anagrams.js` (words from `crossword-words.js`) | In the test app for review (`?game=ag`) |
 | `grid-kit/` | `engine/src/kit-common.js` | The shared game screen the eight above are built on |
 
 ## The grid-kit games
@@ -63,6 +64,21 @@ each new game's `node modules/<game>/e2e.cjs` and `node engine/test/kit-games-te
 (plus `ml-`, `sk-`, `sf-`, `ll-` and `ib-tests.js`). A game without an intro video
 simply has no Watch button or video on its pages; adding `web/media/games/<video>.mp4`
 and the game's `video` field (web/js/games.js, scripts/hub.mjs) is all it takes.
+
+## Anagrams
+
+Each row is one word with its letters shuffled; the player writes it back in
+order (the kit's letters mode, typing along the row and on to the next word).
+From Medium up, circled squares collect the letters of a mystery word in the
+last row, taken from the story theme's word list when one fits (Farm Life: a
+farm animal or a vegetable). Every word and clue comes from the Crossword's
+dictionary, and every scramble spells exactly one dictionary answer, names
+and phrases included, so there is always one right answer. Clues sit beside
+the scrambles up to Hard; from Expert up they come only with a hint. The
+guard proves each puzzle with an independent counter (`countAnagrams` in
+`engine/src/ag-ops.js`), the step solver and the full rules check
+(`checkAnagrams`). Tests: `node engine/test/ag-tests.js` and
+`node modules/anagrams/e2e.cjs`.
 
 ## How a module plugs in
 
@@ -117,7 +133,9 @@ node modules/number-place/e2e-styles.cjs  # game styles
 node engine/test/number-place-tests.js
 node modules/grid-kit/e2e.cjs      # Cage Math, Sum Cross, Picture Grid (?game=cm|sc|pg)
 node modules/more-or-less/e2e.cjs  # and skyline, star-field, loop-line, island-bridges (?game=ml|sk|sf|ll|ib)
+node modules/anagrams/e2e.cjs      # Anagrams (?game=ag)
 node engine/test/kit-games-tests.js
+node engine/test/ag-tests.js
 ```
 
 ## Daily puzzles on social media and their answer keys
