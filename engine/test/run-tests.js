@@ -289,6 +289,28 @@ for (const diff of ['easy', 'medium', 'expert']) {
   check('the last 3 stories never share an opening or an incident', sameScene === 0, `${sameScene} times`);
   check('story ids are in the puzzle', typeof used[0] === 'string' && used[0].startsWith('mystery|'));
 }
+// Stories are shuffled, not told in steps (Bobby, 2026-12-08): puzzles made
+// one after another never reuse a part of the last couple of stories (title
+// word, opening, event or ending; the lead of the last one), even when the
+// player liked a part.
+{
+  for (const prefs of [null, { holiday: { e: { 0: 1, 3: 0.8 }, o: { 1: 1 }, i: { 2: 1 }, t: { 4: 1 } } }]) {
+    const used = [];
+    let close = 0;
+    const seen = [];
+    for (let i = 0; i < (quick ? 20 : 60); i++) {
+      const p = generatePuzzle({ difficulty: 'basic', theme: 'holiday', topic: 'christmas', seed: `shuffle-${i}`, usedStories: used, ...(prefs ? { storyPrefs: prefs } : {}) });
+      const cur = parseStoryId(p.story.id);
+      // Leads come in short lists (two or three per category), so only the
+      // story just before is checked for them.
+      used.slice(-2).map(parseStoryId).forEach((prev, j, list) => {
+        for (const k of ['t', 'o', 'i', 'l', 'e']) if (prev[k] === cur[k] && (k !== 'l' || j === list.length - 1)) { close++; seen.push(`${k}${cur[k]}`); }
+      });
+      used.push(p.story.id);
+    }
+    check(`back-to-back stories share no part${prefs ? ' (with liked parts)' : ''}`, close === 0, seen.slice(0, 6).join(' '));
+  }
+}
 // Stories read in a person's order and are vetted against their own puzzle
 // (Bobby, 2026-12-05): setting and cast first, then the event, then the job
 // ending on one question; no "mixed up" line; a story read under an old id

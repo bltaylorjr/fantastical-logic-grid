@@ -54,6 +54,7 @@ export function kitThemeStory(game, seed, { theme = null, used = [], classic = n
     return { ...s, theme: null, beats: beatsFor(game, seed, null, { bits: g.bits }) };
   }
   const seen = new Set(used);
+  const last = used.length ? String(used.at(-1)) : '';
   let pick = null;
   for (let i = 0; i < 40 && !pick; i++) {
     const r = makeRng(`${seed}:theme-story:${choice}:${i}`);
@@ -62,7 +63,10 @@ export function kitThemeStory(game, seed, { theme = null, used = [], classic = n
     const own = WORDS[themeId];
     const place = r.pick(list(own, 'places')), thing = r.pick(list(own, 'things'));
     const id = slug(`${game}-${themeId}-${place}-${thing}`);
-    if (seen.has(id) && i < 39) continue;
+    // Shuffled, never in steps (Bobby, 2026-12-08): the next story keeps
+    // away from the place and the thing of the story just before it.
+    const near = last && (last.startsWith(`${slug(`${game}-${themeId}-${place}`)}-`) || (last.startsWith(`${slug(`${game}-${themeId}`)}-`) && last.endsWith(`-${slug(thing)}`)));
+    if ((seen.has(id) || (near && i < 30)) && i < 39) continue;
     const name = r.pick(t.names);
     const vars = { place, thing, one: t.cast.one, One: cap(t.cast.one), many: t.cast.many, Many: cap(t.cast.many), name, bits: g.bits, picture };
     const fill = fillWith(vars);
