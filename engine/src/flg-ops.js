@@ -54,6 +54,9 @@ export function flgTextProblems(p) {
   }
   if (st.fact && (!text.includes(st.fact.text) || !/^https:\/\//.test(st.fact.source || ''))) out.push('the story\'s fact line is missing or has no source');
   for (const q of p.questions || []) if (!q.options.includes(q.answer)) out.push(`question ${q.number}'s answer is not one of its choices`);
+  // The book check (verify.js): clue logic against the solution, story names,
+  // other topics, print-ready text. Its warnings stay notes, not failures.
+  if (!p.options?.custom) for (const msg of verifyPuzzle(p).problems) if (!out.includes(msg)) out.push(msg);
   return out;
 }
 
