@@ -38,6 +38,7 @@ export const ENGINE_GAMES = {
   ll: { name: 'Loop Line', ops: 'll-ops.js', kinds: { generate: 'build', hint: 'play' } },
   ib: { name: 'Island Bridges', ops: 'ib-ops.js', kinds: { generate: 'build', hint: 'play' } },
   cw: { name: 'Crossword', ops: 'cw-ops.js', kinds: { generate: 'build', hint: 'play' } },
+  ag: { name: 'Anagrams', ops: 'ag-ops.js', kinds: { generate: 'build', hint: 'play' } },
 };
 
 // How long each kind may take, and how big a request may be.

@@ -54,7 +54,7 @@ jobs:
       - name: Grid-kit game engine tests
         run: |
           node engine/test/kit-games-tests.js
-          for g in ml sk sf ll ib; do node engine/test/$g-tests.js --quick; done
+          for g in ml sk sf ll ib ag; do node engine/test/$g-tests.js --quick; done
       - name: Timeline Case and Seating Plan engine tests
         run: node engine/test/mode-tests.js --quick
       - name: Engine doctor (rule-based health checks catch planted faults)

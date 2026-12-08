@@ -36,6 +36,7 @@ const KIT = {
   sf: { mod: 'star-field.js', tiers: 'SF_TIERS', check: 'checkStarField', solve: 'solveStarField', count: 'countStarField', countMax: 8 },
   ll: { mod: 'loop-line.js', tiers: 'LL_TIERS', check: 'checkLoopLine', solve: 'solveLoopLine', count: 'countLoopLine', countMax: 7 },
   ib: { mod: 'island-bridges.js', tiers: 'IB_TIERS', check: 'checkIslandBridges', solve: 'solveIslandBridges', count: 'countIslandBridges', countMax: 10 },
+  ag: { mod: 'anagrams.js', tiers: 'AG_TIERS', check: 'checkAnagramEntries', solve: 'solveAnagrams' },
 };
 
 const now = () => Number(process.hrtime.bigint() / 1000n) / 1000; // ms, sub-millisecond
