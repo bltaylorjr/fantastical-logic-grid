@@ -31,7 +31,8 @@ export function checkBook(body) {
   const trim = TRIMS.includes(body.trim) ? body.trim : null;
   if (!trim) return { error: 'Choose a trim size.' };
   const puzzles = Array.isArray(body.puzzles) ? body.puzzles : [];
-  if (puzzles.length > 1000) return { error: 'A book can hold up to 1,000 puzzles.' };
+  // One puzzle a page at the most, and the most pages any printer takes is 2,000.
+  if (puzzles.length > 2000) return { error: 'A book can hold up to 2,000 puzzles.' };
   const seen = new Set();
   const list = [];
   for (const p of puzzles) {
@@ -117,7 +118,8 @@ export function bookRoutes(Refusal) {
         .bind(p.fp, id, p.game, p.title, p.story, k, p.scan, p.content, now)));
       await env.DB.batch(stmts);
       return { body: { ok: true, id }, target: id, detail: { title: v.title, puzzles: v.puzzles.length } };
-    }, { maxBody: 12_000_000 }],
+    // Each puzzle keeps its printed pages and the data its puzzle check reads (2,000 puzzles at most).
+    }, { maxBody: 40_000_000 }],
     ['POST', /^books\/(bk-[\w-]{1,40})\/publish$/, 'admin', 'books.publish', async ({ env, params: [id], now }) => {
       const r = await getBook(env, id);
       if (r.status === 'published') return { body: { ok: true } };

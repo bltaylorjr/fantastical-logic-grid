@@ -22,7 +22,7 @@ export const ENGINE_GAMES = {
   flg: {
     name: 'The Fantastical Logic Grid',
     ops: 'flg-ops.js',
-    kinds: { generate: 'build', hint: 'play' },
+    kinds: { generate: 'build', hint: 'play', verify: 'play' },
   },
   np: {
     name: 'NINETIMESNINE',

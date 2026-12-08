@@ -24,6 +24,8 @@ function hasColor() {
   return color || $$('#pages .content img').length > 0 || S.pages.some(p => p.bg);
 }
 
+// The puzzle check's findings (auth.js, books from Grid books), shown first on the Publish tab.
+let gridCheckIssues = [];
 async function runChecks(opts = {}) {
   syncPagesFromDom(); const P = PUBLISHERS[S.pub]; const n = pageCount(); const out = [];
   const add = (sev, id, msg, sub, fix, act) => out.push({ sev, id, msg, sub, fix, act });
@@ -61,6 +63,8 @@ async function runChecks(opts = {}) {
   const cats = lines(S.meta.categories); if (cats.length > P.categories) add('warn', 'cats', `${cats.length} categories; ${P.short} accepts ${P.categories}`, 'Keep the most specific ones.', null, toDetails);
   // Cover
   if (opts.cover !== false) { try { await ensureCover(); coverIssues().forEach(i => out.push(i)); } catch (e) { add('warn', 'cover-load', 'Cover could not be checked', e.message); } }
+  // The last puzzle check's findings (Grid books), until the pages change.
+  if (gridCheckIssues.length) out.unshift(...gridCheckIssues);
   const rank = { error: 0, warn: 1, info: 2 };
   out.sort((a, b) => rank[a.sev] - rank[b.sev]);
   lastIssues = out; renderIssues(); updateStatus();
@@ -247,6 +251,7 @@ function reportText() {
   const P = PUBLISHERS[S.pub];
   return [`Preflight report: ${S.meta.title || 'Untitled'} for ${P.name}`, `Generated ${new Date().toLocaleString()}`, '',
     ...(lastIssues.length ? lastIssues.map(i => `[${i.sev === 'error' ? 'MUST FIX' : i.sev === 'warn' ? 'WARNING' : 'NOTE'}] ${i.msg}\n    ${i.sub || ''}`) : ['No problems found.']), '',
+    ...(typeof gridCheckLast !== 'undefined' && gridCheckLast && gridCheckLast.r.ok ? [`Puzzle check: passed. ${gridCheckLast.r.checked} of ${gridCheckLast.r.total} puzzles checked (story matches its grid and clues, exactly one answer, answer key right).`, ''] : []),
     'Spec values follow the project publisher spec sheet (2026-11-05). Some numbers are safe defaults where the publisher does not publish one; confirm in the publisher\'s calculator.'].join('\n');
 }
 
@@ -254,10 +259,12 @@ function reportText() {
 const mayExport = async (kind) => {
   // A copy without AI content prints nothing until every removed spot is filled or left out.
   if (typeof aiGapCount === 'function' && aiGapCount()) { toast(`Fill or leave out the ${aiGapCount()} removed spot${aiGapCount() === 1 ? '' : 's'} first (Project › Fill the removed spots).`, 6000); noaiOpenFill(); return false; }
+  // A book from Grid books: every puzzle passes the puzzle check first (auth.js).
+  if (typeof gridCheckBeforeExport === 'function' && !(await gridCheckBeforeExport())) return false;
   return typeof checkInExport === 'function' ? checkInExport(kind) : true;
 };
 async function exportPacket() {
-  if (!(await mayExport('packet'))) return;
+  if (!(await mayExport('packet'))) return false;
   allowCancel();
   const dpi = +$('#dpi').value; const base = slug(S.meta.title) + '-' + slug(PUBLISHERS[S.pub].short);
   try {

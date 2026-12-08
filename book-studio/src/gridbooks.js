@@ -86,6 +86,7 @@ function fitGridBlocks(root) {
 // A book from the Grid books tab: { title, subtitle, author, trim, paper, isbn,
 // pages: [{ kind, head, body, front, fitAll }], css, coverSvg }.
 async function importGridBook(g) {
+  gridCheckIssues = [];
   const p = blankProject();
   p.pub = PUBLISHERS[g.pub] ? g.pub : S.pub || 'kdp';
   const trim = String(g.trim || '6x9');
@@ -133,7 +134,11 @@ async function submitGridBook(g, pub) {
     toast(`Almost ready for ${PUBLISHERS[S.pub].short}: ${errors.length} thing${errors.length === 1 ? '' : 's'} to fix on the Publish tab, then Export the submission packet.`, 10000);
     return { ready: false, errors: errors.map(e => e.msg) };
   }
-  await exportPacket();
+  // exportPacket runs the puzzle check first; a puzzle that fails stops it.
+  if ((await exportPacket()) === false) {
+    showTab('publish');
+    return { ready: false, errors: (lastIssues || []).filter(i => i.sev === 'error').map(i => i.msg) };
+  }
   showTab('publish');
   return { ready: true };
 }
