@@ -92,7 +92,7 @@ export const STORY_FACTS = {
     { about: ['card'], text: 'Esther Howland made lace-trimmed valentines in her family\'s stationery shop and grew them into a thriving business.', source: MF_VALENTINE },
     { about: ['choc'], text: 'Cadbury was among the first to sell chocolates in a heart-shaped box, and never patented the idea, so everyone copied it.', source: MF_VALENTINE },
     { about: ['song'], text: 'The poet Geoffrey Chaucer wrote one of the earliest poems linking Valentine\'s Day with romance.', source: MF_VALENTINE },
-    { about: ['card'], text: 'Only Christmas sees more greeting cards sent than Valentine\'s Day.', source: MF_VALENTINE },
+    { about: ['card'], text: 'Valentine\'s Day is one of the busiest days of the whole year for sending greeting cards.', source: MF_VALENTINE },
   ],
   'holiday/easter': [
     { about: ['egg', 'eggs'], text: 'People have decorated eggs as a sign of new life since at least the Middle Ages.', source: HIST_EASTER },
@@ -176,7 +176,7 @@ export const STORY_FACTS = {
     { about: ['carpet', 'award'], text: 'The red carpet became a big part of the Academy Awards once the show was broadcast in color.', source: SI_CARPET },
   ],
   'seasons/fall': [
-    { about: ['tree', 'leaves'], text: 'Leaves turn yellow and orange when their green chlorophyll fades and the colors hidden all summer finally show.', source: PBS_LEAVES },
+    { about: ['tree', 'leaves'], text: 'Leaves turn yellow and orange when their green chlorophyll fades and the colors hidden underneath all along finally show.', source: PBS_LEAVES },
     { about: ['tree', 'leaves'], text: 'Red and purple leaves get their color from pigments the tree makes in autumn from sugars in the leaf.', source: PBS_LEAVES },
     { about: [], text: 'A wet growing season followed by dry, sunny days and cool nights gives the brightest autumn colors.', source: PBS_LEAVES },
     { about: [], text: 'On the autumn equinox, day and night are nearly the same length.', source: PBS_SOLSTICE },

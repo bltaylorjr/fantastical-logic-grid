@@ -234,6 +234,9 @@ for (const id of Object.keys(ENGINE_GAMES)) {
       facts++;
       const problems = checkFact(fact, { labels, cats: sc.categories.map((c) => c.id) });
       check(`facts ${key}: follows the rules`, problems.length === 0, problems.join('; '));
+      const others = getTopics(themeId).filter((t) => t.id !== topicId).map((t) => t.name.replace(/\s+(Day|Night|Ball|Party|Shower)$/i, ''));
+      const named = others.filter((n) => new RegExp(`\\b${n}\\b`, 'i').test(fact.text));
+      check(`facts ${key}: names no other ${themeId} topic`, named.length === 0, named.join(', '));
     }
     check(`facts ${key}: no repeated fact`, new Set(list.map((x) => x.text)).size === list.length);
   }
