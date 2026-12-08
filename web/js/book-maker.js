@@ -375,15 +375,19 @@ addEventListener('message', async (e) => {
   if (!e.data || typeof e.data !== 'object') return;
   const m = e.data;
   const reply = (msg) => { try { e.source.postMessage(msg, local ? '*' : admin); } catch (err) { /* frame gone */ } };
-  try {
-    if (m.type === 'flg-book-games') reply({ type: 'flg-book-games', games: await gameList() });
-    else if (m.type === 'flg-book-make') reply({ type: 'flg-book-made', req: m.req, ...(await make(m, reply)) });
-    else if (m.type === 'flg-book-verify') reply({ type: 'flg-book-verified', req: m.req, results: await verifyItems(m) });
-    else if (m.type === 'flg-book-show') reply({ type: 'flg-book-shown', req: m.req, pages: await show(m) });
-    else if (m.type === 'flg-book-print') window.print();
+  // One handler for each kind of message (only from the dashboard's own address, checked above).
+  const handlers = {
+    'flg-book-games': async () => reply({ type: 'flg-book-games', games: await gameList() }),
+    'flg-book-make': async () => reply({ type: 'flg-book-made', req: m.req, ...(await make(m, reply)) }),
+    'flg-book-verify': async () => reply({ type: 'flg-book-verified', req: m.req, results: await verifyItems(m) }),
+    'flg-book-show': async () => reply({ type: 'flg-book-shown', req: m.req, pages: await show(m) }),
+    'flg-book-print': async () => window.print(),
+    'flg-book-player': async () => reply({ type: 'flg-book-player', req: m.req, ...(await player(m)) }),
     // The Puzzle quality page's Edit > Rebuild: one Logic Grid puzzle, whole.
-    else if (m.type === 'flg-book-player') reply({ type: 'flg-book-player', req: m.req, ...(await player(m)) });
-    else if (m.type === 'flg-puzzle-make') reply({ type: 'flg-puzzle-made', req: m.req, puzzle: await rebuild(m.options || {}) });
+    'flg-puzzle-make': async () => reply({ type: 'flg-puzzle-made', req: m.req, puzzle: await rebuild(m.options || {}) }),
+  };
+  try {
+    if (Object.hasOwn(handlers, m.type)) await handlers[m.type]();
   } catch (err) {
     reply({ type: 'flg-book-error', req: m.req, message: String(err?.message || err) });
   }

@@ -72,7 +72,7 @@ function topicPool(themeId, topicId) {
 // New Year story must not talk about Christmas.
 const NAMED_THEMES = new Set(['holiday', 'occasion', 'seasons']);
 const otherTopicNames = (themeId, topicId) => (NAMED_THEMES.has(themeId) ? (TOPICS[themeId] || []) : [])
-  .filter((t) => t.id !== topicId).map((t) => t.name.replace(/\s+(Day|Night|Ball|Party|Shower)$/i, '').replace(/^St\. /, 'St. '));
+  .filter((t) => t.id !== topicId).map((t) => t.name.replace(/\s+(Day|Night|Ball|Party|Shower)$/i, ''));
 
 export function verifyPuzzle(p, { page, key, expect } = {}) {
   const problems = [];
