@@ -215,5 +215,15 @@ for (const id of Object.keys(ENGINE_GAMES)) {
   check('new year openings vary', ids.size >= counts.length * 0.4, `${ids.size} of ${counts.length}`);
 }
 
+// ---------- puzzle styles (timeline, seating) build through the guard ----------
+{
+  const { OPS } = await ops('flg');
+  for (const mode of ['timeline', 'seating']) for (const difficulty of ['easy', 'hard']) {
+    let p = null, err = '';
+    try { p = OPS.generate({ difficulty, theme: 'sports', mode, seed: `style-${mode}-${difficulty}` }); } catch (e) { err = e.message; }
+    check(`${mode} ${difficulty} builds and passes the guard`, p && p.verified && p.verified.ok && (p.verified.proofs || []).includes('steps'), err || JSON.stringify(p && p.verified));
+  }
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
