@@ -68,6 +68,8 @@ const { spawn } = require('child_process');
   const seat = await page.evaluate(async () => (await import('./js/ai.js')).speechText('A riddle was found at Seat 2. Seats 1 and 6 are empty. Take a seat by the window.'));
   assert(seat === 'A riddle was found at Seet 2. Seets 1 and 6 are empty. Take a seat by the window.', `Seat before a number is said "seet" (${seat})`);
   // "Hooray" is said with the stress on "ray" (PZ-QMMMF2S3).
+  const basil = await page.evaluate(async () => (await import('./js/ai.js')).speechText('Basil sat by the window. Ada, Basil and Clara arrived. Ida added Basil and planted the Basil. Saint Basil\'s rang.'));
+  assert(basil === "Bazzle sat by the window. Ada, Bazzle and Clara arrived. Ida added Basil and planted the Basil. Saint Basil's rang.", `the name Basil is said BAZ-il, the herb stays as it is (${basil})`);
   const yay = await page.evaluate(async () => (await import('./js/ai.js')).speechText('Hooray! Three, two, one, hooray!'));
   assert(yay === 'Hurray! Three, two, one, hurray!', `Hooray is said hurray (${yay})`);
   assert(!errs.length, 'no page errors');
