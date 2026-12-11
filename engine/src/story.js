@@ -1,4 +1,5 @@
 // Storyline builder: scene, cast, goal, and the ending revealed on solve.
+import { factFor } from './story-facts.js';
 import { cap, joinList } from './language.js';
 import { countWords, parseStoryId, PART_KINDS, partKey, checkStoryPart } from './story-parts.js';
 
@@ -129,13 +130,13 @@ function finish(S, c) {
 // categories and its goal item), then vetted (vetStory). A storyline that
 // fails the vetting is set aside and another is tried, so a player only ever
 // reads a story that checks out against their grid.
-export function buildStory({ rng, scenario, goal, model, L, customTitle, usedStories = [], extraParts, storyPrefs }) {
+export function buildStory({ rng, scenario, goal, model, L, customTitle, usedStories = [], extraParts, storyPrefs, facts = true }) {
   const skipped = [];
   let best = null;
   for (let tries = 0; tries < 12; tries++) {
     let story;
     try {
-      story = writeStory({ rng, scenario, goal, model, L, customTitle, usedStories: [...usedStories, ...skipped], extraParts, storyPrefs });
+      story = writeStory({ rng, scenario, goal, model, L, customTitle, usedStories: [...usedStories, ...skipped], extraParts, storyPrefs, facts });
     } catch (err) {
       if (best) break;
       throw err;
@@ -148,7 +149,7 @@ export function buildStory({ rng, scenario, goal, model, L, customTitle, usedSto
   return best.story;
 }
 
-function writeStory({ rng, scenario, goal, model, L, customTitle, usedStories, extraParts, storyPrefs }) {
+function writeStory({ rng, scenario, goal, model, L, customTitle, usedStories, extraParts, storyPrefs, facts }) {
   const { N, cats } = model;
   const S = scenario.story;
   const cast = scenario.cast;
@@ -190,9 +191,18 @@ function writeStory({ rng, scenario, goal, model, L, customTitle, usedStories, e
   // {low} and {high} are the smallest and biggest values this puzzle uses.
   const notes = cats.slice(1).filter((c) => c.note).map((c) => capFirst(fill(c.note, { ...vars, low: c.labels[0], high: c.labels.at(-1) })));
 
-  let paragraphs = [setting, `${event} ${lead}`, task];
+  // A true fact about the setting (story-facts.js), chosen to match this
+  // puzzle's own categories and never naming anything in its grid. Picked from
+  // a hash of the story id, so it uses none of the puzzle's random numbers.
+  const setFact = facts && scenario.theme && scenario.topic
+    ? factFor(`${scenario.theme.id}/${scenario.topic.id}`, { cats: cats.map((c) => c.id), labels: [...cats.flatMap((c) => c.labels), ...(scenario.names || [])], seed: pick.id })
+    : null;
+  const opening = setFact ? `${setting} ${setFact.text}` : setting;
+  let paragraphs = [opening, `${event} ${lead}`, task];
   // Guideline: the story sets the scene in under 150 words. The task already
-  // names the goal fact, so the lead is the line that can go.
+  // names the goal fact, so the fact and then the lead are the lines that can go.
+  let usedFact = setFact;
+  if (setFact && countWords(paragraphs.join(' ')) >= 150) { paragraphs = [setting, `${event} ${lead}`, task]; usedFact = null; }
   if (countWords(paragraphs.join(' ')) >= 150) paragraphs = [setting, event, task];
   const wordCount = countWords(paragraphs.join(' '));
   if (notes.length) paragraphs = [...paragraphs.slice(0, -1), notes.join(' '), paragraphs.at(-1)];
@@ -208,6 +218,7 @@ function writeStory({ rng, scenario, goal, model, L, customTitle, usedStories, e
     notes,
     wordCount,
     prize: incident.prize,
+    ...(usedFact ? { fact: { text: usedFact.text, source: usedFact.source } } : {}),
     parts: { t: String(pick.adj), o: pick.o, i: pick.i, m: pick.m, l: `${pick.leadCat}.${pick.lead}`, e: pick.e },
   };
 }

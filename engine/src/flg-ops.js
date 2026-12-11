@@ -43,7 +43,20 @@ export function flgTextProblems(p) {
     for (const it of p.categories[0].items) if (!mentions(text, it.label)) out.push(`the story never introduces ${it.label}`);
     if (Array.isArray(st.paragraphs) && st.paragraphs.length && !st.paragraphs.at(-1).trim().endsWith('?')) out.push('the story does not end on its goal question');
   }
+  // The story names no grid item except the one its question asks about (a
+  // reader would take any other for a clue), and its fact line is sourced.
+  if (p.options && !p.options.mode && !p.options.custom && text) {
+    const goal = st.goal || '';
+    for (const c of p.categories.slice(1)) {
+      if (c.ordinal) continue;
+      for (const it of c.items) if (it.label.length > 2 && !mentions(goal, it.label) && mentions(text, it.label)) out.push(`the story names the ${c.name} item "${it.label}", which could be read as a clue`);
+    }
+  }
+  if (st.fact && (!text.includes(st.fact.text) || !/^https:\/\//.test(st.fact.source || ''))) out.push('the story\'s fact line is missing or has no source');
   for (const q of p.questions || []) if (!q.options.includes(q.answer)) out.push(`question ${q.number}'s answer is not one of its choices`);
+  // The book check (verify.js): clue logic against the solution, story names,
+  // other topics, print-ready text. Its warnings stay notes, not failures.
+  if (!p.options?.custom) for (const msg of verifyPuzzle(p).problems) if (!out.includes(msg)) out.push(msg);
   return out;
 }
 
