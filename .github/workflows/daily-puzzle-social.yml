@@ -56,17 +56,18 @@ on:
   workflow_dispatch:
     inputs:
       day:
-        description: Optional day to post (YYYY-MM-DD, UTC like the game); leave empty for today
+        description: Optional day to post (YYYY-MM-DD, New York time like the game); leave empty for today
         required: false
 permissions:
   contents: read
+  actions: write   # to start the site build (pages.yml) when today's puzzle is not published yet
 concurrency:
   group: daily-puzzle-social
 jobs:
   post:
     if: vars.DAILY_PUZZLE_SOCIAL != 'off'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150   # room to wait for a site build the job starts itself (GitHub's busy runners can take over an hour)
     steps:
       - if: runner.environment == 'self-hosted'
         name: Start from an empty folder (our build server keeps the last job's files)
@@ -105,23 +106,32 @@ jobs:
           FLG_CLOUD_URL: ${{ vars.FLG_CLOUD_URL || 'https://flg-api.btay74.workers.dev' }}
           DAY: ${{ inputs.day }}
           OUT_DIR: out/social
+          GH_TOKEN: ${{ github.token }}
         run: |
-          [ -n "$DAY" ] || DAY=$(date -u +%F)
+          # Days change at midnight New York time, like the game and the site build.
+          [ -n "$DAY" ] || DAY=$(TZ=America/New_York date +%F)
           echo "day=$DAY" >> "$GITHUB_OUTPUT"
-          # Wait up to 30 minutes for the site, in case last night's rebuild was late.
-          for i in 1 2 3 4 5 6 7; do
+          # GitHub's schedules can run many hours late (Dec 2026: the midnight site
+          # build ran mid-afternoon), so when today's puzzle is not on the site yet
+          # this job starts the site build itself and waits up to 2 hours for it.
+          kicked=
+          for i in $(seq 1 25); do
             DAY=$DAY node scripts/social-puzzle.mjs
             grep -q '"ok": true' "out/social/$DAY.json" && break
             grep -q 'answered 404\|answered 5\|answered nothing\|answered 0' "out/social/$DAY.json" || break
-            if [ $i -lt 7 ]; then echo "The site is not ready yet; trying again in 5 minutes."; sleep 300; fi
+            if [ -z "$kicked" ] && grep -q 'answered 404' "out/social/$DAY.json"; then
+              kicked=1
+              if gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main; then echo "::notice::Today's puzzle is not published yet, so the site build was started."; else echo "::warning::Could not start the site build; waiting for the scheduled one."; fi
+            fi
+            if [ $i -lt 25 ]; then echo "The site is not ready yet; trying again in 5 minutes."; sleep 300; fi
           done
           # Every other game's daily puzzle, waiting the same way for its answer key page.
           GAMES_LIST="${{ vars.DAILY_PUZZLE_GAMES }}"
           if [ "$GAMES_LIST" != "none" ]; then
-            for i in 1 2 3 4 5 6 7; do
+            for i in 1 2 3; do
               GAMES="$GAMES_LIST" DAY=$DAY node scripts/social-games.mjs
               grep -l 'answered 404\|answered 5\|answered nothing\|answered 0' out/social/$DAY-*.json >/dev/null 2>&1 || break
-              if [ $i -lt 7 ]; then echo "An answer key page is not ready yet; trying again in 5 minutes."; sleep 300; fi
+              if [ $i -lt 3 ]; then echo "An answer key page is not ready yet; trying again in 5 minutes."; sleep 300; fi
             done
           fi
           exit 0   # the next step reads the results and emails the owner about any that are not ok
