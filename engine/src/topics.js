@@ -897,6 +897,8 @@ export const TOPICS = {
         cat('hat', 'Party Hat', 'wore the {x} hat', 'did not wear the {x} hat', ['Gold', 'Silver', 'Glitter', 'Star', 'Top', 'Crown', 'Feather', 'Sequin'], { noun: 'party hat' }),
         cat('snack', 'Snack', 'brought the {x}', 'did not bring the {x}', ['Pretzels', 'Cheese Tray', 'Mini Pizzas', 'Popcorn', 'Cupcakes', 'Sushi', 'Nachos', 'Fruit Punch']),
         cat('noise', 'Noisemaker', 'blew the {x}', 'did not blow the {x}', ['Horn', 'Whistle', 'Kazoo', 'Rattle', 'Party Blower', 'Bell', 'Clapper', 'Drum']),
+        // Dec 2026 (New Year book thread): midnight reaches each city at a different hour.
+        cat('call', 'Video Call', 'called family in {x}', 'did not call family in {x}', ['Auckland', 'Sydney', 'Tokyo', 'Madrid', 'Edinburgh', 'Rio', 'Mexico City', 'Honolulu'], { noun: 'video call' }),
         ord('arrive', 'Arrival', 'arrived at {x}', 'did not arrive at {x}', timeOrd('arrived', 19 * 60, 30), { noun: 'arrival time' }),
         'age'],
       story: {

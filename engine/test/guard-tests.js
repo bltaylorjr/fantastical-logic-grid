@@ -10,6 +10,9 @@ import { verifyWith, buildVerified, storyProblems } from '../src/guard.js';
 import { countLogicGrid, logicGridAnswer, countSumCrossBrute, countPictureLines, countSudokuBrute } from '../src/independent.js';
 import { generatePuzzle, checkStoryPart } from '../src/index.js';
 import { MORE_STORIES } from '../src/more-stories.js';
+import { STORY_FACTS, checkFact, factFor } from '../src/story-facts.js';
+import { buildScenario } from '../src/topics.js';
+import { THEMES, getTopics } from '../src/index.js';
 
 const quick = process.argv.includes('--quick');
 let passed = 0, failed = 0;
@@ -213,6 +216,78 @@ for (const id of Object.keys(ENGINE_GAMES)) {
   check('new year stories average 70+ words', avg >= 70, avg.toFixed(1));
   check('new year stories stay under 150 words', Math.max(...counts) < 150, String(Math.max(...counts)));
   check('new year openings vary', ids.size >= counts.length * 0.4, `${ids.size} of ${counts.length}`);
+}
+
+
+// ---------- story facts: sourced, rule-following, matched to the puzzle ----------
+{
+  let facts = 0;
+  for (const [key, list] of Object.entries(STORY_FACTS)) {
+    const [themeId, topicId] = key.split('/');
+    const theme = THEMES.find((t) => t.id === themeId);
+    const topic = theme && getTopics(themeId).find((t) => t.id === topicId);
+    check(`facts ${key}: topic exists`, !!topic);
+    if (!topic) continue;
+    const sc = buildScenario(theme, topic);
+    const labels = [...sc.categories.flatMap((c) => (c.items || []).map((x) => (typeof x === 'string' ? x : x.label || ''))), ...(sc.names || [])];
+    for (const fact of list) {
+      facts++;
+      const problems = checkFact(fact, { labels, cats: sc.categories.map((c) => c.id) });
+      check(`facts ${key}: follows the rules`, problems.length === 0, problems.join('; '));
+      const others = getTopics(themeId).filter((t) => t.id !== topicId).map((t) => t.name.replace(/\s+(Day|Night|Ball|Party|Shower)$/i, ''));
+      const named = others.filter((n) => new RegExp(`\\b${n}\\b`, 'i').test(fact.text));
+      check(`facts ${key}: names no other ${themeId} topic`, named.length === 0, named.join(', '));
+    }
+    check(`facts ${key}: no repeated fact`, new Set(list.map((x) => x.text)).size === list.length);
+  }
+  check('facts: at least one hundred sourced facts', facts >= 100, String(facts));
+  // Matched to the puzzle: a puzzle with a category gets a fact about it when there is one.
+  const f = factFor('holiday/newyear', { cats: ['noise', 'arrive'], labels: [], seed: 'x' });
+  check('facts: a fact about the puzzle\'s own category is chosen', f && f.about.includes('noise'));
+  const g = factFor('holiday/newyear', { cats: ['arrive'], labels: [], seed: 'x' });
+  check('facts: otherwise a fact for any puzzle of the topic', g && g.about.length === 0);
+  check('facts: a fact naming a grid item is never chosen', !factFor('holiday/newyear', { cats: ['call'], labels: ['Kiritimati', 'Samoa'], seed: 'x' })?.text.match(/Kiritimati|Samoa/));
+  // In real puzzles.
+  let withFact = 0, n = 0;
+  for (const themeId of ['holiday', 'occasion', 'seasons']) {
+    for (const topic of getTopics(themeId)) {
+      const p = generatePuzzle({ difficulty: 'medium', theme: themeId, topic: topic.id, seed: 'facts' });
+      n++;
+      if (!p.story.fact) continue;
+      withFact++;
+      const cats = p.categories.map((c) => c.id);
+      const pool = STORY_FACTS[`${themeId}/${topic.id}`];
+      const matching = pool.some((x) => x.about.some((a) => cats.includes(a)));
+      check(`facts ${themeId}/${topic.id}: the fact is in the story`, p.story.text.includes(p.story.fact.text));
+      if (matching) check(`facts ${themeId}/${topic.id}: the fact matches the puzzle`, pool.find((x) => x.text === p.story.fact.text).about.some((a) => cats.includes(a)));
+      check(`facts ${themeId}/${topic.id}: story still under 150 words`, p.story.wordCount < 150);
+    }
+  }
+  check('facts: most holiday, occasion and season stories carry a fact', withFact >= n * 0.75, `${withFact} of ${n}`);
+  const plain = generatePuzzle({ difficulty: 'easy', theme: 'holiday', topic: 'newyear', seed: 'nofact', storyFacts: false });
+  const same = generatePuzzle({ difficulty: 'easy', theme: 'holiday', topic: 'newyear', seed: 'nofact' });
+  check('facts: storyFacts false leaves them out', !plain.story.fact);
+  check('facts: a fact never changes the puzzle itself', JSON.stringify(plain.solution) === JSON.stringify(same.solution) && JSON.stringify(plain.clues) === JSON.stringify(same.clues) && plain.story.id === same.story.id);
+  // The guard catches a story that names a grid item other than the answer.
+  const { SPEC } = await ops('flg');
+  const p = generatePuzzle({ difficulty: 'medium', theme: 'holiday', topic: 'newyear', seed: 'leak' });
+  const other = p.categories.slice(1).filter((c) => !c.ordinal).flatMap((c) => c.items).find((it) => !p.story.goal.includes(it.label));
+  if (other) {
+    const leak = clone(p);
+    leak.story.paragraphs[1] += ` Someone mentioned ${other.label}.`;
+    leak.story.text = leak.story.paragraphs.join('\n\n');
+    check('guard: a story naming another grid item is caught', verifyWith(SPEC, leak).problems.some((x) => x.includes('could be read as a clue')));
+  }
+}
+
+// ---------- puzzle styles (timeline, seating) build through the guard ----------
+{
+  const { OPS } = await ops('flg');
+  for (const mode of ['timeline', 'seating']) for (const difficulty of ['easy', 'hard']) {
+    let p = null, err = '';
+    try { p = OPS.generate({ difficulty, theme: 'sports', mode, seed: `style-${mode}-${difficulty}` }); } catch (e) { err = e.message; }
+    check(`${mode} ${difficulty} builds and passes the guard`, p && p.verified && p.verified.ok && (p.verified.proofs || []).includes('steps'), err || JSON.stringify(p && p.verified));
+  }
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

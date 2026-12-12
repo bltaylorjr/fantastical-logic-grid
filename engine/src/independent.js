@@ -74,7 +74,7 @@ export function countLogicGrid(p, { limit = 2, budget = 3_000_000 } = {}) {
       case 'less': test = () => { const a = vals(L.a), b = vals(L.b); return !!a && !!b && low(a) < high(b); }; break;
       case 'diff': test = () => { const a = vals(L.a), b = vals(L.b); return !!(L.d >= 0 ? (a << L.d) & b : (a >> -L.d) & b); }; break;
       case 'ifthen': test = () => !(mustSame(L.p[0], L.p[1]) && !maySame(L.q[0], L.q[1])); break;
-      default: return { count: 0, complete: false, first: null, error: `clue type "${L.type}" is not known to the independent counter` };
+      default: return { count: 0, complete: false, first: null, unsupported: `clue type "${L.type}" is not known to the independent counter` };
     }
     const k = tests.push(test) - 1;
     const cats = new Set(refs.map(([cc]) => cc));

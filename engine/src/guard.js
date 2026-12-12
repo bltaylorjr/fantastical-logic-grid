@@ -61,7 +61,8 @@ export function verifyWith(spec, p, { budget } = {}) {
     const r = run('count', () => spec.count(p, { budget }));
     if (r === null) notes.push('too big for the exhaustive count; proven by the step solver');
     else if (r) {
-      if (r.error) problems.push(r.error);
+      if (r.unsupported) notes.push(`${r.unsupported}; proven by the step solver`); // e.g. timeline and seating clues
+      else if (r.error) problems.push(r.error);
       else if (!r.complete && r.count < 2) notes.push(r.count ? 'exhaustive count ran out of time after finding the stored answer; proven by the step solver' : 'exhaustive count ran out of time; proven by the step solver');
       else if (r.count !== 1) problems.push(r.count === 0 ? 'the clues allow no answer at all' : 'the clues allow more than one answer');
       else if (r.same === false) problems.push('the one answer the clues allow is not the stored answer');
