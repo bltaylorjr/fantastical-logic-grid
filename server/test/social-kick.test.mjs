@@ -24,6 +24,13 @@ test('8:23 am New York starts the daily puzzle post, 10:23 am the ads', async ()
   assert.equal(r.started.length, 0);
 });
 
+test('12:23 am New York starts the site build for the new day', async () => {
+  calls.length = 0;
+  const r = await kickSocialPosts({ GITHUB_DISPATCH_TOKEN: 'x' }, Date.parse('2026-12-12T05:23:00Z'), fakeFetch);
+  assert.deepEqual(r.started.map((s) => s.workflow), ['pages.yml']);
+  assert.match(calls[0].url, /pages\.yml\/dispatches$/);
+});
+
 test('without the token nothing is started', async () => {
   calls.length = 0;
   const r = await kickSocialPosts({}, Date.parse('2026-12-05T13:23:00Z'), fakeFetch);

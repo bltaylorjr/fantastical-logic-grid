@@ -207,6 +207,10 @@ export function statsLine(s) {
 }
 
 // ---------- the caption ----------
+// Facebook and Instagram show a post to more people when it gets comments, so
+// the caption asks for one, without spoilers (the answer key stays a link).
+export const COMMENT_PROMPT = '💬 Solved it? Comment "solved" with your time, and tell us which clue cracked it. No answers, please!';
+
 export function caption(p, day, stats = null) {
   const K = p.categories.length, N = p.categories[0].items.length;
   const goal = p.story.paragraphs.at(-1);
@@ -215,6 +219,8 @@ export function caption(p, day, stats = null) {
     `"${p.title}" · ${p.difficulty.name} · ${p.theme.name} · ${K} categories × ${N} items`,
     '',
     goal,
+    '',
+    COMMENT_PROMPT,
     '',
     'Every clue is on the first slide; swipe for a blank grid to solve on. It is the same case everyone gets in the game today, and it is free with no account.',
     '🔥 Solve one case a day to build your streak. Seven days in a row earns a streak freeze that covers a day you miss.',
