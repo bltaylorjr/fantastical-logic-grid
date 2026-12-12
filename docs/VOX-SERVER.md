@@ -6,15 +6,18 @@ phone, any browser) with nothing to download. Until then, the Windows admin app
 runs Vox on the computer (desktop-admin/README.md), and nothing changes.
 
 ```
-admin dashboard (any device) ──HTTPS, signed in──▶ Worker flg-api ──Cloudflare Tunnel (Workers VPC)──▶ Oracle VM
-  Voice engine page            /admin/v1/vox/v1/...   admins only, adds VOX_KEY         container flg-vox
-                                                                                         172.30.0.11:5150
+admin dashboard (any device) ──HTTPS, signed in──▶ Worker flg-api ──Cloudflare Tunnel (PUZZLES)──▶ puzzle server ──▶ flg-vox
+  Voice engine page            /admin/v1/vox/v1/...   admins only, adds PUZZLE_KEY   /vox/v1/...    adds Vox's   172.30.0.11:5150
+                                                                                  172.30.0.10    own key
 ```
 
 - **Private.** Vox listens only on the server's private `flg` network. The
-  Worker reaches it through the same tunnel as the puzzle server, for signed-in
-  admins only, and adds the key `VOX_KEY` (Vox's admin token) itself. The key
-  never reaches a browser.
+  Worker reaches it through the puzzle server (2026-12-12, Bobby: "build vox
+  into admin app instead of pc files"): the same tunnel and key as the puzzles
+  (`PUZZLES`, `PUZZLE_KEY`), for signed-in admins only. The puzzle server passes
+  `/vox/v1/...` on to Vox and adds Vox's own admin key, `/opt/flg-puzzles/vox/key`,
+  which the deploy workflow makes the first time. No key reaches a browser, and
+  nothing is set up in Cloudflare or GitHub for Vox.
 - **Whisper included.** The container installs `vox-engine/requirements.txt`
   (CPU PyTorch, faster-whisper and the rest) into `/opt/flg-vox/data/venv` and
   downloads Whisper's small model. It does this again only when the list changes.
@@ -54,33 +57,26 @@ admin dashboard (any device) ──HTTPS, signed in──▶ Worker flg-api ─�
 | `vox-engine/deploy/run.sh` | What the container runs: install, Whisper, practice model, `vox serve`, restart on a new release |
 | `scripts/runner/oracle-cloud-init.sh` (step "Vox voice engine") | Folders, the key in `/opt/flg/vox.env`, the small base image, the `flg-vox` container |
 | `server/src/vox.js` | The Worker's pass-through (`/admin/v1/vox/...`), `vox-server` status, public `vox-health` (release only) |
-| `.github/workflows/vox-server.yml` | Deploys and checks each release; off until `FLG_VOX_DEPLOY` is 1 |
+| `puzzle-server/server.mjs` (`voxPass`) | Passes `/vox/v1/...` on to Vox with Vox's key; 503 `vox_not_set_up` until the key exists |
+| `.github/workflows/vox-server.yml` | Makes Vox's key once, deploys and checks each release (whenever the Oracle runners are on) |
 
 ## Turning it on (once the Oracle server is running)
 
-Do this after the server is up and the puzzle-server steps in
-`docs/owner-tasks/2026-11-01-oracle-runners-and-puzzle-server.md` are done
-(the tunnel **flg-puzzles** must be healthy). About 15 minutes.
+The puzzle server must be answering (docs/PUZZLE-SERVER.md). One step, about
+15 minutes, most of it waiting:
 
-1. Connect to the server, as in those steps, and run the setup again so it adds Vox:
-   `sudo bash /opt/flg/setup.sh`
-   (Get the updated script first if the server was set up before this change:
-   `curl -fsSL https://raw.githubusercontent.com/bltaylorjr/fantastical-logic-grid/main/scripts/runner/oracle-cloud-init.sh | sudo tee /opt/flg/setup.sh >/dev/null`.
-   The repository is private, so if that fails, ask Claude for the file.)
-2. In Cloudflare: **Workers & Pages** > **VPC** > **VPC Services** > **Create**.
-   Name **flg-vox**, tunnel **flg-puzzles**, type **HTTP**, IPv4 address
-   **172.30.0.11**, HTTP port **5150**. Save, and send Claude the **Service ID**
-   (it isn't a secret). Claude adds it to `server/wrangler.toml`.
-3. Vox's key: on the server run `sudo cat /opt/flg/vox.env` and copy everything
-   after `VOX_KEY=`. In Cloudflare open the Worker **flg-api** > **Settings** >
-   **Variables and Secrets** > **Add**: type **Secret**, name **VOX_KEY**, paste
-   the key, **Deploy**.
-4. In GitHub, add the repository variable **FLG_VOX_DEPLOY** with the value **1**
-   (Settings > Secrets and variables > Actions > Variables). Then run
-   **Actions** > **Deploy Vox to the server** > **Run workflow** once. The first
-   start installs PyTorch and Whisper (about 10 minutes).
-5. Open the admin dashboard's **Voice engine** page on any device. It says
-   **Connected to Vox on the server**.
+1. Connect to the server, as in the puzzle-server steps, get the newest setup
+   script and run it so it adds the Vox container:
+   `curl -fsSL https://raw.githubusercontent.com/bltaylorjr/fantastical-logic-grid/main/scripts/runner/oracle-cloud-init.sh | sudo tee /opt/flg/setup.sh >/dev/null && sudo bash /opt/flg/setup.sh`
+   (Skip this if `sudo docker ps` already lists `flg-vox`.)
+2. That's all. **Deploy Vox to the server** runs by itself on every Vox change
+   (or run it from the Actions tab). The first start installs PyTorch and
+   Whisper (about 10 minutes); then the **Voice engine** page on any device
+   says **Connected to Vox on the server**, and the Windows admin app stops
+   running Vox on the computer.
+
+Older set-ups that made a `flg-vox` VPC Service and a `VOX_KEY` secret don't
+need them any more; both can be deleted.
 
 To bring your voices over from the Windows computer, copy the `voices` and
 `learning` folders from the app's Vox data folder (Voice engine > More > Open
