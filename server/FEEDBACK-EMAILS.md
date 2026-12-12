@@ -15,6 +15,12 @@ Menu > Ideas and problems, they can leave "Email me an update" ticked:
   player understands (the dashboard refuses obvious technical words like file
   names, "PR #", "commit" or "null"). Marking it **Done** or deleting it
   instead sends no update and removes the held address and words.
+- **Checked, no change (idea or problem):** "We looked into your idea" or "We
+  checked the problem you reported", sent when the team presses
+  **Disapprove** and writes a **Note to the player**, for example what they
+  checked and where to read more (a fact check with its source). It thanks
+  the player, quotes what they wrote and the note under "What we found", and
+  says nothing will change. Disapprove with no note sends no update, as before.
 
 - **Message notice:** "You have a new message from The Logic Grid
   team", sent when the team writes to a player who turned on "Email me when

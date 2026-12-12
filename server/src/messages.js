@@ -302,8 +302,8 @@ const TYPES_FOR = { viewer: ['error', 'email'], moderator: ['message', 'idea', '
 export const typesFor = (role) => (role === 'viewer' ? TYPES_FOR.viewer : TYPES_FOR.moderator);
 const PER_TYPE = 100;
 const like = (q) => `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
-const EMAIL_KINDS = { idea: 'Thank-you email for an idea', problem: 'Email about a problem report', idea_update: 'Update email: idea addressed', story_approved: 'Email: storyline approved, with its puzzle', problem_repaired: 'Email: puzzle repaired, with the link to play it again', problem_update: 'Update email: problem addressed', message: 'Email: new message from the team' };
-const EMAIL_STATUS = { held: 'Sent once the team marks it addressed', waiting: 'Waiting to be sent', sending: 'Being sent', sent: 'Sent', failed: 'Could not be sent', dropped: 'Not sent (emails were switched off, or it was closed without being addressed)' };
+const EMAIL_KINDS = { idea: 'Thank-you email for an idea', problem: 'Email about a problem report', idea_update: 'Update email: idea addressed', story_approved: 'Email: storyline approved, with its puzzle', problem_repaired: 'Email: puzzle repaired, with the link to play it again', problem_update: 'Update email: problem addressed', idea_reviewed: 'Email: idea checked, not used, with the team\'s note', problem_reviewed: 'Email: problem checked, no change needed, with the team\'s note', message: 'Email: new message from the team' };
+const EMAIL_STATUS = { held: 'Sent once the team marks it addressed, or disapproves it with a note', waiting: 'Waiting to be sent', sending: 'Being sent', sent: 'Sent', failed: 'Could not be sent', dropped: 'Not sent (emails were switched off, or it was closed without being addressed)' };
 
 // One list, newest first, of everything players sent or the game reported.
 // type: one of INBOX_TYPES; status: new (open, waiting), approved (ideas and problems

@@ -320,6 +320,42 @@ test('"Email me an update": the team marking it addressed emails the player thei
   await db.prepare('DELETE FROM feedback_replies').run();
 });
 
+test('Disapprove with a note: the player who asked for an update gets "We checked the problem you reported"', async () => {
+  const boss = idToken('rv-owner', OWNER); // its own rate-limit bucket
+  const send = (kind, uid, text) => call('/v1/feedback', { auth: idToken(uid, `${uid}@example.com`), body: { kind, topic: 'other', text, reply: true } });
+  await send('problem', 'rv1', 'It should say Nikola Tesla strung the first Christmas lights.');
+  await send('idea', 'rv2', 'Make every puzzle about pirates.');
+  await send('problem', 'rv3', 'The timer looks wrong to me.');
+  const fb = async (text) => (await db.prepare('SELECT id FROM feedback WHERE text = ?1').bind(text).first()).id;
+  const problemId = await fb('It should say Nikola Tesla strung the first Christmas lights.');
+  const ideaId = await fb('Make every puzzle about pirates.');
+  const plainId = await fb('The timer looks wrong to me.');
+  const thanks = (await call('/admin/v1/replies/claim', { auth: boss, body: {} })).body.replies;
+  await call('/admin/v1/replies/done', { auth: boss, body: { sent: thanks.map((r) => r.id) } });
+  const note = 'We checked: Thomas Edison strung the first electric Christmas lights in 1880. Read more from the Library of Congress.';
+  const declined = await call(`/admin/v1/feedback/${problemId}`, { auth: boss, body: { status: 'declined', note } });
+  assert.equal(declined.status, 200);
+  assert.equal(declined.body.emailed, 1);
+  assert.equal((await call(`/admin/v1/feedback/${ideaId}`, { auth: boss, body: { status: 'declined', note: 'Pirates are in the Treasure theme already.' } })).body.emailed, 1);
+  // With no note, Disapprove sends nothing and the held address goes, as before.
+  assert.equal((await call(`/admin/v1/feedback/${plainId}`, { auth: boss, body: { status: 'declined' } })).body.emailed, 0);
+  const plain = await db.prepare('SELECT status, email FROM feedback_replies WHERE feedback_id = ?1').bind(plainId).first();
+  assert.deepEqual({ ...plain }, { status: 'dropped', email: null });
+  const row = await db.prepare('SELECT status, declined, note FROM feedback WHERE id = ?1').bind(problemId).first();
+  assert.deepEqual({ ...row }, { status: 'done', declined: 1, note }, 'the note stays with the item for the team');
+  const out = (await call('/admin/v1/replies/claim', { auth: boss, body: {} })).body.replies;
+  const byKind = Object.fromEntries(out.map((r) => [r.kind, r]));
+  assert.deepEqual(Object.keys(byKind).sort(), ['idea_reviewed', 'problem_reviewed']);
+  assert.equal(byKind.problem_reviewed.email, 'rv1@example.com');
+  assert.equal(byKind.problem_reviewed.text, 'It should say Nikola Tesla strung the first Christmas lights.');
+  assert.equal(byKind.problem_reviewed.note, note);
+  await call('/admin/v1/replies/done', { auth: boss, body: { sent: out.map((r) => r.id) } });
+  // Disapproving again sends no second email.
+  assert.equal((await call(`/admin/v1/feedback/${problemId}`, { auth: boss, body: { status: 'declined', note: 'Again.' } })).body.emailed, 0);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM feedback_replies WHERE email IS NOT NULL OR text IS NOT NULL OR note IS NOT NULL').first()).n, 0, 'nothing about the player is kept once sent');
+  await db.prepare('DELETE FROM feedback_replies').run();
+});
+
 test('communication: players and the team write to each other, with one inbox for everything', async () => {
   const boss = idToken('comm-owner', OWNER); // its own rate-limit bucket
   const mod = idToken('comm-mod', 'comm-mod@example.com');

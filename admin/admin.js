@@ -960,7 +960,7 @@ function itemHtml(i) {
       <p class="fb-text">${esc(i.text)}</p>
       ${i.status === 'addressed' && m.note ? `<p class="fb-note"><b>What we did:</b> ${esc(m.note)} <span class="muted">${when(m.doneAt)}</span></p>` : ''}
       ${i.status === 'approved' ? `<p class="fb-note"><span class="badge ok">Approved</span> Waiting for the weekly fix run${m.approvedBy ? ` · approved by ${esc(m.approvedBy)}` : ''} ${when(m.approvedAt)}. Mark it fixed once the change is live.</p>` : ''}
-      ${i.status === 'done' && m.declined ? '<p class="fb-note"><span class="badge">Disapproved</span> Closed with no change.</p>' : ''}
+      ${i.status === 'done' && m.declined ? `<p class="fb-note"><span class="badge">Disapproved</span> Closed with no change.${m.note ? ` <b>Note to the player:</b> ${esc(m.note)}` : ''}</p>` : ''}
       ${storyline ? storyApproveHtml(i) : ''}<div class="row">${m.conversationId ? `<button class="btn small" type="button" data-open="${m.conversationId}">Reply</button>` : ''}
       ${storyline ? storyButtons(i.id)
     : i.status === 'new' ? `<button class="btn primary small" type="button" data-fb="${i.id}" data-status="approved">Approve</button>
@@ -1073,9 +1073,17 @@ $('#comm-list').onclick = async (e) => {
   if (!b) return;
   if (b.dataset.status === 'delete' && !(await ask({ title: 'Delete this message?', text: 'It cannot be brought back.', ok: 'Delete', danger: true }))) return;
   if (b.dataset.status === 'approved' && !(await ask({ title: 'Approve for processing?', text: 'It joins the queue the weekly improvement run works through: the weekly Claude task reads it privately and makes the fix when it is clear and safe. Nothing is sent to the player yet. Once the change is live, press Mark fixed with a short note, and a player who asked for email gets it.', ok: 'Approve' }))) return;
-  if (b.dataset.status === 'declined' && !(await ask({ title: 'Disapprove?', text: 'It is closed with no change. A player who asked for email gets the plain thank-you. You can mark it new again later.', ok: 'Disapprove' }))) return;
+  let declineNote = '';
+  if (b.dataset.status === 'declined') {
+    const v = await ask({ title: 'Disapprove?', text: 'It is closed with no change. You can mark it new again later. Optional: write the player a note, for example what you checked and where to read more. If they ticked "Email me an update", they get it by email with what they wrote. With no note, no update is sent.', ok: 'Disapprove',
+      fields: [{ name: 'note', label: 'Note to the player (optional, plain words)', type: 'textarea' }],
+      check: (x) => (x.note.trim().length > 500 ? `Keep the note to 500 characters (now ${x.note.trim().length}).` : x.note.trim() ? plainWords(x.note) : '') });
+    if (!v) return;
+    declineNote = v.note.trim();
+  }
   const words = { approved: 'Approved. It is queued for the weekly fix run.', declined: 'Disapproved and closed.', addressed: 'Marked addressed.', done: 'Marked done.', new: 'Marked new.', delete: 'Deleted.' };
   const body = { status: b.dataset.status };
+  if (declineNote) body.note = declineNote;
   if (body.status === 'addressed') {
     const v = await ask({ title: 'Mark addressed', text: 'Say what was done in plain, everyday words a player would understand, like "Fixed: the grid no longer scrolls twice on tablets." If the player ticked "Email me an update", they get this note by email, with what they wrote.', ok: 'Mark addressed',
       fields: [{ name: 'note', label: 'What was done (plain words for the player)', type: 'textarea' }], check: (x) => (x.note.trim() ? plainWords(x.note) : 'Write a short note.') });
@@ -1084,7 +1092,7 @@ $('#comm-list').onclick = async (e) => {
   }
   let emailed = 0;
   if (await act(b, async () => { emailed = (await api(`feedback/${b.dataset.fb}`, { method: 'POST', body }))?.emailed || 0; }, '')) {
-    const done = words[b.dataset.status] + (emailed ? ' The player gets an email update with your note.' : '');
+    const done = words[b.dataset.status] + (emailed ? ' The player gets an email update with your note.' : declineNote ? ' No email: the player did not ask for an update.' : '');
     announce(done);
     const badges = { approved: 'Approved', declined: 'Disapproved', addressed: 'Addressed', done: 'Done' };
     const next = { approved: 'Queued for the weekly fix run. Press Mark fixed (under Approved) once the change is live.', declined: 'Closed with no change.', addressed: 'Closed with your note.', done: 'Closed.' };
