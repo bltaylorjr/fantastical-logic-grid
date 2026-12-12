@@ -62,6 +62,9 @@ const path = require('path');
   await page.check('input[name=theme][value=mystery]', { force: true });
   await page.click('#gen-btn'); await page.waitForSelector('#screen-play:not([hidden])', { timeout: 30000 });
   const clues = await page.$$eval('#clue-list li', (ls) => ls.map((li) => li.querySelector('.txt').textContent));
+  // Compare with the spoken form of each clue: the voice says some words
+  // respelled the way they sound (speechText in ai.js, e.g. the name Basil).
+  const spoken = (list) => page.evaluate(async (l) => { const { speechText } = await import('./js/ai.js'); return l.map(speechText); }, list);
   const words = (t) => (t.match(/[A-Za-z]{4,}/g) || []).filter((w) => !/^(Mister|Missus|Miz)$/.test(w));
   const heard = (list) => list.join(' ');
 
@@ -84,7 +87,7 @@ const path = require('path');
   let at = -1, inOrder = true;
   clues.forEach((_, i) => { const k = all.indexOf(`Clue ${i + 1}.`, at + 1); if (k < at) inOrder = false; at = k; });
   assert(clues.every((_, i) => all.includes(`Clue ${i + 1}.`)) && inOrder, `all ${clues.length} clues were read, in order`);
-  const missing = clues.flatMap(words).filter((w) => !all.includes(w));
+  const missing = (await spoken(clues)).flatMap(words).filter((w) => !all.includes(w));
   assert(!missing.length, `every word of every clue was played${missing.length ? ` (missing: ${missing.slice(0, 5).join(', ')})` : ''}`);
   assert(!(await page.$('#clue-list li.reading')), 'the highlight clears when reading ends');
 
@@ -99,7 +102,7 @@ const path = require('path');
   // Wait until nothing new has played for a second.
   for (let last = -1, n = 0; n !== last; ) { last = n; await page.waitForTimeout(1000); n = await page.evaluate(() => window.__played.length); }
   const said = heard(await page.evaluate(() => window.__played));
-  const lost = mine.flatMap(words).filter((w) => !said.includes(w));
+  const lost = (await spoken(mine)).flatMap(words).filter((w) => !said.includes(w));
   assert(mine.length > 1 && !lost.length, `${who} says all ${mine.length} of their clues${lost.length ? ` (missing: ${lost.slice(0, 5).join(', ')})` : ''}`);
 
   // 4. Pressing the button again stops the reading.

@@ -297,6 +297,10 @@ const SPOKEN = [
   [/\b([Ss])eat(s?) (?=\d)/g, '$1eet$2 '],
   // "Hooray" read with the stress on "hoo"; "Hurray" puts it on "ray"
   // (player report PZ-QMMMF2S3).
+  // The name Basil is said "BAZ-il", the herb "BAY-zil" (player report
+  // PZ-U6CKDC7M). The herb comes after words like "the" or "added"; the name
+  // stands alone ("Basil sat by the window", "Ada, Basil and Clara").
+  [/(?<!\b(?:the|The|a|added|planted|fresh|some|with|of|Saint|St\.) )\bBasil\b/g, 'Bazzle'],
   [/\bHooray\b/g, 'Hurray'],
   [/\bhooray\b/g, 'hurray'],
   [/\(([^)]*)\)/g, ', $1,'],
