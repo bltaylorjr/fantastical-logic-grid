@@ -61,7 +61,7 @@ export const STORY_FACTS = {
   ],
   'holiday/christmas': [
     { about: ['decoration'], text: 'Decorated Christmas trees go back to Germany in the Middle Ages.', source: HIST_XMAS },
-    { about: ['decoration'], text: 'Thomas Edison is credited with the very first electric bulbs strung up for Christmas.', source: HIST_XMAS },
+    { about: ['decoration'], text: 'The very first Christmas tree lit with electric bulbs belonged to a business partner of the inventor Thomas Edison.', source: HIST_XMAS },
     { about: ['treat'], text: 'Germans are credited with the first candy-covered cookie houses, inspired in part by the fairy tale of Hansel and Gretel.', source: HIST_XMAS },
     { about: ['treat'], text: 'Leaving cookies and milk out for Santa caught on in America during the hard years of the Great Depression.', source: HIST_XMAS },
     { about: ['sweater'], text: 'Ugly sweater parties caught on in Vancouver, and soon people everywhere were hunting for the silliest holiday sweater they could find.', source: HIST_XMAS },
