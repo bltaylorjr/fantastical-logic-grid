@@ -3,7 +3,8 @@
 // to that account's own address, quoting what they wrote, and holds a second
 // email (kind idea_update or problem_update) that goes out when the team marks
 // that idea or problem addressed, with the team's note on what was done
-// (releaseUpdate). The player's words only ever go to their own address, and
+// (releaseUpdate), or, when the team disapproves it with a note, as
+// idea_reviewed or problem_reviewed with that note (releaseReviewed). The player's words only ever go to their own address, and
 // are removed with it once sent.
 // The domain's DNS is not on Cloudflare, so the Worker cannot send email: the
 // GitHub Action .github/workflows/feedback-replies.yml asks for the waiting
@@ -91,6 +92,19 @@ const sentToday = async (env, since) => (await env.DB.prepare("SELECT COUNT(*) A
 // queued (0 or 1).
 export async function releaseUpdate(env, feedbackId, note) {
   const r = await env.DB.prepare("UPDATE feedback_replies SET status = 'waiting', note = ?1 WHERE feedback_id = ?2 AND status = 'held'").bind(note, Number(feedbackId)).run();
+  return r.meta.changes || 0;
+}
+
+// The team disapproved an idea or problem (closed with no change) but wrote
+// the player a note, for example what they checked and where to read more:
+// the player who asked for an update gets "We looked into your idea" or "We
+// checked the problem you reported", with the note. Storylines keep their own
+// thank-you (declineStoryline). Returns how many were queued (0 or 1).
+export const REVIEWED_KINDS = { idea_update: 'idea_reviewed', problem_update: 'problem_reviewed' };
+export async function releaseReviewed(env, feedbackId, note) {
+  const r = await env.DB.prepare(`UPDATE feedback_replies SET status = 'waiting', note = ?1, user_id = NULL,
+      kind = CASE kind WHEN 'idea_update' THEN 'idea_reviewed' ELSE 'problem_reviewed' END
+    WHERE feedback_id = ?2 AND status = 'held' AND kind IN ('idea_update', 'problem_update') AND (topic IS NULL OR topic != 'story')`).bind(note, Number(feedbackId)).run();
   return r.meta.changes || 0;
 }
 

@@ -25,6 +25,7 @@
 //   GET  /admin/v1/feedback/queue      approved ideas and problems waiting for the weekly fix run (ids and topics only)
 //   POST /admin/v1/feedback/:id/approve  approve a storyline: addressed; the email sender builds its first puzzle, stores it for the player and emails "Congratulations" with it as a PDF
 //   POST /admin/v1/feedback/:id/decline  disapprove a storyline: done; the player gets a thank-you for their input
+//   POST /admin/v1/feedback/:id {status: 'declined', note?}  disapprove an idea or problem; with a note, the player who asked for an update gets it by email
 //   GET  /admin/v1/story-submissions?q=  the Storyline Submission Database; GET .../:id, POST .../:id/(polish|approve|decline|email|delete) (story-submissions.js)
 //   POST /admin/v1/replies/puzzle      { id, puzzle } the sender built an approved storyline's puzzle: store it for the player (owner)
 //   POST /admin/v1/replies/claim       thank-you emails waiting, for the GitHub Action to send (owner, replies.js)
@@ -108,7 +109,7 @@ import { characterRoutes, VOICES, VOICE_STYLES } from './characters.js';
 import { storySubmissionRoutes, syncIdeaBoxDecision } from './story-submissions.js';
 import { beatImageRoutes } from './story-images.js';
 import { TOPICS as FEEDBACK_TOPICS, cleanGame } from './feedback.js';
-import { claimReplies, finishReplies, replyCounts, releaseUpdate, dropUpdate, deleteReplyStatements, heldStoryline, approveStoryline, declineStoryline, storeBuiltPuzzle } from './replies.js';
+import { claimReplies, finishReplies, replyCounts, releaseUpdate, releaseReviewed, dropUpdate, deleteReplyStatements, heldStoryline, approveStoryline, declineStoryline, storeBuiltPuzzle } from './replies.js';
 import { inbox, INBOX_TYPES, conversationView, teamReply, removePuzzle, puzzleStorage, PUZZLE_MAX_CHARS, setConversationStatus, startConversation, listNews, addNews, endNews, deleteNews, deleteMessageStatements, MessageRefusal } from './messages.js';
 import { claimDailyEmail, finishDailyEmail } from './daily-email.js';
 import { archiveStatus, runArchive, buildArchive, exportArchive, confirmArchive } from './archive.js';
@@ -671,8 +672,10 @@ const ROUTES = [
     // work through. Nothing is sent to the player yet; Mark addressed sends
     // the update once the fix ships.
     else if (body.status === 'approved') r = await env.DB.prepare("UPDATE feedback SET status = 'approved', approved_at = ?2, approved_by = ?3, declined = 0, done_at = NULL, note = NULL WHERE id = ?1").bind(Number(id), now, who.actor).run();
-    // Disapprove: closed with no change. The player gets the plain thank-you (if they asked for email).
-    else if (body.status === 'declined') r = await env.DB.prepare("UPDATE feedback SET status = 'done', declined = 1, done_at = ?2, note = NULL WHERE id = ?1").bind(Number(id), now).run();
+    // Disapprove: closed with no change. With a note (what the team checked,
+    // where to read more), a player who asked for an update gets it by email;
+    // without one, a storyline's player gets the plain thank-you.
+    else if (body.status === 'declined') r = await env.DB.prepare("UPDATE feedback SET status = 'done', declined = 1, done_at = ?2, note = ?3 WHERE id = ?1").bind(Number(id), now, cleanNote(body.note) || null).run();
     else if (body.status === 'addressed') {
       const note = cleanNote(body.note);
       if (!note) throw new Refusal(400, 'bad_note', 'Write a short note on what was done.');
@@ -684,9 +687,12 @@ const ROUTES = [
     if (entryStatus) await syncIdeaBoxDecision(env, id, entryStatus, who.actor, now);
     // A player who ticked "Email me an update" hears about it, with the note.
     if (body.status === 'addressed') emailed = await releaseUpdate(env, id, cleanNote(body.note));
-    else if (!['new', 'approved'].includes(body.status)) await dropUpdate(env, id, { thank: body.status === 'done' || body.status === 'declined' });
+    else if (body.status === 'declined' && cleanNote(body.note)) {
+      emailed = await releaseReviewed(env, id, cleanNote(body.note));
+      await dropUpdate(env, id, { thank: true });
+    } else if (!['new', 'approved'].includes(body.status)) await dropUpdate(env, id, { thank: body.status === 'done' || body.status === 'declined' });
     analyticsCache.clear();
-    return { body: { ok: true, emailed }, target: id, detail: { status: body.status, note: body.status === 'addressed' ? cleanNote(body.note) : undefined } };
+    return { body: { ok: true, emailed }, target: id, detail: { status: body.status, note: ['addressed', 'declined'].includes(body.status) ? cleanNote(body.note) || undefined : undefined } };
   }],
 
   // The approved queue, for the weekly improvement run (scripts/improve.mjs):

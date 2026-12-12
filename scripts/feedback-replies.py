@@ -258,6 +258,32 @@ NOTES = {
             SIGN_OFF,
         ],
     },
+    # Disapproved with a note: the team checked it and nothing changes, and
+    # says why (and where to read more) in the note.
+    'idea_reviewed': {
+        'subject': 'We looked into your idea',
+        'blocks': lambda r: [
+            'Hello, puzzler!',
+            'Thank you for sending us your idea for The Logic Grid. The team looked into it carefully.',
+            ('quote', 'Your idea', r.get('text')),
+            ('quote', 'What we found', r.get('note')),
+            'We will not be making this change, but we truly appreciate you taking the time to help. '
+            'Please keep the ideas coming!',
+            SIGN_OFF,
+        ],
+    },
+    'problem_reviewed': {
+        'subject': 'We checked the problem you reported',
+        'blocks': lambda r: [
+            'Hello, puzzler!',
+            'Thank you for taking the time to report a problem in The Logic Grid. The team checked it carefully.',
+            ('quote', 'What you reported', r.get('text')),
+            ('quote', 'What we found', r.get('note')),
+            'No change was needed this time, but reports like yours help us keep the game accurate for every player. '
+            'Thank you for helping!',
+            SIGN_OFF,
+        ],
+    },
     'problem_update': {
         'subject': 'The problem you reported has been addressed',
         'blocks': lambda r: [
