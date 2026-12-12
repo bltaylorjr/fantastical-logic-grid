@@ -171,6 +171,9 @@ step "Vox voice engine"
 mkdir -p /opt/flg-puzzles/vox/releases /opt/flg-vox/data
 chown -R "$RUNNER_UID:$RUNNER_UID" /opt/flg-puzzles/vox
 chown -R 1000:1000 /opt/flg-vox/data
+# Vox's admin key is /opt/flg-puzzles/vox/key, made by the deploy workflow; the
+# puzzle server passes the admin dashboard's requests on to Vox with it.
+# vox.env stays for older set-ups (run.sh uses it only if that key is missing).
 if [ ! -s /opt/flg/vox.env ]; then echo "VOX_KEY=$(openssl rand -hex 32)" > /opt/flg/vox.env; fi
 chmod 600 /opt/flg/vox.env
 mkdir -p /opt/flg-vox/image && cat > /opt/flg-vox/image/Dockerfile <<'EOF'

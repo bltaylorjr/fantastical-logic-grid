@@ -105,13 +105,8 @@ name = "LIMIT_VOX"
 namespace_id = "41091"
 simple = { limit = 600, period = 60 }
 
-# Vox on the Oracle server (docs/VOX-SERVER.md) needs a second Workers VPC
-# Service, flg-vox (tunnel flg-puzzles, 172.30.0.11:5150), added here as
-#   [[vpc_services]]
-#   binding = "VOX"
-#   service_id = "<its id>"
-# once it exists. Until then, and until the secret VOX_KEY is set, the Voice
-# engine page uses Vox on the computer.
+# Vox on the Oracle server (docs/VOX-SERVER.md) needs no binding of its own:
+# the Worker reaches it through the puzzle server (PUZZLES above, path /vox/).
 
 [[ratelimits]]
 name = "LIMIT_SYNC"
