@@ -241,6 +241,9 @@ for (const id of Object.keys(ENGINE_GAMES)) {
     check(`facts ${key}: no repeated fact`, new Set(list.map((x) => x.text)).size === list.length);
   }
   check('facts: at least one hundred sourced facts', facts >= 100, String(facts));
+  // Corrections from players: the first electric Christmas tree lights were
+  // Edward Johnson's, Edison's business partner, not Edison's own (PZ-JVA3HSN5).
+  check('facts: Edison is not credited with the first Christmas lights', !Object.values(STORY_FACTS).flat().some((x) => /Edison is credited/.test(x.text)));
   // Matched to the puzzle: a puzzle with a category gets a fact about it when there is one.
   const f = factFor('holiday/newyear', { cats: ['noise', 'arrive'], labels: [], seed: 'x' });
   check('facts: a fact about the puzzle\'s own category is chosen', f && f.about.includes('noise'));
