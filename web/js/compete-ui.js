@@ -592,18 +592,24 @@ document.addEventListener('click', (e) => {
 
 export function openBoard() {
   ui.openDialog($('#dlg-board'), $('#dlg-board input[name=board-period]:checked'));
-  loadBoard();
+  loadBoard(1);
 }
 
 function wireBoard() {
   $('#dlg-rules').addEventListener('click', (e) => { if (e.target.closest('[data-close]')) $('#dlg-rules').close(); });
   const d = $('#dlg-board');
   d.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) d.close(); });
-  $$('input[name=board-period]', d).forEach((r) => { r.onchange = loadBoard; });
+  $$('input[name=board-period]', d).forEach((r) => { r.onchange = () => loadBoard(1); });
+  // Everyone with points is listed, 50 to a page, first place down.
+  d.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-board-page]');
+    if (!b || b.disabled) return;
+    loadBoard(Number(b.dataset.boardPage), true);
+  });
   $('#board-name').onclick = () => { d.close(); needName(() => {}); };
 }
 
-async function loadBoard() {
+async function loadBoard(page = 1, focusTable = false) {
   const period = $('#dlg-board input[name=board-period]:checked').value;
   const body = $('#board-body');
   body.innerHTML = '<p class="muted">Loading the scoreboard…</p>';
@@ -612,14 +618,25 @@ async function loadBoard() {
   $('#board-name').hidden = !!(user && name);
   $('#board-name').textContent = user ? 'Choose a screen name' : 'Sign in to take part';
   try {
-    const b = await compete.scoreboard(period);
-    if (b.me && b.me.rank) $('#board-me').innerHTML = `You (<bdi translate="no">${esc(b.me.name)}</bdi>) are <b>number ${b.me.rank}</b> with ${b.me.points} points from ${b.me.solved} solved puzzle${b.me.solved === 1 ? '' : 's'}.`;
+    const b = await compete.scoreboard(period, page);
+    const at = b.page || 1;
+    const meLink = b.me && b.me.page && b.me.page !== at ? ` <button class="btn small" type="button" data-board-page="${b.me.page}">Show my place</button>` : '';
+    if (b.me && b.me.rank) $('#board-me').innerHTML = `You (<bdi translate="no">${esc(b.me.name)}</bdi>) are <b>number ${b.me.rank}</b> with ${b.me.points} points from ${b.me.solved} solved puzzle${b.me.solved === 1 ? '' : 's'}.${meLink}`;
     else if (!user || !name) $('#board-me').innerHTML = `You are playing as <b>${GUEST}</b>. ${user ? 'Choose a screen name' : 'Sign in and choose a screen name'} to get on the scoreboard.`;
     else if (b.me) $('#board-me').textContent = `You (${b.me.name}) have no points ${period === 'week' ? 'this week' : 'yet'}. Solve a puzzle to get on the board.`;
     if (!b.rows.length) { body.innerHTML = `<p class="muted">No one is on the scoreboard ${period === 'week' ? 'this week' : ''} yet. Solve a puzzle to be the first!</p>`; return; }
-    body.innerHTML = `<div class="table-wrap"><table class="board"><caption class="sr-only">Scoreboard, ${period === 'week' ? 'this week' : 'all time'}</caption>
+    const pages = b.pages || 1;
+    const per = b.perPage || b.rows.length;
+    const total = b.total || b.rows.length;
+    const first = (at - 1) * per + 1;
+    const last = first + b.rows.length - 1;
+    const pageBtn = (to, label, off) => `<button class="btn small" type="button" data-board-page="${to}"${off ? ' disabled' : ''}>${label}</button>`;
+    const pager = pages > 1 ? `<nav class="board-pager" aria-label="Scoreboard pages">${pageBtn(1, 'First', at === 1)}${pageBtn(at - 1, 'Previous', at === 1)}<span>Page ${at} of ${pages}</span>${pageBtn(at + 1, 'Next', at === pages)}${pageBtn(pages, 'Last', at === pages)}</nav>` : '';
+    body.innerHTML = `<p class="board-count muted">${total} player${total === 1 ? '' : 's'} with points, first place down${pages > 1 ? `. Showing places ${first} to ${last}.` : '.'}</p>
+      <div class="table-wrap"><table class="board" tabindex="-1"><caption class="sr-only">Scoreboard, ${period === 'week' ? 'this week' : 'all time'}${pages > 1 ? `, page ${at} of ${pages}` : ''}</caption>
       <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th><th scope="col">Solved</th><th scope="col">Race wins</th></tr></thead>
-      <tbody>${b.rows.map((r) => `<tr${r.me ? ' class="me"' : ''}><td><b>${r.rank}</b></td><th scope="row"><bdi translate="no">${esc(r.name)}</bdi>${r.supporter ? supporterPill(r.supporter) : ''}${specialIcons(r.badges)}${r.me ? ' <span class="pill">You</span>' : ''}</th><td>${r.points}</td><td>${r.solved}</td><td>${r.wins}</td></tr>`).join('')}</tbody></table></div>`;
+      <tbody>${b.rows.map((r) => `<tr${r.me ? ' class="me"' : ''}><td><b>${r.rank}</b></td><th scope="row"><bdi translate="no">${esc(r.name)}</bdi>${r.supporter ? supporterPill(r.supporter) : ''}${specialIcons(r.badges)}${r.me ? ' <span class="pill">You</span>' : ''}</th><td>${r.points}</td><td>${r.solved}</td><td>${r.wins}</td></tr>`).join('')}</tbody></table></div>${pager}`;
+    if (focusTable) { const t = $('table.board', body); t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'start' }); }
   } catch (err) { body.innerHTML = `<p class="error-box">${esc(err.message)}</p>`; }
 }
 
