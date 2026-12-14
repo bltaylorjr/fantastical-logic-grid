@@ -8,7 +8,7 @@
 //                                    accepted? Asked before an account is made, so
 //                                    no account is created without a screen name.
 //   POST   /v1/scores                { storyId, tier, categories, items, elapsedMs, hints, checks }
-//   GET    /v1/scoreboard?period=week|all   top players (no sign-in needed)
+//   GET    /v1/scoreboard?period=week|all&page=N   every player with points, 50 a page (no sign-in needed)
 //   POST   /v1/races                 { puzzle, public, game? }  start a race on this puzzle
 //   POST   /v1/races/find            { tier?, skip?, game? }  an open race by someone else
 //   POST   /v1/races/:code/join      returns the race puzzle and starts the clock
@@ -54,6 +54,8 @@ const RACE_OPEN_MS = 7 * 24 * 3600_000; // others can join for a week
 const RACE_FINISH_MS = 14 * 24 * 3600_000; // and finish within two
 const RACE_KEEP_MS = 45 * 24 * 3600_000;
 const MAX_PUZZLE_CHARS = 400_000;
+// Everyone with points is on the scoreboard, ranked from first place down,
+// sent a page of BOARD_ROWS at a time (?page=N) so it stays quick.
 const BOARD_ROWS = 50;
 const BOARD_CACHE_MS = 30_000;
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I/L to misread
@@ -272,9 +274,31 @@ export async function banOf(env, uid, now = Date.now()) {
   return env.DB.prepare('SELECT reason, until FROM bans WHERE user_id = ?1 AND (until IS NULL OR until > ?2)').bind(uid, now).first();
 }
 
-async function scoreboard(env, period, now) {
+async function scoreboard(env, period, now, page = 1) {
   const since = period === 'all' ? 0 : weekStart(now);
-  const hit = boardCache.get(period);
+  const key = `${period}:${page}`;
+  const hit = boardCache.get(key);
+  if (hit && now - hit.at < BOARD_CACHE_MS && hit.since === since) return hit.body;
+  const all = await boardRows(env, period, since, now);
+  const total = all.length;
+  const pages = Math.max(1, Math.ceil(total / BOARD_ROWS));
+  const at = Math.min(Math.max(1, page), pages);
+  const results = all.slice((at - 1) * BOARD_ROWS, at * BOARD_ROWS);
+  // Supporter badges show only once the owner switches them on (Settings > Support and premium).
+  const settings = await getSettings(env, now);
+  const supporters = settings.supporter_badges_enabled ? await supporterTiers(env, results.map((r) => r.uid), now) : new Map();
+  // Special badges (Tester, Contributor, milestones) show while that switch is on (Settings > Play).
+  const special = settings.special_badges_enabled ? await specialBadgesFor(env, results.map((r) => r.uid)) : new Map();
+  const rows = results.map((r) => ({ ...r, ...(supporters.has(r.uid) ? { supporter: supporters.get(r.uid) } : {}), ...(special.has(r.uid) ? { badges: special.get(r.uid) } : {}) }));
+  const body = { period, since, page: at, pages, total, perPage: BOARD_ROWS, rows };
+  boardCache.set(key, { at: now, since, body });
+  return body;
+}
+
+// The whole ranked list (no cut-off), kept for BOARD_CACHE_MS like the pages.
+async function boardRows(env, period, since, now) {
+  const key = `${period}:list`;
+  const hit = boardCache.get(key);
   if (hit && now - hit.at < BOARD_CACHE_MS && hit.since === since) return hit.body;
   const { results } = await env.DB.prepare(`
     WITH pts AS (
@@ -290,22 +314,16 @@ async function scoreboard(env, period, now) {
     )
     SELECT p.screen_name AS name, p.user_id AS uid, pts.points, pts.solved, COALESCE(wins.wins, 0) AS wins, ${APPROVED('p')} AS approved
     FROM pts JOIN players p ON p.user_id = pts.user_id LEFT JOIN wins ON wins.user_id = pts.user_id
-    WHERE NOT EXISTS (SELECT 1 FROM bans b WHERE b.user_id = pts.user_id AND (b.until IS NULL OR b.until > ?3))
-    ORDER BY pts.points DESC, wins DESC, pts.first ASC LIMIT ?2`).bind(since, BOARD_ROWS, now).all();
+    WHERE NOT EXISTS (SELECT 1 FROM bans b WHERE b.user_id = pts.user_id AND (b.until IS NULL OR b.until > ?2))
+    ORDER BY pts.points DESC, wins DESC, pts.first ASC`).bind(since, now).all();
   let rank = 0;
   let prev = null;
-  // Supporter badges show only once the owner switches them on (Settings > Support and premium).
-  const settings = await getSettings(env, now);
-  const supporters = settings.supporter_badges_enabled ? await supporterTiers(env, results.map((r) => r.uid), now) : new Map();
-  // Special badges (Tester, Contributor, milestones) show while that switch is on (Settings > Play).
-  const special = settings.special_badges_enabled ? await specialBadgesFor(env, results.map((r) => r.uid)) : new Map();
-  const rows = results.map((r, i) => {
+  const list = results.map((r, i) => {
     if (r.points !== prev) { rank = i + 1; prev = r.points; }
-    return { rank, name: r.name, points: r.points, solved: r.solved, wins: r.wins, uid: r.uid, approved: !!r.approved, ...(supporters.has(r.uid) ? { supporter: supporters.get(r.uid) } : {}), ...(special.has(r.uid) ? { badges: special.get(r.uid) } : {}) };
+    return { rank, name: r.name, points: r.points, solved: r.solved, wins: r.wins, uid: r.uid, approved: !!r.approved };
   });
-  const body = { period, since, rows };
-  boardCache.set(period, { at: now, since, body });
-  return body;
+  boardCache.set(key, { at: now, since, body: list });
+  return list;
 }
 
 async function myStanding(env, uid, period, now) {
@@ -414,7 +432,8 @@ export async function handleCompete(req, env, ctx, url, signedIn) {
     // The scoreboard is public; a signed-in player also gets their own place.
     if (area === 'scoreboard' && !sub && method === 'GET') {
       const period = url.searchParams.get('period') === 'all' ? 'all' : 'week';
-      const board = await scoreboard(env, period, now);
+      const page = Math.min(Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1), 100000);
+      const board = await scoreboard(env, period, now, page);
       let me = null;
       let uid = null;
       if (req.headers.get('Authorization')) {
@@ -422,10 +441,16 @@ export async function handleCompete(req, env, ctx, url, signedIn) {
       }
       if (uid) {
         const profile = await db.prepare('SELECT screen_name FROM players WHERE user_id = ?1').bind(uid).first();
-        if (profile) me = { name: profile.screen_name, ...(await myStanding(env, uid, period, now)) };
+        if (profile) {
+          me = { name: profile.screen_name, ...(await myStanding(env, uid, period, now)) };
+          // Which page the player is on, so the app can jump straight to it.
+          const list = await boardRows(env, period, board.since, now);
+          const at = list.findIndex((r) => r.uid === uid);
+          if (at >= 0) { me.page = Math.floor(at / BOARD_ROWS) + 1; me.rank = list[at].rank; }
+        }
       }
       const shown = await nameShown(env, uid, now);
-      return json(req, env, { period: board.period, since: board.since, rows: board.rows.map(({ uid: id, approved, ...r }) => ({ ...r, name: shown(id, r.name, approved), me: !!uid && id === uid })), me });
+      return json(req, env, { period: board.period, since: board.since, page: board.page, pages: board.pages, total: board.total, perPage: board.perPage, rows: board.rows.map(({ uid: id, approved, ...r }) => ({ ...r, name: shown(id, r.name, approved), me: !!uid && id === uid })), me });
     }
 
     const user = await who();
