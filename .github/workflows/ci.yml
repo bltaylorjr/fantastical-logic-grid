@@ -64,7 +64,7 @@ jobs:
 
   app:
     runs-on: ${{ fromJSON((github.event.pull_request.head.repo.fork && '"ubuntu-latest"') || vars.FLG_RUNNER || '"ubuntu-latest"') }}
-    timeout-minutes: 60  # the Arm build server takes about 35 minutes; GitHub machines about 20
+    timeout-minutes: 60  # about 35 minutes on the Arm build server; the Worker-backed tests run beside it in app-cloud
     steps:
       - if: runner.environment == 'self-hosted'
         name: Start from an empty folder (our build server keeps the last job's files)
@@ -97,6 +97,37 @@ jobs:
           exit 1
         env:
           SHOTS: screenshots
+      # The screenshots from every size the layout test checks, to look at when
+      # a layout check fails (kept 14 days, free).
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: screenshots/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  # The tests that run against the real Worker, split from "app" (2026-12-14):
+  # together they passed 60 minutes on the build server and every main run was
+  # cancelled at the time limit. Run side by side, each takes about 30 minutes.
+  app-cloud:
+    runs-on: ${{ fromJSON((github.event.pull_request.head.repo.fork && '"ubuntu-latest"') || vars.FLG_RUNNER || '"ubuntu-latest"') }}
+    timeout-minutes: 60
+    steps:
+      - if: runner.environment == 'self-hosted'
+        name: Start from an empty folder (our build server keeps the last job's files)
+        run: sudo find "$GITHUB_WORKSPACE" -mindepth 1 -delete || true
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install the test browser
+        run: npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Build the site
+        run: npm run build
       - name: Accounts, fingerprint sign-in, races, error reports, app keys and the admin dashboard against the real Worker
         # These open The Fantastical Logic Grid straight away (e2e-in-game.cjs), not the game cards.
         env:
@@ -132,16 +163,6 @@ jobs:
           node puzzle-server/test/server.test.mjs
           FLG_PUZZLE_SERVER=1 FLG_CLOUD_URL=http://localhost:8141 npm run build
           node scripts/e2e-puzzle-server.cjs
-      # The screenshots from every size the layout test checks, to look at when
-      # a layout check fails (kept 14 days, free).
-      - name: Keep the screenshots
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: screenshots
-          path: screenshots/
-          retention-days: 14
-          if-no-files-found: ignore
 
   server:
     runs-on: ${{ fromJSON((github.event.pull_request.head.repo.fork && '"ubuntu-latest"') || vars.FLG_RUNNER || '"ubuntu-latest"') }}
@@ -174,7 +195,7 @@ jobs:
   # Bobby approved (2026-10-25): Dependabot updates that pass every test above
   # merge themselves. Only patch and minor updates; major updates wait for a person.
   dependabot-merge:
-    needs: [app, server]
+    needs: [app, app-cloud, server]
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ${{ fromJSON((github.event.pull_request.head.repo.fork && '"ubuntu-latest"') || vars.FLG_RUNNER || '"ubuntu-latest"') }}
     permissions:

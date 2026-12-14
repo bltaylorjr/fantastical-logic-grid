@@ -425,8 +425,11 @@ const knownTopic = (themeId, v) => {
 const knownSize = (tierId, v) => (v === 'custom' ? 'custom' : sizesFor(tierId).find((x) => x === v) || null);
 const knownCustom = (c) => (Array.isArray(c) ? [Math.max(3, Math.min(6, Math.round(+c[0]) || 4)), Math.max(3, Math.min(8, Math.round(+c[1]) || 4))] : [4, 4]);
 
-function renderSetup() {
-  const saved = store.loadSetupChoices();
+// keep: redraw with the choices on screen now (a theme or perk change while
+// the player is on the home screen), not the last saved ones, so a level the
+// player just picked is not put back.
+function renderSetup({ keep = false } = {}) {
+  const saved = keep ? null : store.loadSetupChoices();
   if (saved) {
     setup.tier = knownTier(saved.tier);
     setup.theme = knownTheme(saved.theme);
@@ -3682,10 +3685,10 @@ async function init() {
   renderSetup();
   characters.init({ onCharactersChanged: applyFeatures });
   remote.init({
-    onThemesChanged: () => { if (!$('#screen-home').hidden) renderSetup(); },
+    onThemesChanged: () => { if (!$('#screen-home').hidden) renderSetup({ keep: true }); },
     onConfigChanged: () => { settings = store.loadSettings(); applyFeatures(); applyMode(); languageNote(); },
   });
-  perks.onChange(() => { if (!$('#screen-home').hidden) renderSetup(); });
+  perks.onChange(() => { if (!$('#screen-home').hidden) renderSetup({ keep: true }); });
   specialBadges.init();
   specialBadges.onChange((fresh) => {
     if (fresh.length && !(S && !S.save.solved)) {

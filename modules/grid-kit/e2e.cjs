@@ -87,7 +87,7 @@ const PORT = Number(process.env.PORT) || 8143;
       if (g.next) {
         // Next puzzle takes the suggested level.
         await page.click(`#${P}-again`);
-        await page.waitForFunction(async ([dir, fp]) => { const G = (await import(`./modules/${dir}/ui.js`)).state(); return G && G.p.fingerprint !== fp; }, [g.dir, s.fp], { timeout: 30000 });
+        await page.waitForFunction(async ([dir, fp]) => { const G = (await import(`./modules/${dir}/ui.js`)).state(); return !!(G && G.p && G.p.fingerprint !== fp); }, [g.dir, s.fp], { timeout: 30000 });
         const lv = await page.evaluate(async (dir) => (await import(`./modules/${dir}/ui.js`)).state().p.difficulty.id, g.dir);
         assert(lv === g.next, `${g.name}: Next puzzle starts the suggested level (${lv})`);
         await page.click(`#${P}-new`);
