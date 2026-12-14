@@ -39,7 +39,7 @@ jobs:
     # now have more scenes (11 games in the tour). On a busy day voicing the
     # Introduction alone took 68 minutes, and 120 minutes ran out in the
     # Puzzle Wizard step (run 42457882951).
-    timeout-minutes: 240
+    timeout-minutes: 360
     steps:
       - if: runner.environment == 'self-hosted'
         name: Start from an empty folder (our build server keeps the last job's files)
@@ -69,6 +69,11 @@ jobs:
         with:
           path: video/.kokoro
           key: kokoro-v1.0
+      - uses: actions/cache@v6
+        with:
+          path: video/.voice-cache
+          key: voice-cache-${{ github.run_id }}
+          restore-keys: voice-cache-
       - run: npm run build
       - name: Record the game
         run: node video/capture.cjs
@@ -84,6 +89,15 @@ jobs:
           VIDEO=wizard-fantastical python video/build.py --install
           VIDEO=wizard-ninetimesnine python video/build.py --install
           VIDEO=tlg python video/build.py --install
+      - name: See the games videos, every game (record, voice, install)
+        run: |
+          VIDEO=game-fantastical-logic-grid python video/build.py --install
+          node video/games.cjs
+          for d in video/out-game-*; do
+            name="${d#video/out-}"
+            [ "$name" = game-fantastical-logic-grid ] && continue
+            VIDEO="$name" python video/build.py --install
+          done
       - uses: actions/upload-artifact@v7
         with:
           name: how-to-play-video
@@ -105,13 +119,11 @@ jobs:
             seo/media/educators-poster.jpg
             seo/media/educators.json
             web/media/wizard
-            web/media/games/the-logic-grid.mp4
-            web/media/games/the-logic-grid.vtt
-            web/media/games/the-logic-grid.jpg
+            web/media/games
           commit-message: 'Update the how-to-play video [video]'
           title: 'Update the how-to-play video [video]'
           body: |
-            Re-recorded the how-to-play video, the Educators video, the Puzzle Wizard how-to videos (one for each game) and The Logic Grid intro from the current site (commit ${{ github.sha }}), narrated by the game's own Kokoro voice, with retimed captions and transcripts.
+            Re-recorded the how-to-play video, the Educators video, the Puzzle Wizard how-to videos (one for each game), The Logic Grid intro and the See the games videos (a one-minute look and an in-depth how-to-play for every game) from the current site (commit ${{ github.sha }}), narrated by the game's own Kokoro voice, with retimed captions and transcripts.
 
             A copy with burned-in captions and an SRT file for video sites are in this run's artifacts: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 

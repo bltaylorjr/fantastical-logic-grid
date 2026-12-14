@@ -397,29 +397,20 @@ def tts():
     return _tts
 
 
-# Same sound fixes as web/js/kokoro-words.js and video/build.py: eSpeak gives
-# "story" a heavy "or" and doubles the r in "Generate" and "categories".
-SAY = [
-    (r'kˈæɾɪɡɚɹ', 'kˈæɾəɡˌɔɹ'),
-    (r'[oɔ]ːɹ', 'ɔɹ'),
-    (r'ɚɹ', 'əɹ'),
-]
+# What the narrator says (respellings, clock times, signs and the sound fixes)
+# is shared with every other video: video/speech.py. Captions keep the real words.
+sys.path.insert(0, os.path.join(ROOT, 'video'))
+from speech import phonemes  # noqa: E402
 
 
 def voice(text):
-    ph = tts().tokenizer.phonemize(text, 'en-us')
-    fixed = ph
-    for a, b in SAY:
-        fixed = re.sub(a, b, fixed)
-    key = hashlib.sha1((f'{VOICE}|{SPEED}|{text}' + (f'|{fixed}' if fixed != ph else '')).encode()).hexdigest()[:16]
+    sounds = phonemes(tts(), text)
+    key = hashlib.sha1(f'{VOICE}|{SPEED}|{sounds}'.encode()).hexdigest()[:16]
     p = os.path.join(OUT, 'vo', key + '.npy')
     if os.path.exists(p):
         return np.load(p)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    if fixed != ph:
-        samples, sr = tts().create(fixed, voice=VOICE, speed=SPEED, is_phonemes=True)
-    else:
-        samples, sr = tts().create(text, voice=VOICE, speed=SPEED, lang='en-us')
+    samples, sr = tts().create(sounds, voice=VOICE, speed=SPEED, is_phonemes=True)
     a = signal.resample_poly(np.asarray(samples, np.float64), SR, sr)
     # Trim the model's leading and trailing silence so lines sit tight on the beat.
     nz = np.where(np.abs(a) > 0.01)[0]
@@ -437,8 +428,8 @@ def plan(edit):
         lines = []
         cur = t + LEAD
         for ln in sc['lines']:
-            cap, spoken = (ln if isinstance(ln, list) else (ln, ln))
-            a = voice(spoken)
+            cap = ln[0] if isinstance(ln, list) else ln
+            a = voice(cap)
             d = len(a) / SR
             lines.append(dict(start=cur, end=cur + d, cap=cap, audio=a))
             cur += d + GAP

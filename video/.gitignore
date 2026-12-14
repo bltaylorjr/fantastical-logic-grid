@@ -1,3 +1,6 @@
 out/
 .kokoro/
 out-*/
+.asr/
+say-check.json
+.voice-cache/
