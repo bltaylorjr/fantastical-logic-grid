@@ -35,7 +35,7 @@ const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', '
 // "4×4, adding only" -> "a 4×4 with adding only" is too clever: read the note as written.
 const lower = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 // "NINETIMESNINE-Rival Grid" -> "Rival Grid", "NINETIMESNINE: classic" -> "Classic".
-const styleName = (n, game) => { const t = n.replace(new RegExp(`^${game}\\s*[:\\-–]?\\s*`), '') || n; return t.charAt(0).toUpperCase() + t.slice(1); };
+const styleName = (n, game) => { const t = n.replace(new RegExp(`^${game}\\s*[:\\-–]?\\s*`), '') || 'Classic'; return t.charAt(0).toUpperCase() + t.slice(1); };
 
 (async () => {
   const { GAME_PAGES } = await import(path.join(ROOT, 'scripts/hub.mjs'));
@@ -291,7 +291,7 @@ async function recordGame(browser, dir, P, g) {
     await p.click(`#${P}-hint-btn`);
     await p.waitForTimeout(400);
     h = await hintLines(p, P);
-    await hl([`#${P}-hint`, `#${P}-board .hinted`], 8);
+    await hl(`#${P}-hint`, 8);
     await scene('hint-2', ['Ask again, and it shows where to look.', sentence(h[h.length - 1])]);
     h = await takeHint(p, P);
     await hl(`#${P}-hint`, 8);
@@ -373,7 +373,7 @@ async function recordGame(browser, dir, P, g) {
     if (info.styles.length > 1) main.push(`Play it ${info.styles.length === 5 ? 'five' : info.styles.length} ways: ${list(info.styles.map((x) => styleName(x.name, g.name)))}.`);
     await scene('board', main);
     const h = await takeHint(p, P);
-    await hl([`#${P}-hint`, `#${P}-board .hinted`], 8);
+    await hl(`#${P}-hint`, 8);
     await scene('hint', ['Every step has a reason, and Hint explains it in plain words.', sentence(h[h.length - 1])]);
     await fill(p, P);
     for (let i = 0; i < 4 && !(await solved(p, P)); i++) { await takeHint(p, P); await fill(p, P); }

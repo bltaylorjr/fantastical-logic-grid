@@ -155,6 +155,15 @@ WORD_SOUNDS = [
 ]
 
 
+# Whole words, after the misaki rewrite, given the sounds Kokoro knows best
+# (found with say-check.py): "email" needs its second stress or it comes out
+# like "emo", and "accept" starts with the "a" of "cat", not "except".
+AFTER = [
+    ('ˈimAl', 'ˈimˌAl'),
+    ('əksˈɛpt', 'æksˈɛpt'),
+]
+
+
 def respell(text):
     for a, b in SAY:
         text = re.sub(a, b, text)
@@ -172,6 +181,8 @@ def fix_phonemes(p):
     for a, b in PHONEME_FIXES:
         p = re.sub(a, b, p)
     for a, b in MISAKI:
+        p = p.replace(a, b)
+    for a, b in AFTER:
         p = p.replace(a, b)
     return p.replace('ɹɹ', 'ɹ')
 

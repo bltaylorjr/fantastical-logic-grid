@@ -330,7 +330,7 @@ const CSS = `
     await p.evaluate(() => { document.querySelector('#more-options').open = false; });
     if (await p.isVisible('#calm-pick')) {
       await scrollTo('#calm-pick-row'); await hl('#calm-pick-row'); await point('#calm-pick');
-      await scene('calm', ['Prefer to relax? Tick Calm mode.', 'There is no clock and no racing, the sound is softer, and hints are gentle. Your streaks and badges still count.']);
+      await scene('calm', ['Prefer to relax? Tick the box for Calm mode.', 'There is no clock and no racing, the sound is softer, and hints are gentle. Your streaks and badges still count.']);
       await clearFx();
     }
     await scrollTo('#gen-btn'); await hl('#gen-btn'); await point('#gen-btn');
@@ -550,7 +550,7 @@ const CSS = `
       await p.click('#sync-btn'); await p.waitForSelector('#dlg-account[open]');
       await p.click('[data-view=signin] [data-go=signup]');
       await p.fill('#su-email', 'detective@example.com'); await p.fill('#su-pass', 'correct horse battery');
-      await scene('signup', ['Create one with your email and a password.', 'Keep me signed in is ticked, so you stay signed in on this device. Untick it on a shared computer.', 'If you ever forget your password, Forgot password sends you a reset link.']);
+      await scene('signup', ['Create one with your email and a password.', 'Keep me signed in is ticked, so you stay signed in on this device. Untick the box on a shared computer.', 'If you ever forget your password, Forgot password sends you a reset link.']);
       await p.click('[data-view=signup] button[type=submit]');
       await p.waitForSelector('[data-view=account]:not([hidden])', { timeout: 15000 });
       await p.waitForTimeout(1500);
