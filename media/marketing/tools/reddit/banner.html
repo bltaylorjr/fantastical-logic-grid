@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Reddit community banner for r/TheLogicGrid, 1920 x 384.
+     Reddit crops the top and bottom on desktop and the sides on phones, so
+     everything that matters sits in the middle band.
+     Render: see media/marketing/tools/reddit/README.md -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Cinzel; src: url(../../../../dist/web/fonts/cinzel-700.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: Atkinson; src: url(../../../../dist/web/fonts/atkinson-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: Atkinson; src: url(../../../../dist/web/fonts/atkinson-700.woff2) format('woff2'); font-weight: 700; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1920px; height: 384px; overflow: hidden; }
+body { font-family: Atkinson, sans-serif; color: #EEF0F8; background: #080B16;
+  background-image: radial-gradient(1300px 300px at 8% -20%, rgb(124 92 255 / .50), transparent 60%),
+    radial-gradient(1100px 320px at 100% 0%, rgb(34 184 207 / .32), transparent 60%),
+    radial-gradient(1000px 240px at 50% 130%, rgb(245 196 81 / .18), transparent 60%); }
+.wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 72px; }
+.brand { display: flex; flex-direction: column; gap: 18px; }
+.row { display: flex; align-items: center; gap: 22px; }
+.row svg { width: 96px; height: 96px; border-radius: 20px; box-shadow: 0 6px 22px rgb(0 0 0 / .5); }
+h1 { font-family: Cinzel, serif; font-weight: 700; font-size: 66px; line-height: 1; color: #FFF; letter-spacing: .01em; white-space: nowrap; }
+.tag { font-size: 27px; color: #C9CFE4; white-space: nowrap; }
+.tag b { color: #F5C451; }
+.tiles { display: flex; gap: 22px; }
+.art { width: 236px; aspect-ratio: 16 / 9; border-radius: 16px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / .16); box-shadow: 0 6px 22px rgb(0 0 0 / .5); }
+.art svg { width: 76%; height: auto; }
+.t text { font-family: Atkinson, sans-serif; font-weight: 700; }
+</style></head><body><div class="wrap">
+<div class="brand">
+  <div class="row">
+    <svg viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#1F5FAD"/><g fill="none" stroke="#FFF" stroke-width="14"><rect x="96" y="96" width="320" height="320" rx="20"/><path d="M202.7 96v320M309.3 96v320M96 202.7h320M96 309.3h320"/></g><circle cx="256" cy="256" r="34" fill="#FFD400" stroke="#FFF" stroke-width="10"/><g stroke="#FFF" stroke-width="16" stroke-linecap="round"><path d="M128 128l42 42M170 128l-42 42M342 342l42 42M384 342l-42 42M342 128l42 42M384 128l-42 42"/></g><path d="M256 22l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#FFD400"/></svg>
+    <h1>The Logic Grid</h1>
+  </div>
+  <div class="tag"><b>A new logic mystery every morning.</b> Solve it right in the post.</div>
+</div>
+<div class="tiles t">
+  <div class="art" style="background: linear-gradient(135deg, #2A1B6E, #5B3CC4 55%, #1F5FAD)"><svg viewBox="0 0 240 150">
+<g fill="none" stroke="rgb(255 255 255 / .9)" stroke-width="2.5"><rect x="60" y="15" width="120" height="120" rx="8"/><path d="M100 15v120M140 15v120M60 55h120M60 95h120"/></g>
+<g stroke="#FFF" stroke-width="5" stroke-linecap="round"><path d="M70 25l20 20M90 25l-20 20"/><path d="M150 65l20 20M170 65l-20 20"/><path d="M70 105l20 20M90 105l-20 20"/><path d="M110 105l20 20M130 105l-20 20"/></g>
+<circle cx="120" cy="75" r="11" fill="#FFD400" stroke="#FFF" stroke-width="3"/><circle cx="160" cy="35" r="11" fill="#FFD400" stroke="#FFF" stroke-width="3"/>
+<path d="M28 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#FFD400"/><path d="M212 96l3.5 8 8 3.5-8 3.5-3.5 8-3.5-8-8-3.5 8-3.5z" fill="#FFF" opacity=".8"/></svg></div>
+  <div class="art" style="background: linear-gradient(135deg, #4A1235, #B4235A 55%, #7C2D92)"><svg viewBox="0 0 240 150"><g transform="translate(64 19)">
+<rect width="112" height="112" rx="8" fill="rgb(255 255 255 / .08)" stroke="rgb(255 255 255 / .9)" stroke-width="2.5"/>
+<path d="M28 0v112M56 0v112M84 0v112M0 28h112M0 56h112M0 84h112" stroke="rgb(255 255 255 / .3)" stroke-width="1"/>
+<path d="M56 0v56H0M56 28h56M84 28v84M28 56v56M28 84h56" fill="none" stroke="#FFF" stroke-width="3.5"/>
+<g fill="#FFF" font-size="11"><text x="4" y="13">7+</text><text x="60" y="13">2÷</text><text x="4" y="69">12×</text><text x="60" y="41">3−</text><text x="88" y="41">9+</text><text x="32" y="69">4</text></g>
+<g><rect x="28.5" y="56.5" width="27" height="27" fill="#FFD400"/><text x="42" y="76" font-size="15" text-anchor="middle">4</text></g></g></svg></div>
+  <div class="art" style="background: linear-gradient(135deg, #3B0764, #9333EA 55%, #C2410C)"><svg viewBox="0 0 240 150">
+<path d="M30 128h180" stroke="rgb(255 255 255 / .9)" stroke-width="2.5" stroke-linecap="round"/>
+<g fill="rgb(255 255 255 / .22)" stroke="rgb(255 255 255 / .9)" stroke-width="2"><rect x="58" y="88" width="26" height="40" rx="2"/><rect x="128" y="64" width="26" height="64" rx="2"/><rect x="163" y="100" width="26" height="28" rx="2"/></g>
+<rect x="93" y="40" width="26" height="88" rx="2" fill="#FFD400" stroke="#FFF" stroke-width="2"/>
+<g fill="rgb(255 255 255 / .55)"><rect x="64" y="96" width="5" height="5"/><rect x="73" y="96" width="5" height="5"/><rect x="134" y="74" width="5" height="5"/><rect x="143" y="74" width="5" height="5"/><rect x="134" y="86" width="5" height="5"/><rect x="143" y="86" width="5" height="5"/><rect x="169" y="108" width="5" height="5"/><rect x="178" y="108" width="5" height="5"/></g>
+<g fill="#FFF" font-size="16" text-anchor="middle"><text x="36" y="120">2</text><text x="206" y="94">3</text></g>
+<path d="M44 114l10-4M196 88l-10 4" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+<path d="M200 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#FFF" opacity=".8"/></svg></div>
+</div>
+</div></body></html>

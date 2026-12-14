@@ -39,6 +39,12 @@ The **Reddit app** workflow (`.github/workflows/reddit-app.yml`, admin
 4. Press **Build now** on the admin page; then install the app on the
    subreddit from https://developers.reddit.com/my/apps. It posts the first
    case when installed and a new one each morning.
-5. Reddit reviews apps that fetch outside sites (`thelogicgrid.com`); approval
-   comes by email. Reddit Developer Funds: check the current terms on
+5. Reddit reviews apps that fetch outside sites (`thelogicgrid.com`); until it
+   approves, the app installs but cannot post. First add the terms
+   (`https://thelogicgrid.com/terms/`) and privacy (`https://thelogicgrid.com/privacy/`)
+   links at https://developers.reddit.com/apps/logic-grid-daily/developer-settings,
+   then run `npx devvit publish` (unlisted). Approval comes by email.
+6. Community text (sidebar, rules, welcome post) is in `COMMUNITY.md`; profile
+   and app listing text in `PROFILE.md`; banner and icon in `media/marketing/`
+   (`tools/reddit/` rebuilds them). Reddit Developer Funds: check the current terms on
    developers.reddit.com before counting on payouts.
