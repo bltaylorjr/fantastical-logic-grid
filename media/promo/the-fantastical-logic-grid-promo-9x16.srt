@@ -1,44 +1,44 @@
 1
-00:00:00,250 --> 00:00:02,675
+00:00:00,250 --> 00:00:02,645
 Every puzzle tells a brand new
 story.
 
 2
-00:00:04,250 --> 00:00:06,809
+00:00:04,250 --> 00:00:06,663
 This is The Fantastical Logic
 Grid!
 
 3
-00:00:07,250 --> 00:00:12,236
+00:00:07,250 --> 00:00:11,860
 Twenty-three worlds, seven
 levels, from Basic to
 Theoretical Physicist.
 
 4
-00:00:12,750 --> 00:00:15,676
+00:00:12,250 --> 00:00:15,089
 And every case is written
 fresh, just for you.
 
 5
-00:00:16,250 --> 00:00:19,094
+00:00:15,750 --> 00:00:18,486
 Follow the clues, mark your
 X's and O's,
 
 6
-00:00:19,750 --> 00:00:21,106
+00:00:19,250 --> 00:00:20,592
 and crack the case!
 
 7
-00:00:22,750 --> 00:00:25,227
+00:00:22,250 --> 00:00:24,652
 Race your friends, and climb
 the scoreboard.
 
 8
-00:00:25,750 --> 00:00:28,134
+00:00:25,250 --> 00:00:27,604
 Then submit a puzzle idea of
 your own!
 
 9
-00:00:29,750 --> 00:00:32,551
+00:00:29,250 --> 00:00:31,654
 Play free at thelogicgrid.com!
 
