@@ -12,8 +12,8 @@ const assert = (c, m) => { if (!c) throw new Error(`FAIL: ${m}`); console.log(`o
 const site = path.join(__dirname, '..', 'dist', 'site');
 const PORT = 8157;
 // Every grid-kit game: folder, id, name, and whether it has its intro videos yet.
-const KIT = [['cage-math', 'cm', 'Cage Math', true], ['sum-cross', 'sc', 'Sum Cross', true], ['picture-grid', 'pg', 'Picture Grid', true], ['more-or-less', 'ml', 'More or Less', false],
-  ['skyline', 'sk', 'Skyline', false], ['star-field', 'sf', 'Star Field', false], ['loop-line', 'll', 'Loop Line', false], ['island-bridges', 'ib', 'Island Bridges', false], ['crossword', 'cw', 'Crossword', false]];
+const KIT = [['cage-math', 'cm', 'Cage Math', true], ['sum-cross', 'sc', 'Sum Cross', true], ['picture-grid', 'pg', 'Picture Grid', true], ['more-or-less', 'ml', 'More or Less', true],
+  ['skyline', 'sk', 'Skyline', true], ['star-field', 'sf', 'Star Field', true], ['loop-line', 'll', 'Loop Line', true], ['island-bridges', 'ib', 'Island Bridges', true], ['crossword', 'cw', 'Crossword', true]];
 const KIT_PAGES = KIT.map(([dir]) => `${dir}/`);
 const BASE = `http://localhost:${PORT}`;
 // Fonts come from npm packages; a build without them is still a fair test of everything else.
