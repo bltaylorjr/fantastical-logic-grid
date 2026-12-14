@@ -503,7 +503,7 @@ export function writeHubPages({ site, url, verification, tdmMeta, copyright, soc
   const watch = watchMain || watchGames.length ? `<section class="watch" id="watch" aria-labelledby="watch-title">
 <h2 id="watch-title" data-design-text="watchTitle">See the games</h2>
 <p class="watch-lead" data-design-text="watchText">A quick look at The Logic Grid, then a minute with each game.</p>
-${watchMain ? `<div class="watch-main">${videoTag(site, '', 'the-logic-grid', 'Introducing The Logic Grid', 'metadata')}</div>` : ''}
+${watchMain ? `<div class="watch-main">${videoTag(site, '', 'the-logic-grid', 'Introducing The Logic Grid')}</div>` : ''}
 ${watchGames.length ? `<ul class="watch-grid">${watchGames.map((g) => `<li>${videoTag(site, '', g.video, `${g.name} highlights`)}<h3>${esc(g.name)}</h3><p><a href="${g.page}">Play</a> · <a href="${howToPath(g)}">Rules and how to play</a></p></li>`).join('')}</ul>` : ''}
 </section>` : '';
 

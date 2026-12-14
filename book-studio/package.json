@@ -4,7 +4,9 @@
   "license": "UNLICENSED",
   "description": "Book Studio: the puzzle book editor in Grid Admin. Libraries vendored into admin/book-studio/vendor by build.mjs.",
   "type": "module",
-  "scripts": { "build": "node build.mjs" },
+  "scripts": {
+    "build": "node build.mjs"
+  },
   "devDependencies": {
     "fabric": "7.4.0",
     "html2canvas": "1.4.1",
@@ -15,5 +17,10 @@
     "pako": "2.1.0",
     "pdfjs-dist": "3.11.174",
     "utif": "3.1.0"
+  },
+  "overrides": {
+    "@mapbox/node-pre-gyp": "^2.0.3",
+    "tar": "^8.1.8",
+    "ws": "^8.23.1"
   }
 }
