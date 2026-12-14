@@ -390,6 +390,7 @@ dialog.wide { width: min(760px, calc(100vw - 32px)); }
 .grid-books .count { background: var(--bad); color: var(--panel); border-radius: 999px; padding: 0 8px; font-size: .85rem; font-weight: 700; }
 .grid-books main { padding: 16px 24px 48px; max-width: 1200px; width: 100%; min-width: 0; }
 .grid-books main:focus { outline: none; }
+.grid-books .admin-legal { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--line, #ddd); font-size: .8rem; line-height: 1.5; overflow-wrap: anywhere; }
 .grid-books .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
 .grid-books .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 12px 0; }
 .grid-books .cards { list-style: none; padding: 0; margin: 0; }

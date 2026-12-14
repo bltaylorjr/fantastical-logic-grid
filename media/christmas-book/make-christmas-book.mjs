@@ -31,6 +31,7 @@ import { printerFromEnv, padPdf, spineFor } from '../editions/printers.mjs';
 import { STORIES } from './stories.mjs';
 import { STORIES_2 } from './stories-2.mjs';
 import { motif, star, flake, holly, C } from './art.mjs';
+import { trademarkLine } from '../../web/js/legal.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
@@ -199,7 +200,7 @@ function front() {
 <p class="small">No part of this book may be copied, reproduced, shared or stored in any form, or used to train artificial intelligence, without written permission from the author, except for short quotations in reviews. The buyer may copy puzzle pages for their own personal or single-classroom use.</p>
 <p class="small">The stories, people and places in this book are made up. Any likeness to real people or events is a coincidence.</p>
 <p class="small">The puzzles were built with The Fantastical Logic Grid puzzle engine. Every story in this book was written for it and is not used anywhere else. Every puzzle has exactly one solution, and it can be reached by logic alone, without guessing.</p>
-<p class="small">The Fantastical Logic Grid and The Logic Grid are trademarks of ${esc(BOOK.author)}.<br>Play a new puzzle every day at ${BOOK.site}</p>
+<p class="small">${esc(trademarkLine())}<br>Play a new puzzle every day at ${BOOK.site}</p>
 <p class="small">First edition, ${BOOK.year}. Independently published.</p>`));
   out.push(page('', `<div class="head"><b>Welcome</b><span>Before you begin</span></div>
 <h1>Merry Christmas, puzzler!</h1>

@@ -356,6 +356,7 @@ header.top { display: flex; flex-wrap: wrap; align-items: center; justify-conten
 footer { border-top: 1px solid var(--edge); padding: 26px 0 40px; color: var(--muted); font-size: .9rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
 footer a { color: inherit; }
+footer .legal { flex-basis: 100%; font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
 [data-hero-align="left"] .hero { text-align: left; } [data-hero-align="left"] .hero p { margin-inline: 0; }
 [data-hero-eyebrow="hide"] .eyebrow, [data-theme-picker="hide"] .theme, [data-footer-links="hide"] .footer-links, [data-card-bullets="hide"] .points { display: none; }
 [data-card-order="ntn"] .card[data-game="ntn"] { order: -1; }
@@ -476,7 +477,7 @@ export const videoTag = (site, up, name, label, preload = 'none') => `<video con
 <source src="${up}media/games/${name}.mp4" type="video/mp4">${existsSync(join(site, 'media', 'games', `${name}.vtt`)) ? `\n<track kind="captions" srclang="en" label="English" src="${up}media/games/${name}.vtt">` : ''}
 </video>`;
 
-export function writeHubPages({ site, url, verification, tdmMeta, copyright, socialList = [], pages, updated, csp, cloud = '', socialHtml = null }) {
+export function writeHubPages({ site, url, verification, tdmMeta, copyright, trademark = '', socialList = [], pages, updated, csp, cloud = '', socialHtml = null }) {
   // In November and December the front page points to the Christmas puzzle
   // book's page (made by scripts/seo.mjs, which runs first).
   const month = Number((process.env.FLG_TODAY || new Date().toISOString()).slice(5, 7));
@@ -585,8 +586,8 @@ ${socialList.length && socialHtml ? `<div class="follow"><h3>Follow The Logic Gr
 </div>
 <footer>
 <div class="wrap">
-<span>${esc(copyright)}</span>
 <span><span class="footer-links"><a href="privacy/">Privacy</a> · <a href="terms/">Terms of use</a> · <a href="report/" data-overlay aria-haspopup="dialog">Report a Problem</a> · </span><span data-design-text="footerNote">Questions?</span> ${contactLink()}</span>
+<span class="legal">${esc(copyright)} ${esc(trademark)}</span>
 </div>
 </footer>
 </body>
@@ -666,7 +667,7 @@ dialog.ovl::backdrop { background: rgb(8 10 20 / .45); }
 </main>
 <footer class="np-foot">
 <nav aria-label="The Logic Grid"><a href="../">The Logic Grid home</a> · <a href="rules/">Rules and how to play</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms of use</a> · ${contactLink()}</nav>
-<p>${esc(copyright)}</p>
+<p>${esc(copyright)} ${esc(trademark)}</p>
 </footer>
 </body>
 </html>
@@ -764,7 +765,7 @@ ${HOWTO.map(styleSection).join('\n')}
 </main>
 <footer class="np-foot">
 <nav aria-label="The Logic Grid"><a href="../../">The Logic Grid home</a> · <a href="../">Play NINETIMESNINE</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms of use</a> · ${contactLink()}</nav>
-<p>${esc(copyright)}</p>
+<p>${esc(copyright)} ${esc(trademark)}</p>
 </footer>
 </body>
 </html>

@@ -36,6 +36,8 @@
 //   made (Print the inside here; every export in Book Studio, studioCheck):
 //   the story matches its grid and clues, there is exactly one answer, and the
 //   answer key is right. Anything wrong stops the file and is listed.
+import { trademarkLine } from './game-legal.js';
+
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -144,7 +146,7 @@ export function layout(b) {
   pages.push({ kind: 'copyright', front: true, body: `<div class="bk-copy"><p><b>${e(b.title)}</b>${b.subtitle ? `<br>${e(b.subtitle)}` : ''}</p>
     <p>Copyright © ${year} ${e(author)}. All rights reserved.</p>
     <p>No part of this book may be copied, stored or shared in any form without written permission from the copyright owner, except for brief quotations in reviews.</p>
-    <p>The Logic Grid™ and The Fantastical Logic Grid™ are trademarks of ${e(author)}.</p>
+    <p>${e(trademarkLine())}</p>
     ${b.settings.isbn ? `<p>ISBN ${e(b.settings.isbn)}</p>` : ''}
     <p>${b.edition > 1 ? `Edition ${b.edition}. ` : 'First edition. '}${b.volume ? `Volume ${b.volume}.` : ''}</p>
     <p>Every puzzle in this book is new, has exactly one answer, and can be solved by logic alone. More puzzles every day at thelogicgrid.com.</p>${notices}</div>` });
