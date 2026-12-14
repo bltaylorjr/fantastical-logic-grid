@@ -22,4 +22,9 @@ table.g{border-collapse:collapse;margin:0 auto;font-size:.78rem}
 .msg{font-weight:600}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
 .board td,.board th{padding:4px 8px;text-align:left}.board{border-collapse:collapse;width:100%}
 .timer{font-variant-numeric:tabular-nums;font-weight:700}
+/* The feed's launch card: never taller or wider than the post, so it never scrolls. */
+body.splash{height:100vh;overflow:hidden}
+.splash main{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;padding:16px}
+.splash h1{font-size:1.5rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.splash .kicker,.splash p{margin:0}.splash .btn{margin-top:8px}.small{font-size:.8rem}
 @media (max-width:480px){.g td button{width:28px;height:28px;font-size:.9rem}.g thead th.item{height:76px}}

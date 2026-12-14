@@ -53,6 +53,16 @@ async function postToday() {
 }
 
 const routes = {
+  // The small launch card in the feed: what the case is and how it is going,
+  // without starting the player's clock (that starts when they open the case).
+  'GET /api/summary': async () => {
+    const date = await postDate();
+    const user = context.userId || null;
+    const puzzle = await loadCase(date, { redis, fetcher: fetch });
+    const solved = user ? await redis.zScore(`board:${date}`, user) : null;
+    const board = await leaderboard(date, user, { redis });
+    return { date, title: puzzle.title, difficulty: puzzle.difficulty?.name || '', solvers: board.solvers, solvedIn: solved ?? null };
+  },
   'GET /api/case': async () => {
     const date = await postDate();
     const user = context.userId || null;
