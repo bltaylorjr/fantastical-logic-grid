@@ -32,9 +32,9 @@ free runners.
 - New feature? Add a scene in `capture.cjs`: move the game to the right place,
   then call `scene('name', ['First sentence.', 'Second sentence.'])`. Keep each
   sentence short; each one becomes a caption.
-- A word the voice says oddly: add it to `SAY` in `build.py` with the way a
-  person would say it (for example `thelogicgrid.com` is said "the logic grid
-  dot com"). `build.py` also rewrites the voice's sounds the way Kokoro learned
+- A word the voice says oddly: add it to `SAY` in `speech.py` (shared by
+  every video, the promo and tips included) with the way a person would say it (for example `thelogicgrid.com` is said "the logic grid
+  dot com"). `speech.py` also rewrites the voice's sounds the way Kokoro learned
   them (`MISAKI`), which keeps vowels and "er" sounds clear.
 - Words spelled alike but said differently are chosen from the words around
   them in `SAY`: "read" is said "reed" (players read, read-only) except after
@@ -60,3 +60,41 @@ VIDEO=educators python3 video/build.py --install   # writes seo/media/educators.
 
 `video.yml` rebuilds it with the how-to-play video whenever the game, the
 Educators page or its admin screen changes.
+
+## The See the games videos
+
+Every game on the front page has two videos in `web/media/games`: a
+one-minute look (`<game>.mp4`) and an in-depth how-to-play
+(`<game>-how-to-play.mp4`, on the game's rules page). `games.cjs` records them
+from the real website for NINETIMESNINE and every grid-kit game, narrated from
+the game's own card text, levels, rules, first-time tips and hints, so they
+stay right when a game changes. The Fantastical Logic Grid's one-minute look is
+made from the Introduction's pictures by `capture.cjs`.
+
+```
+npm run build
+node video/games.cjs                      # or GAMES=cm,sk for some games
+VIDEO=game-cage-math python3 video/build.py --install
+VIDEO=game-cage-math-how python3 video/build.py --install
+VIDEO=game-fantastical-logic-grid python3 video/build.py --install   # after capture.cjs
+```
+
+`video.yml` rebuilds them with the other videos.
+
+## Checking the narration
+
+`say-check.py` voices every line the way the videos do, hears it back with a
+speech recogniser (Whisper small.en through sherpa-onnx: free, offline, from
+GitHub) and lists the lines where what was heard differs from what was
+written, and lines said too fast or too slow. Run it after changing words in
+`speech.py` or a script:
+
+```
+pip install sherpa-onnx
+python3 video/say-check.py --promo web/media/games/*.vtt web/media/intro.en.vtt
+python3 video/say-check.py --scenes video/out-game-cage-math-how/scenes.json
+```
+
+Words that sound alike (sum and some, too and two, right and write) are
+fine; a word the recogniser hears as something else entirely is worth a
+listen.
