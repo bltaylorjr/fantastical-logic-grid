@@ -264,7 +264,7 @@ test('footer links fill themselves in only for networks the owner never set', as
   const before = await call('/admin/v1/marketing/profiles', { auth: TOKEN });
   assert.equal(before.status, 200);
   // Networks with a built-in link are never offered.
-  assert.ok(!before.body.missing.includes('facebook') && !before.body.missing.includes('mastodon'), JSON.stringify(before.body.missing));
+  assert.ok(!before.body.missing.includes('facebook') && !before.body.missing.includes('mastodon') && !before.body.missing.includes('reddit'), JSON.stringify(before.body.missing));
   assert.ok(before.body.missing.includes('threads') && before.body.missing.includes('tiktok'));
   // Bluesky has no built-in link (the guessed one was wrong), so the autopilot fills it in.
   assert.ok(before.body.missing.includes('bluesky'), JSON.stringify(before.body.missing));
