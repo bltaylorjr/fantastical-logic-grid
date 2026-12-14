@@ -67,6 +67,8 @@ SAY = [
     # Picture Grid's "Row 2 (3 1) has 10 cells": the numbers in brackets are
     # the row's clue.
     (r'\b(Row|Column|row|column) (\d+) \((\d+(?: \d+)*)\)', r'\1 \2, clue \3,'),
+    # "the 0s", "1s and 3s": said as words ("zeros", "ones and threes").
+    (r'\b([0-9])s\b', lambda m: ['zeros', 'ones', 'twos', 'threes', 'fours', 'fives', 'sixes', 'sevens', 'eights', 'nines'][int(m.group(1))]),
     # Number ranges and percents: "1-9" is "1 to 9", "50%" is "50 percent".
     (r'(\d)\s*[–-]\s*(\d)', r'\1 to \2'),
     (r'(\d)\s*%', r'\1 percent'),
