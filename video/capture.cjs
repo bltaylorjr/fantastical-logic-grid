@@ -330,7 +330,7 @@ const CSS = `
     await p.evaluate(() => { document.querySelector('#more-options').open = false; });
     if (await p.isVisible('#calm-pick')) {
       await scrollTo('#calm-pick-row'); await hl('#calm-pick-row'); await point('#calm-pick');
-      await scene('calm', ['Prefer to relax? Tick Calm mode.', 'There is no clock and no racing, the sound is softer, and hints are gentle. Your streaks and badges still count.']);
+      await scene('calm', ['Prefer to relax? Tick the box for Calm mode.', 'There is no clock and no racing, the sound is softer, and hints are gentle. Your streaks and badges still count.']);
       await clearFx();
     }
     await scrollTo('#gen-btn'); await hl('#gen-btn'); await point('#gen-btn');
@@ -550,7 +550,7 @@ const CSS = `
       await p.click('#sync-btn'); await p.waitForSelector('#dlg-account[open]');
       await p.click('[data-view=signin] [data-go=signup]');
       await p.fill('#su-email', 'detective@example.com'); await p.fill('#su-pass', 'correct horse battery');
-      await scene('signup', ['Create one with your email and a password.', 'Keep me signed in is ticked, so you stay signed in on this device. Untick it on a shared computer.', 'If you ever forget your password, Forgot password sends you a reset link.']);
+      await scene('signup', ['Create one with your email and a password.', 'Keep me signed in is ticked, so you stay signed in on this device. Untick the box on a shared computer.', 'If you ever forget your password, Forgot password sends you a reset link.']);
       await p.click('[data-view=signup] button[type=submit]');
       await p.waitForSelector('[data-view=account]:not([hidden])', { timeout: 15000 });
       await p.waitForTimeout(1500);
@@ -727,6 +727,29 @@ const CSS = `
     }
     fs.writeFileSync(path.join(OUT, 'scenes.json'), JSON.stringify({ seed, puzzle: P.title, scenes }, null, 1));
     console.log(`${scenes.length} scenes written`);
+
+    // "The Fantastical Logic Grid in a minute", for See the games on the front
+    // page (web/media/games/fantastical-logic-grid.*): a few of the pictures
+    // above, with a short narration of their own.
+    //   VIDEO=game-fantastical-logic-grid python3 video/build.py --install
+    const SHORT = path.join(__dirname, 'out-game-fantastical-logic-grid');
+    fs.rmSync(SHORT, { recursive: true, force: true });
+    fs.mkdirSync(path.join(SHORT, 'shots'), { recursive: true });
+    const has = (n) => scenes.some((s) => s.shot === `shots/${n}.png`);
+    const walk = scenes.filter((s) => /shots\/walk-\d+\.png$/.test(s.shot)).slice(1, 3).map((s) => s.shot.slice(6, -4));
+    const short = [
+      ['card-title', ['The Fantastical Logic Grid: story logic puzzles, free on The Logic Grid.']],
+      ['tiers', ['Pick a level, from Basic for beginners all the way up to Theoretical Physicist.']],
+      ['story', ['Read the story. Every case is written new, just for you.']],
+      ['grid', ["Then follow the clues on the grid. Mark an X to rule something out, and an O when it's a match."]],
+      walk[0] && [walk[0], ['Each clue leads to the next. Stuck? A hint shows you the way.']],
+      walk[1] && [walk[1], ['One answer, reached by logic alone. No guessing, ever.']],
+      ['solved', ['Case closed! Then a brand new story is waiting.']],
+      ['card-outro', ['Play The Fantastical Logic Grid free, at thelogicgrid.com.']],
+    ].filter((x) => x && (x[0].startsWith('card-') || has(x[0])));
+    for (const [n] of short) fs.copyFileSync(path.join(SHOTS, `${n}.png`), path.join(SHORT, 'shots', `${n}.png`));
+    fs.writeFileSync(path.join(SHORT, 'scenes.json'), JSON.stringify({ seed, puzzle: P.title, scenes: short.map(([n, s]) => ({ shot: `shots/${n}.png`, sentences: s })) }, null, 1));
+    console.log(`${short.length} scenes for the one-minute video`);
   } finally {
     await browser.close();
     app.kill(); auth.close(); await mf.dispose();

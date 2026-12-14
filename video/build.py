@@ -1,7 +1,8 @@
 """Builds the how-to-play video from video/out/scenes.json (written by capture.cjs),
 or with VIDEO=educators the Educators page video from video/out-educators/scenes.json
 (written by educators.cjs), and with VIDEO=wizard-fantastical, wizard-ninetimesnine or tlg the
-Puzzle Wizard how-to videos and The Logic Grid intro (written by wizard.cjs).
+Puzzle Wizard how-to videos and The Logic Grid intro (written by wizard.cjs), and with
+VIDEO=game-<dir> or game-<dir>-how the "See the games" videos (written by games.cjs).
 
 Voice: Kokoro-82M, American male voice am_michael (the game's own narrator),
 run locally through kokoro-onnx. Captions: one sentence per cue, as WebVTT for
@@ -42,74 +43,10 @@ def kokoro():
     return Kokoro(os.path.join(KDIR, 'kokoro-v1.0.onnx'), os.path.join(KDIR, 'voices-v1.0.bin'))
 
 
-ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
-TENS = {2: 'twenty', 3: 'thirty', 4: 'forty', 5: 'fifty'}
-
-
-def clock_words(m):
-    """'9:45 PM' -> 'nine forty-five PM', '10:00 PM' -> 'ten PM', '7:05' -> 'seven oh five'."""
-    h, mm, ap = int(m.group(1)), int(m.group(2)), m.group(3)
-    words = ONES[h] if h < 20 else f'twenty-{ONES[h - 20]}'.replace('-zero', '')
-    if mm == 0:
-        words += '' if ap else ' hundred' if h > 12 or m.group(1).startswith('0') else " o'clock"
-    elif mm < 10:
-        words += f' oh {ONES[mm]}'
-    elif mm < 20:
-        words += f' {ONES[mm]}'
-    else:
-        words += f' {TENS[mm // 10]}' + (f'-{ONES[mm % 10]}' if mm % 10 else '')
-    return words + (f' {ap[0].upper()}M' if ap else '')
-
-
-def say_aloud(text):
-    """What the narrator says for a caption. Kokoro reads '10:00 PM' as
-    'ten zero zero PM', so clock times are written out as words first."""
-    return re.sub(r'\b([01]?\d|2[0-3]):([0-5]\d)(?:\s*([AaPp])(?:\.[Mm](?:\.(?!\s+[A-Z]|\s*$))?|[Mm]\b))?', clock_words, text)
-
-
-# Same sound fixes as web/js/kokoro-words.js: eSpeak gives "story" and
-# "categories" a long, heavy "or" that Kokoro wasn't trained on.
-PHONEME_FIXES = [
-    (r'kˈæɾɪɡɚɹ', 'kˈæɾəɡˌɔɹ'),
-    (r'[oɔ]ːɹ', 'ɔɹ'),
-    (r'ɚɹ', 'əɹ'),
-]
-
-# Kokoro learned American English from misaki's sounds, not eSpeak's: one
-# letter for each two-part vowel ("A" for the "ay" in "page"), no long marks,
-# "ɜɹ" for the "er" in "confirm" (eSpeak drops the r) and a plain t in
-# "button". Writing eSpeak's sounds the way misaki does gives clearer,
-# steadier words.
-MISAKI = [
-    ('ʔn', 'tᵊn'), ('ʔ', 't'),
-    ('eɪ', 'A'), ('aɪ', 'I'), ('aʊ', 'W'), ('ɔɪ', 'Y'), ('oʊ', 'O'),
-    ('dʒ', 'ʤ'), ('tʃ', 'ʧ'),
-    ('ɐ', 'ə'), ('ɚ', 'əɹ'),
-    ('ɜːɹ', 'ɜɹ'), ('ɜː', 'ɜɹ'), ('ɪə', 'iə'), ('ː', ''),
-]
-
-# Words the voice gets wrong as written: said the way a person would say them.
-# A dot inside a web address also made the voice stop as if a sentence ended.
-# Words spelled alike but said differently (read, lead) are written the
-# way they sound here, from the words around them. Only the voice hears these;
-# the captions keep the real words.
-SAY = [
-    (r'\bthelogicgrid\.com\b', 'the logic grid dot com'),
-    (r'\bNINETIMESNINE\b', 'Nine Times Nine'),
-    # "read": "reed" (players read, read-only), except after is, was, been,
-    # being, has or had, where it is "red" (the clue being read).
-    (r'\b([Rr])ead([- ])only\b', lambda m: f'{m.group(1)}eed{m.group(2)}only'),
-    (r'\b(is|are|was|were|be|been|being|has|have|had|just) read\b', lambda m: f'{m.group(1)} red'),
-    (r'\b([Rr])ead(s|ing)?\b', lambda m: f'{m.group(1)}eed{m.group(2) or ""}'),
-    # "lead to" is "leed to" (clues that lead to this answer).
-    (r'\b([Ll])ead(s)? to\b', lambda m: f'{m.group(1)}eed{m.group(2) or ""} to'),
-    # "4 × 4" is "4 by 4"; an ellipsis is not read out.
-    (r'\s*\u00d7\s*', ' by '),
-    (r'\u2026', ''),
-    # A breath where the sentence turns: at colons, semicolons and dashes.
-    (r'\s*[:;]\s+', ', '),
-    (r'\s+[\u2013\u2014]\s+', ', '),
-]
+# What the narrator says (clock times as words, respellings, sound fixes) is
+# shared by every video: see video/speech.py.
+sys.path.insert(0, HERE)
+from speech import phonemes, spoken  # noqa: E402
 
 # Pauses: a breath at commas and a full stop between sentences, so lists and
 # steps don't run together.
@@ -117,24 +54,27 @@ SENTENCE_PAUSE = float(os.environ.get('SENTENCE_PAUSE', '0.42'))
 CLAUSE_PAUSE = float(os.environ.get('CLAUSE_PAUSE', '0.2'))
 
 
-def fix_phonemes(p):
-    for a, b in PHONEME_FIXES:
-        p = re.sub(a, b, p)
-    for a, b in MISAKI:
-        p = p.replace(a, b)
-    return p.replace('ɹɹ', 'ɹ')
-
-
-def respell(text):
-    for a, b in SAY:
-        text = re.sub(a, b, text)
-    return text
+# Voiced sentences are kept (video/.voice-cache, cached between workflow runs),
+# so a rebuild only voices the sentences that changed.
+CACHE = os.environ.get('VOICE_CACHE', os.path.join(HERE, '.voice-cache'))
 
 
 def narrate(tts, text):
-    sounds = fix_phonemes(tts.tokenizer.phonemize(respell(say_aloud(text)), 'en-us'))
-    return tts.create(sounds, voice=VOICE, speed=SPEED, is_phonemes=True,
-                      sentence_pause=SENTENCE_PAUSE, clause_pause=CLAUSE_PAUSE)
+    import hashlib
+    sounds = phonemes(tts, text)
+    # Lines full of numbers ("row 3, column 4 can only be 2") go a little
+    # slower, so each number is easy to catch.
+    speed = SPEED * (0.93 if len(re.findall(r'\d+', text)) >= 3 else 1)
+    key = hashlib.sha1(f'{VOICE}|{speed}|{SENTENCE_PAUSE}|{CLAUSE_PAUSE}|{sounds}'.encode()).hexdigest()[:20]
+    p = os.path.join(CACHE, key + '.npy')
+    if os.path.exists(p):
+        return np.load(p), SR
+    samples, sr = tts.create(sounds, voice=VOICE, speed=speed, is_phonemes=True,
+                             sentence_pause=SENTENCE_PAUSE, clause_pause=CLAUSE_PAUSE)
+    os.makedirs(CACHE, exist_ok=True)
+    np.save(p + '.tmp.npy', np.asarray(samples, np.float32))
+    os.replace(p + '.tmp.npy', p)
+    return samples, sr
 
 
 def fonts():
@@ -252,7 +192,9 @@ def main():
                 f"drawtext=fontfile='{mark_font}':text='The Logic Grid · thelogicgrid.com':fontsize=24:fontcolor=white:x=w-tw-42:y=h-63[marked]")
     filt.append('[marked][icon]overlay=x=W-486:y=H-77[branded]')
     prev = 'branded'
-    filt.append(f'[{prev}]trim=0:{total:.3f},setpts=PTS-STARTPTS,split[clean][b2]')
+    # The game videos on the website are 1280×720, like the rest of its game clips.
+    out_w, out_h = (1280, 720) if VIDEO.startswith('game-') else (1920, 1080)
+    filt.append(f'[{prev}]trim=0:{total:.3f},setpts=PTS-STARTPTS,scale={out_w}:{out_h}:flags=lanczos,split[clean][b2]')
     filt.append(f"[b2]subtitles={os.path.join(OUT, 'captions.ass')}:fontsdir={fonts()}[cap]")
     enc = ['-c:v', 'libx264', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart']
     subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-i', voice, '-i', os.path.join(ROOT, 'web', 'icons', 'icon-512.png'), '-filter_complex',
@@ -302,6 +244,20 @@ def main():
             with open(os.path.join(media, f'{name}.json'), 'w') as f:
                 json.dump({'seconds': round(total, 1), 'minutes': minutes, 'transcript': paras}, f, indent=1)
         print(f'updated {os.path.relpath(media, ROOT)}/{name}.mp4, captions and poster')
+    elif INSTALL and VIDEO.startswith('game-'):
+        # The "See the games" videos (video/games.cjs): game-<dir> is the
+        # one-minute look, game-<dir>-how the in-depth how-to-play, both in
+        # web/media/games, where the front page and rules pages find them.
+        name = VIDEO[len('game-'):]
+        name = name[:-len('-how')] + '-how-to-play' if name.endswith('-how') else name
+        media = os.path.join(ROOT, 'web', 'media', 'games')
+        os.makedirs(media, exist_ok=True)
+        os.replace(os.path.join(OUT, f'{VIDEO}.mp4'), os.path.join(media, f'{name}.mp4'))
+        with open(os.path.join(OUT, 'captions.vtt')) as src, open(os.path.join(media, f'{name}.vtt'), 'w') as dst:
+            dst.write(src.read())
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', os.path.join(OUT, scenes[min(1, len(scenes) - 1)]['shot']), '-vf', 'scale=1280:-2', '-q:v', '4',
+                        os.path.join(media, f'{name}.jpg')], check=True)
+        print(f'updated web/media/games/{name}.mp4, captions and poster')
     elif INSTALL:
         media = os.path.join(ROOT, 'web', 'media')
         os.makedirs(media, exist_ok=True)

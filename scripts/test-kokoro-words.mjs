@@ -19,6 +19,7 @@ for (const [from, to] of cases) assert.equal(fixPhonemes(from), to, from);
 
 const worker = readFileSync(new URL('../web/kokoro-worker.js', import.meta.url), 'utf8');
 assert.match(worker, /fixPhonemes\(phonemes\)/, 'the Kokoro worker runs the sound fixes');
-const video = readFileSync(new URL('../video/build.py', import.meta.url), 'utf8');
-for (const re of ['kˈæɾɪɡɚɹ', '[oɔ]ːɹ', 'ɚɹ']) assert.ok(video.includes(`(r'${re}'`), `video/build.py has the ${re} fix`);
+// Every video (video/build.py, the promo) voices through video/speech.py.
+const video = readFileSync(new URL('../video/speech.py', import.meta.url), 'utf8');
+for (const re of ['kˈæɾɪɡɚɹ', '[oɔ]ːɹ', 'ɚɹ']) assert.ok(video.includes(`(r'${re}'`), `video/speech.py has the ${re} fix`);
 console.log('kokoro words ok');

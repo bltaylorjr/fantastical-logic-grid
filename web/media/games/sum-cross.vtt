@@ -1,17 +1,41 @@
 WEBVTT
 
 1
-00:00:07.600 --> 00:00:12.600
-Fill the white cells with 1 to 9. Every run across and down adds up to its clue.
+00:00:00.500 --> 00:00:04.213
+Sum Cross: number puzzles, free on The Logic
+Grid.
 
 2
-00:00:12.800 --> 00:00:17.800
-No number repeats in a run, so some totals can only be made one way.
+00:00:05.263 --> 00:00:08.847
+Fill every white cell with a number from 1 to
+9.
 
 3
-00:00:18.000 --> 00:00:23.000
-Where runs cross, the cell fits both. No guessing, ever.
+00:00:09.897 --> 00:00:14.463
+Every step has a reason, and Hint explains it
+in plain words.
 
 4
-00:00:24.000 --> 00:00:27.800
-Solved. One answer, reached by logic alone, and a new puzzle every time.
+00:00:14.813 --> 00:00:20.595
+The 3 down at row 4, column 2 needs a 1 (it
+can only be 1 + 2),
+
+5
+00:00:20.615 --> 00:00:26.291
+and row 5, column 2 is the only cell in it
+that can take it.
+
+6
+00:00:27.341 --> 00:00:31.246
+Each move follows from the last. No guessing,
+ever.
+
+7
+00:00:32.296 --> 00:00:37.502
+Solved. One answer, reached by logic alone,
+and a new puzzle every time.
+
+8
+00:00:38.552 --> 00:00:42.307
+Play Sum Cross free, at thelogicgrid.com.
+

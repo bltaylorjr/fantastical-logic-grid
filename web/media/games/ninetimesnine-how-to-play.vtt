@@ -1,137 +1,249 @@
 WEBVTT
 
 1
-00:00:07.600 --> 00:00:13.000
-Every game lives on The Logic Grid's game cards. Tap NINETIMESNINE to open it.
+00:00:00.500 --> 00:00:02.570
+How to play NINETIMESNINE.
 
 2
-00:00:13.200 --> 00:00:20.700
-Choose a difficulty, from Basic for a gentle start to Master, the hardest patterns. Each level names the logic it uses.
+00:00:02.920 --> 00:00:08.949
+Fill the grid so every row, column and box
+holds each number once.
 
 3
-00:00:20.900 --> 00:00:29.300
-Pick 6×6 or 9×9, add Extra rules like Diagonals or Odd and even, or tap Today's puzzle: one fresh puzzle for everyone, every day.
+00:00:08.969 --> 00:00:12.969
+Start small at 4×4 or go for the full 9×9.
 
 4
-00:00:29.900 --> 00:00:37.400
-More options: a colour theme, silent mode, sound effects, puzzles tuned to how you play, notes that clear themselves, and highlighting.
+00:00:14.019 --> 00:00:17.748
+Every game lives on The Logic Grid's front
+page,
 
 5
-00:00:37.600 --> 00:00:45.400
-We'll play an Easy 9×9 in Classic, the traditional game. Tap Start puzzle: it's built just for you, with exactly one answer.
+00:00:17.768 --> 00:00:23.385
+at thelogicgrid.com. Choose Play on the
+NINETIMESNINE card to open it.
 
 6
-00:00:48.900 --> 00:00:55.500
-Each puzzle has a title and a short story. The timer and your progress sit on the right.
+00:00:24.435 --> 00:00:27.166
+NINETIMESNINE has five ways to play.
 
 7
-00:00:55.700 --> 00:01:00.200
-Fill every empty cell with a number from 1 to 9.
+00:00:27.516 --> 00:00:29.650
+Classic: the traditional game.
 
 8
-00:01:00.400 --> 00:01:04.000
-Each row holds 1 to 9 exactly once…
+00:00:30.000 --> 00:00:33.158
+Rival Grid: take turns against a rival.
 
 9
-00:01:04.200 --> 00:01:07.800
-…each column holds 1 to 9 exactly once…
+00:00:33.508 --> 00:00:36.517
+Chain Reaction: link moves for combos.
 
 10
-00:01:08.000 --> 00:01:11.900
-…and so does each of the nine 3×3 boxes.
+00:00:36.867 --> 00:00:39.577
+Tidewater: drain the flood to find clues.
 
 11
-00:01:12.100 --> 00:01:20.500
-The numbers already on the grid are your clues. They can't be changed, and they're enough to reach the one answer by logic alone.
+00:00:39.927 --> 00:00:42.765
+Glyph Quest: glyphs, powers and a map.
 
 12
-00:01:23.700 --> 00:01:31.100
-Row 5, column 3 can only be 1: every other number is already in its row, column or box.
+00:00:43.815 --> 00:00:46.909
+Choose a difficulty. There are six levels.
 
 13
-00:01:31.400 --> 00:01:38.800
-Row 4, column 1 can only be 4: every other number is already in its row, column or box.
+00:00:47.259 --> 00:00:49.265
+Basic: a gentle start.
 
 14
-00:01:39.100 --> 00:01:46.500
-Row 4, column 3 can only be 8: every other number is already in its row, column or box.
+00:00:49.615 --> 00:00:55.269
+Each level asks a little more, up to Master:
+the hardest patterns, more than once.
 
 15
-00:01:46.800 --> 00:01:54.200
-Row 4, column 2 can only be 3: every other number is already in its row, column or box.
+00:00:56.319 --> 00:01:01.823
+Pick a size. At Easy, the grid can be 6×6 or
+9×9.
 
 16
-00:01:54.500 --> 00:02:02.000
-That's the whole game: find a cell with only one possible number, fill it in, and look again. No guessing, ever.
+00:01:02.173 --> 00:01:06.825
+Or choose Today's puzzle: one new puzzle for
+everyone, every day.
 
 17
-00:02:05.200 --> 00:02:14.500
-Not sure yet? Switch on Notes and tap numbers to pencil in what a cell could be. Shift with a number does the same on a keyboard.
+00:01:07.875 --> 00:01:13.465
+Story theme wraps each puzzle in a short
+story. Surprise me picks one for you.
 
 18
-00:02:14.700 --> 00:02:22.200
-Fill notes writes in every number each empty cell could still be, so you can cross them off as you go.
+00:01:13.815 --> 00:01:19.362
+More options has silent mode, sound effects,
+and puzzles tuned to how you play.
 
 19
-00:02:22.400 --> 00:02:27.500
-Undo and Redo take back any move. Erase clears the cell you're on.
+00:01:20.412 --> 00:01:23.932
+We'll play an Easy 6×6. Choose Start puzzle.
 
 20
-00:02:27.700 --> 00:02:31.900
-Stuck? Hint starts with a gentle nudge, not the answer.
+00:01:23.952 --> 00:01:28.285
+Every puzzle is new to you, with exactly one
+answer.
 
 21
-00:02:32.100 --> 00:02:35.400
-Ask again to see where to look.
+00:01:29.335 --> 00:01:35.309
+Each puzzle has a title and a short story. The
+timer and your progress are shown too.
 
 22
-00:02:35.600 --> 00:02:43.100
-Ask once more and it explains why, in plain words. Then fill it in yourself, or let the hint do it.
+00:01:36.359 --> 00:01:40.114
+Fill every empty cell with a number from 1 to
+6.
 
 23
-00:02:43.600 --> 00:02:49.300
-Let's make a mistake on purpose. Check finds wrong numbers and marks them in red.
+00:01:40.464 --> 00:01:46.139
+Each row, each column and each 2×3 box holds
+every number exactly once.
 
 24
-00:02:49.500 --> 00:02:55.800
-Undo takes it back. Or switch on Show mistakes as I play to see mistakes straight away.
+00:01:47.189 --> 00:01:52.630
+Tap a cell, then a number. On a keyboard, use
+the arrow keys and type the number.
 
 25
-00:02:56.000 --> 00:03:04.400
-Rules and keys keeps the rules close by. Print the puzzle, save it to a file, or start a new one from here too.
+00:01:52.980 --> 00:01:59.075
+Not sure yet? Switch on Notes (or hold Shift)
+to pencil in the numbers a cell could be.
 
 26
-00:03:07.800 --> 00:03:12.000
-Keep going the same way until every cell is filled.
+00:01:59.095 --> 00:02:02.197
+Fill notes does it for every cell at once.
 
 27
-00:03:20.400 --> 00:03:27.300
-Solved! Tell the game how it felt. Your answer, and how you played, tune the next puzzle to you.
+00:02:03.247 --> 00:02:07.301
+Not sure where to start? Hint begins with a
+gentle nudge.
 
 28
-00:03:27.500 --> 00:03:33.800
-Watch the solution replays the logic one step at a time, with the reason for each number.
+00:02:07.651 --> 00:02:09.145
+Look at row 4.
 
 29
-00:03:34.400 --> 00:03:41.600
-Next puzzle is always new: you never see the same puzzle twice. Share my result sends your time to friends.
+00:02:10.195 --> 00:02:12.862
+Ask again, and it shows where to look.
 
 30
-00:03:42.200 --> 00:03:49.700
-Back on the setup page, your puzzles save as you play, and Stats and badges keeps your times, streaks and rewards.
+00:02:13.212 --> 00:02:15.538
+Look at row 4, column 3.
 
 31
-00:03:53.100 --> 00:04:06.800
-You and a computer rival take turns on one grid. A right number claims the cell; a wrong one costs your turn. Notes are free. Claim the most cells to win.
+00:02:16.588 --> 00:02:20.258
+Once more, and it explains why, in plain
+words.
 
 32
-00:04:08.500 --> 00:04:22.800
-Place each number in the same row, column or box as your last one to grow a chain. Longer chains score more, forced numbers score double, and a wrong number breaks the chain.
+00:02:20.608 --> 00:02:28.609
+Row 4, column 3 can only be 6: every other
+number is already in its row, column or box.
 
 33
-00:04:23.900 --> 00:04:37.600
-Water hides some of the clues. Every right number drains the cells around it and brings clues up. If logic runs dry the tide ebbs by itself, so you never guess.
+00:02:28.959 --> 00:02:32.821
+Then make the move yourself, or let the hint
+fill it in.
 
 34
-00:04:39.300 --> 00:04:53.000
-The numbers become glyphs. Finish a row for a Lantern, a column for a Compass and a box for a Key, and travel the quest map one realm at a time.
+00:02:33.871 --> 00:02:37.278
+That's the whole game: find the move the rules
+force,
+
+35
+00:02:37.298 --> 00:02:40.229
+make it, and look again. No guessing, ever.
+
+36
+00:02:41.279 --> 00:02:42.645
+The next step.
+
+37
+00:02:42.995 --> 00:02:51.081
+Row 1, column 3 can only be 5: every other
+number is already in its row, column or box.
+
+38
+00:02:52.131 --> 00:02:53.433
+And the next.
+
+39
+00:02:53.783 --> 00:03:01.698
+Row 4, column 1 can only be 4: every other
+number is already in its row, column or box.
+
+40
+00:03:02.748 --> 00:03:07.805
+Undo and Redo take back any move. Erase clears
+the cell you are on.
+
+41
+00:03:08.855 --> 00:03:12.013
+Notes lets you pencil in what a cell could be.
+
+42
+00:03:12.363 --> 00:03:16.585
+Fill notes writes in every number each empty
+cell could still be,
+
+43
+00:03:16.605 --> 00:03:19.105
+so you can cross them off as you go.
+
+44
+00:03:20.155 --> 00:03:26.001
+Check finds any mistakes and marks them in
+red. Or switch on Show mistakes as I play.
+
+45
+00:03:27.051 --> 00:03:30.081
+Rules and keys keeps the rules close by.
+
+46
+00:03:30.431 --> 00:03:34.847
+Print the puzzle, save it to a file, or start
+a new one from here too.
+
+47
+00:03:35.897 --> 00:03:39.333
+Keep going the same way until the puzzle is
+done.
+
+48
+00:03:39.683 --> 00:03:43.232
+Solved! Rate the puzzle, and tell the game how
+it felt.
+
+49
+00:03:43.252 --> 00:03:46.062
+Your answer tunes the next puzzle to you.
+
+50
+00:03:47.112 --> 00:03:51.315
+Watch the solution replays the logic, one step
+at a time.
+
+51
+00:03:51.665 --> 00:03:57.085
+Next puzzle is always a new one. Share my
+result sends your time to friends.
+
+52
+00:03:58.135 --> 00:04:01.859
+Back on the setup page, your puzzles save as
+you play,
+
+53
+00:04:01.879 --> 00:04:05.495
+and Stats and badges keeps your times and
+rewards.
+
+54
+00:04:06.545 --> 00:04:10.663
+Play NINETIMESNINE free, at thelogicgrid.com.
+

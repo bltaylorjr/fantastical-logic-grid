@@ -29,12 +29,12 @@ export const GAMES = [
   { id: 'cage-math', name: 'Cage Math', kind: 'Number puzzles', blurb: 'Fill each cage so its numbers make the target, with every number once in each row and column.', mark: MARK_CAGE, tag: 'New', video: 'cage-math' },
   { id: 'sum-cross', name: 'Sum Cross', kind: 'Number puzzles', blurb: 'A crossword of numbers: every run adds up to its clue, with no number twice.', mark: MARK_CROSS, tag: 'New', video: 'sum-cross' },
   { id: 'picture-grid', name: 'Picture Grid', kind: 'Picture puzzles', blurb: 'Shade the cells the row and column counts call for, and a picture appears for your gallery.', mark: MARK_PICTURE, tag: 'New', video: 'picture-grid' },
-  { id: 'more-or-less', name: 'More or Less', kind: 'Number puzzles', blurb: 'Fill the grid with every number once in each row and column. The signs between cells say which is less.', mark: MARK_MORELESS, tag: 'New' },
-  { id: 'skyline', name: 'Skyline', kind: 'Number puzzles', blurb: 'Build a city of towers. The numbers at the edge say how many you can see, because tall ones hide short ones.', mark: MARK_SKYLINE, tag: 'New' },
-  { id: 'star-field', name: 'Star Field', kind: 'Placement puzzles', blurb: 'Place stars so every row, column and region has the same number, and no two stars touch.', mark: MARK_STARS, tag: 'New' },
-  { id: 'loop-line', name: 'Loop Line', kind: 'Line puzzles', blurb: 'Draw one closed loop around the dots so every number shows how many of its sides the loop uses.', mark: MARK_LOOP, tag: 'New' },
-  { id: 'island-bridges', name: 'Island Bridges', kind: 'Line puzzles', blurb: 'Join every island with straight bridges so each has its number and all of them connect.', mark: MARK_BRIDGES, tag: 'New' },
-  { id: 'crossword', name: 'Crossword', kind: 'Word puzzles', blurb: 'Fill the grid with words that match the clues, Across and Down. Every clue comes from a real dictionary.', mark: MARK_CROSSWORD, tag: 'New' },
+  { id: 'more-or-less', name: 'More or Less', kind: 'Number puzzles', blurb: 'Fill the grid with every number once in each row and column. The signs between cells say which is less.', mark: MARK_MORELESS, tag: 'New', video: 'more-or-less' },
+  { id: 'skyline', name: 'Skyline', kind: 'Number puzzles', blurb: 'Build a city of towers. The numbers at the edge say how many you can see, because tall ones hide short ones.', mark: MARK_SKYLINE, tag: 'New', video: 'skyline' },
+  { id: 'star-field', name: 'Star Field', kind: 'Placement puzzles', blurb: 'Place stars so every row, column and region has the same number, and no two stars touch.', mark: MARK_STARS, tag: 'New', video: 'star-field' },
+  { id: 'loop-line', name: 'Loop Line', kind: 'Line puzzles', blurb: 'Draw one closed loop around the dots so every number shows how many of its sides the loop uses.', mark: MARK_LOOP, tag: 'New', video: 'loop-line' },
+  { id: 'island-bridges', name: 'Island Bridges', kind: 'Line puzzles', blurb: 'Join every island with straight bridges so each has its number and all of them connect.', mark: MARK_BRIDGES, tag: 'New', video: 'island-bridges' },
+  { id: 'crossword', name: 'Crossword', kind: 'Word puzzles', blurb: 'Fill the grid with words that match the clues, Across and Down. Every clue comes from a real dictionary.', mark: MARK_CROSSWORD, tag: 'New', video: 'crossword' },
 ];
 
 // The game the player last opened, so the app opens there next time.

@@ -1,125 +1,261 @@
 WEBVTT
 
 1
-00:00:07.600 --> 00:00:13.300
-Every game lives on The Logic Grid's game cards. Tap Sum Cross to open it.
+00:00:00.500 --> 00:00:02.421
+How to play Sum Cross.
 
 2
-00:00:13.500 --> 00:00:22.200
-Choose a difficulty. Basic is a small grid to learn on. Each level adds harder combinations, up to Master on grids as big as 12×12.
+00:00:02.771 --> 00:00:08.361
+A crossword of numbers: every run adds up to
+its clue, with no number twice.
 
 3
-00:00:22.400 --> 00:00:28.100
-Pick a grid size, or tap Today's puzzle: one fresh puzzle for everyone, every day.
+00:00:09.411 --> 00:00:13.047
+Every game lives on The Logic Grid's front
+page,
 
 4
-00:00:28.700 --> 00:00:35.300
-More options: silent mode, sound effects, puzzles tuned to how you play, notes that clear themselves, and highlighting.
+00:00:13.067 --> 00:00:18.243
+at thelogicgrid.com. Choose Play on the Sum
+Cross card to open it.
 
 5
-00:00:35.500 --> 00:00:41.800
-We'll play a Basic 5×5. Tap Start puzzle: it's built just for you, with exactly one answer.
+00:00:19.293 --> 00:00:22.387
+Choose a difficulty. There are six levels.
 
 6
-00:00:45.300 --> 00:00:51.900
-Each puzzle has a title and a short story. The timer and your progress sit on the right.
+00:00:22.737 --> 00:00:25.234
+Basic: a small grid to learn on.
 
 7
-00:00:52.100 --> 00:00:58.400
-Fill every white cell with a number from 1 to 9. The dark squares hold the clues.
+00:00:25.584 --> 00:00:31.003
+Each level asks a little more, up to Master:
+big grids, few starting numbers.
 
 8
-00:00:58.600 --> 00:01:06.100
-A run is a line of white cells, across or down, between dark squares. Each run adds up to its clue.
+00:00:32.053 --> 00:00:37.857
+Pick a size. At Easy, the grid can be 6×6 or
+7×7.
 
 9
-00:01:06.300 --> 00:01:15.900
-In a clue square, the number at the upper right is the total going across. The one at the lower left is the total going down.
+00:00:38.207 --> 00:00:42.858
+Or choose Today's puzzle: one new puzzle for
+everyone, every day.
 
 10
-00:01:16.100 --> 00:01:21.500
-No number appears twice in the same run. That's what makes the totals useful.
+00:00:43.908 --> 00:00:49.498
+Story theme wraps each puzzle in a short
+story. Surprise me picks one for you.
 
 11
-00:01:21.700 --> 00:01:29.300
-Some totals can only be made one way. This run of 3 adds to 6, and with no repeats that's only 1 + 2 + 3.
+00:00:49.848 --> 00:00:55.395
+More options has silent mode, sound effects,
+and puzzles tuned to how you play.
 
 12
-00:01:29.500 --> 00:01:38.800
-Where an across run and a down run cross, the cell needs a number that both runs allow. A clue turns faint when its run is complete.
+00:00:56.445 --> 00:00:59.965
+We'll play an Easy 6×6. Choose Start puzzle.
 
 13
-00:01:42.000 --> 00:01:49.400
-The 17 across at row 2, column 3 needs a 9 (it can only be 8 + 9), and row 2, column 4 is the only cell in it that can take it.
+00:00:59.985 --> 00:01:04.318
+Every puzzle is new to you, with exactly one
+answer.
 
 14
-00:01:49.700 --> 00:01:57.100
-The 17 down at row 1, column 4 needs a 2 (it can only be 2 + 6 + 9), and row 3, column 4 is the only cell in it that can take it.
+00:01:05.368 --> 00:01:11.342
+Each puzzle has a title and a short story. The
+timer and your progress are shown too.
 
 15
-00:01:57.400 --> 00:02:04.800
-The 17 across at row 2, column 3 needs an 8 (it can only be 8 + 9), and row 2, column 5 is the only cell in it that can take it.
+00:01:12.392 --> 00:01:15.977
+Fill every white cell with a number from 1 to
+9.
 
 16
-00:02:05.100 --> 00:02:12.500
-The 12 down at row 1, column 5 needs a 1 (it can only be 1 + 3 + 8), and row 4, column 5 is the only cell in it that can take it.
+00:01:16.327 --> 00:01:20.554
+Each run of white cells adds up to its clue.
+In a clue square,
 
 17
-00:02:12.800 --> 00:02:20.300
-That's the whole game: find a cell with only one possible number, fill it in, and look again. No guessing, ever.
+00:01:20.574 --> 00:01:25.212
+the number at the upper right is the total for
+the run going across,
 
 18
-00:02:23.500 --> 00:02:32.800
-Not sure yet? Switch on Notes and tap numbers to pencil in what a cell could be. Shift with a number does the same on a keyboard.
+00:01:25.232 --> 00:01:30.109
+and the number at the lower left is the total
+for the run going down.
 
 19
-00:02:33.000 --> 00:02:40.500
-Fill notes writes in every number each empty cell could still be, so you can cross them off as you go.
+00:01:31.159 --> 00:01:33.997
+No number appears twice in the same run.
 
 20
-00:02:40.700 --> 00:02:45.800
-Undo and Redo take back any move. Erase clears the cell you're on.
+00:01:35.047 --> 00:01:40.829
+Tap a white cell, then a number. On a
+keyboard, use the arrow keys and type the
+number.
 
 21
-00:02:46.000 --> 00:02:50.200
-Stuck? Hint starts with a gentle nudge, not the answer.
+00:01:41.179 --> 00:01:46.782
+A clue square holds two totals: the upper
+right one is for the run going across,
 
 22
-00:02:50.400 --> 00:02:53.700
-Ask again to see where to look.
+00:01:46.802 --> 00:01:49.905
+the lower left one for the run going down.
 
 23
-00:02:53.900 --> 00:03:01.400
-Ask once more and it explains why, in plain words. Then fill it in yourself, or let the hint do it.
+00:01:50.955 --> 00:01:55.009
+Not sure where to start? Hint begins with a
+gentle nudge.
 
 24
-00:03:01.900 --> 00:03:07.600
-Let's make a mistake on purpose. Check finds wrong numbers and marks them in red.
+00:01:55.359 --> 00:02:02.411
+First: 31 in 5 cells can only be 2 + 5 + 7 + 8
++ 9 here,
 
 25
-00:03:07.800 --> 00:03:14.100
-Undo takes it back. Or switch on Show mistakes as I play to see mistakes straight away.
+00:02:02.431 --> 00:02:09.653
+so the 31 across at row 4, column 1 has no 1,
+3, 4 or 6.
 
 26
-00:03:14.300 --> 00:03:22.700
-Rules and keys keeps the rules close by. Print the puzzle, save it to a file, or start a new one from here too.
+00:02:10.703 --> 00:02:13.370
+Ask again, and it shows where to look.
 
 27
-00:03:26.100 --> 00:03:30.300
-Keep going the same way until every cell is filled.
+00:02:13.720 --> 00:02:16.025
+Look at row 4, column 6.
 
 28
-00:03:32.700 --> 00:03:39.600
-Solved! Tell the game how it felt. Your answer, and how you played, tune the next puzzle to you.
+00:02:17.075 --> 00:02:20.745
+Once more, and it explains why, in plain
+words.
 
 29
-00:03:39.800 --> 00:03:46.100
-Watch the solution replays the logic one step at a time, with the reason for each number.
+00:02:21.095 --> 00:02:27.457
+Row 4, column 6 can only be 5: it has to fit
+the 8 down at row 1,
 
 30
-00:03:46.700 --> 00:03:53.900
-Next puzzle is always new: you never see the same puzzle twice. Share my result sends your time to friends.
+00:02:27.477 --> 00:02:31.973
+column 6 and the 31 across at row 4, column 1,
 
 31
-00:03:54.500 --> 00:04:02.000
-Back on the setup page, your puzzles save as you play, and Stats and badges keeps your times, streaks and rewards.
+00:02:31.993 --> 00:02:37.053
+and every other number is used or does not add
+up.
+
+32
+00:02:37.403 --> 00:02:41.265
+Then make the move yourself, or let the hint
+fill it in.
+
+33
+00:02:42.315 --> 00:02:45.722
+That's the whole game: find the move the rules
+force,
+
+34
+00:02:45.742 --> 00:02:48.673
+make it, and look again. No guessing, ever.
+
+35
+00:02:49.723 --> 00:02:51.089
+The next step.
+
+36
+00:02:51.439 --> 00:02:58.959
+The 12 across at row 6, column 1 needs a 2 (it
+can only be 1 + 2 + 4 + 5),
+
+37
+00:02:58.979 --> 00:03:05.242
+and row 6, column 4 is the only cell in it
+that can take it.
+
+38
+00:03:06.292 --> 00:03:07.594
+And the next.
+
+39
+00:03:07.944 --> 00:03:15.487
+The 12 across at row 6, column 1 needs a 5 (it
+can only be 1 + 2 + 4 + 5),
+
+40
+00:03:15.507 --> 00:03:21.790
+and row 6, column 5 is the only cell in it
+that can take it.
+
+41
+00:03:22.840 --> 00:03:27.897
+Undo and Redo take back any move. Erase clears
+the cell you are on.
+
+42
+00:03:28.947 --> 00:03:32.105
+Notes lets you pencil in what a cell could be.
+
+43
+00:03:32.455 --> 00:03:36.677
+Fill notes writes in every number each empty
+cell could still be,
+
+44
+00:03:36.697 --> 00:03:39.197
+so you can cross them off as you go.
+
+45
+00:03:40.247 --> 00:03:46.093
+Check finds any mistakes and marks them in
+red. Or switch on Show mistakes as I play.
+
+46
+00:03:47.143 --> 00:03:50.173
+Rules and keys keeps the rules close by.
+
+47
+00:03:50.523 --> 00:03:54.939
+Print the puzzle, save it to a file, or start
+a new one from here too.
+
+48
+00:03:55.989 --> 00:03:59.425
+Keep going the same way until the puzzle is
+done.
+
+49
+00:03:59.775 --> 00:04:03.324
+Solved! Rate the puzzle, and tell the game how
+it felt.
+
+50
+00:04:03.344 --> 00:04:06.154
+Your answer tunes the next puzzle to you.
+
+51
+00:04:07.204 --> 00:04:11.407
+Watch the solution replays the logic, one step
+at a time.
+
+52
+00:04:11.757 --> 00:04:17.177
+Next puzzle is always a new one. Share my
+result sends your time to friends.
+
+53
+00:04:18.227 --> 00:04:21.951
+Back on the setup page, your puzzles save as
+you play,
+
+54
+00:04:21.971 --> 00:04:25.587
+and Stats and badges keeps your times and
+rewards.
+
+55
+00:04:26.637 --> 00:04:30.393
+Play Sum Cross free, at thelogicgrid.com.
+
