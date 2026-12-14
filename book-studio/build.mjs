@@ -243,7 +243,7 @@ writeFileSync(join(out, 'manifest.webmanifest'), JSON.stringify({
     { src: '/admin/icon.svg', sizes: 'any', type: 'image/svg+xml' },
   ],
 }, null, 2) + '\n');
-const shellFiles = ['./', 'studio.css', 'studio.js', 'manifest.webmanifest', ...Object.values(VENDOR).map(([, , f]) => `vendor/${f}`), '/admin/passkeys.js', '/admin/books.js', '/admin/icon.svg', '/admin/icon-192.png'];
+const shellFiles = ['./', 'studio.css', 'studio.js', 'manifest.webmanifest', ...Object.values(VENDOR).map(([, , f]) => `vendor/${f}`), '/admin/passkeys.js', '/admin/books.js', '/admin/game-legal.js', '/admin/icon.svg', '/admin/icon-192.png'];
 const { createHash } = await import('node:crypto');
 const version = createHash('sha256').update(['index.html', 'studio.css', 'studio.js'].map((f) => readFileSync(join(out, f))).join('\0')).digest('hex').slice(0, 12);
 writeFileSync(join(out, 'sw.js'), `// Book Studio as an installed app. Built by book-studio/build.mjs: do not edit here.
