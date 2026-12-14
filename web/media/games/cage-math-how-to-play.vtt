@@ -89,158 +89,163 @@ target with its sign: + adds,
 the bigger by the smaller.
 
 20
-00:01:34.560 --> 00:01:40.918
+00:01:34.560 --> 00:01:40.939
 A number may repeat inside a cage, as long as
 it is not twice in one row or column.
 
 21
-00:01:41.968 --> 00:01:47.409
+00:01:41.989 --> 00:01:47.430
 Tap a cell, then a number. On a keyboard, use
 the arrow keys and type the number.
 
 22
-00:01:47.759 --> 00:01:53.076
+00:01:47.780 --> 00:01:53.097
 Start with the small cages: a one-cell cage is
 already filled in,
 
 23
-00:01:53.096 --> 00:01:59.322
+00:01:53.117 --> 00:01:59.343
 and "3−" in two cells or "6×" in two cells has
 only a few ways to be made.
 
 24
-00:02:00.372 --> 00:02:04.426
+00:02:00.393 --> 00:02:04.447
 Not sure where to start? Hint begins with a
 gentle nudge.
 
 25
-00:02:04.776 --> 00:02:08.659
-Look at the 3+ cage at row 4, column 3.
+00:02:04.797 --> 00:02:08.702
+Look at the 4+ cage at row 1, column 3.
 
 26
-00:02:09.709 --> 00:02:12.377
+00:02:09.752 --> 00:02:12.419
 Ask again, and it shows where to look.
 
 27
-00:02:12.727 --> 00:02:15.053
-Look at row 4, column 3.
+00:02:12.769 --> 00:02:14.882
+Look at row 1, column 4.
 
 28
-00:02:16.103 --> 00:02:19.773
+00:02:15.932 --> 00:02:19.602
 Once more, and it explains why, in plain
 words.
 
 29
-00:02:20.123 --> 00:02:28.016
-Row 4, column 3 can only be 1: every other
+00:02:19.952 --> 00:02:27.708
+Row 1, column 4 can only be 1: every other
 number is already in its row or column,
 
 30
-00:02:28.036 --> 00:02:32.625
-or cannot make the 3+ cage at row 4, column 3.
+00:02:27.728 --> 00:02:32.241
+or cannot make the 4+ cage at row 1, column 3.
 
 31
-00:02:32.975 --> 00:02:36.837
+00:02:32.591 --> 00:02:36.453
 Then make the move yourself, or let the hint
 fill it in.
 
 32
-00:02:37.887 --> 00:02:41.294
+00:02:37.503 --> 00:02:40.910
 That's the whole game: find the move the rules
 force,
 
 33
-00:02:41.314 --> 00:02:44.245
+00:02:40.930 --> 00:02:43.861
 make it, and look again. No guessing, ever.
 
 34
-00:02:45.295 --> 00:02:46.661
+00:02:44.911 --> 00:02:46.277
 The next step.
 
 35
-00:02:47.011 --> 00:02:54.945
-Row 4, column 4 can only be 2: every other
+00:02:46.627 --> 00:02:54.533
+Row 3, column 3 can only be 4: every other
 number is already in its row or column,
 
 36
-00:02:54.965 --> 00:02:59.577
-or cannot make the 3+ cage at row 4, column 3.
+00:02:54.553 --> 00:02:59.150
+or cannot make the 2− cage at row 3, column 3.
 
 37
-00:03:00.627 --> 00:03:01.929
+00:03:00.200 --> 00:03:01.502
 And the next.
 
 38
-00:03:02.279 --> 00:03:05.799
-In row 3, 2 can only go in column 2.
+00:03:01.852 --> 00:03:09.649
+Row 3, column 2 can only be 1: every other
+number is already in its row or column,
 
 39
-00:03:06.849 --> 00:03:11.906
+00:03:09.669 --> 00:03:14.205
+or cannot make the 5+ cage at row 2, column 2.
+
+40
+00:03:15.255 --> 00:03:20.311
 Undo and Redo take back any move. Erase clears
 the cell you are on.
 
-40
-00:03:12.956 --> 00:03:16.114
+41
+00:03:21.361 --> 00:03:24.519
 Notes lets you pencil in what a cell could be.
 
-41
-00:03:16.464 --> 00:03:20.686
+42
+00:03:24.869 --> 00:03:29.092
 Fill notes writes in every number each empty
 cell could still be,
 
-42
-00:03:20.706 --> 00:03:23.206
+43
+00:03:29.112 --> 00:03:31.611
 so you can cross them off as you go.
 
-43
-00:03:24.256 --> 00:03:30.102
+44
+00:03:32.661 --> 00:03:38.507
 Check finds any mistakes and marks them in
 red. Or switch on Show mistakes as I play.
 
-44
-00:03:31.152 --> 00:03:34.182
+45
+00:03:39.557 --> 00:03:42.587
 Rules and keys keeps the rules close by.
 
-45
-00:03:34.532 --> 00:03:38.949
+46
+00:03:42.937 --> 00:03:47.354
 Print the puzzle, save it to a file, or start
 a new one from here too.
 
-46
-00:03:39.999 --> 00:03:43.434
+47
+00:03:48.404 --> 00:03:51.818
 Keep going the same way until the puzzle is
 done.
 
-47
-00:03:43.784 --> 00:03:47.333
+48
+00:03:52.168 --> 00:03:55.717
 Solved! Rate the puzzle, and tell the game how
 it felt.
 
-48
-00:03:47.353 --> 00:03:50.163
+49
+00:03:55.737 --> 00:03:58.547
 Your answer tunes the next puzzle to you.
 
-49
-00:03:51.213 --> 00:03:55.417
+50
+00:03:59.597 --> 00:04:03.801
 Watch the solution replays the logic, one step
 at a time.
 
-50
-00:03:55.767 --> 00:04:01.186
+51
+00:04:04.151 --> 00:04:09.570
 Next puzzle is always a new one. Share my
 result sends your time to friends.
 
-51
-00:04:02.236 --> 00:04:05.960
+52
+00:04:10.620 --> 00:04:14.344
 Back on the setup page, your puzzles save as
 you play,
 
-52
-00:04:05.980 --> 00:04:09.597
+53
+00:04:14.364 --> 00:04:17.981
 and Stats and badges keeps your times and
 rewards.
 
-53
-00:04:10.647 --> 00:04:14.402
+54
+00:04:19.031 --> 00:04:22.786
 Play Cage Math free, at thelogicgrid.com.
 

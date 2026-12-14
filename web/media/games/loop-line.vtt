@@ -30,26 +30,26 @@ Every step has a reason, and Hint explains it
 in plain words.
 
 7
-00:00:26.663 --> 00:00:30.715
+00:00:26.663 --> 00:00:30.875
 A 0 means the loop uses none of its four
 sides,
 
 8
-00:00:30.735 --> 00:00:36.605
-so every side of row 2, column 1 is empty.
+00:00:30.895 --> 00:00:36.989
+so every side of row 5, column 2 is empty.
 Mark them with a cross.
 
 9
-00:00:37.655 --> 00:00:41.559
+00:00:38.039 --> 00:00:41.943
 Each move follows from the last. No guessing,
 ever.
 
 10
-00:00:42.609 --> 00:00:47.815
+00:00:42.993 --> 00:00:48.199
 Solved. One answer, reached by logic alone,
 and a new puzzle every time.
 
 11
-00:00:48.865 --> 00:00:52.557
+00:00:49.249 --> 00:00:52.941
 Play Loop Line free, at thelogicgrid.com.
 
