@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { buildSeo } from './seo.mjs';
 import { applySiteDesign } from './site-design-build.mjs';
 import { OWN_PAGES } from './hub.mjs';
+import { legalNotice } from '../web/js/legal.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const web = join(root, 'web');
@@ -80,6 +81,16 @@ for (const [field, value] of Object.entries(cloudEnv)) {
 const appVersion = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version;
 cloud = cloud.replace(/appVersion: '[^']*'/, `appVersion: ${JSON.stringify(appVersion)}`);
 writeFileSync(cloudFile, cloud);
+// The game's Help carries the full copyright and trademark notice from
+// web/js/legal.js (every game and named technology), filled in here.
+{
+  const f = join(out, 'index.html');
+  const page = readFileSync(f, 'utf8');
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const filled = page.replace(/(<span id="help-legal-marks"[^>]*>)[^<]*(<\/span>)/, (m, a, b) => `${a}${esc(legalNotice())}${b}`);
+  if (filled === page && !page.includes(esc(legalNotice()))) throw new Error('Build: index.html has no <span id="help-legal-marks"> for the copyright notice');
+  writeFileSync(f, filled);
+}
 await speedUpFirstLoad(out);
 // Windows downloads come from the public site repository once the source is
 // private (FLG_SITE_REPO, docs/PRIVATE-REPO.md); players cannot reach releases

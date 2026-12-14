@@ -43,6 +43,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { scene, SCENE_TOPICS } from '../casebook/scenes.mjs';
 import { hintTrail, chapterMaker, x, dots, file, xhtml, CSS, writeEpub } from './epub.mjs';
+import { trademarkLine } from '../../web/js/legal.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
@@ -185,7 +186,7 @@ ${/Volume \d+$/.test(V.title) ? `<p class="center">Volume ${vol}</p>` : ''}
 <p class="small">No part of this book may be copied, reproduced, shared or stored in any form, or used to train artificial intelligence, without written permission from the author, except for short quotations in reviews.</p>
 <p class="small">The stories, people and places in this book are made up. Any likeness to real people or events is a coincidence.</p>
 <p class="small">The puzzles were built with The Fantastical Logic Grid puzzle engine. Every story in this book is new and is not used anywhere else. Every puzzle has exactly one solution, and it can be reached by logic alone, without guessing.</p>
-<p class="small">The Fantastical Logic Grid and The Logic Grid are trademarks of ${x(BOOK.author)}.</p>
+<p class="small">${x(trademarkLine())}</p>
 <p class="small">First edition, ${year}. Independently published.</p>
 </section>`, 'frontmatter'),
   'howto.xhtml': xhtml('How this book works', `<section id="howto">

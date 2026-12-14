@@ -122,7 +122,7 @@ export function suggestName(rand = Math.random) {
 }
 
 // ------------------------------------------------------------ scores
-export const scoreboard = (period) => call(`/v1/scoreboard?period=${period === 'all' ? 'all' : 'week'}`);
+export const scoreboard = (period, page = 1) => call(`/v1/scoreboard?period=${period === 'all' ? 'all' : 'week'}${page > 1 ? `&page=${page | 0}` : ''}`);
 
 export function postScore(save) {
   const p = save.puzzle;

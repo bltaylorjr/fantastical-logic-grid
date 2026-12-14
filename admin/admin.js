@@ -17,6 +17,7 @@ import { ratingsView, initRatings } from './ratings.js';
 import { voiceEngineView, initVoiceEngine } from './voice-engine.js';
 import { statusView, statusCount, initStatus } from './status.js';
 import { booksView } from './books.js';
+import { legalNotice } from './game-legal.js';
 import { marketingView, initMarketing } from './marketing.js';
 import { puzzleMailView, initPuzzleMail } from './puzzle-mail.js';
 import { websiteView, initWebsite, initWebsiteEvents, isEditorWindow } from './website.js';
@@ -2570,3 +2571,6 @@ $('#install').onclick = async () => {
 const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone || window.__FLG_ADMIN_DESKTOP__;
 if (installed) $('#phone-help').hidden = true;
 $('#get-windows').hidden = installed || !/Windows/.test(navigator.userAgent);
+
+// The copyright and trademark notice (web/js/legal.js, copied as game-legal.js).
+if ($('#admin-legal')) $('#admin-legal').textContent = legalNotice();
