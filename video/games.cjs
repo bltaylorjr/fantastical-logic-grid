@@ -226,7 +226,7 @@ async function recordGame(browser, dir, P, g) {
     if (info.styles.length > 1) {
       await hl(`#${P}-styles`, 8);
       await scene('styles', [`${g.name} has ${info.styles.length === 5 ? 'five' : info.styles.length} ways to play.`,
-        ...info.styles.map((x) => `${styleName(x.name, g.name)}: ${lower(x.note)}${/[.!?]$/.test(x.note) ? '' : '.'}`)]);
+        ...info.styles.map((x) => { const n = styleName(x.name, g.name); const note = x.note.replace(new RegExp(`^${n}\\s*:\\s*`, 'i'), ''); return `${n}: ${lower(note)}${/[.!?]$/.test(note) ? '' : '.'}`; })]);
       await p.check(`input[name=${P}-style][value=${info.styles[0].id}]`, { force: true });
       await p.waitForTimeout(300);
       Object.assign(info, await read(p, P));

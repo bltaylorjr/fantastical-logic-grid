@@ -92,7 +92,7 @@ written, and lines said too fast or too slow. Run it after changing words in
 ```
 pip install sherpa-onnx
 python3 video/say-check.py --promo web/media/games/*.vtt web/media/intro.en.vtt
-python3 video/say-check.py --scenes video/out-game-cage-math-how/scenes.json
+python3 video/say-check.py video/out-game-*/scenes.json
 ```
 
 Words that sound alike (sum and some, too and two, right and write) are

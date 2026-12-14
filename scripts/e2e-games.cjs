@@ -96,13 +96,12 @@ const KIT = [['cage-math', 'cm', 'Cage Math'], ['sum-cross', 'sc', 'Sum Cross'],
     }
 
     // Each game with a video has a Watch button, and The Logic Grid has its own intro.
-    assert(await page.locator('.game-watch').count() === 5 && await page.locator('#games-intro-btn').isVisible(), 'every game card with a video has a Watch button, and so does The Logic Grid');
-    assert(!(await page.locator(['more-or-less', 'skyline', 'star-field', 'loop-line', 'island-bridges'].map((id) => `[data-game=${id}] ~ .game-watch`).join(', ')).count()), 'a game without a video has no Watch button');
+    assert(await page.locator('.game-watch').count() === 11 && await page.locator('#games-intro-btn').isVisible(), 'every game card has a Watch button, and so does The Logic Grid');
     await page.click('.game-watch[data-video=cage-math]');
     await page.waitForSelector('#dlg-game-video[open]');
     const vid = await page.evaluate(() => ({ src: document.querySelector('#game-video source').getAttribute('src'), track: document.querySelector('#game-video track').getAttribute('src'), h: document.querySelector('#game-video-h').textContent }));
     assert(vid.src === 'media/games/cage-math.mp4' && vid.track === 'media/games/cage-math.vtt' && /Cage Math/.test(vid.h), 'a card plays the video explaining its game');
-    const files = await page.evaluate(async () => Promise.all(['the-logic-grid', 'fantastical-logic-grid', 'ninetimesnine', 'cage-math', 'sum-cross', 'picture-grid'].flatMap((n) => ['mp4', 'vtt', 'jpg'].map((x) => fetch(`media/games/${n}.${x}`, { method: 'HEAD' }).then((r) => r.ok)))));
+    const files = await page.evaluate(async () => Promise.all(['the-logic-grid', 'fantastical-logic-grid', 'ninetimesnine', 'cage-math', 'sum-cross', 'picture-grid', 'more-or-less', 'skyline', 'star-field', 'loop-line', 'island-bridges', 'crossword'].flatMap((n) => ['mp4', 'vtt', 'jpg'].map((x) => fetch(`media/games/${n}.${x}`, { method: 'HEAD' }).then((r) => r.ok)))));
     assert(files.every(Boolean), 'every video, its captions and its poster are there');
     await page.click('#game-video-close');
     await page.waitForFunction(() => !document.querySelector('#dlg-game-video').open && document.querySelector('#game-video').paused);

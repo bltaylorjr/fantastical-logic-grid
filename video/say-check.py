@@ -8,7 +8,7 @@ can't match.
   pip install -r video/requirements.txt sherpa-onnx
   python3 video/say-check.py web/media/games/*.vtt web/media/intro.en.vtt
   python3 video/say-check.py --promo            # the promo and tip scripts
-  python3 video/say-check.py --scenes video/out/scenes.json
+  python3 video/say-check.py video/out*/scenes.json      # scripts just recorded
 
 The recogniser (about 600 MB) downloads into video/.asr the first time, from
 the sherpa-onnx releases on GitHub. Writes video/say-check.json too.
@@ -130,14 +130,12 @@ def main():
     items = []
     if '--promo' in args:
         items += promo_lines()
-    if '--scenes' in args:
-        p = args[args.index('--scenes') + 1]
-        for sc in json.load(open(p))['scenes']:
-            for s in sc['sentences']:
-                items.append((p, s[0] if isinstance(s, list) else s))
-        args = [a for a in args if a != p]
     for a in args:
-        if a.endswith('.vtt'):
+        if a.endswith('scenes.json'):
+            for sc in json.load(open(a))['scenes']:
+                for s in sc['sentences']:
+                    items.append((os.path.relpath(a, ROOT), s[0] if isinstance(s, list) else s))
+        elif a.endswith('.vtt'):
             items += [(os.path.relpath(a, ROOT), c) for c in vtt_lines(a)]
     seen, uniq = set(), []
     for src, t in items:
