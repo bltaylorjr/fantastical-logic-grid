@@ -20,20 +20,25 @@ Every step has a reason, and Hint explains it
 in plain words.
 
 5
-00:00:18.876 --> 00:00:22.375
-In row 3, 2 can only go in column 1.
+00:00:18.876 --> 00:00:26.605
+Row 1, column 1 can only be 3: every other
+number is already in its row or column,
 
 6
-00:00:23.425 --> 00:00:27.330
+00:00:26.625 --> 00:00:31.122
+or cannot make the 7+ cage at row 1, column 1.
+
+7
+00:00:32.172 --> 00:00:36.077
 Each move follows from the last. No guessing,
 ever.
 
-7
-00:00:28.380 --> 00:00:33.586
+8
+00:00:37.127 --> 00:00:42.333
 Solved. One answer, reached by logic alone,
 and a new puzzle every time.
 
-8
-00:00:34.636 --> 00:00:38.391
+9
+00:00:43.383 --> 00:00:47.138
 Play Cage Math free, at thelogicgrid.com.
 

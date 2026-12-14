@@ -26,20 +26,21 @@ Every step has a reason, and Hint explains it
 in plain words.
 
 6
-00:00:27.525 --> 00:00:32.049
-In row 6, 5 fits only at row 6, column 5.
+00:00:27.525 --> 00:00:35.803
+Row 3, column 5 can only be 5: every other
+number is already in its row, column or box.
 
 7
-00:00:33.099 --> 00:00:37.003
+00:00:36.853 --> 00:00:40.758
 Each move follows from the last. No guessing,
 ever.
 
 8
-00:00:38.053 --> 00:00:43.259
+00:00:41.808 --> 00:00:47.014
 Solved. One answer, reached by logic alone,
 and a new puzzle every time.
 
 9
-00:00:44.309 --> 00:00:48.427
+00:00:48.064 --> 00:00:52.182
 Play NINETIMESNINE free, at thelogicgrid.com.
 
