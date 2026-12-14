@@ -3,116 +3,116 @@
 Every puzzle tells a story.
 
 2
-00:00:02,040 --> 00:00:04,026
+00:00:02,040 --> 00:00:03,987
 And every story is brand new.
 
 3
-00:00:06,250 --> 00:00:08,953
+00:00:06,250 --> 00:00:08,855
 Welcome to The Fantastical Logic Grid!
 
 4
-00:00:10,250 --> 00:00:12,032
+00:00:10,250 --> 00:00:11,990
 Pick from twenty-three worlds.
 
 5
-00:00:12,052 --> 00:00:18,039
+00:00:12,010 --> 00:00:17,775
 Spooky mysteries, fantasy and sci-fi, astronomy,
 music, science, the high seas, and more.
 
 6
-00:00:18,750 --> 00:00:24,555
+00:00:18,250 --> 00:00:24,074
 Then choose your challenge, from Basic all the way
 up to the brand new Theoretical Physicist.
 
 7
-00:00:25,250 --> 00:00:29,275
+00:00:24,750 --> 00:00:28,702
 Press Generate, and a one-of-a-kind story is written
 just for you.
 
 8
-00:00:29,295 --> 00:00:31,655
+00:00:28,722 --> 00:00:30,891
 No two cases are ever the same.
 
 9
-00:00:32,250 --> 00:00:35,993
+00:00:31,250 --> 00:00:34,965
 Meet the characters, and hear the clues they
 remember, read aloud.
 
 10
-00:00:36,750 --> 00:00:42,583
+00:00:35,750 --> 00:00:41,327
 Then dive into the grid. Mark an X to rule something
 out, and an O to lock in a match.
 
 11
-00:00:43,250 --> 00:00:47,673
+00:00:41,750 --> 00:00:45,972
 Stuck? Smart hints guide you step by step, without
 spoiling the fun.
 
 12
-00:00:48,250 --> 00:00:51,300
+00:00:46,750 --> 00:00:49,540
 Every section you finish brings the scene to life,
 
 13
-00:00:51,320 --> 00:00:52,991
+00:00:49,560 --> 00:00:51,274
 until you crack the case!
 
 14
-00:00:53,750 --> 00:00:56,023
+00:00:51,750 --> 00:00:53,996
 Race friends on the very same puzzle.
 
 15
-00:00:56,043 --> 00:00:59,564
+00:00:54,016 --> 00:00:57,516
 Share a code, or challenge any player by screen
 name.
 
 16
-00:01:00,250 --> 00:01:05,212
+00:00:58,250 --> 00:01:03,045
 Every solve earns points, so climb the weekly
 scoreboard and claim the top spot!
 
 17
-00:01:05,750 --> 00:01:10,625
+00:01:03,750 --> 00:01:08,492
 Play the daily puzzle, keep your streak alive, and
 collect badges along the way.
 
 18
-00:01:11,250 --> 00:01:15,060
+00:01:09,250 --> 00:01:12,763
 Got a puzzle idea of your own? Submit it, step by
 step.
 
 19
-00:01:15,080 --> 00:01:20,989
+00:01:12,783 --> 00:01:18,742
 The wizard checks it has exactly one answer, saves
 it, and gives you a PDF to print.
 
 20
-00:01:21,750 --> 00:01:23,809
+00:01:19,250 --> 00:01:21,402
 Print any puzzle with its answer key.
 
 21
-00:01:23,829 --> 00:01:29,141
+00:01:21,422 --> 00:01:26,521
 Your progress saves automatically, and a free
 account syncs it across your devices.
 
 22
-00:01:29,750 --> 00:01:35,010
+00:01:27,250 --> 00:01:32,507
 Play in light, dark, or high contrast, with full
 keyboard and screen reader support.
 
 23
-00:01:35,750 --> 00:01:39,924
+00:01:33,250 --> 00:01:37,397
 Play free in your browser, or install the Windows
 desktop app.
 
 24
-00:01:41,750 --> 00:01:43,797
+00:01:39,250 --> 00:01:41,197
 The Fantastical Logic Grid.
 
 25
-00:01:43,817 --> 00:01:47,056
+00:01:41,217 --> 00:01:44,303
 One of eleven free puzzle games on The Logic Grid.
 
 26
-00:01:47,076 --> 00:01:50,867
+00:01:44,323 --> 00:01:47,619
 Your next case is waiting at thelogicgrid.com!
 
