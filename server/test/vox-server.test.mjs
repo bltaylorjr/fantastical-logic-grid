@@ -22,10 +22,15 @@ const seen = [];
 let usage = null;
 const outside = [];
 const perWorkflow = [];   // the server's free-tier guard, as Vox reports it
-// The stand-in Vox: records what reached it and answers like Vox does.
+// The stand-in puzzle server: it passes /vox/... on to Vox (played here too),
+// records what reached Vox and answers like Vox does.
 async function voxStandIn(req) {
   const u = new URL(req.url);
-  seen.push({ path: u.pathname + u.search, method: req.method, key: req.headers.get('X-Vox-Admin-Token'), auth: req.headers.get('Authorization') });
+  if (req.headers.get('X-FLG-Key') !== KEY) return Response.json({ error: 'unauthorized' }, { status: 401 });
+  if (u.pathname === '/v1/health') return Response.json({ ok: true, release: 'puz123', busy: 0, queued: 0, canary: { ok: true } });
+  if (!u.pathname.startsWith('/vox/')) return Response.json({ error: 'not_found' }, { status: 404 });
+  u.pathname = u.pathname.slice(4);
+  seen.push({ path: u.pathname + u.search, method: req.method, key: req.headers.get('X-FLG-Key'), auth: req.headers.get('Authorization') });
   if (u.pathname === '/v1/health') return Response.json({ status: 'ok', release: 'abc123def456', server_usage: usage });
   if (u.pathname === '/v1/speak') return new Response(new Uint8Array([82, 73, 70, 70]), { headers: { 'Content-Type': 'audio/wav', 'X-Vox-Take-Id': 't1', 'Set-Cookie': 'x=1' } });
   if (u.pathname === '/v1/admin/check') return Response.json({ ok: true });
@@ -42,7 +47,7 @@ before(async () => {
     d1Databases: ['DB'],
     assets: { directory: join(root, '..', 'admin'), binding: 'ASSETS', routerConfig: { invoke_user_worker_ahead_of_assets: true, has_user_worker: true } },
     ratelimits: { LIMIT_ADMIN: { namespace_id: '1', simple: { limit: 40, period: 60 } } },
-    serviceBindings: { VOX: voxStandIn },
+    serviceBindings: { PUZZLES: voxStandIn },
     // Outside calls (the website checks, GitHub): answered here, never the real internet.
     outboundService: async (req) => {
       const u = new URL(req.url);
@@ -67,7 +72,7 @@ before(async () => {
       return new Response('ok');
     },
     bindings: {
-      VOX_KEY: KEY, GITHUB_DISPATCH_TOKEN: 'github_pat_test',
+      PUZZLE_KEY: KEY, GITHUB_DISPATCH_TOKEN: 'github_pat_test',
       FIREBASE_PROJECT_ID: PROJECT, ALLOWED_ORIGINS: ORIGIN, TEST_JWKS: JSON.stringify(signer.jwks),
       // A trailing line break, as a secret pasted into the Cloudflare dashboard can have: it must still match.
       ADMIN_TOKEN: `${TOKEN}\n`,
@@ -154,7 +159,7 @@ test('the Status page: everything in one report, problems first, and quiet in th
   const find = (id) => b.groups.flatMap((g) => g.items).find((i) => i.id === id);
   assert.equal(find('api').state, 'ok');
   assert.equal(find('db').state, 'ok');
-  assert.equal(find('puzzles').state, 'off');                 // no puzzle server binding in this test
+  assert.equal(find('puzzles').state, 'ok');                  // Vox is reached through the puzzle server
   assert.equal(find('vox').state, 'ok');
   assert.equal(find('guard').state, 'warn'); assert.match(find('guard').detail, /78%/);
   assert.equal(find('disk').state, 'warn');

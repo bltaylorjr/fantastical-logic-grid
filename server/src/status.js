@@ -245,8 +245,7 @@ export async function statusReport(env, now = Date.now()) {
   else if (!puzzles.ok) oracle.push(item('puzzles', 'Puzzle server', 'down', 'Not answering', 'Players get the built-in puzzle engine meanwhile'));
   else oracle.push(item('puzzles', 'Puzzle server', puzzles.canary === 'failing' ? 'warn' : 'ok', 'Answering',
     [puzzles.release && `release ${String(puzzles.release).slice(0, 7)}`, puzzles.busy != null && `${puzzles.busy} busy`, puzzles.queued != null && `${puzzles.queued} queued`, puzzles.canary && `canary ${puzzles.canary}`].filter(Boolean).join(' · ')));
-  if (!BINDINGS.has('VOX') && !vox.ready) oracle.push(item('vox', 'Vox voice engine', 'off', 'Not set up', 'Vox runs on your Windows PC until it moves to the server (docs/VOX-SERVER.md)', 'voice-engine'));
-  else if (!vox.ready && vox.reason === 'not_set_up') oracle.push(item('vox', 'Vox voice engine', 'off', 'Not set up', 'Vox runs on your Windows PC until it moves to the server (docs/VOX-SERVER.md)', 'voice-engine'));
+  if (!vox.ready && vox.reason === 'not_set_up') oracle.push(item('vox', 'Vox voice engine', 'off', 'Not set up', 'Vox runs on your Windows PC until it moves to the server (docs/VOX-SERVER.md)', 'voice-engine'));
   else if (!vox.ready) oracle.push(item('vox', 'Vox voice engine', 'down', 'Not answering', 'The game keeps its other voices meanwhile', 'voice-engine'));
   else {
     const h = vox.health || {};

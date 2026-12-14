@@ -6,6 +6,11 @@
 //   POST /v1/run/<game>/<op>  { args }  -> { result }
 //        every game and operation in engine/src/games.js
 //   GET  /v1/health                -> { ok, release, engine, busy, queued, canary, upkeep, ops }
+//   ANY  /vox/v1/<path>            -> passed on to Vox, the voice engine, at
+//        VOX_ORIGIN (the flg-vox container next to this one), with Vox's
+//        admin key added. This is how the admin dashboard reaches Vox: the
+//        same tunnel and key as the puzzles, so Vox needs no setup of its own
+//        in Cloudflare (docs/VOX-SERVER.md).
 //
 // Settings (environment):
 //   FLG_PUZZLE_KEY   required, at least 32 characters
@@ -21,6 +26,9 @@
 //                    start; health says ok only once it passes. 0 skips it.
 //   RECYCLE_JOBS     replace an engine thread after this many requests (default 400)
 //   RECYCLE_MB       ...or once it holds this much memory (default 600)
+//   VOX_ORIGIN       where Vox listens (default http://172.30.0.11:5150)
+//   VOX_KEY_FILE     Vox's admin key, written by the Vox deploy (default
+//                    vox/key next to RELEASE_FILE)
 //
 // Upkeep, all automatic and rule-based: a thread is replaced when it times
 // out, crashes, has served RECYCLE_JOBS requests or grows past RECYCLE_MB
@@ -32,6 +40,7 @@ import { createServer } from 'node:http';
 import { Worker } from 'node:worker_threads';
 import { timingSafeEqual, createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
+import { request as httpRequest } from 'node:http';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
@@ -57,6 +66,12 @@ export const LIMITS = {};
 for (const [id, game] of Object.entries(ENGINE_GAMES)) {
   for (const [op, kind] of Object.entries(game.kinds)) LIMITS[`${id}/${op}`] = { bytes: OP_KINDS[kind].maxBytes, ms: OP_KINDS[kind].serverMs };
 }
+
+const VOX_ORIGIN = new URL(process.env.VOX_ORIGIN || 'http://172.30.0.11:5150');
+const VOX_KEY_FILE = process.env.VOX_KEY_FILE || (RELEASE_FILE ? join(dirname(RELEASE_FILE), 'vox', 'key') : '');
+const VOX_PATH = /^\/vox\/(v1\/[A-Za-z0-9/_.\-]+)$/;
+const VOX_MAX_UPLOAD = 60 * 1024 * 1024;   // sample recordings for new voices
+const voxKey = () => { try { const k = readFileSync(VOX_KEY_FILE, 'utf8').trim(); return k.length >= 32 ? k : ''; } catch (e) { return ''; } };
 
 const keyHash = createHash('sha256').update(KEY).digest();
 const keyOk = (given) => typeof given === 'string' && timingSafeEqual(createHash('sha256').update(given).digest(), keyHash);
@@ -196,6 +211,37 @@ function readJson(req, maxBytes) {
 
 const isPlainObject = (v) => v && typeof v === 'object' && !Array.isArray(v);
 
+// Pass one request on to Vox, streaming both ways (audio out, recordings in).
+// Only the headers Vox uses go through; its admin key replaces ours.
+const VOX_REPLY_HEADERS = ['content-type', 'content-length', 'content-disposition', 'x-vox-take', 'x-vox-take-id', 'x-vox-duration', 'x-vox-segments', 'x-vox-seed', 'x-vox-quality', 'x-vox-sample-rate'];
+function voxPass(req, res, sub, search) {
+  if (sub.includes('..')) return send(res, 404, { error: 'not_found' });
+  const key = voxKey();
+  if (!key) return send(res, 503, { error: 'vox_not_set_up' });
+  if (Number(req.headers['content-length'] || 0) > VOX_MAX_UPLOAD) return send(res, 413, { error: 'too_large' });
+  const headers = { 'X-Vox-Admin-Token': key };
+  for (const h of ['content-type', 'content-length', 'accept', 'range']) if (req.headers[h]) headers[h] = req.headers[h];
+  inFlight++;
+  let done = false;
+  const finish = () => { if (!done) { done = true; inFlight--; } };
+  res.on('close', finish);
+  const out = httpRequest({ protocol: VOX_ORIGIN.protocol, hostname: VOX_ORIGIN.hostname, port: VOX_ORIGIN.port, method: req.method, path: `/${sub}${search || ''}`, headers, timeout: 190000 }, (vr) => {
+    const back = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
+    for (const h of VOX_REPLY_HEADERS) if (vr.headers[h] !== undefined) back[h] = vr.headers[h];
+    res.writeHead(vr.statusCode || 502, back);
+    vr.pipe(res);
+  });
+  out.on('timeout', () => out.destroy(Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' })));
+  out.on('error', (e) => {
+    if (!res.headersSent) send(res, e.code === 'ETIMEDOUT' ? 504 : 502, { error: 'vox_not_answering' });
+    else res.destroy();
+    finish();
+  });
+  let size = 0;
+  req.on('data', (c) => { size += c.length; if (size > VOX_MAX_UPLOAD) { out.destroy(); req.destroy(); } });
+  req.pipe(out);
+}
+
 let inFlight = 0;
 let stopping = false;
 const server = createServer(async (req, res) => {
@@ -208,6 +254,8 @@ const server = createServer(async (req, res) => {
       canary, upkeep, ops: opStats(),
     });
   }
+  const vm = url.pathname.match(VOX_PATH);
+  if (vm) return stopping ? send(res, 503, { error: 'restarting' }) : voxPass(req, res, vm[1], url.search);
   const m = req.method === 'POST' && url.pathname.match(/^\/v1\/run\/([a-z0-9-]+\/[a-z0-9-]+)$/);
   const op = m && Object.hasOwn(LIMITS, m[1]) ? m[1] : null;
   if (!op) return send(res, 404, { error: 'not_found' });

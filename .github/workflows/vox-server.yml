@@ -6,7 +6,11 @@
 # on the new release. If the Worker can reach Vox but the new release doesn't
 # become healthy within 10 minutes (first-time installs take a while), the
 # previous release is put back and the run fails.
-# Off until the repository variable FLG_VOX_DEPLOY is 1 (and FLG_RUNNER is set).
+# Runs whenever the Oracle runners are on (FLG_RUNNER). The first run also makes
+# Vox's admin key, /flg-puzzles/vox/key: Vox reads it, and the puzzle server
+# adds it to the requests it passes on to Vox, so nothing is set in Cloudflare.
+# If the flg-vox container isn't on the server yet, the release waits there and
+# the run says to run the setup script once (docs/VOX-SERVER.md).
 name: Deploy Vox to the server
 on:
   push:
@@ -22,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: vars.FLG_VOX_DEPLOY == '1' && vars.FLG_RUNNER != ''
+    if: vars.FLG_RUNNER != ''
     runs-on: [self-hosted, flg]
     timeout-minutes: 30
     steps:
@@ -38,7 +42,13 @@ jobs:
         run: |
           set -euo pipefail
           V=/flg-puzzles/vox
-          test -d "$V/releases" || { echo "::error::$V is missing. Run the updated setup script on the Oracle server (docs/VOX-SERVER.md)."; exit 1; }
+          test -d /flg-puzzles || { echo "::error::/flg-puzzles is missing on this runner."; exit 1; }
+          mkdir -p "$V/releases"
+          if [ ! -s "$V/key" ]; then
+            umask 022
+            openssl rand -hex 32 > "$V/key.tmp" && mv "$V/key.tmp" "$V/key"
+            echo "Made Vox's admin key."
+          fi
           rel="${GITHUB_SHA::12}"
           rm -rf "$V/releases/$rel.tmp" && mkdir -p "$V/releases/$rel.tmp"
           cp -r vox-engine "$V/releases/$rel.tmp/vox-engine"
@@ -71,4 +81,4 @@ jobs:
             echo "::error::Vox release $rel did not become healthy within 10 minutes. Rolled back to $prev."
             exit 1
           fi
-          echo "::warning::The admin app could not reach Vox release $rel yet. Check the VPC service flg-vox and the VOX_KEY secret (docs/VOX-SERVER.md)."
+          echo "::warning::The admin app could not reach Vox release $rel yet. If this is the first time, run the setup script on the Oracle server once so it adds the flg-vox container (docs/VOX-SERVER.md)."

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import assert from 'node:assert/strict';
 import { mkdtempSync, cpSync, writeFileSync, rmSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -14,7 +15,23 @@ const KEY = 'test-key-'.padEnd(40, 'x');
 const PORT = 18000 + Math.floor(Math.random() * 1000);
 const base = `http://127.0.0.1:${PORT}`;
 const serve = (port, env = {}) => spawn(process.execPath, [join(here, '..', 'server.mjs')], { env: { ...process.env, FLG_PUZZLE_KEY: KEY, PORT: String(port), THREADS: '2', RELEASE: 'test', ...env }, stdio: ['ignore', 'inherit', 'inherit'] });
-const proc = serve(PORT);
+// A stand-in Vox, which the server passes /vox/... on to with Vox's own key.
+const VOX_KEY = 'vox-key-'.padEnd(64, 'v');
+const voxDir = mkdtempSync(join(tmpdir(), 'flg-vox-'));
+const voxKeyFile = join(voxDir, 'key');
+const voxSeen = [];
+const vox = createServer((req, res) => {
+  let size = 0;
+  req.on('data', (c) => { size += c.length; });
+  req.on('end', () => {
+    voxSeen.push({ path: req.url, method: req.method, key: req.headers['x-vox-admin-token'], flg: req.headers['x-flg-key'], size });
+    if (req.url === '/v1/health') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end('{"status":"ok","release":"vox1"}'); }
+    if (req.url.startsWith('/v1/speak')) { res.writeHead(200, { 'Content-Type': 'audio/wav', 'X-Vox-Take-Id': 't9', 'Set-Cookie': 'a=1' }); return res.end(Buffer.from([82, 73, 70, 70])); }
+    res.writeHead(404, { 'Content-Type': 'application/json' }); res.end('{"detail":"nope"}');
+  });
+});
+await new Promise((r) => vox.listen(0, '127.0.0.1', r));
+const proc = serve(PORT, { VOX_ORIGIN: `http://127.0.0.1:${vox.address().port}`, VOX_KEY_FILE: voxKeyFile });
 const call = (path, { key = KEY, body, method = body ? 'POST' : 'GET', at = base } = {}) =>
   fetch(at + path, { method, headers: { 'Content-Type': 'application/json', ...(key ? { 'X-FLG-Key': key } : {}) }, body: body === undefined ? undefined : (typeof body === 'string' ? body : JSON.stringify(body)) });
 
@@ -94,6 +111,34 @@ try {
   });
   await check('rejects an oversized request', async () => assert.equal((await call('/v1/run/flg/hint', { body: { args: { puzzle: { x: 'a'.repeat(600 * 1024) }, marks: [] } } }).catch(() => ({ status: 413 }))).status, 413));
   await check('unknown paths are not found', async () => assert.equal((await call('/v1/nope', { body: {} })).status, 404));
+  await check('Vox: waits for its key before passing anything on', async () => {
+    const r = await call('/vox/v1/health');
+    assert.equal(r.status, 503); assert.equal((await r.json()).error, 'vox_not_set_up');
+    assert.equal(voxSeen.length, 0);
+  });
+  writeFileSync(voxKeyFile, VOX_KEY + '\n');
+  await check('Vox: needs the puzzle key too', async () => { assert.equal((await call('/vox/v1/health', { key: '' })).status, 401); assert.equal(voxSeen.length, 0); });
+  await check('Vox: passed on with Vox\'s key, never ours', async () => {
+    const h = await call('/vox/v1/health');
+    assert.equal(h.status, 200); assert.equal((await h.json()).release, 'vox1');
+    const last = voxSeen.at(-1);
+    assert.equal(last.key, VOX_KEY); assert.equal(last.flg, undefined);
+  });
+  await check('Vox: audio and uploads stream through, odd headers and paths do not', async () => {
+    const r = await call('/vox/v1/speak?x=1', { body: { text: 'Hi'.repeat(1000) } });
+    assert.equal(r.status, 200); assert.equal(r.headers.get('content-type'), 'audio/wav'); assert.equal(r.headers.get('x-vox-take-id'), 't9');
+    assert.equal(r.headers.get('set-cookie'), null);
+    assert.deepEqual([...new Uint8Array(await r.arrayBuffer())], [82, 73, 70, 70]);
+    assert.equal(voxSeen.at(-1).path, '/v1/speak?x=1'); assert.ok(voxSeen.at(-1).size > 2000);
+    assert.equal((await call('/vox/v1/nothing')).status, 404);
+    assert.equal((await call('/vox/etc/passwd')).status, 404);
+    assert.equal((await call('/vox/v1/a/../../x')).status, 404);
+  });
+  await check('Vox: not answering says so', async () => {
+    await new Promise((r) => vox.close(r));
+    vox.closeAllConnections?.();
+    assert.equal((await call('/vox/v1/health')).status, 502);
+  });
   await check('health counts each operation and times it', async () => {
     const { ops } = await (await call('/v1/health')).json();
     assert.ok(ops['flg/generate'].runs >= 2);
