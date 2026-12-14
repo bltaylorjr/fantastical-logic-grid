@@ -18,6 +18,7 @@ export const MEDIA_COPIES = [
   ['admin/game-effects.js', 'web/js/effects.js', [["'../vendor/confetti/confetti.module.js'", "'./confetti.js'"]]],
   ['admin/confetti.js', 'web/vendor/confetti/confetti.module.js', []],
   ['admin/site-design.js', 'web/js/site-design.js', []],
+  ['admin/game-legal.js', 'web/js/legal.js', []],
 ];
 
 export function mediaCopy(game, swaps) {

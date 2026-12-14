@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process';
 import { gridTable, answerKey } from './worksheet.mjs';
 import { writeGamePage, writeHubPages, contactLink, OWN_PAGES, howToPath } from './hub.mjs';
 import { writeGuides } from './game-guides.mjs';
+import { copyrightLine, trademarkLine, ALL_NAMES } from '../web/js/legal.js';
 import { educatorsBody, EDUCATORS_CSS, educatorFeedbackBody, FEEDBACK_CSS } from './educators-page.mjs';
 
 // Search pages are plain HTML: only the site's own files may load, inline
@@ -257,8 +258,12 @@ export async function buildSeo({ root, site }) {
   // Copyright and text-and-data-mining reservation (W3C TDMRep), shown on every page.
   const year = Number(today.slice(0, 4));
   const owner = 'Bobby Taylor';
-  const copyright = `© 2026${year > 2026 ? `–${year}` : ''} ${owner}. All rights reserved.`;
-  const trademark = `${siteName}™ and ${name}™ are trademarks of ${owner}.`;
+  // The notice comes from web/js/legal.js, the one list of every game and
+  // named technology. A game on the website that is missing there stops the build.
+  const unlisted = [siteName, name, ...OWN_PAGES.map((g) => g.name)].filter((n) => !ALL_NAMES.includes(n));
+  if (unlisted.length) throw new Error(`Add ${unlisted.join(', ')} to GAMES in web/js/legal.js (the copyright and trademark notice)`);
+  const copyright = copyrightLine(year);
+  const trademark = trademarkLine();
   const tdmMeta = `<meta name="tdm-reservation" content="1">\n<meta name="tdm-policy" content="${url('terms/')}">`;
   const NAV = [['how-to-play/', 'Rules and how to play'], ['daily/', 'Daily puzzle'], ['printables/', 'Printables'], ['themes/', 'Themes'], ['difficulty-levels/', 'Difficulty levels'], ['educators/', 'For educators']];
   // Search results show about 60 characters of a title and 160 of a
@@ -456,7 +461,7 @@ ${verification}
     });
   }
 
-  writeHubPages({ site, url, verification, tdmMeta, copyright, socialList, pages, updated, csp: SITE_CSP, cloud, socialHtml: socialPages.socialHtml });
+  writeHubPages({ site, url, verification, tdmMeta, copyright, trademark, socialList, pages, updated, csp: SITE_CSP, cloud, socialHtml: socialPages.socialHtml });
   // Rules and how to play pages for every grid-kit game.
   await writeGuides({ root, site, url, page, updated });
 
