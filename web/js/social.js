@@ -30,6 +30,9 @@ export const DEFAULT_LINKS = {
   facebook: 'https://www.facebook.com/share/19pDDj5Ppf/',
   instagram: 'https://www.instagram.com/fantastical_logic/',
   mastodon: 'https://mastodon.social/@thelogicgrid',
+  // The game's subreddit, where the Daily Case File app posts each morning
+  // (reddit/devvit.json). The community, not the u/thelogicgrid account.
+  reddit: 'https://www.reddit.com/r/TheLogicGrid/',
   // No Bluesky default: the guessed thelogicgrid.bsky.social is not the
   // game's account (its page says the profile does not exist). With no
   // default, the marketing autopilot fills in the real profile from the
