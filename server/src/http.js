@@ -31,7 +31,7 @@ export function corsHeaders(req, env) {
   const h = { Vary: 'Origin' };
   if (origin) {
     h['Access-Control-Allow-Origin'] = origin;
-    h['Access-Control-Allow-Methods'] = 'GET, POST, DELETE, OPTIONS';
+    h['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE, OPTIONS';
     h['Access-Control-Allow-Headers'] = 'Authorization, Content-Type';
     h['Access-Control-Max-Age'] = '86400';
   }
