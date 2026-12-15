@@ -208,8 +208,11 @@ export function generateMoreOrLess({ difficulty = 'medium', size, seed = Math.ra
   const cur = () => ({ size: N, givens: pick.givens.map((d, c) => (off.has(`g${c}`) ? 0 : d)), signs: pick.signs.filter((_, j) => !off.has(`s${j}`)) });
   const keys = [...pick.givens.map((d, c) => (d ? `g${c}` : null)).filter(Boolean), ...pick.signs.map((_, j) => `s${j}`)];
   if (dropExtras(makeRng(`${seed}:extras`).shuffle(keys), (k) => off.add(k), (k) => off.delete(k), () => fitsNow(solveMoreOrLess(cur(), [], { maxTech: tier.maxTech })))) {
-    Object.assign(pick, cur());
-    pick.res = solveMoreOrLess(cur(), [], { maxTech: tier.maxTech });
+    // Take the trimmed puzzle once: cur() reads pick, so calling it again
+    // after the assign would drop more signs and leave an empty replay.
+    const trimmed = cur();
+    Object.assign(pick, trimmed);
+    pick.res = solveMoreOrLess(trimmed, [], { maxTech: tier.maxTech });
     pick.score = toughnessOf(pick.res.steps, ML_TECHNIQUES, N);
   }
   const { sol, givens, signs, res } = pick;
