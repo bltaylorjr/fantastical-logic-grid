@@ -61,6 +61,8 @@ jobs:
         run: node engine/test/doctor-tests.js
       - name: Puzzle guard (independent checks and self-repair for every generator, Book Studio's puzzles, New Year stories)
         run: node engine/test/guard-tests.js --quick
+      - name: NINETIMESNINE book checker (separate from the engine; catches planted faults)
+        run: node media/ninetimesnine-book/check-np-tests.mjs
 
   app:
     runs-on: ${{ fromJSON((github.event.pull_request.head.repo.fork && '"ubuntu-latest"') || vars.FLG_RUNNER || '"ubuntu-latest"') }}
