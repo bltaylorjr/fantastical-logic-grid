@@ -85,6 +85,24 @@ export const HOUSE_TUNING = [
       "clueWeights": {}
     },
     "storyPrefs": {}
+  },
+  {
+    "from": "2026-12-16",
+    "reasons": [
+      "Daily Easy puzzles: a little tougher within the level (0 to 0.15), following what everyone's games taught the shared learning.",
+      "Daily Expert puzzles: a little gentler within the level (0 to -0.05), following what everyone's games taught the shared learning."
+    ],
+    "daily": {
+      "effort": {
+        "basic": 0.1,
+        "easy": 0.15,
+        "medium": -0.15,
+        "hard": -0.15,
+        "expert": -0.05
+      },
+      "clueWeights": {}
+    },
+    "storyPrefs": {}
   }
 ];
 
