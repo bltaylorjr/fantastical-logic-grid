@@ -60,6 +60,13 @@ for (const difficulty of levels) for (const seed of seeds) {
   check('ml practice puzzles use the step', prac.techniques.includes('signChain'));
   const s5 = generateMoreOrLess({ difficulty: 'easy', size: 4, seed: 's' });
   check('ml size option is honoured', s5.size === 4);
+  // Dec 2026: trimming extra signs once left Basic puzzles with an empty
+  // step-by-step replay (seeds s1, s4, s7 and s12 all did).
+  for (const seed of ['s1', 's4', 's7', 's12']) {
+    const b = generateMoreOrLess({ difficulty: 'basic', seed, story: false });
+    const r = solveMoreOrLess(b, [], { maxTech: ML_TIERS.basic.maxTech });
+    check(`ml basic ${seed} replay matches the puzzle`, r.solved && b.solvePath.length >= r.steps.length && b.techniques.length > 0);
+  }
 }
 
 // ---------- story themes ----------
