@@ -26,12 +26,17 @@ export function allowedOrigin(req, env) {
   return originMatches(origin, originList(env)) ? origin : null;
 }
 
+export const ALLOWED_METHODS = 'GET, POST, PUT, PATCH, DELETE, OPTIONS';
+
 export function corsHeaders(req, env) {
   const origin = allowedOrigin(req, env);
   const h = { Vary: 'Origin' };
   if (origin) {
     h['Access-Control-Allow-Origin'] = origin;
-    h['Access-Control-Allow-Methods'] = 'GET, POST, DELETE, OPTIONS';
+    // Every method the game's pages send. PUT saves a screen name
+    // (/v1/profile); leaving it out made browsers block that call, which the
+    // game showed as "You seem to be offline" (report WS-XVY4DJ4P, 1.26.1).
+    h['Access-Control-Allow-Methods'] = ALLOWED_METHODS;
     h['Access-Control-Allow-Headers'] = 'Authorization, Content-Type';
     h['Access-Control-Max-Age'] = '86400';
   }

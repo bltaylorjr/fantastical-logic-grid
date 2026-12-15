@@ -14,6 +14,8 @@ export class CompeteError extends Error {
 
 const WORDS = {
   OFFLINE: 'You seem to be offline. Connect to the internet to race or see the scoreboard.',
+  // The device is online but the call still did not get through.
+  UNREACHABLE: 'Could not reach the scoreboard just now. Please try again in a minute.',
   sign_in: 'Please sign in again.',
   slow_down: 'Too many tries in a row. Wait a minute, then try again.',
   no_screen_name: 'Choose a screen name first.',
@@ -30,7 +32,12 @@ async function call(path, { method = 'GET', body, auth = true } = {}) {
         headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), 'Content-Type': 'application/json' },
         body: body === undefined ? undefined : JSON.stringify(body),
       });
-    } catch (e) { throw new CompeteError('OFFLINE', WORDS.OFFLINE, 0); }
+    } catch (e) {
+      // Only say "offline" when the device really is; any other failed call
+      // (a blocked or dropped request) gets a plain try-again message.
+      const off = typeof navigator !== 'undefined' && navigator.onLine === false;
+      throw new CompeteError('OFFLINE', off ? WORDS.OFFLINE : WORDS.UNREACHABLE, 0);
+    }
   };
   const withToken = auth && account.current();
   let res = await send(withToken ? await account.getIdToken() : null);
