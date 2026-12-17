@@ -16,26 +16,26 @@ Every step has a reason, and Hint explains it
 in plain words.
 
 4
-00:00:14.813 --> 00:00:21.025
-The 16 down at row 2, column 6 needs a 7 (it
-can only be 7 + 9),
+00:00:14.813 --> 00:00:23.065
+The 17 across at row 3, column 1 needs a 1 (it
+can only be 1 + 2 + 3 + 5 + 6),
 
 5
-00:00:21.045 --> 00:00:27.038
-and row 3, column 6 is the only cell in it
+00:00:23.085 --> 00:00:29.598
+and row 3, column 2 is the only cell in it
 that can take it.
 
 6
-00:00:28.088 --> 00:00:31.993
+00:00:30.648 --> 00:00:34.553
 Each move follows from the last. No guessing,
 ever.
 
 7
-00:00:33.043 --> 00:00:38.249
+00:00:35.603 --> 00:00:40.809
 Solved. One answer, reached by logic alone,
 and a new puzzle every time.
 
 8
-00:00:39.299 --> 00:00:43.075
+00:00:41.859 --> 00:00:45.635
 Play Sum Cross free, at thelogicgrid.com.
 

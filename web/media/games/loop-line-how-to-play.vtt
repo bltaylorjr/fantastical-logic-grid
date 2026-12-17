@@ -118,7 +118,7 @@ gentle nudge.
 
 25
 00:02:01.161 --> 00:02:04.469
-Look at the 0 in row 3, column 2.
+Look at the 0 in row 2, column 5.
 
 26
 00:02:05.519 --> 00:02:08.186
@@ -134,116 +134,115 @@ Once more, and it explains why, in plain
 words.
 
 29
-00:02:16.700 --> 00:02:20.859
+00:02:16.700 --> 00:02:20.842
 A 0 means the loop uses none of its four
 sides,
 
 30
-00:02:20.879 --> 00:02:26.898
-so every side of row 3, column 2 is empty.
+00:02:20.862 --> 00:02:26.855
+so every side of row 2, column 5 is empty.
 Mark them with a cross.
 
 31
-00:02:27.248 --> 00:02:31.110
+00:02:27.205 --> 00:02:31.067
 Then make the move yourself, or let the hint
 fill it in.
 
 32
-00:02:32.160 --> 00:02:35.567
+00:02:32.117 --> 00:02:35.525
 That's the whole game: find the move the rules
 force,
 
 33
-00:02:35.587 --> 00:02:38.518
+00:02:35.545 --> 00:02:38.475
 make it, and look again. No guessing, ever.
 
 34
-00:02:39.568 --> 00:02:40.934
+00:02:39.525 --> 00:02:40.891
 The next step.
 
 35
-00:02:41.284 --> 00:02:45.443
+00:02:41.241 --> 00:02:45.365
 A 0 means the loop uses none of its four
 sides,
 
 36
-00:02:45.463 --> 00:02:51.482
-so every side of row 3, column 5 is empty.
+00:02:45.385 --> 00:02:51.354
+so every side of row 4, column 2 is empty.
 Mark them with a cross.
 
 37
-00:02:52.532 --> 00:02:53.834
+00:02:52.404 --> 00:02:53.706
 And the next.
 
 38
-00:02:54.184 --> 00:02:58.396
-A 0 means the loop uses none of its four
-sides,
+00:02:54.056 --> 00:02:57.580
+The 3 in row 4, column 1 needs 3 lines,
 
 39
-00:02:58.416 --> 00:03:04.510
-so every side of row 5, column 5 is empty.
-Mark them with a cross.
+00:02:57.600 --> 00:03:04.019
+and only 3 of its sides are still open, so the
+loop uses all of them.
 
 40
-00:03:05.560 --> 00:03:10.617
+00:03:05.069 --> 00:03:10.126
 Undo and Redo take back any move. Erase clears
 the cell you are on.
 
 41
-00:03:11.667 --> 00:03:17.427
+00:03:11.176 --> 00:03:16.937
 Switch the pen between Line and Cross. A cross
 marks a place you know stays empty.
 
 42
-00:03:18.477 --> 00:03:24.323
+00:03:17.987 --> 00:03:23.833
 Check finds any mistakes and marks them in
 red. Or switch on Show mistakes as I play.
 
 43
-00:03:25.373 --> 00:03:28.403
+00:03:24.883 --> 00:03:27.913
 Rules and keys keeps the rules close by.
 
 44
-00:03:28.753 --> 00:03:33.170
+00:03:28.263 --> 00:03:32.679
 Print the puzzle, save it to a file, or start
 a new one from here too.
 
 45
-00:03:34.220 --> 00:03:37.634
+00:03:33.729 --> 00:03:37.143
 Keep going the same way until the puzzle is
 done.
 
 46
-00:03:37.984 --> 00:03:41.533
+00:03:37.493 --> 00:03:41.042
 Solved! Rate the puzzle, and tell the game how
 it felt.
 
 47
-00:03:41.553 --> 00:03:44.363
+00:03:41.062 --> 00:03:43.873
 Your answer tunes the next puzzle to you.
 
 48
-00:03:45.413 --> 00:03:49.617
+00:03:44.923 --> 00:03:49.126
 Watch the solution replays the logic, one step
 at a time.
 
 49
-00:03:49.967 --> 00:03:55.386
+00:03:49.476 --> 00:03:54.895
 Next puzzle is always a new one. Share my
 result sends your time to friends.
 
 50
-00:03:56.436 --> 00:04:00.160
+00:03:55.945 --> 00:03:59.669
 Back on the setup page, your puzzles save as
 you play,
 
 51
-00:04:00.180 --> 00:04:03.797
+00:03:59.689 --> 00:04:03.306
 and Stats and badges keeps your times and
 rewards.
 
 52
-00:04:04.847 --> 00:04:08.538
+00:04:04.356 --> 00:04:08.047
 Play Loop Line free, at thelogicgrid.com.
 

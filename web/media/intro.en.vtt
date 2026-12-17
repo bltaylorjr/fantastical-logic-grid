@@ -228,26 +228,26 @@ Press Generate puzzle, and your story is
 written in a moment.
 
 50
-00:03:27.299 --> 00:03:29.795
-Here's our case: The Whispering Keys.
+00:03:27.299 --> 00:03:30.051
+Here's our case: The Spangled Medal.
 
 51
-00:03:30.145 --> 00:03:33.261
+00:03:30.401 --> 00:03:33.517
 The buttons along the top help you as you
 play.
 
 52
-00:03:34.311 --> 00:03:36.061
+00:03:34.567 --> 00:03:36.317
 Read the story first.
 
 53
-00:03:36.411 --> 00:03:41.659
+00:03:36.667 --> 00:03:41.915
 It tells you who is involved, and it ends with
 the question you need to answer.
 
 54
-00:03:42.009 --> 00:03:44.847
-Here, it's: Who was hiding the Forged Will?
+00:03:42.265 --> 00:03:44.847
+Here, it's: Who has toured 4 seasons?
 
 55
 00:03:45.197 --> 00:03:48.611
@@ -288,652 +288,726 @@ above the grid to guide your first moves.
 Now the grid.
 
 63
-00:04:23.827 --> 00:04:29.054
+00:04:23.827 --> 00:04:28.841
 Each square is where two things meet, like a
-ghost hunter and an arrival time.
+performer and a number of seasons.
 
 64
-00:04:29.404 --> 00:04:32.797
+00:04:29.191 --> 00:04:32.583
 Your job is to decide whether they go
 together.
 
 65
-00:04:33.847 --> 00:04:36.791
+00:04:33.633 --> 00:04:36.578
 Click or tap a square once to mark an X.
 
 66
-00:04:37.141 --> 00:04:40.598
+00:04:36.928 --> 00:04:40.385
 X means ruled out: these two don't go
 together.
 
 67
-00:04:41.648 --> 00:04:45.958
+00:04:41.435 --> 00:04:45.745
 Tap again for an O. O means confirmed: these
 two are a match.
 
 68
-00:04:46.308 --> 00:04:48.783
+00:04:46.095 --> 00:04:48.570
 Tap a third time to clear the square.
 
 69
-00:04:49.833 --> 00:04:53.695
+00:04:49.620 --> 00:04:53.482
 Let's solve it together, starting with the
 simplest clues.
 
 70
-00:04:54.045 --> 00:04:57.596
-Clue 1 says Jasper was not hiding the Forged
-Will,
+00:04:53.832 --> 00:04:56.862
+Clue 1 says Fitz looks after the Elephant.
 
 71
-00:04:57.616 --> 00:05:00.766
-and Jasper was not hiding the Stolen Ring.
-
-72
-00:05:01.116 --> 00:05:02.738
-Mark an X there.
-
-73
-00:05:03.788 --> 00:05:07.458
-Clue 2 says Felix was hiding the False
-Passport.
-
-74
-00:05:07.808 --> 00:05:09.345
+00:04:57.212 --> 00:04:58.749
 Mark an O there.
 
+72
+00:04:59.799 --> 00:05:04.685
+Clues 2, 3, 4 and 5 each rule out pairs
+directly.
+
+73
+00:05:05.035 --> 00:05:06.998
+Mark an X for each one.
+
+74
+00:05:08.048 --> 00:05:13.083
+Clue 6 says the performer who looks after the
+Camel has toured 3 seasons.
+
 75
-00:05:10.395 --> 00:05:15.707
+00:05:13.433 --> 00:05:14.970
+Mark an O there.
+
+76
+00:05:16.020 --> 00:05:21.333
+Clue 7 says the performer who looks after the
+Elephant has toured 2 seasons.
+
+77
+00:05:21.683 --> 00:05:23.219
+Mark an O there.
+
+78
+00:05:24.269 --> 00:05:29.541
+Fitz looks after the Elephant, so Fitz cannot
+go with any other animal friend,
+
+79
+00:05:29.561 --> 00:05:32.697
+and no other performer can go with Elephant.
+
+80
+00:05:33.047 --> 00:05:37.340
+Each row and each column in a section has
+exactly one match,
+
+81
+00:05:37.360 --> 00:05:40.386
+so everything else in that line is an X.
+
+82
+00:05:41.436 --> 00:05:45.757
+The performer who looks after the Camel has
+toured 3 seasons,
+
+83
+00:05:45.777 --> 00:05:48.745
+so Camel cannot go with any other seasons,
+
+84
+00:05:48.765 --> 00:05:52.402
+and no other animal friend can go with 3
+seasons.
+
+85
+00:05:53.452 --> 00:05:57.874
+The performer who looks after the Elephant has
+toured 2 seasons,
+
+86
+00:05:57.894 --> 00:06:00.997
+so Elephant cannot go with any other seasons,
+
+87
+00:06:01.017 --> 00:06:04.567
+and no other animal friend can go with 2
+seasons.
+
+88
+00:06:05.617 --> 00:06:09.287
+Camel is the only animal friend left for
+Anouk.
+
+89
+00:06:09.637 --> 00:06:11.174
+Mark an O there.
+
+90
+00:06:11.524 --> 00:06:16.623
+When only one square is left in a row or
+column, it must be the answer.
+
+91
+00:06:17.673 --> 00:06:22.986
 In the full experience, each finished section
 also reveals more of the scene.
 
-76
-00:05:16.757 --> 00:05:18.315
+92
+00:06:24.036 --> 00:06:25.594
 Stuck? Press Hint.
 
-77
-00:05:18.665 --> 00:05:23.615
+93
+00:06:25.944 --> 00:06:30.894
 The first hint shows you which clue to use,
 and names the trick that cracks it.
 
-78
-00:05:24.665 --> 00:05:29.935
+94
+00:06:31.944 --> 00:06:37.214
 Press Which cell? for the exact square, then
 Explain why for the full reasoning.
 
-79
-00:05:30.285 --> 00:05:33.741
+95
+00:06:37.564 --> 00:06:41.020
 It ends with a short lesson on how that trick
 works,
 
-80
-00:05:33.761 --> 00:05:36.451
+96
+00:06:41.040 --> 00:06:43.730
 so you can spot it yourself next time.
 
-81
-00:05:36.801 --> 00:05:39.746
+97
+00:06:44.080 --> 00:06:47.025
 You can even let it mark the square for you.
 
-82
-00:05:40.796 --> 00:05:44.978
+98
+00:06:48.075 --> 00:06:52.257
 Press Check at any time to see whether any of
 your marks are wrong.
 
-83
-00:05:46.028 --> 00:05:51.533
+99
+00:06:53.307 --> 00:06:58.811
 Made a mistake? Undo and Redo take back any
 move, as many times as you like.
 
-84
-00:05:52.583 --> 00:05:55.549
+100
+00:06:59.861 --> 00:07:02.827
 Want a fresh start? Press Start over.
 
-85
-00:05:55.899 --> 00:05:59.867
+101
+00:07:03.177 --> 00:07:07.146
 It clears your marks and resets the timer,
 hints and checks.
 
-86
-00:06:00.217 --> 00:06:05.786
+102
+00:07:07.496 --> 00:07:13.065
 Your notes stay unless you choose to clear
 them, and Undo can bring everything back.
 
-87
-00:06:06.836 --> 00:06:11.765
+103
+00:07:14.115 --> 00:07:19.043
 Prefer words to grids? List view lets you
 choose each match from a menu.
 
-88
-00:06:12.115 --> 00:06:16.147
+104
+00:07:19.393 --> 00:07:23.426
 The game also works fully by keyboard and with
 a screen reader.
 
-89
-00:06:17.197 --> 00:06:22.297
+105
+00:07:24.476 --> 00:07:29.575
 When you think you know, answer the questions
 under the clues, and press Check answers.
 
-90
-00:06:23.347 --> 00:06:27.038
+106
+00:07:30.625 --> 00:07:34.317
 Want to jot something down? Press My notes and
 type.
 
-91
-00:06:27.388 --> 00:06:31.250
+107
+00:07:34.667 --> 00:07:38.529
 Press Save to keep them, or Close to get back
 to the puzzle.
 
-92
-00:06:31.600 --> 00:06:34.737
+108
+00:07:38.879 --> 00:07:42.015
 Only you can see your notes, even in a race.
 
-93
-00:06:35.787 --> 00:06:40.630
+109
+00:07:43.065 --> 00:07:47.909
 Keep going the same way, clue by clue, until
 the whole grid is filled in.
 
-94
-00:06:41.680 --> 00:06:43.003
+110
+00:07:48.959 --> 00:07:50.282
 Case closed!
 
-95
-00:06:43.353 --> 00:06:49.240
-Greta was hiding the Forged Will, so Greta was
-behind the ring of keys all along!
+111
+00:07:50.632 --> 00:07:54.184
+The show goes on! Esmeralda has toured 4
+seasons,
 
-96
-00:06:49.260 --> 00:06:52.399
-It was a prank with a bedsheet and a fan.
+112
+00:07:54.204 --> 00:07:58.291
+and the festival medal is back in time for the
+finale.
 
-97
-00:06:52.749 --> 00:06:56.910
+113
+00:07:58.641 --> 00:08:02.802
 You also see your time and a suggestion for
 your next puzzle.
 
-98
-00:06:57.960 --> 00:07:01.670
+114
+00:08:03.852 --> 00:08:07.562
 Every solve ends with a celebration, like
 confetti,
 
-99
-00:07:01.690 --> 00:07:05.278
+115
+00:08:07.582 --> 00:08:11.170
 fireworks, ribbons, balloons or shooting
 stars.
 
-100
-00:07:05.628 --> 00:07:10.237
+116
+00:08:11.520 --> 00:08:16.129
 Silent mode and your device's reduce motion
 setting turn it off.
 
-101
-00:07:11.287 --> 00:07:15.085
+117
+00:08:17.179 --> 00:08:20.977
 Solving puzzles earns badges, like First case
 closed.
 
-102
-00:07:15.435 --> 00:07:20.334
+118
+00:08:21.327 --> 00:08:26.226
 Press Share my result to send friends your
 score and a picture of your win.
 
-103
-00:07:20.354 --> 00:07:22.603
+119
+00:08:26.246 --> 00:08:28.495
 It never gives the answers away.
 
-104
-00:07:23.653 --> 00:07:28.331
+120
+00:08:29.545 --> 00:08:34.223
 Want one more? The game suggests a quick
 puzzle from its other games,
 
-105
-00:07:28.351 --> 00:07:30.203
+121
+00:08:34.243 --> 00:08:36.095
 a different one each day.
 
-106
-00:07:31.253 --> 00:07:36.182
+122
+00:08:37.145 --> 00:08:42.074
 Challenge a friend makes a link to this very
 puzzle, with your time to beat.
 
-107
-00:07:36.532 --> 00:07:40.565
+123
+00:08:42.424 --> 00:08:46.457
 Your friend needs no account, and you both see
 who was quicker.
 
-108
-00:07:41.615 --> 00:07:47.226
+124
+00:08:47.507 --> 00:08:53.118
 If you like, rate the puzzle from 1 to 5
 stars, where 5 is excellent,
 
-109
-00:07:47.246 --> 00:07:52.047
+125
+00:08:53.138 --> 00:08:57.939
 and say whether it felt too easy, just right
 or too hard.
 
-110
-00:07:52.397 --> 00:07:53.366
+126
+00:08:58.289 --> 00:08:59.258
 It is optional.
 
-111
-00:07:53.386 --> 00:07:58.350
+127
+00:08:59.278 --> 00:09:04.242
 The game learns from your answers and tunes
 your next puzzle to suit you.
 
-112
-00:07:59.400 --> 00:08:05.417
+128
+00:09:05.292 --> 00:09:11.309
 You can print any puzzle, blank or with your
 marks, with the answer key on its own page.
 
-113
-00:08:06.467 --> 00:08:08.963
+129
+00:09:12.359 --> 00:09:14.855
 Your progress saves automatically.
 
-114
-00:08:09.313 --> 00:08:14.050
+130
+00:09:15.205 --> 00:09:19.942
 Come back any time and pick up where you left
 off, from Saved puzzles.
 
-115
-00:08:15.100 --> 00:08:19.609
+131
+00:09:20.992 --> 00:09:25.501
 My stats and badges, in the Menu, shows your
 totals, best times,
 
-116
-00:08:19.629 --> 00:08:23.954
+132
+00:09:25.521 --> 00:09:29.846
 favorite themes, your daily streak and every
 badge to earn.
 
-117
-00:08:25.004 --> 00:08:27.842
+133
+00:09:30.896 --> 00:09:33.734
 Press Help to see every keyboard shortcut.
 
-118
-00:08:28.892 --> 00:08:33.650
+134
+00:09:34.784 --> 00:09:39.542
 And Introduction, at the top of every page,
 plays this video again.
 
-119
-00:08:34.700 --> 00:08:36.877
+135
+00:09:40.592 --> 00:09:42.769
 Play in light or dark colors,
 
-120
-00:08:37.927 --> 00:08:39.805
+136
+00:09:43.819 --> 00:09:45.697
 or in high contrast.
 
-121
-00:08:40.855 --> 00:08:45.143
+137
+00:09:46.747 --> 00:09:51.035
 And Silent mode is always there when you just
 want the puzzle.
 
-122
-00:08:46.193 --> 00:08:52.189
+138
+00:09:52.085 --> 00:09:58.081
 To play without opening a browser, choose
 Install the app on The Logic Grid home page.
 
-123
-00:08:52.539 --> 00:08:57.041
+139
+00:09:58.431 --> 00:10:02.933
 Download the Windows desktop app, which keeps
 itself up to date.
 
-124
-00:08:57.391 --> 00:09:01.077
+140
+00:10:03.283 --> 00:10:06.969
 Or add the game's icon to your phone's home
 screen.
 
-125
-00:09:01.097 --> 00:09:04.517
+141
+00:10:06.989 --> 00:10:10.409
 On your phone, the same button shows you how.
 
-126
-00:09:04.867 --> 00:09:11.033
+142
+00:10:10.759 --> 00:10:16.925
 On a phone, pull down from the top of the page
 to refresh. Your progress is saved first.
 
-127
-00:09:12.083 --> 00:09:14.750
+143
+00:10:17.975 --> 00:10:20.642
 You can also play with other detectives.
 
-128
-00:09:15.800 --> 00:09:20.703
+144
+00:10:21.692 --> 00:10:26.595
 You can play as a guest, with one new puzzle a
 day across every game,
 
-129
-00:09:20.723 --> 00:09:24.654
+145
+00:10:26.615 --> 00:10:30.546
 plus the daily puzzle, saved puzzles and How
 to play.
 
-130
-00:09:25.004 --> 00:09:29.600
+146
+00:10:30.896 --> 00:10:35.492
 A free account gives you unlimited puzzles,
 and keeps your puzzles,
 
-131
-00:09:29.620 --> 00:09:35.074
+147
+00:10:35.512 --> 00:10:40.966
 progress and settings in step on the website,
 the desktop app and your phone.
 
-132
-00:09:36.124 --> 00:09:39.154
+148
+00:10:42.016 --> 00:10:45.046
 The name at the top shows who you are playing
 as.
 
-133
-00:09:39.504 --> 00:09:42.214
+149
+00:10:45.396 --> 00:10:48.106
 Until you sign in, you play as Guest.
 
-134
-00:09:43.264 --> 00:09:48.577
+150
+00:10:49.156 --> 00:10:54.469
 Race the computer pits you against a computer
 player on a brand new puzzle.
 
-135
-00:09:48.927 --> 00:09:50.505
+151
+00:10:54.819 --> 00:10:56.397
 Pick how fast it plays,
 
-136
-00:09:50.525 --> 00:09:55.263
+152
+00:10:56.417 --> 00:11:01.155
 and the race bar shows how far along it is.
 Solve it first to win.
 
-137
-00:09:56.313 --> 00:09:59.002
+153
+00:11:02.205 --> 00:11:04.894
 Create one with your email and a password.
 
-138
-00:09:59.352 --> 00:10:04.150
+154
+00:11:05.244 --> 00:11:10.042
 Keep me signed in is ticked, so you stay
 signed in on this device.
 
-139
-00:10:04.170 --> 00:10:06.947
+155
+00:11:10.062 --> 00:11:12.839
 Untick the box on a shared computer.
 
-140
-00:10:07.297 --> 00:10:12.503
+156
+00:11:13.189 --> 00:11:18.395
 If you ever forget your password, Forgot
 password sends you a reset link.
 
-141
-00:10:13.553 --> 00:10:17.266
+157
+00:11:19.445 --> 00:11:23.158
 Once you are signed in, your puzzles sync on
 their own.
 
-142
-00:10:17.616 --> 00:10:21.350
+158
+00:11:23.508 --> 00:11:27.242
 Sign in on another device and they are waiting
 for you.
 
-143
-00:10:22.400 --> 00:10:28.007
+159
+00:11:28.292 --> 00:11:33.899
 Signed in, Printable puzzle pack in the Menu
 prints a few brand-new puzzles at once,
 
-144
-00:10:28.027 --> 00:10:29.718
+160
+00:11:33.919 --> 00:11:35.610
 with their answer keys.
 
-145
-00:10:30.068 --> 00:10:33.135
+161
+00:11:35.960 --> 00:11:39.027
 Pick how many, the difficulty and the theme.
 
-146
-00:10:33.155 --> 00:10:36.533
+162
+00:11:39.047 --> 00:11:42.425
 Each player gets a set number of packs a week.
 
-147
-00:10:37.583 --> 00:10:40.783
+163
+00:11:43.475 --> 00:11:46.675
 Once you are signed in, you pick a screen
 name.
 
-148
-00:10:41.133 --> 00:10:45.870
+164
+00:11:47.025 --> 00:11:51.762
 Type your own, or press Suggest a name and the
 game makes one up for you.
 
-149
-00:10:46.220 --> 00:10:51.063
+165
+00:11:52.112 --> 00:11:56.955
 It is the only thing other players see, and
 rude names are turned away.
 
-150
-00:10:51.413 --> 00:10:55.169
+166
+00:11:57.305 --> 00:12:01.061
 Don't want one? Sign out instead, and you play
 as Guest.
 
-151
-00:10:56.219 --> 00:10:58.886
+167
+00:12:02.111 --> 00:12:04.778
 Your screen name now shows at the top.
 
-152
-00:10:59.236 --> 00:11:04.204
+168
+00:12:05.128 --> 00:12:10.096
 Play against others lets you race other
 players on the very same puzzle,
 
-153
-00:11:04.224 --> 00:11:06.106
+169
+00:12:10.116 --> 00:12:11.998
 and climb the scoreboard.
 
-154
-00:11:07.156 --> 00:11:09.269
+170
+00:12:13.048 --> 00:12:15.161
 To race, press Start a race.
 
-155
-00:11:09.619 --> 00:11:15.017
+171
+00:12:15.511 --> 00:12:20.909
 It uses the difficulty, theme and size you
 picked on the New puzzle screen.
 
-156
-00:11:16.067 --> 00:11:18.905
+172
+00:12:21.959 --> 00:12:24.797
 Share the race code or link with a friend.
 
-157
-00:11:19.255 --> 00:11:23.159
+173
+00:12:25.147 --> 00:12:29.051
 Or anyone can press Find a race to join an
 open race.
 
-158
-00:11:24.209 --> 00:11:26.727
+174
+00:12:30.101 --> 00:12:32.619
 Everyone gets the very same puzzle.
 
-159
-00:11:27.077 --> 00:11:31.878
+175
+00:12:32.969 --> 00:12:37.770
 The race bar shows the code, and Standings
 shows who is still solving.
 
-160
-00:11:32.928 --> 00:11:35.297
+176
+00:12:38.820 --> 00:12:41.189
 When you finish, you see your place.
 
-161
-00:11:35.647 --> 00:11:39.253
+177
+00:12:41.539 --> 00:12:45.145
 Fastest solve wins, and each hint adds time.
 
-162
-00:11:40.303 --> 00:11:43.909
+178
+00:12:46.195 --> 00:12:49.801
 The scoreboard ranks players this week and of
 all time.
 
-163
-00:11:44.259 --> 00:11:48.227
+179
+00:12:50.151 --> 00:12:54.119
 Every solve earns points, even when you play
 on your own.
 
-164
-00:11:48.577 --> 00:11:53.143
+180
+00:12:54.469 --> 00:12:59.035
 Press Scoring and race rules to see exactly
 how points are awarded.
 
-165
-00:11:54.193 --> 00:11:58.290
+181
+00:13:00.085 --> 00:13:04.182
 This week's leaders are always in view at the
 top of the page.
 
-166
-00:11:58.640 --> 00:12:01.329
+182
+00:13:04.532 --> 00:13:07.221
 Select Scoreboard there to see the full board.
 
-167
-00:12:02.379 --> 00:12:07.883
+183
+00:13:08.271 --> 00:13:13.775
 To race one particular player, press Challenge
 a player and type their screen name.
 
-168
-00:12:08.933 --> 00:12:14.310
+184
+00:13:14.825 --> 00:13:20.202
 They see your challenge under Play against
 others, the next time they open the game.
 
-169
-00:12:14.660 --> 00:12:19.909
+185
+00:13:20.552 --> 00:13:25.801
 Accept starts the race on the very same
 puzzle. No thanks turns it down.
 
-170
-00:12:20.959 --> 00:12:23.093
+186
+00:13:26.851 --> 00:13:28.985
 Finally, make the game your own.
 
-171
-00:12:24.143 --> 00:12:30.074
+187
+00:13:30.035 --> 00:13:35.966
 In Settings, sound effects and theme music
 start on, and you can turn either one off.
 
-172
-00:12:30.424 --> 00:12:36.015
+188
+00:13:36.316 --> 00:13:41.907
 The narrator reads the opening story and
 cheers when you solve. While you play,
 
-173
-00:12:36.035 --> 00:12:41.582
+189
+00:13:41.927 --> 00:13:47.474
 voices speak only when you select a character
 or press Read the clues aloud.
 
-174
-00:12:41.932 --> 00:12:45.666
+190
+00:13:47.824 --> 00:13:51.558
 Learn from how I play tunes your next puzzles
 to suit you.
 
-175
-00:12:46.716 --> 00:12:48.104
+191
+00:13:52.608 --> 00:13:53.996
 Under Accessibility,
 
-176
-00:12:48.124 --> 00:12:53.693
+192
+00:13:54.016 --> 00:13:59.585
 you can turn on captions to show the words on
 screen whenever a voice speaks.
 
-177
-00:12:54.043 --> 00:12:56.540
+193
+00:13:59.935 --> 00:14:02.432
 Reduce motion turns off animations,
 
-178
-00:12:56.560 --> 00:13:01.169
+194
+00:14:02.452 --> 00:14:07.061
 and High contrast under Colors makes
 everything easier to see.
 
-179
-00:13:02.219 --> 00:13:06.648
+195
+00:14:08.111 --> 00:14:12.540
 And a free daily reminder lets you know when
 each new case is ready,
 
-180
-00:13:06.668 --> 00:13:08.193
+196
+00:14:12.560 --> 00:14:14.085
 at the time you pick.
 
-181
-00:13:09.243 --> 00:13:11.270
+197
+00:14:15.135 --> 00:14:17.162
 And play in your own language.
 
-182
-00:13:11.620 --> 00:13:18.234
+198
+00:14:17.512 --> 00:14:24.126
 US English is the default, and you can choose
 any of 100 languages under Language.
 
-183
-00:13:18.584 --> 00:13:21.180
+199
+00:14:24.476 --> 00:14:27.072
 The game translates itself as you play,
 
-184
-00:13:21.200 --> 00:13:25.710
+200
+00:14:27.092 --> 00:14:31.602
 and the English button at the top shows the
 original at any time.
 
-185
-00:13:26.760 --> 00:13:29.643
+201
+00:14:32.652 --> 00:14:35.535
 When the team writes to you, or posts news,
 
-186
-00:13:29.663 --> 00:13:34.270
+202
+00:14:35.555 --> 00:14:40.162
 you see a number on the Menu button in the
 desktop and phone apps.
 
-187
-00:13:35.320 --> 00:13:38.754
+203
+00:14:41.212 --> 00:14:44.646
 Messages and news, on The Logic Grid home
 page,
 
-188
-00:13:38.774 --> 00:13:42.083
+204
+00:14:44.666 --> 00:14:47.975
 has news from the game's team for everyone.
 
-189
-00:13:42.433 --> 00:13:46.168
+205
+00:14:48.325 --> 00:14:52.060
 Signed in, you can write to the team with a
 question,
 
-190
-00:13:46.188 --> 00:13:50.306
+206
+00:14:52.080 --> 00:14:56.198
 an idea or a problem, and read their replies
 right here.
 
-191
-00:13:50.656 --> 00:13:55.051
+207
+00:14:56.548 --> 00:15:00.943
 Tick Email me, and you get a short email when
 the team writes back.
 
-192
-00:13:56.101 --> 00:14:00.817
+208
+00:15:01.993 --> 00:15:06.709
 Dream up a character of your own with Suggest
 a character, in the menu.
 
-193
-00:14:01.167 --> 00:14:06.202
+209
+00:15:07.059 --> 00:15:12.094
 Answer a few questions about their name, look,
 personality and voice.
 
-194
-00:14:06.552 --> 00:14:11.843
+210
+00:15:12.444 --> 00:15:17.735
 The game's team reviews every suggestion, and
 you might meet yours in a puzzle.
 
-195
-00:14:12.893 --> 00:14:15.390
+211
+00:15:18.785 --> 00:15:21.282
 Want to write a whole puzzle of your own?
 
-196
-00:14:15.740 --> 00:14:19.858
+212
+00:15:21.632 --> 00:15:25.750
 Submit Puzzle Ideas, in the menu, walks you
 through your story,
 
-197
-00:14:19.878 --> 00:14:23.378
+213
+00:15:25.770 --> 00:15:29.270
 your characters, the lists to match and the
 answer.
 
-198
-00:14:23.728 --> 00:14:27.472
+214
+00:15:29.620 --> 00:15:33.364
 It checks that your puzzle has exactly one
 answer,
 
-199
-00:14:27.492 --> 00:14:33.137
+215
+00:15:33.384 --> 00:15:39.029
 gives you a PDF to download or print, and
 saves it to your Saved puzzles.
 
-200
-00:14:34.187 --> 00:14:39.734
+216
+00:15:40.079 --> 00:15:45.626
 That's all you need: read the story, follow
 the clues, and mark your X's and O's.
 
-201
-00:14:40.084 --> 00:14:44.202
+217
+00:15:45.976 --> 00:15:50.094
 Welcome to The Fantastical Logic Grid. Happy
 sleuthing!
 

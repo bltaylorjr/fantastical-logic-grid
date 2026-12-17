@@ -25,26 +25,26 @@ Every step has a reason, and Hint explains it
 in plain words.
 
 6
-00:00:25.349 --> 00:00:31.429
-Every open cell left in region 6 is in row 6.
-Its star must go there,
+00:00:25.349 --> 00:00:31.577
+Every open cell left in region 3 is in column
+1. Its star must go there,
 
 7
-00:00:31.449 --> 00:00:37.787
-which is all row 6 still needs, so the other
-cells of row 6 are empty.
+00:00:31.597 --> 00:00:38.342
+which is all column 1 still needs, so the
+other cells of column 1 are empty.
 
 8
-00:00:38.837 --> 00:00:42.742
+00:00:39.392 --> 00:00:43.297
 Each move follows from the last. No guessing,
 ever.
 
 9
-00:00:43.792 --> 00:00:48.998
+00:00:44.347 --> 00:00:49.553
 Solved. One answer, reached by logic alone,
 and a new puzzle every time.
 
 10
-00:00:50.048 --> 00:00:53.803
+00:00:50.603 --> 00:00:54.358
 Play Star Field free, at thelogicgrid.com.
 
