@@ -112,123 +112,125 @@ Look at region 2.
 Ask again, and it shows where to look.
 
 25
-00:01:56.824 --> 00:01:59.406
-4 cells can be marked empty now.
+00:01:56.824 --> 00:01:59.299
+3 cells can be marked empty now.
 
 26
-00:02:00.456 --> 00:02:04.126
+00:02:00.349 --> 00:02:04.019
 Once more, and it explains why, in plain
 words.
 
 27
-00:02:04.476 --> 00:02:10.471
+00:02:04.369 --> 00:02:10.364
 Every open cell left in region 2 is in row 1.
 Its star must go there,
 
 28
-00:02:10.491 --> 00:02:16.743
+00:02:10.384 --> 00:02:16.637
 which is all row 1 still needs, so the other
 cells of row 1 are empty.
 
 29
-00:02:17.093 --> 00:02:20.955
+00:02:16.987 --> 00:02:20.849
 Then make the move yourself, or let the hint
 fill it in.
 
 30
-00:02:22.005 --> 00:02:25.413
+00:02:21.899 --> 00:02:25.306
 That's the whole game: find the move the rules
 force,
 
 31
-00:02:25.433 --> 00:02:28.363
+00:02:25.326 --> 00:02:28.257
 make it, and look again. No guessing, ever.
 
 32
-00:02:29.413 --> 00:02:30.779
+00:02:29.307 --> 00:02:30.673
 The next step.
 
 33
-00:02:31.129 --> 00:02:36.734
-Region 1 needs one more star and has only one
-open cell left,
+00:02:31.023 --> 00:02:37.028
+Every open cell left in region 1 is in row 2.
+Its star must go there,
 
 34
-00:02:36.754 --> 00:02:39.578
-so row 2, column 2 is a star.
+00:02:37.048 --> 00:02:43.311
+which is all row 2 still needs, so the other
+cells of row 2 are empty.
 
 35
-00:02:40.628 --> 00:02:41.930
+00:02:44.361 --> 00:02:45.663
 And the next.
 
 36
-00:02:42.280 --> 00:02:45.633
-Stars never touch, not even at a corner,
+00:02:46.013 --> 00:02:52.093
+Every open cell left in region 6 is in row 6.
+Its star must go there,
 
 37
-00:02:45.653 --> 00:02:51.283
-so the 3 open cells around the star at row 2,
-column 2 are empty.
+00:02:52.113 --> 00:02:58.451
+which is all row 6 still needs, so the other
+cells of row 6 are empty.
 
 38
-00:02:52.333 --> 00:02:57.390
+00:02:59.501 --> 00:03:04.558
 Undo and Redo take back any move. Erase clears
 the cell you are on.
 
 39
-00:02:58.440 --> 00:03:04.009
+00:03:05.608 --> 00:03:11.177
 Switch the pen between Star and Dot. A dot
 marks a place you know stays empty.
 
 40
-00:03:05.059 --> 00:03:10.905
+00:03:12.227 --> 00:03:18.073
 Check finds any mistakes and marks them in
 red. Or switch on Show mistakes as I play.
 
 41
-00:03:11.955 --> 00:03:14.985
+00:03:19.123 --> 00:03:22.153
 Rules and keys keeps the rules close by.
 
 42
-00:03:15.335 --> 00:03:19.751
+00:03:22.503 --> 00:03:26.919
 Print the puzzle, save it to a file, or start
 a new one from here too.
 
 43
-00:03:20.801 --> 00:03:24.215
+00:03:27.969 --> 00:03:31.383
 Keep going the same way until the puzzle is
 done.
 
 44
-00:03:24.565 --> 00:03:28.114
+00:03:31.733 --> 00:03:35.282
 Solved! Rate the puzzle, and tell the game how
 it felt.
 
 45
-00:03:28.134 --> 00:03:30.945
+00:03:35.302 --> 00:03:38.113
 Your answer tunes the next puzzle to you.
 
 46
-00:03:31.995 --> 00:03:36.198
+00:03:39.163 --> 00:03:43.366
 Watch the solution replays the logic, one step
 at a time.
 
 47
-00:03:36.548 --> 00:03:41.967
+00:03:43.716 --> 00:03:49.135
 Next puzzle is always a new one. Share my
 result sends your time to friends.
 
 48
-00:03:43.017 --> 00:03:46.741
+00:03:50.185 --> 00:03:53.909
 Back on the setup page, your puzzles save as
 you play,
 
 49
-00:03:46.761 --> 00:03:50.378
+00:03:53.929 --> 00:03:57.546
 and Stats and badges keeps your times and
 rewards.
 
 50
-00:03:51.428 --> 00:03:55.183
+00:03:58.596 --> 00:04:02.351
 Play Star Field free, at thelogicgrid.com.
 
