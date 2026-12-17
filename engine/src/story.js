@@ -237,6 +237,26 @@ const mentions = (text, word) => new RegExp(`(^|[^\\w'-])${escRe(word)}(?=$|'s\\
 //     a clue), and no one outside this puzzle's cast is named
 //   - the ending names the answer
 //   - the story stays under 150 words
+// A prize that is not a thing you can set something beside: a hug, an
+// honor, a spot on a team, a job. Leads like "A plate of {x} was left right
+// beside {prize}" only read right when the prize is an object (player report,
+// Dec 2026: "how can something be right next to the thank-you hug?").
+const NOT_A_THING = new Set(('hug hugs cheer cheers applause ovation dance kiss thanks thank-you praise honor honors '
+  + 'spot place slot turn title chance solo shout-out job role rescue mystery record credit deal fame moment '
+  + 'rights lead pick choice fix mentorship scholarship internship sponsorship membership naming visit tour ride '
+  + 'trip sighting discovery surprise show premiere speech interview meeting reunion send-off pardon confession '
+  + 'courage blessing dreams day year hour time afternoon summer tomorrow upgrade makeover launch release review '
+  + 'feature dedication request reply warning curse prank look move jump throw toss sweep rub scene passage '
+  + 'ending exit entry crossing claim order report plan project study sunrise sunlight parade hayride mix raffle '
+  + 'jackpot grant loan secret fun nap break vote wish').split(' '));
+export function prizeIsThing(prize) {
+  const words = String(prize || '').toLowerCase().replace(/[^a-z\s'-]/g, ' ').split(/\s+/).filter(Boolean);
+  const cut = words.findIndex((w, i) => i > 0 && /^(on|of|in|at|with|for|to|from|by|about)$/.test(w));
+  const head = (cut > 0 ? words.slice(0, cut) : words).at(-1) || '';
+  return !NOT_A_THING.has(head);
+}
+const PLACED = /\b(?:right next to|next to|near|beside|stuck to|caught on|by)\s*$/i;
+
 export function vetStory(story, { scenario, model, goal }) {
   const { N, cats } = model;
   const cast = scenario.cast;
@@ -256,6 +276,15 @@ export function vetStory(story, { scenario, model, goal }) {
   const last = story.paragraphs.at(-1);
   if (!last.endsWith('?') || !mentions(last, goalLabel)) problems.push('the story does not end on its goal question');
   if (story.prize && !last.includes(story.prize)) problems.push('the goal question does not name the event');
+  if (story.prize && !prizeIsThing(story.prize)) {
+    for (const p of [...story.paragraphs, story.ending]) {
+      let at = p.indexOf(story.prize);
+      while (at >= 0) {
+        if (PLACED.test(p.slice(0, at))) { problems.push(`puts something beside ${story.prize}, which is not a thing`); break; }
+        at = p.indexOf(story.prize, at + 1);
+      }
+    }
+  }
   const task = story.paragraphs.find((x) => x.startsWith('Use the clues')) || '';
   for (const c of cats.slice(1)) if (!task.toLowerCase().includes(c.name.toLowerCase())) problems.push(`the task leaves out ${c.name}`);
   const winner = names[model.sol[goal.cat].indexOf(goal.item)];

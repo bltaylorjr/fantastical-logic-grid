@@ -8,7 +8,7 @@ import {
 } from '../src/index.js';
 import { buildScenario, TOPICS } from '../src/topics.js';
 import { buildModel, randomSolution } from '../src/generator.js';
-import { buildStory, vetStory } from '../src/story.js';
+import { buildStory, vetStory, prizeIsThing } from '../src/story.js';
 import { makeLanguage } from '../src/language.js';
 import { makeRng } from '../src/rng.js';
 import { storyBeats } from '../src/beats.js';
@@ -344,6 +344,22 @@ for (const diff of ['easy', 'medium', 'expert']) {
   drift.text = drift.paragraphs.join('\n\n');
   const found = vetStory(drift, { scenario: sc, model, goal });
   check('vetting catches a story that leaves someone out or names a non-answer item', found.some((x) => x.startsWith('never introduces')) && found.some((x) => x.includes(`"${other}"`)), found.join('; '));
+  // A hug or an honor is not a thing anything can sit beside (PZ-KUUJA9GY).
+  check('a hug or an honor is not an object, a ticket is', !prizeIsThing('the thank-you hug') && !prizeIsThing('a spot on the fact wall') && prizeIsThing('the golden ticket') && prizeIsThing('the key to the city'));
+  const hug = { ...story, prize: 'the thank-you hug', paragraphs: [...story.paragraphs.slice(0, -1), `There were crumbs of Fudge right next to the thank-you hug. ${story.paragraphs.at(-1)}`] };
+  check('vetting catches something placed beside a hug', vetStory(hug, { scenario: sc, model, goal }).some((x) => x.includes('which is not a thing')));
+  let placed = 0;
+  for (const [theme, topic] of [['holiday', null], ['occasion', 'babyshower'], ['cooking', 'barbecue']]) {
+    for (const tp of topic ? [topic] : getTopics(theme).map((t) => t.id)) {
+      for (let i = 0; i < (quick ? 6 : 20); i++) {
+        const q = generatePuzzle({ difficulty: 'basic', theme, topic: tp, seed: `hug-${i}` });
+        if (!q.story.prize || prizeIsThing(q.story.prize)) continue;
+        const t = q.story.text;
+        for (let k = t.indexOf(q.story.prize); k >= 0; k = t.indexOf(q.story.prize, k + 1)) if (/\b(next to|near|beside|stuck to|caught on|by)\s*$/i.test(t.slice(0, k))) { placed++; break; }
+      }
+    }
+  }
+  check('no story puts something beside a prize that is not a thing', placed === 0, String(placed));
 }
 // The same holds within every topic, and across topics when "Any" is chosen.
 {
