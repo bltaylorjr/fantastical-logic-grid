@@ -70,6 +70,9 @@ const { spawn } = require('child_process');
   // "Hooray" is said with the stress on "ray" (PZ-QMMMF2S3).
   const basil = await page.evaluate(async () => (await import('./js/ai.js')).speechText('Basil sat by the window. Ada, Basil and Clara arrived. Ida added Basil and planted the Basil. Saint Basil\'s rang.'));
   assert(basil === "Bazzle sat by the window. Ada, Bazzle and Clara arrived. Ida added Basil and planted the Basil. Saint Basil's rang.", `the name Basil is said BAZ-il, the herb stays as it is (${basil})`);
+  // The name Bea is said "Bee" (PZ-94C347EF); words like Beat and Bear stay.
+  const bea = await page.evaluate(async () => (await import('./js/ai.js')).speechText("Bea and Ada arrived. Bea's soup beat the Bear's."));
+  assert(bea === "Bee and Ada arrived. Bee's soup beat the Bear's.", `the name Bea is said Bee (${bea})`);
   const yay = await page.evaluate(async () => (await import('./js/ai.js')).speechText('Hooray! Three, two, one, hooray!'));
   assert(yay === 'Hurray! Three, two, one, hurray!', `Hooray is said hurray (${yay})`);
   assert(!errs.length, 'no page errors');
