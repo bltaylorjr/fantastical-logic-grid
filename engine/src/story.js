@@ -149,6 +149,31 @@ export function buildStory({ rng, scenario, goal, model, L, customTitle, usedSto
   return best.story;
 }
 
+// Title words that fit any event, because they describe what happened rather
+// than the thing itself: "The Curious Puppy", never "The Fresh Puppy" or "The
+// Noisy Old Banner" (player reports PZ-B5QD62EQ, PZ-BEH98H98, Bobby
+// 2026-12-20: only adjectives that fit the event). A topic word that does not
+// fit is swapped for one of the topic's words that does, else a general one.
+// The story id keeps its number, so a story read before is still never shown.
+export const TITLE_WORDS = new Set(('Amazing Bewildering Big Bold Brave Brilliant Busy Charming Cheerful Clever '
+  + 'Cryptic Cunning Curious Daring Dazzling Epic Fabulous Famous Fearless Festive Final First Friendly Glorious '
+  + 'Grand Great Happy Heartfelt Heroic Hidden Historic Hopeful Impossible Incredible Jolly Joyful Last-Minute '
+  + 'Last-Second Legendary Long-Awaited Lucky Magical Marvelous Merry Mighty Mischievous Mixed-Up Mysterious '
+  + 'Neighborly Peculiar Perfect Playful Proud Puzzling Remarkable Secret Special Strange Super Surprising '
+  + 'Thrilling Tricky Unforgettable Wacky Welcome Wonderful Wondrous Topsy-Turvy Spooky Eerie Creepy Haunted '
+  + 'Phantom Cursed Bewitched Enchanted Frightful Midnight Late-Night Saturday Overnight Thankful Grateful '
+  + 'Romantic Royal Noble Valiant Daring Heavenly Celestial Cosmic Galactic Unexpected').split(' '));
+const GENERAL_TITLE_WORDS = ['Curious', 'Mysterious', 'Puzzling', 'Surprising', 'Remarkable', 'Peculiar', 'Clever', 'Secret', 'Unexpected', 'Great'];
+export function titleAdj(adjs, i) {
+  const own = adjs[i];
+  if (TITLE_WORDS.has(own)) return own;
+  const fit = adjs.filter((a) => TITLE_WORDS.has(a));
+  const list = [...fit, ...GENERAL_TITLE_WORDS.filter((a) => !fit.includes(a))];
+  // Swapped words start after the topic's own, so the same word is not picked
+  // for every swapped slot.
+  return list[(i + fit.length) % list.length];
+}
+
 function writeStory({ rng, scenario, goal, model, L, customTitle, usedStories, extraParts, storyPrefs, facts }) {
   const { N, cats } = model;
   const S = scenario.story;
@@ -209,7 +234,7 @@ function writeStory({ rng, scenario, goal, model, L, customTitle, usedStories, e
 
   return {
     id: pick.id,
-    title: customTitle || `The ${S.adjs[pick.adj]} ${incident.name}`,
+    title: customTitle || `The ${titleAdj(S.adjs, pick.adj)} ${incident.name}`,
     paragraphs,
     text: paragraphs.join('\n\n'),
     goalQuestion: question,

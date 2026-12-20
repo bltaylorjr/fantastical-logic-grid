@@ -8,7 +8,7 @@ import {
 } from '../src/index.js';
 import { buildScenario, TOPICS } from '../src/topics.js';
 import { buildModel, randomSolution } from '../src/generator.js';
-import { buildStory, vetStory, prizeIsThing } from '../src/story.js';
+import { buildStory, vetStory, prizeIsThing, TITLE_WORDS } from '../src/story.js';
 import { makeLanguage } from '../src/language.js';
 import { makeRng } from '../src/rng.js';
 import { storyBeats } from '../src/beats.js';
@@ -360,6 +360,15 @@ for (const diff of ['easy', 'medium', 'expert']) {
     }
   }
   check('no story puts something beside a prize that is not a thing', placed === 0, String(placed));
+  // Titles only use words that fit any event: never "The Fresh Puppy" or "The
+  // Noisy Old Banner" (PZ-B5QD62EQ, PZ-BEH98H98).
+  const odd = [];
+  for (const theme of THEMES) for (const tp of getTopics(theme.id).slice(0, quick ? 2 : 99)) {
+    const q = generatePuzzle({ difficulty: 'basic', theme: theme.id, topic: tp.id, seed: `title-${tp.id}` });
+    const m = /^The (.+?) /.exec(q.story.title);
+    if (!m || ![...TITLE_WORDS].some((w) => q.story.title.startsWith(`The ${w} `))) odd.push(q.story.title);
+  }
+  check('every story title uses a word that fits any event', odd.length === 0, odd.slice(0, 5).join('; '));
 }
 // The same holds within every topic, and across topics when "Any" is chosen.
 {
