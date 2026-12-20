@@ -32,7 +32,9 @@ export function wordless(prompt) {
 // Quick picture models draw small faces in a crowd badly: holes, smears and
 // melted features (player report PZ-GF9FZXH4). Scenes keep their people, but
 // a few of them, at a comfortable distance, instead of a packed crowd.
-export const SCENE_PEOPLE = 'Any people are just a few, shown whole at a comfortable distance, with simple, natural, complete faces; no crowds and no faces in the background.';
+// Said as what to paint, not what to leave out: "no faces" made the model
+// paint people without heads before (ai.js, scene-v3).
+export const SCENE_PEOPLE = 'A calm scene with only a few people, each shown whole at a comfortable distance, each with a simple, natural, complete face.';
 export function fewPeople(prompt) {
   return prompt
     .replace(/\b(a |the )?(huge |big |large |cheering |excited |packed |noisy |whole )?(crowds?|throngs?|audiences?|spectators|onlookers|masses|mobs?|bystanders)( of [a-z]+)?\b/gi, 'a few people')

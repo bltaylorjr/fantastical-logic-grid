@@ -13,7 +13,8 @@ test('crowd words become a few people', () => {
 test('people stay in the scene', () => {
   assert.equal(fewPeople('Two friends share a picnic by the lake.'), 'Two friends share a picnic by the lake.');
   assert.match(SCENE_PEOPLE, /complete faces/);
-  assert.doesNotMatch(SCENE_PEOPLE, /no people/i);
+  // Never "no faces": that made the model paint people without heads.
+  assert.doesNotMatch(SCENE_PEOPLE, /\bno (people|faces|heads)\b/i);
 });
 
 test('the scene rules work with the wordless rules', () => {
@@ -26,4 +27,10 @@ test('scenes ask for few, whole, distant people', async () => {
   const { readFileSync } = await import('node:fs');
   const src = readFileSync(new URL('../src/pictures.js', import.meta.url), 'utf8');
   assert.match(src, /kind === 'scene' \? ` \$\{SCENE_PEOPLE\}`/);
+});
+
+test('devices repaint scenes made with the old crowd wording', async () => {
+  const { readFileSync } = await import('node:fs');
+  const ai = readFileSync(new URL('../../web/js/ai.js', import.meta.url), 'utf8');
+  assert.match(ai, /\|scene-v4`/);
 });
