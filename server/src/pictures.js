@@ -29,6 +29,16 @@ export function wordless(prompt) {
     .replace(/\s+([,.])/g, '$1').replace(/,(\s*,)+/g, ',').replace(/\b(and|with|of|in)\s*([,.])/gi, '$2').replace(/\s+/g, ' ').trim();
 }
 
+// Quick picture models draw small faces in a crowd badly: holes, smears and
+// melted features (player report PZ-GF9FZXH4). Scenes keep their people, but
+// a few of them, at a comfortable distance, instead of a packed crowd.
+export const SCENE_PEOPLE = 'Any people are just a few, shown whole at a comfortable distance, with simple, natural, complete faces; no crowds and no faces in the background.';
+export function fewPeople(prompt) {
+  return prompt
+    .replace(/\b(a |the )?(huge |big |large |cheering |excited |packed |noisy |whole )?(crowds?|throngs?|audiences?|spectators|onlookers|masses|mobs?|bystanders)( of [a-z]+)?\b/gi, 'a few people')
+    .replace(/\b(a few people)(\s+a few people)+/gi, '$1');
+}
+
 async function sha256(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -45,7 +55,7 @@ async function postPicture(req, env, ctx) {
   // Names in brackets, quotes, initials and numbers come out as made-up
   // lettering in the picture, so they never reach the model.
   const cleaned = String(body?.prompt || '').replace(/\([^)]*\)|\[[^\]]*\]|"[^"]*"|“[^”]*”/g, ' ').replace(/\b[A-Z]{2,}\b|\d+(st|nd|rd|th)?\b/g, ' ').replace(/\s+/g, ' ').trim();
-  const prompt = wordless(cleaned);
+  const prompt = kind === 'scene' ? fewPeople(wordless(cleaned)) : wordless(cleaned);
   if (prompt.length < 10 || prompt.length > 1500) return json(req, env, { error: 'bad_request' }, 400);
   const model = settings.picture_model;
   const key = new Request(`https://flg-cloud.internal/picture/${await sha256(`${model}|${kind}|${prompt}`)}`);
@@ -56,7 +66,7 @@ async function postPicture(req, env, ctx) {
   }
   let out;
   try {
-    out = await env.AI.run(model, { prompt: `${STYLE} ${prompt}`.slice(0, 2048), steps: 4 });
+    out = await env.AI.run(model, { prompt: `${STYLE}${kind === 'scene' ? ` ${SCENE_PEOPLE}` : ''} ${prompt}`.slice(0, 2048), steps: 4 });
   } catch (e) {
     return json(req, env, { error: 'service' }, 502);
   }
