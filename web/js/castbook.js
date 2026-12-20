@@ -25,6 +25,9 @@ export const PERSONALITIES = {
     nothing: ["I didn't see a thing, but isn't it a lovely day?", 'Nothing from me, sorry! You are doing great, though.'],
     hint: ['Here is a little bit of help for you.', "Don't worry, we'll get there together!"],
     solve: ['Hooray! I knew you could do it!', 'That was wonderful. What a day!'],
+    // Said when the puzzle has a story: positive, and about the story's own
+    // event, never a bare "About time" (player reports PZ-5SDCRERH, PZ-WUA9H8AA).
+    story: ['Hooray! You solved the whole story of {prize}!', 'That was wonderful! {Prize} is all figured out.'],
   },
   grumpy: {
     label: 'Grumpy', about: 'grumbles a lot, but always tells the truth',
@@ -35,7 +38,8 @@ export const PERSONALITIES = {
     clue: ['Fine. If you must know:', "I'll say this once:", 'Hmph. Write this down, then:', "Don't make me repeat it:"],
     nothing: ['I saw nothing. Now leave me be.', "Nothing. And I'd like my quiet back."],
     hint: ['Oh, all right. Look here.', "I suppose you'll want a nudge."],
-    solve: ['Hmph. Not bad. Not bad at all.', 'About time. Well done, I suppose.'],
+    solve: ['Well, I\'ll be. You solved it, and I\'m glad you did.', 'There we are. You did that nicely.'],
+    story: ['Well, I\'ll be. You worked out {prize}, and I\'m glad you did.', 'There we are, {prize} is settled. You did that nicely.'],
   },
   nervous: {
     label: 'Nervous', about: 'jumpy and a little flustered',
@@ -47,6 +51,7 @@ export const PERSONALITIES = {
     nothing: ["I d-didn't see anything! Honestly!", "Me? Nothing! I wasn't even looking!"],
     hint: ['Um, maybe, just maybe, look here?', "I'm not sure, but I'd try this."],
     solve: ['Oh, thank goodness! My nerves!', 'Phew! You did it! I can breathe again.'],
+    story: ['Oh, thank goodness! {Prize} is all sorted out now!', 'Phew! You figured out {prize}. I can breathe again!'],
   },
   dramatic: {
     label: 'Dramatic', about: 'turns every moment into a grand scene',
@@ -58,6 +63,7 @@ export const PERSONALITIES = {
     nothing: ['Alas! I saw nothing at all. The tragedy!', 'Nothing! Oh, the agony of it.'],
     hint: ['A surprise awaits, my friend. Behold!', 'The plot thickens. Look closer!'],
     solve: ['Magnificent! What a finale!', 'Encore! Encore! Simply marvelous!'],
+    story: ['Magnificent! The tale of {prize} has its happy ending!', 'Encore! You solved {prize}, and what a finale it was!'],
   },
   scholarly: {
     label: 'Bookish', about: 'loves facts and precise details',
@@ -69,6 +75,7 @@ export const PERSONALITIES = {
     nothing: ['I have no reliable data, I am afraid.', 'My notes are empty on that, regrettably.'],
     hint: ['Consider the evidence carefully.', 'Logically, this is the next step.'],
     solve: ['A flawless deduction. Most impressive.', 'Quod erat demonstrandum. Well reasoned!'],
+    story: ['A flawless deduction. {Prize} is settled beyond doubt.', 'Well reasoned! Every clue pointed you to {prize}.'],
   },
   boastful: {
     label: 'Boastful', about: 'is sure they noticed it first',
@@ -79,7 +86,8 @@ export const PERSONALITIES = {
     clue: ['Naturally, I noticed it straight away:', 'Nobody notices things like I do:', 'Trust me, I never miss a thing:', 'You are lucky I was there:'],
     nothing: ['I saw nothing, which means there was nothing to see.', 'Nothing. Even I need a day off.'],
     hint: ['Pay attention and learn from the best.', 'I would have seen this ages ago.'],
-    solve: ['Not bad! Almost as fast as I would be.', 'A champion move. I taught you well.'],
+    solve: ['Brilliant! You solved it like a true champion.', 'What a solve! You were unstoppable.'],
+    story: ['Brilliant! You cracked {prize} like a true champion.', 'What a solve! {Prize} never stood a chance against you.'],
   },
   dreamy: {
     label: 'Dreamy', about: 'drifts off in the middle of a thought',
@@ -91,6 +99,7 @@ export const PERSONALITIES = {
     nothing: ['I was lost in thought, I think. I missed it.', 'Hmm? Oh, nothing. I was far away.'],
     hint: ['Let your mind wander over here.', 'Picture it, and look just there.'],
     solve: ['How lovely. It all fits together.', 'Like waking from a lovely dream. Well done.'],
+    story: ['How lovely. The story of {prize} fits together now.', 'Like a sweet dream come true. {Prize} found its answer.'],
   },
   blunt: {
     label: 'Blunt', about: 'says it plainly, no fuss',
@@ -102,6 +111,7 @@ export const PERSONALITIES = {
     nothing: ['Saw nothing. Next.', 'Nothing to report.'],
     hint: ['Look here. Simple.', 'This one. Go.'],
     solve: ['Done. Good work.', 'Solved. Nicely handled.'],
+    story: ['Solved. {Prize} is settled. Good work.', 'Done, and done well. You got {prize} right.'],
   },
   gossipy: {
     label: 'Chatty', about: 'loves to share a bit of news',
@@ -113,6 +123,7 @@ export const PERSONALITIES = {
     nothing: ['I heard nothing, and believe me, I was listening!', 'Not a peep! Can you imagine?'],
     hint: ['Psst! A little bird told me this.', 'Want to hear something juicy? Look here.'],
     solve: ['Wait until everyone hears about this!', 'Oh, this is the best news all week!'],
+    story: ['Wait until everyone hears you solved {prize}!', 'Oh, the whole town will talk about {prize} now!'],
   },
   sly: {
     label: 'Sly', about: 'speaks in hints and winks',
@@ -124,6 +135,7 @@ export const PERSONALITIES = {
     nothing: ['Me? I never see anything. Officially.', 'Nothing. Or so I say.'],
     hint: ['A clever eye would look right here.', 'Shh. Try this, and keep it quiet.'],
     solve: ['Clever, clever. I had a feeling you would.', 'Well, well. You are sharper than you look.'],
+    story: ['Clever, clever. You saw right through {prize}.', 'Well, well. You worked out {prize} beautifully.'],
   },
   kind: {
     label: 'Kindly', about: 'gentle and reassuring',
@@ -135,6 +147,7 @@ export const PERSONALITIES = {
     nothing: ["I'm sorry, I didn't see anything. Can I get you some tea?", 'Nothing, I am afraid. But you are doing so well.'],
     hint: ['You are so close. Try here.', "There's no rush. This may help."],
     solve: ['Oh, well done! I am so proud of you.', 'Wonderful work. You should be proud.'],
+    story: ['Oh, well done! You made {prize} turn out just right.', 'Wonderful work. You should be proud of solving {prize}.'],
   },
   brave: {
     label: 'Bold', about: 'fearless and full of energy',
@@ -146,6 +159,7 @@ export const PERSONALITIES = {
     nothing: ['I was busy saving the day. I saw nothing.', 'Nothing! But I am ready for anything.'],
     hint: ['Onward! Strike here!', 'Be bold. This is the way forward.'],
     solve: ['Victory! We did it!', 'Ha! Nothing can stop us!'],
+    story: ['Victory! We got to the bottom of {prize}!', 'Ha! {Prize} is solved, and you led the way!'],
   },
   shy: {
     label: 'Shy', about: 'speaks softly, but notices everything',
@@ -156,7 +170,8 @@ export const PERSONALITIES = {
     clue: ['Um, if it helps, I noticed', "I don't usually say much, but", 'Quietly, I saw this:', "Sorry, it's small, but"],
     nothing: ['Oh, um, I didn\'t see anything. Sorry.', 'I... nothing. Sorry.'],
     hint: ['Maybe, um, here?', 'If you like, try this one.'],
-    solve: ['Oh! You did it. That is really nice.', 'Wow. Um, well done.'],
+    solve: ['Oh! You did it. That is really nice.', 'Wow. You did it. Well done.'],
+    story: ['Oh! You solved {prize}. That is really nice.', 'Wow. You figured out {prize}. Well done.'],
   },
   silly: {
     label: 'Playful', about: 'jokes even at serious moments',
@@ -168,6 +183,7 @@ export const PERSONALITIES = {
     nothing: ['I saw nothing, but I did hear a great joke.', 'Nada! Want to hear a joke instead?'],
     hint: ['Psst, the answer is tucked right here. Boo!', 'Tickle this part of the grid.'],
     solve: ['Woo-hoo! Time for a happy wiggle!', 'Ha! You cracked it wide open!'],
+    story: ['Woo-hoo! {Prize} is solved! Time for a happy wiggle!', 'Ha! You cracked {prize} wide open!'],
   },
   formal: {
     label: 'Proper', about: 'polite and very proper',
@@ -179,6 +195,7 @@ export const PERSONALITIES = {
     nothing: ['I regret to say I observed nothing of note.', 'I have nothing to report, I am afraid.'],
     hint: ['Might I suggest this, if you please?', 'Do allow me to point you here.'],
     solve: ['Splendid. Most splendid indeed.', 'Jolly good show. Very well done.'],
+    story: ['Splendid. The matter of {prize} is resolved.', 'Very well done indeed. {Prize} is settled, thanks to you.'],
   },
   curious: {
     label: 'Curious', about: 'asks questions about everything',
@@ -190,6 +207,7 @@ export const PERSONALITIES = {
     nothing: ['Nothing yet! But what did you see?', "I didn't see it. Why do you ask? Ooh, tell me!"],
     hint: ['What if you looked here?', 'I wonder what happens if you try this?'],
     solve: ['Amazing! How did you figure it out?', 'Wow! Can we do another one?'],
+    story: ['Amazing! How did you figure out {prize}?', 'Wow! You solved {prize}! Can we do another one?'],
   },
 };
 export const PERSONALITY_IDS = Object.keys(PERSONALITIES);
@@ -279,6 +297,16 @@ export function profileOf(name) {
     voice: { gemini: own || pick(p.gemini[g]), kokoro, pace: Number(pace || 1), standIn: KOKORO_STAND_IN[kokoro] || kokoro, ...p.device },
     face: p.face,
   };
+}
+
+// The cheer when the puzzle is solved: about the story's own event when the
+// puzzle has one ({prize}, e.g. "the golden ticket"), always kind and upbeat.
+export function cheerOf(name, prize, n = 0) {
+  if (!prize) return sayingOf(name, 'solve', n);
+  const line = sayingOf(name, 'story', n);
+  if (!line) return sayingOf(name, 'solve', n);
+  const big = prize.charAt(0).toUpperCase() + prize.slice(1);
+  return line.replace(/\{Prize\}/g, big).replace(/\{prize\}/g, prize);
 }
 
 // One of the character's lines for a moment: 'clue' (said before a clue),
