@@ -78,7 +78,8 @@ jobs:
             cp "$f" "$V/models/.$(basename "$f").tmp" && mv "$V/models/.$(basename "$f").tmp" "$V/models/$(basename "$f")"
             echo "Vox tries $(basename "$f") on its next check."
           done
-          ls -1t "$V"/models/vox-step*.pt 2>/dev/null | tail -n +4 | xargs -r rm -f
+          # No models yet is fine: ls then exits 2, which pipefail turned into a failed run every time.
+          { ls -1t "$V"/models/vox-step*.pt 2>/dev/null || true; } | tail -n +4 | xargs -r rm -f
       - if: steps.step.outputs.model != '' && runner.environment != 'self-hosted'
         name: Keep the model for a few days (no build server to hand it to)
         uses: actions/upload-artifact@v7

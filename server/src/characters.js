@@ -26,6 +26,7 @@ import { alert } from './alerts.js';
 import { THEMES } from '../../engine/src/themes.js';
 import { getTopics, buildScenario } from '../../engine/src/topics.js';
 import { KNOWN_NAMES, genderOf } from '../../web/js/gender.js';
+import { unkindPart } from '../../web/js/kind-words.js';
 import { json, corsHeaders, readText, TooLarge } from './http.js';
 import { getSettings } from './settings.js';
 import { hasBlockedWords } from './names.js';
@@ -123,6 +124,11 @@ export async function storyRuleProblems(env, c, others = [], { extra = [] } = {}
   for (const kind of Object.keys(LINE_KINDS)) for (const line of c.lines[kind] || []) {
     const n = ALL_NAMES.find((x) => has(line, x));
     if (n && !out.some((p) => p.includes(`"${line}"`))) out.push(`The line "${line}" names "${n}", one of the game's cast.`);
+  }
+  // A cheer after a solve is always kind and encouraging (kind-words.js).
+  for (const line of c.lines.solve || []) {
+    const bad = unkindPart(line);
+    if (bad) out.push(`The line "${line}" says "${bad}". Cheers after a solve must be kind and encouraging.`);
   }
   if ([c.name, c.personality, c.look, ...Object.values(c.lines).flat()].some((t) => t && hasBlockedWords(t, { strict: false, extra }))) out.push('Some words are not allowed in the game.');
   if (hasBlockedWords(c.name, { extra })) out.push('That name is not allowed in the game.');
@@ -252,6 +258,7 @@ function linesPrompt(c, idea) {
     `You write short spoken lines for ${c.name}, a ${c.gender === 'f' ? 'woman' : 'man'} in "The Fantastical Logic Grid", a family-friendly logic puzzle game. Personality: ${c.personality}. They can appear in these themes: ${themes}.`,
     'Write lines in their own voice:',
     ...Object.entries(LINE_KINDS).map(([k, x]) => `- "${k}": 4 lines said ${x.name.toLowerCase()} (example: "${x.example}")${k === 'clue' ? '; the clue itself follows, so end with a colon' : ''}.`),
+    'Solve lines are warm, kind and encouraging praise for the player: never sarcastic, backhanded, boastful or grudging (no "about time", "not bad", "I suppose", "finally").',
     'Rules: friendly for all ages; 3 to 15 words each; no numbers; no names of anyone or anything, no places, objects, foods, colors or times (the puzzle supplies all facts); never give advice about the answer.',
     idea ? `Extra direction from the game's team: "${String(idea).slice(0, 200)}"` : '',
     'Reply with JSON only: {"clue":["..."],"hint":["..."],"solve":["..."]}',
