@@ -884,7 +884,7 @@ document.addEventListener('click', async (e) => {
       let puzzle;
       try { const data = JSON.parse(await file.text()); puzzle = (data && data.save && data.save.puzzle) || (data && data.puzzle) || data; } catch { puzzle = null; }
       if (!puzzle || !Array.isArray(puzzle.categories)) { toast('That file is not a puzzle file saved from the game.'); return; }
-      const v = await ask({ title: 'Send a fixed copy', text: `Fixed puzzle: ${puzzle.title || file.name}. The player who asked is emailed a link that adds it to their Saved puzzles. Use plain, everyday words: the player reads both.`, ok: 'Send',
+      const v = await ask({ title: 'Send a fixed copy', text: `Fixed puzzle: ${esc(String(puzzle.title || file.name))}. The player who asked is emailed a link that adds it to their Saved puzzles. Use plain, everyday words: the player reads both.`, ok: 'Send',
         fields: [{ name: 'found', label: 'What the player asked for', type: 'textarea' }, { name: 'note', label: 'What we changed', type: 'textarea' }],
         check: (x) => (x.note.trim() ? plainWords(x.note) : 'Write what was changed.') });
       if (!v) return;
