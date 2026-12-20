@@ -445,6 +445,81 @@ export async function closeReports(env, { trackings, note, fixedIn }, now = Date
   return out;
 }
 
+// ------------------------------------------------------------- hand repairs
+// Some reports ask for a change the doctor cannot make by itself: a player's
+// own puzzle with a different level, other headers, an edited story line or
+// the right faces for its characters. The team (or the doctor's code-fix task)
+// edits a copy of the reported puzzle and sends it here; it is checked like a
+// shared puzzle and then handled the way an automatic repair is: kept for 30
+// days under a private link, the report and its feedback marked Addressed with
+// the plain note, and the player who asked is emailed the link.
+// Two ways in: the admin app's "Send a fixed copy" button (plain JSON over the
+// signed-in connection), or sealed with this server's repair key so a fixed
+// puzzle can pass through a public GitHub Action without anyone reading it
+// (scripts/hand-repair.mjs). The private half of the key never leaves the
+// database.
+export const HAND_REPAIR_MAX = 10;
+const SEALED_MAX = 64_000;
+const HAND_STATES = ['needs_fix', 'no_fault', 'manual'];
+
+export async function handRepair(env, { id, tracking, puzzle, found, note }, site, now = Date.now(), ctx = null) {
+  const db = env.DB;
+  const row = await db.prepare(`SELECT id, tracking, category, status, feedback_id AS fid FROM puzzle_reports WHERE ${tracking ? 'tracking = ?1' : 'id = ?1'}`)
+    .bind(tracking ? String(tracking).trim().toUpperCase() : Number(id)).first();
+  if (!row) return { error: 'gone' };
+  if (row.category !== 'puzzle') return { error: 'not_a_puzzle', tracking: row.tracking };
+  if (!HAND_STATES.includes(row.status)) return { error: 'not_now', tracking: row.tracking };
+  const text = readablePuzzle(puzzle);
+  const bad = text ? checkPuzzle(puzzle) : 'bad_puzzle';
+  if (bad) return { error: bad, tracking: row.tracking };
+  const said = plain(note, 500);
+  if (!said) return { error: 'bad_note', tracking: row.tracking };
+  const why = plain(found, 500) || 'You asked us for a change to this puzzle.';
+  const token = randomToken();
+  await db.batch([
+    db.prepare("UPDATE puzzle_reports SET status = 'repaired', findings = ?2, note = ?3, repaired = ?4, token = ?5, strategy = 'hand', checked_at = ?6, repaired_at = ?6 WHERE id = ?1")
+      .bind(row.id, JSON.stringify([{ code: 'asked', text: why }]), said, text, token, now),
+    db.prepare("UPDATE feedback SET status = 'addressed', note = ?2, done_at = ?3 WHERE id = ?1").bind(row.fid, said, now),
+  ]);
+  const link = `${String(site || 'https://thelogicgrid.com').replace(/\/+$/, '')}/?repaired=${token}`;
+  const emailed = await releaseRepair(env, row.fid, said, why, link);
+  await report(env, ctx, { id: row.id, tracking: row.tracking }, 'repaired', [{ code: 'asked', text: why }], `Fixed by hand: ${said}${emailed ? ' The player was emailed the fixed puzzle.' : ''}`, 'repaired', now);
+  return { ok: true, tracking: row.tracking, emailed };
+}
+
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = (s) => Uint8Array.from(atob(String(s)), (c) => c.charCodeAt(0));
+const OAEP = { name: 'RSA-OAEP', hash: 'SHA-256' };
+
+// The server's repair key: made once, the private half kept in the database.
+// Returns { publicKey (base64 SPKI), privateJwk }.
+export async function repairKey(env) {
+  const row = await env.DB.prepare('SELECT public_key, private_jwk FROM repair_keys WHERE id = 1').first();
+  if (row) return { publicKey: row.public_key, privateJwk: JSON.parse(row.private_jwk) };
+  const pair = await crypto.subtle.generateKey({ ...OAEP, modulusLength: 3072, publicExponent: new Uint8Array([1, 0, 1]) }, true, ['encrypt', 'decrypt']);
+  await env.DB.prepare('INSERT OR IGNORE INTO repair_keys (id, public_key, private_jwk, created_at) VALUES (1, ?1, ?2, ?3)')
+    .bind(b64(await crypto.subtle.exportKey('spki', pair.publicKey)), JSON.stringify(await crypto.subtle.exportKey('jwk', pair.privateKey)), Date.now()).run();
+  return repairKey(env);
+}
+
+// Opens a sealed bundle: base64 JSON { k: the AES key wrapped with RSA-OAEP
+// SHA-256, iv, d: AES-256-GCM of the gzipped JSON { repairs: [...] } }.
+export async function openSealed(env, sealed) {
+  if (typeof sealed !== 'string' || !sealed || sealed.length > SEALED_MAX) return null;
+  try {
+    const box = JSON.parse(new TextDecoder().decode(unb64(sealed)));
+    const { privateJwk } = await repairKey(env);
+    const priv = await crypto.subtle.importKey('jwk', privateJwk, OAEP, false, ['decrypt']);
+    const raw = await crypto.subtle.decrypt(OAEP, priv, unb64(box.k));
+    const aes = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const zipped = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, aes, unb64(box.d));
+    const out = await new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    if (out.length > HAND_REPAIR_MAX * (MAX_PUZZLE_CHARS + 2_000)) return null;
+    const data = JSON.parse(out);
+    return Array.isArray(data?.repairs) ? data.repairs.slice(0, HAND_REPAIR_MAX) : null;
+  } catch { return null; }
+}
+
 // ------------------------------------------------------------- the dashboard
 // For the Communication inbox: the report behind each reported problem.
 export async function reportsFor(env, feedbackIds) {
@@ -527,6 +602,25 @@ export function puzzleReportRoutes(Refusal) {
       await logEvent(env, { reportId: Number(id), tracking: row?.tracking || '', category: 'puzzle', event: called ? 'doctor_called' : 'doctor_waiting', status: 'new', detail: `Check again asked for by the team; ${called ? 'the doctor was started at once' : 'the doctor checks it in its next round'}.` }, now);
       return { body: { ok: true, doctor: called ? 'called' : 'queued' }, target: id };
     }],
+    ['GET', /^puzzle-reports\/repair-key$/, 'owner', 'puzzle-reports.repair-key', async ({ env }) => ({ body: { key: (await repairKey(env)).publicKey }, quiet: true })],
+    ['POST', /^puzzle-reports\/(\d{1,12})\/hand-repair$/, 'moderator', 'puzzle-reports.hand-repair', async ({ env, ctx, params: [id], body, now }) => {
+      const r = await handRepair(env, { id, puzzle: body.puzzle, found: body.found, note: body.note }, env.SITE_URL, now, ctx);
+      if (r.error === 'gone') throw new Refusal(404, 'gone', 'That report is gone.');
+      if (r.error === 'not_now' || r.error === 'not_a_puzzle') throw new Refusal(409, 'not_now', 'Only a puzzle report that is still waiting can get a fixed copy.');
+      if (r.error === 'bad_note') throw new Refusal(400, 'bad_note', 'Write what was changed, in everyday words.');
+      if (r.error) throw new Refusal(400, r.error, r.error === 'puzzle_words' ? 'The fixed puzzle has words the game does not allow.' : 'That file is not a puzzle the game can open.');
+      return { body: r, target: id, detail: { emailed: r.emailed } };
+    }, { maxBody: MAX_PUZZLE_CHARS + 10_000 }],
+    ['POST', /^puzzle-reports\/hand-repair-sealed$/, 'owner', 'puzzle-reports.hand-repair-sealed', async ({ env, ctx, body, now }) => {
+      const list = await openSealed(env, body.sealed);
+      if (!list) throw new Refusal(400, 'bad_seal', 'The sealed bundle could not be opened with this server\'s repair key.');
+      const out = { repaired: 0, emailed: 0, refused: [] };
+      for (const one of list) {
+        const r = TRACKING_RE.test(String(one?.tracking || '').toUpperCase()) ? await handRepair(env, one, env.SITE_URL, now, ctx) : { error: 'gone' };
+        if (r.ok) { out.repaired++; out.emailed += r.emailed; } else out.refused.push({ tracking: r.tracking || plain(one?.tracking, 12), error: r.error });
+      }
+      return { body: out, detail: { repaired: out.repaired, refused: out.refused.length } };
+    }, { maxBody: 70_000 }],
     ['GET', /^error-tracking$/, 'moderator', 'errors.tracking', async ({ env, url }) => ({ body: await errorList(env, url), quiet: true })],
     ['GET', /^error-tracking\/(\d{1,12})$/, 'moderator', 'errors.tracking.view', async ({ env, params: [id] }) => {
       const r = await errorDetail(env, Number(id));

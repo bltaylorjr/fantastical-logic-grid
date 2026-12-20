@@ -54,6 +54,7 @@ async function call(path, { auth, body } = {}) {
 }
 
 import { examine, probe } from '../../scripts/puzzle-doctor.mjs';
+import { seal } from '../../scripts/hand-repair.mjs';
 
 test('reports are filed by category, checked, repaired, cross-referenced and learned from', async () => {
   const owner = token('owner-uid', OWNER);
@@ -244,4 +245,50 @@ test('attachments are kept with the report, and every step is logged in the erro
   const latest = (await call('/admin/v1/error-log', { auth: owner })).body.events;
   assert.ok(latest.length >= 8);
   assert.ok(latest[0].id > latest[latest.length - 1].id, 'newest first');
+});
+
+test('a hand repair sends the player a fixed copy, plainly from the admin app or sealed through an Action', async () => {
+  const owner = token('owner-uid', OWNER);
+  const ivy = token('ivy-uid', 'ivy@example.com');
+  const mine = generatePuzzle({ difficulty: 'easy', categories: 3, items: 4, seed: 'hand-test' });
+  const sent = (await call('/v1/puzzle-report', { auth: ivy, body: { kind: 'puzzle', text: 'Please make my puzzle Expert', puzzle: mine, page: 'Puzzle screen: Mine', version: '2.2.0', reply: true } })).body;
+  const other = (await call('/v1/puzzle-report', { auth: ivy, body: { kind: 'puzzle', text: 'Please rename the first heading', puzzle: mine, page: 'Puzzle screen: Mine', version: '2.2.0', reply: true } })).body;
+  await db.prepare("UPDATE puzzle_reports SET status = 'no_fault' WHERE tracking IN (?1, ?2)").bind(sent.tracking, other.tracking).run();
+  const { id } = await db.prepare('SELECT id FROM puzzle_reports WHERE tracking = ?1').bind(sent.tracking).first();
+
+  const fixed = JSON.parse(JSON.stringify(mine));
+  fixed.difficulty = { ...fixed.difficulty, id: 'hard' };
+  const path = `/admin/v1/puzzle-reports/${id}/hand-repair`;
+  assert.equal((await call(path, { auth: ivy, body: { puzzle: fixed, note: 'x' } })).status >= 401, true, 'the team only');
+  assert.equal((await call(path, { auth: owner, body: { puzzle: { nope: 1 }, note: 'We changed it.' } })).status, 400, 'not a puzzle');
+  assert.equal((await call(path, { auth: owner, body: { puzzle: fixed, note: '' } })).status, 400, 'a note is required');
+  const ok = await call(path, { auth: owner, body: { puzzle: fixed, found: 'You asked for the level to be Expert.', note: 'We set your puzzle to Expert.' } });
+  assert.equal(ok.status, 200, JSON.stringify(ok.body));
+  assert.equal(ok.body.emailed, 1);
+  assert.equal((await call(path, { auth: owner, body: { puzzle: fixed, note: 'again' } })).status, 409, 'once only');
+
+  const row = await db.prepare('SELECT status, note, strategy FROM puzzle_reports WHERE id = ?1').bind(id).first();
+  assert.deepEqual([row.status, row.note, row.strategy], ['repaired', 'We set your puzzle to Expert.', 'hand']);
+  const fb = await db.prepare('SELECT f.status FROM feedback f JOIN puzzle_reports p ON p.feedback_id = f.id WHERE p.id = ?1').bind(id).first();
+  assert.equal(fb.status, 'addressed', 'marked Addressed');
+  const mail = await db.prepare("SELECT r.kind, r.explain, r.note, r.link FROM feedback_replies r JOIN puzzle_reports p ON p.feedback_id = r.feedback_id WHERE p.id = ?1").bind(id).first();
+  assert.deepEqual([mail.kind, mail.explain, mail.note], ['problem_repaired', 'You asked for the level to be Expert.', 'We set your puzzle to Expert.']);
+  const got = (await call(`/v1/repaired/${mail.link.split('repaired=')[1]}`)).body;
+  assert.equal(got.puzzle.difficulty.id, 'hard', 'the link opens the fixed copy');
+
+  // Sealed: nothing readable passes through the public Action.
+  const key = (await call('/admin/v1/puzzle-reports/repair-key', { auth: owner })).body.key;
+  assert.equal((await call('/admin/v1/puzzle-reports/repair-key', { auth: owner })).body.key, key, 'one key, kept');
+  const renamed = JSON.parse(JSON.stringify(mine));
+  renamed.categories[1].name = 'Zanzibar Headings';
+  const sealed = await seal(key, [{ tracking: other.tracking, puzzle: renamed, found: 'You asked for a new heading.', note: 'We renamed the heading.' }, { tracking: 'PZ-NOTAREAL', puzzle: renamed, note: 'x' }]);
+  assert.ok(!/Zanzibar|renamed|heading/i.test(sealed + Buffer.from(sealed, 'base64').toString()), 'sealed text reads as noise');
+  assert.equal((await call('/admin/v1/puzzle-reports/hand-repair-sealed', { auth: owner, body: { sealed: 'bm9wZQ==' } })).status, 400, 'a broken seal is refused');
+  const r = (await call('/admin/v1/puzzle-reports/hand-repair-sealed', { auth: owner, body: { sealed } })).body;
+  assert.equal(r.repaired, 1);
+  assert.equal(r.emailed, 1);
+  assert.deepEqual(r.refused, [{ tracking: 'PZ-NOTAREAL', error: 'gone' }]);
+  const two = await db.prepare('SELECT status, repaired FROM puzzle_reports WHERE tracking = ?1').bind(other.tracking).first();
+  assert.equal(two.status, 'repaired');
+  assert.equal(JSON.parse(two.repaired).categories[1].name, 'Zanzibar Headings');
 });
