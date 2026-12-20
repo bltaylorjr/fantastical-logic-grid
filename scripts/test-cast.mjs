@@ -4,7 +4,7 @@
 import { THEMES } from '../engine/src/themes.js';
 import { TOPICS } from '../engine/src/topics.js';
 import { KNOWN_NAMES, genderOf } from '../web/js/gender.js';
-import { PERSONALITIES, CAST_NAMES, KOKORO_BUNDLED, KOKORO_STAND_IN, profileOf, personalityOf, sayingOf } from '../web/js/castbook.js';
+import { PERSONALITIES, CAST_NAMES, KOKORO_BUNDLED, KOKORO_STAND_IN, profileOf, personalityOf, sayingOf, cheerOf } from '../web/js/castbook.js';
 import { GEMINI_VOICES } from '../server/src/voices.js';
 import { VOICES as CHARACTER_VOICES } from '../server/src/characters.js';
 import { readFileSync } from 'node:fs';
@@ -77,7 +77,7 @@ const words = [...labels].filter((l) => /[a-z]{3}/i.test(l));
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 let lines = 0;
 for (const [id, p] of Object.entries(PERSONALITIES)) {
-  for (const kind of ['clue', 'nothing', 'hint', 'solve']) {
+  for (const kind of ['clue', 'nothing', 'hint', 'solve', 'story']) {
     assert(p[kind].length >= 2, `${id}: at least two ${kind} lines`);
     for (const line of p[kind]) {
       lines++;
@@ -89,6 +89,18 @@ for (const [id, p] of Object.entries(PERSONALITIES)) {
   }
 }
 assert(sayingOf('Clara', 'clue', 3) === sayingOf('clara', 'clue', 3), 'lines are steady for a name');
+// Cheers after a solve are always kind, and talk about the story's own event
+// (player reports PZ-5SDCRERH, PZ-WUA9H8AA: no "About time", "I suppose" or
+// "almost as good as me").
+for (const [id, p] of Object.entries(PERSONALITIES)) {
+  for (const line of [...p.solve, ...p.story]) assert(!/\b(about time|i suppose|not bad|almost as|i taught|hmph|um\b)/i.test(line), `${id} cheer is kind: ${line}`);
+  for (const line of p.story) assert(/\{[Pp]rize\}/.test(line), `${id} story cheer names the event: ${line}`);
+}
+{
+  const c = cheerOf('Lottie', 'the golden ticket', 1);
+  assert(/golden ticket/i.test(c) && !/[{}]/.test(c), `the cheer names the story's event: ${c}`);
+  assert(cheerOf('Lottie', '', 1) === sayingOf('Lottie', 'solve', 1), 'a puzzle with no event gets a plain cheer');
+}
 assert(personalityOf('Zoe Q') === personalityOf('Zoe Q'), 'typed names get a steady personality');
 
 // Characters made in the admin dashboard speak with server voices only if the
