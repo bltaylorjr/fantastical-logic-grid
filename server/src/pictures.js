@@ -25,6 +25,10 @@ export function wordless(prompt) {
     .replace(/\b(numbers?|letters?|words?|writing|captions?|price tags?|graffiti|headlines?)\b/gi, ' ')
     .replace(/\b(price |neon |road|roadside |street |shop |missing-person |survey |paw print )?(signs?|posters?|banners?|scoreboards?|results boards?|chalkboards?|blackboards?|billboards?|placards?|menus?|newspapers?|labels?|notebooks?|sketchbooks?|maps?)\b/gi,
       (all, kind, thing) => `blank ${kind && /neon/i.test(kind) ? 'glowing ' : ''}${thing}`)
+    // A named place makes the model paint its name on a sign, misspelled
+    // ("STATOW" for a station, player report PZ-9RCRCYYH): the place stays, its
+    // front is plain.
+    .replace(/\b((?:train |bus |gas |space |police |fire |weather )?(?:stations?|shops?|stores?|caf[eé]s?|bakery|bakeries|diners?|theaters?|theatres?|cinemas?|hotels?|schools?|museums?|library|libraries|banks?|post offices?|markets?|restaurants?|pharmacy|depots?))\b(?! with plain)/gi, '$1 with plain unlettered fronts')
     .replace(/\bblank\s+blank\b/gi, 'blank')
     .replace(/\s+([,.])/g, '$1').replace(/,(\s*,)+/g, ',').replace(/\b(and|with|of|in)\s*([,.])/gi, '$2').replace(/\s+/g, ' ').trim();
 }
