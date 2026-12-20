@@ -33,7 +33,7 @@ concurrency:
   group: wide-ebook
 jobs:
   build:
-    runs-on: ${{ fromJSON(vars.FLG_RUNNER || '"ubuntu-latest"') }}
+    runs-on: ${{ fromJSON('"ubuntu-latest"') }}
     timeout-minutes: 60
     env:
       VOLUME: ${{ inputs.volume }}
