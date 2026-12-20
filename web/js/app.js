@@ -2771,6 +2771,7 @@ function renderMedia() {
   $('#bubble').hidden = true;
   S.sceneUrl = null;
   S.portraitUrls = {};
+  $('#scene').classList.remove('is-painting');
   loadAiArt();
   loadCharacterArt();
   // Make the start of the story narration ahead of time so Read aloud plays at once.
@@ -2797,16 +2798,24 @@ async function loadAiArt() {
   const tag = document.createElement('span');
   tag.className = 'painting';
   tag.textContent = 'Painting the scene…';
+  // While the painting is made, the simple built-in picture sits softly
+  // blurred behind the note, so it reads as "on its way" rather than as the
+  // story's picture (player report WS-D8PB7HXE). If no painting comes, the
+  // built-in picture comes back into focus.
+  $('#scene').classList.add('is-painting');
   $('#scene').append(tag);
+  const settle = () => { if (S === game) $('#scene').classList.remove('is-painting'); };
   try {
     const blob = await ai.sceneImage(settings, p);
     if (S !== game) return;
     game.sceneUrl = URL.createObjectURL(blob);
     $('#scene').innerHTML = `<div class="ai-scene"><img src="${game.sceneUrl}" alt="">${sceneTitle()}</div>${GLINTS}`;
     game.sceneLayers = -1;
+    settle();
     updateProgress();
   } catch (e) {
     tag.remove();
+    settle();
     if (S === game) console.warn('AI picture not made:', e.message);
     return;
   }
