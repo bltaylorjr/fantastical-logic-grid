@@ -281,7 +281,7 @@ export const MORE = {
           { name: 'Tip Jar', text: 'Someone left a thank-you note and a surprise in the tip jar.', prize: 'the tip jar mystery' },
           { name: 'Comeback', text: 'A haircut went hilariously wrong and then was saved.', prize: 'the comeback crown' },
           { name: 'Prom', text: 'A client needs the perfect look for the prom tonight.', prize: 'the prom look' },
-          { name: 'Puppy', text: 'A tiny puppy wandered in and fell asleep in the waiting room.', prize: 'the puppy\'s thanks' },
+          { name: 'Puppy', text: 'A tiny puppy wandered in and fell asleep in the waiting room.', prize: 'the puppy\'s new friend' },
           { name: 'Rumor', text: 'A rumor in the waiting room turned out to be a surprise party plan.', prize: 'the party secret' },
           { name: 'Sash', text: 'The salon is naming its client of the year.', prize: 'the client of the year sash' },
         ],

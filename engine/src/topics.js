@@ -2449,7 +2449,7 @@ export const TOPICS = {
           { name: 'Empty', text: 'One serving bowl was scraped clean in the first ten minutes.', prize: 'the empty-dish honor' },
           { name: 'Card', text: 'A handwritten recipe card turned up with no name on it.', prize: 'the recipe card mystery' },
           { name: 'Pie', text: 'A mystery pie appeared on the dessert table that nobody admitted to baking.', prize: 'the mystery pie' },
-          { name: 'Hymn', text: 'Someone started a hymn during dessert, and the whole hall joined in.', prize: 'the song leader thanks' },
+          { name: 'Hymn', text: 'Someone started a hymn during dessert, and the whole hall joined in.', prize: 'the song leader\'s thanks' },
           { name: 'Seconds', text: 'The line for seconds stretched all the way to the door.', prize: 'the seconds champion' },
         ],
         mishaps: [
@@ -2598,7 +2598,7 @@ export const TOPICS = {
         ],
         incidents: [
           { name: 'Kite', text: 'A runaway kite got stuck in the tallest tree.', prize: 'the kite rescue medal' },
-          { name: 'Duckling', text: 'A lost duckling waddled away from its mother.', prize: 'the duckling\'s thanks' },
+          { name: 'Duckling', text: 'A lost duckling waddled away from its mother.', prize: 'the duckling\'s rescue' },
           { name: 'Blanket', text: 'The park ranger is judging the best picnic setup.', prize: 'the picnic blanket trophy' },
           { name: 'Ring', text: 'A wedding ring was lost in the grass and found again.', prize: 'the finder\'s reward' },
           { name: 'Litter', text: 'One picnicker picked up every scrap of litter on the lawn.', prize: 'the green thumb award' },
