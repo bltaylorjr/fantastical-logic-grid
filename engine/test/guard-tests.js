@@ -3,7 +3,7 @@
 //   node test/guard-tests.js          (add --quick for one seed per level)
 //
 // Each check that a guard catches a fault plants that fault first.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { ENGINE_GAMES } from '../src/games.js';
 import { TIER_ORDER } from '../src/tiers.js';
 import { verifyWith, buildVerified, storyProblems } from '../src/guard.js';
@@ -244,6 +244,13 @@ for (const id of Object.keys(ENGINE_GAMES)) {
   // Corrections from players: the first electric Christmas tree lights were
   // Edward Johnson's, Edison's business partner, not Edison's own (PZ-JVA3HSN5).
   check('facts: Edison is not credited with the first Christmas lights', !Object.values(STORY_FACTS).flat().some((x) => /Edison is credited/.test(x.text)));
+  // A puppy, a duckling or an island cannot say thank you (PZ-9HPE7WGW).
+  {
+    const src = readdirSync(new URL('../src/', import.meta.url)).filter((f) => f.endsWith('.js')).map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')).join('\n');
+    const odd = [...src.matchAll(/prize: '((?:[^'\\]|\\.)*)'/g)].map((m) => m[1].replace(/\\'/g, "'"))
+      .filter((p) => /\b(pupp(y|ies)|pups?|dogs?|cats?|kittens?|ducklings?|birds?|island|horses?|ponies|pony|lambs?|calf|foals?)'s? (thanks|thank-you)$/i.test(p) || /\b(leader|keeper|owner) thanks\b/.test(p));
+    check('stories: no animal or place gives thanks, and thanks reads right', odd.length === 0, odd.join('; '));
+  }
   // Matched to the puzzle: a puzzle with a category gets a fact about it when there is one.
   const f = factFor('holiday/newyear', { cats: ['noise', 'arrive'], labels: [], seed: 'x' });
   check('facts: a fact about the puzzle\'s own category is chosen', f && f.about.includes('noise'));

@@ -390,7 +390,7 @@ export const MORE = {
       ],
       incidents: [
         { name: 'Pancake Flip', text: 'One camper flipped a pancake higher than anyone thought possible.', prize: 'the golden spatula' },
-        { name: 'Lost Pup', text: 'A lost pup wandered from site to site until someone found its family.', prize: 'the puppy\'s thanks' },
+        { name: 'Lost Pup', text: 'A lost pup wandered from site to site until someone found its family.', prize: 'the lost pup\'s ride home' },
         { name: 'Tent Rescue', text: 'A tent blew away in the wind and was chased down just in time.', prize: 'the tent rescue medal' },
         { name: 'Firefly Count', text: 'The ranger wants to thank whoever counted the most fireflies.', prize: 'the firefly counter badge' },
       ],
