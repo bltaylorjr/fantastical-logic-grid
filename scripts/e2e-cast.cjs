@@ -91,7 +91,12 @@ const path = require('path');
   await page.waitForSelector('#solved:not([hidden])');
   const cheer = await page.textContent('#solved-cheer .cheer-words').catch(() => '');
   const winner = cast.find((c) => cheer.startsWith(`${c.who}:`));
-  assert(winner && PERSONALITIES[profileOf(winner.who).personality].solve.some((l) => cheer.includes(l)), `the winner cheers in their own words (${cheer})`);
+  // The cheer is kind and about the story's own event (PZ-5SDCRERH).
+  const prize = await page.evaluate(() => window.__flg.state.puzzle.story.prize || '');
+  const fill = (l) => l.replace(/\{Prize\}/g, prize.charAt(0).toUpperCase() + prize.slice(1)).replace(/\{prize\}/g, prize);
+  const own = PERSONALITIES[winner ? profileOf(winner.who).personality : 'cheerful'];
+  assert(winner && (prize ? own.story.map(fill) : own.solve).some((l) => cheer.includes(l)), `the winner cheers in their own words (${cheer})`);
+  assert(!prize || cheer.toLowerCase().includes(prize.toLowerCase()), `the cheer names the story's event (${prize})`);
 
   assert(errs.length === 0, `no page errors ${errs.join(' | ')}`);
   await b.close(); server.kill();

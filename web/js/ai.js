@@ -103,7 +103,9 @@ export function sceneImage(settings, puzzle) {
   const prompt = `Wide establishing shot of ${setting}.${about ? ` What is happening: ${about}` : ''} Show the place and mood, with any people as small whole figures in the middle distance, each drawn complete from head to feet, nobody cut off by the edge of the picture, and a clear open sky across the top.`;
   // v3: "no faces in close-up" made the model paint people without heads, so
   // pictures from v2 are painted again with the new words.
-  return cached(`${storyKey(puzzle)}|scene-v3`, () => serverPicture(prompt, 'scene'));
+  // v4: crowds came out with broken faces (PZ-GF9FZXH4); the server now asks
+  // for a few whole people, so scenes are painted again.
+  return cached(`${storyKey(puzzle)}|scene-v4`, () => serverPicture(prompt, 'scene'));
 }
 
 export function portraitImage(settings, puzzle, name) {

@@ -168,6 +168,21 @@ const inspect = () => {
       assert(!t.small.length, `${name}: every target in Settings is at least 44 px${t.small.length ? ` (${t.small.join(', ')})` : ''}`);
       await ctx.close();
     }
+    // Zoomed out below 100%, the thin lines between squares are still a whole
+    // screen pixel, so none fade away (player reports WS-PKM3P73Y, WS-D98NSFMF).
+    for (const dpr of [0.67, 1, 2]) {
+      const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: dpr });
+      const page = await ctx.newPage();
+      await page.addInitScript(() => localStorage.setItem('flg.settings', JSON.stringify({ introOffered: true, sound: false, coach: false })));
+      await page.goto('http://localhost:8131/');
+      await page.waitForSelector('#tier-choices input');
+      await page.click('#gen-btn');
+      await page.waitForSelector('#screen-play:not([hidden]) td.c', { timeout: 60000 });
+      await page.waitForTimeout(300);
+      const w = await page.evaluate(() => { const td = document.querySelector('td.c:not(.bB)'); return parseFloat(getComputedStyle(td).borderBottomWidth) * devicePixelRatio; });
+      assert(w >= 0.99, `at ${Math.round(dpr * 100)}% the lines between squares are at least one screen pixel (${w.toFixed(2)})`);
+      await ctx.close();
+    }
     assert(!errors.length, `no script errors${errors.length ? `: ${errors.join(' | ')}` : ''}`);
   } finally {
     await browser.close();

@@ -269,7 +269,7 @@ table.lg.fit th.rcat > .rcat-t { max-height: calc(var(--cell) * var(--n, 1) - 4p
 table.lg th.rowh { text-align: right; padding: 0 8px; white-space: nowrap; height: var(--cell); border-right: var(--cat-line) solid var(--rule); max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
 table.lg th.rowh.lastrow { border-bottom: var(--cat-line) solid var(--rule); }
 table.lg th.hl { background: var(--cross); font-weight: 700; }
-td.c { width: var(--cell); height: var(--cell); min-width: var(--cell); padding: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+td.c { width: var(--cell); height: var(--cell); min-width: var(--cell); padding: 0; border-right: var(--hair, 1px) solid var(--border); border-bottom: var(--hair, 1px) solid var(--border);
   background: var(--bg); text-align: center; vertical-align: middle; cursor: pointer; user-select: none; -webkit-user-select: none; position: relative; touch-action: manipulation; -webkit-touch-callout: none; }
 td.c.bR { border-right: var(--cat-line) solid var(--rule); }
 td.c.bB { border-bottom: var(--cat-line) solid var(--rule); }
