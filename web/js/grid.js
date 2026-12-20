@@ -74,8 +74,14 @@ export function createGrid(frame, puzzle, ix, handlers) {
     table.classList.toggle('fit', !!cell);
     if (cell) { table.style.setProperty('--cell', `${cell}px`); table.style.setProperty('--rowh-w', `${rowh}px`); }
   };
+  // Thin lines between squares are at least one screen pixel wide. Zoomed out
+  // below 100% a 1px line is less than a screen pixel, and some of them fade
+  // or vanish (player reports WS-PKM3P73Y, WS-D98NSFMF). Browsers round line
+  // widths to whole CSS pixels, so it is 2px there.
+  const hair = () => table.style.setProperty('--hair', `${Math.max(1, Math.ceil(1 / (window.devicePixelRatio || 1) - 0.01))}px`);
   function fit() {
     if (!frame.clientWidth || !table.isConnected) return;
+    hair();
     setFit(0);
     for (const n of ['--cell', '--rowh-w']) table.style.removeProperty(n);
     const avail = frame.clientWidth;
