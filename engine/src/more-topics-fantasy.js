@@ -213,7 +213,7 @@ export const MORE = {
         ],
         incidents: [
           { name: 'Sky Race', text: 'The great sky race ended in a blur, and the judges need to name a winner.', prize: 'the silver wings' },
-          { name: 'Falling Island', text: 'A small island began to sink, and one team kept it floating.', prize: 'the island\'s thanks' },
+          { name: 'Falling Island', text: 'A small island began to sink, and one team kept it floating.', prize: 'the islanders\' thanks' },
           { name: 'Golden Egg', text: 'A golden egg rolled out of a nest and was caught in midair.', prize: 'the golden egg' },
           { name: 'Lost Hatchling', text: 'A young winged hatchling went missing in the fog.', prize: 'the lost hatchling' },
           { name: 'Sky Lantern', text: 'The great sky lantern that guides travelers home was relit.', prize: 'the lantern keeper\'s badge' },

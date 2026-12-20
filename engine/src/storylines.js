@@ -522,7 +522,7 @@ export const STORYLINES = {
       { name: 'Wallet', text: 'Someone found a lost wallet on the sidewalk and turned it in.', prize: 'the good neighbor award' },
       { name: 'Raffle', text: 'A raffle ticket from one of the shops won the town\'s grand prize.', prize: 'the raffle prize' },
       { name: 'Parade', text: 'The mayor needs a helper to lead the Founders Day parade.', prize: 'the parade sash' },
-      { name: 'Puppy', text: 'A runaway puppy followed one neighbor all the way home.', prize: 'the puppy\'s thanks' },
+      { name: 'Puppy', text: 'A runaway puppy followed one neighbor all the way home.', prize: 'the puppy\'s new best friend' },
       { name: 'Clock', text: 'A mystery helper fixed the town\'s broken clock overnight.', prize: 'the key to the town' },
       { name: 'Headline', text: 'The town newspaper wants a photo of the busiest neighbor of the day.', prize: 'the front page' },
       { name: 'Coupon', text: 'Someone found the golden coupon hidden in a shop window.', prize: 'the golden coupon' },
