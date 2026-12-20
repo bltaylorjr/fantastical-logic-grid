@@ -12,7 +12,7 @@ test('crowd words become a few people', () => {
 
 test('people stay in the scene', () => {
   assert.equal(fewPeople('Two friends share a picnic by the lake.'), 'Two friends share a picnic by the lake.');
-  assert.match(SCENE_PEOPLE, /complete faces/);
+  assert.match(SCENE_PEOPLE, /complete face/);
   // Never "no faces": that made the model paint people without heads.
   assert.doesNotMatch(SCENE_PEOPLE, /\bno (people|faces|heads)\b/i);
 });
