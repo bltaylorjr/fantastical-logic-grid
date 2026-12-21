@@ -255,6 +255,17 @@ def step(args) -> dict:
         elif stepn is not None:
             say(f"The last session (step {stepn}) is already saved.")
     elif train in ("error", "cancelled"):
+        # Say why it stopped: the end of the session's log goes in the report,
+        # so a session that keeps failing can be fixed instead of retried.
+        try:
+            out = k.output("vox-train", work / "out")
+            logs = sorted(out.glob("*.log"))
+            if logs:
+                tail = logs[0].read_text(errors="replace")[-1500:]
+                report["error_log"] = tail
+                say("The end of the last session's log: " + tail[-400:].replace("\n", " ").strip())
+        except Exception as e:  # the log is a nice-to-have
+            say(f"The last session's log couldn't be read ({e}).")
         last = k.last_run("vox-train")
         if last and datetime.now(timezone.utc) - last < timedelta(hours=6):
             say(f"The last session ended: {train}. Trying again later.")
