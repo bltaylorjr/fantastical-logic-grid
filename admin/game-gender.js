@@ -111,6 +111,23 @@ export function setChosenGenders(characters = []) {
   chosen = new Map(characters.filter((c) => c && (c.gender === 'f' || c.gender === 'm')).map((c) => [String(c.name), c.gender === 'f' ? 'f' : 'm']));
 }
 
+// A list headed by a role that says who they are ("Daughter-in-law",
+// "Grandmothers", "Father", "Kings") gives its names that gender, so a
+// player's own puzzle shows the right faces without a guess from each name
+// (player report PZ-5XBWY5Z5). Names the puzzle's own characters set win.
+const FEMALE_ROLES = /\b(daughters?|mothers?|moms?|mums?|sisters?|wives|wife|lad(?:y|ies)|girls?|wom[ae]n|queens?|princess(?:es)?|aunts?|aunties?|nieces?|grandmas?|grandmothers?|grannies|granny|brides(?:maids?)?|girlfriends?|duchess(?:es)?|nuns?|actress(?:es)?|waitress(?:es)?|hostess(?:es)?|sorority|fiancees?|widows?)\b/i;
+const MALE_ROLES = /\b(sons?|fathers?|dads?|brothers?|husbands?|gentlem[ae]n|m[ae]n|boys?|kings?|princes?|uncles?|nephews?|grandpas?|grandfathers?|grooms(?:men|man)?|boyfriends?|dukes?|monks?|fraternity|fiances?|widowers?)\b/i;
+export function roleGenders(puzzle) {
+  const out = [];
+  for (const c of (puzzle && Array.isArray(puzzle.categories) ? puzzle.categories : [])) {
+    const name = String((c && c.name) || '');
+    const f = FEMALE_ROLES.test(name), m = MALE_ROLES.test(name);
+    if (f === m) continue; // neither, or both ("Moms and dads")
+    for (const it of (Array.isArray(c.items) ? c.items : [])) if (it && it.label) out.push({ name: String(it.label), gender: f ? 'f' : 'm' });
+  }
+  return out;
+}
+
 // 'f' or 'm', always the same for the same name.
 export function genderOf(name) {
   if (chosen.has(String(name || '').trim())) return chosen.get(String(name).trim()) === 'f' ? 'f' : 'm';

@@ -9,7 +9,7 @@
 import { CLOUD_URL } from './cloud-config.js';
 import * as store from './store.js';
 import { whileVisible } from './pace.js';
-import { setChosenGenders } from './gender.js';
+import { setChosenGenders, roleGenders } from './gender.js';
 
 const KEY = 'characters';
 const EVERY_MS = 10 * 60_000;
@@ -70,7 +70,7 @@ export function attach(puzzle, { cast = [], narrator = null } = {}) {
 }
 
 // Faces and voices follow the open puzzle's characters.
-export function useFor(puzzle) { setChosenGenders((puzzle && puzzle.characters) || []); }
+export function useFor(puzzle) { setChosenGenders([...roleGenders(puzzle), ...((puzzle && puzzle.characters) || [])]); }
 
 // ------------------------------------------------------------- suggestions
 async function sendSuggestion(form) {

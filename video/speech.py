@@ -100,6 +100,7 @@ SAY = [
     (r'(?<!\bthe )(?<!\bThe )(?<!\bfresh )(?<!\bsome )\bBasil\b', 'Bazzle'),
     (r'\bRollie\b', 'Rawlee'),
     (r'\bBea\b', 'Bee'),
+    (r'\bLevon\b', 'Lee-vohn'),
     (r'\bHmph\b', 'Hmm'),
     (r'\bHooray\b', 'Hurray'),
     # "read": "reed" (players read, read-only), except after is, was, been,
