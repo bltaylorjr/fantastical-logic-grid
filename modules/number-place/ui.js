@@ -1025,11 +1025,14 @@ function solved() {
   showSolved({ fresh: true, newBadges: after });
 }
 
+// The kind word that opens the solved card (guarded by scripts/test-kind-words.mjs).
+export const NP_PRAISE = ['Well done!', 'Nicely solved!', 'Great work!', 'Brilliant solving!', 'Every number in place!'];
+
 function showSolved({ fresh, newBadges = [] }) {
   const p = G.p;
   const box = $('#np-solved');
   const sr = G.styleResult || styleResult();
-  $('#np-solved-h').textContent = G.revealed ? 'The answer' : styled('rival') ? (sr.won ? 'You win!' : sr.tie ? 'A draw!' : 'The rival wins') : 'Solved!';
+  $('#np-solved-h').textContent = G.revealed ? 'The answer' : styled('rival') ? (sr.won ? 'You win!' : sr.tie ? 'A draw!' : 'Good game! The rival got there first') : 'Solved!';
   $('#np-ending').textContent = ''; // no story ending after a puzzle
   $('#np-ending').hidden = !$('#np-ending').textContent;
   if (G.revealed) $('#np-solved-text').textContent = 'Here is the whole answer. Watch the solution to see how each number follows from the last.';
@@ -1039,7 +1042,8 @@ function showSolved({ fresh, newBadges = [] }) {
     const record = !G.hints && G.ms < best && best !== Infinity;
     const par = PAR_MS[p.difficulty.id];
     const timeNote = styled('rival') ? '' : record ? ' A new best time!' : G.ms < par * 0.6 && !G.hints && styled('classic') ? ' That was quick: the next one will be a little tougher.' : '';
-    $('#np-solved-text').textContent = `${styleSolvedText()}${p.difficulty.name} solved in ${fmtTime(G.ms)}${G.hints ? ` with ${G.hints} hint${G.hints === 1 ? '' : 's'}` : ' with no hints'}${G.mistakes ? ` and ${G.mistakes} slip${G.mistakes === 1 ? '' : 's'}` : ''}.${timeNote}`;
+    const praise = styled('rival') ? '' : `${NP_PRAISE[[...String(p.fingerprint || G.ms)].reduce((a, ch) => a + ch.charCodeAt(0), 0) % NP_PRAISE.length]} `;
+    $('#np-solved-text').textContent = `${praise}${styleSolvedText()}${p.difficulty.name} solved in ${fmtTime(G.ms)}${G.hints ? ` with ${G.hints} hint${G.hints === 1 ? '' : 's'}` : ' with no hints'}${G.mistakes ? ` and ${G.mistakes} slip${G.mistakes === 1 ? '' : 's'}` : ''}.${timeNote}`;
   }
   $('#np-feel').hidden = G.revealed;
   showReview();

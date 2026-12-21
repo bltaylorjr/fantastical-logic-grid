@@ -722,9 +722,9 @@ function computerResult(save, box) {
   const r = vs.result, skill = cpu.skillOf(vs.skill).name;
   const line = save.revealed ? `You revealed the answer, so the computer (${skill}) wins this one.`
     : r.won ? `<b>You beat the computer (${skill})</b> by ${ui.fmtTime(vs.ms - r.raceMs)}! Your race time ${ui.fmtTime(r.raceMs)}, the computer's ${ui.fmtTime(vs.ms)}.`
-      : `<b>The computer (${skill}) won</b> by ${ui.fmtTime(r.raceMs - vs.ms)}. Your race time ${ui.fmtTime(r.raceMs)}, the computer's ${ui.fmtTime(vs.ms)}.`;
+      : `<b>Good race! The computer (${skill}) was ${ui.fmtTime(r.raceMs - vs.ms)} quicker this time.</b> Your race time ${ui.fmtTime(r.raceMs)}, the computer's ${ui.fmtTime(vs.ms)}. You solved it, and that counts.`;
   box.hidden = false;
   box.innerHTML = `<p>${line}</p><p class="muted">${esc(cpu.recordText())}</p><p><button class="btn small" type="button" data-compete="computer">Race the computer again</button></p>`;
-  $('#race-bar-text').textContent = save.revealed ? 'Race over: you revealed the answer.' : r.won ? 'Race over: you won!' : 'Race over: the computer won.';
+  $('#race-bar-text').textContent = save.revealed ? 'Race over: you revealed the answer.' : r.won ? 'Race over: you won!' : 'Race over: good race! The computer was quicker this time.';
 }
 

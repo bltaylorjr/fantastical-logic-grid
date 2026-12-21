@@ -2255,7 +2255,7 @@ async function renderChallenge(save) {
   if (!S || S.save !== save) return;
   const won = save.elapsedMs < c.theirMs;
   const r = c.result;
-  box.innerHTML = `<h3>${won ? 'You beat your friend\'s time!' : 'Your friend was quicker this time.'}</h3>
+  box.innerHTML = `<h3>${won ? 'You beat your friend\'s time!' : 'Nicely solved! Your friend was a little quicker this time.'}</h3>
     <p>Your time: <b>${fmtTime(save.elapsedMs)}</b>. Your friend's time: <b>${fmtTime(c.theirMs)}</b>.</p>
     ${r && r.plays > 1 ? `<p>${Number(r.beat) || 0} of ${Number(r.plays) || 0} players who took this challenge beat your friend's time.</p>` : ''}
     <p class="help">Press Challenge a friend to send this puzzle on with your own time.</p>`;

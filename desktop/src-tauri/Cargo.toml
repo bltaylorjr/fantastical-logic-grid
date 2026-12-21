@@ -1,6 +1,6 @@
 [package]
 name = "fantastical-logic-grid"
-version = "1.26.9"
+version = "1.26.11"
 description = "The Logic Grid"
 edition = "2021"
 

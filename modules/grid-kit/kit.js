@@ -34,6 +34,8 @@ export const fmtTime = (ms) => {
   const pad = (n) => String(n).padStart(2, '0');
   return h ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`;
 };
+// The kind word that opens every grid-kit game's solved card.
+export const SOLVE_PRAISE = ['Well done!', 'Nicely solved!', 'Great work!', 'Brilliant solving!', 'You cracked it!'];
 const bit = (d) => 1 << (d - 1);
 
 export function createGame(def) {
@@ -724,13 +726,20 @@ export function createGame(def) {
     showSolved({ fresh: true, newBadges: fresh });
   }
 
+  // A short, kind word of praise before the solve's facts (kind-words.js
+  // guards it in scripts/test-kind-words.mjs).
+  function praiseOf(seed) {
+    const n = [...String(seed)].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+    return SOLVE_PRAISE[n % SOLVE_PRAISE.length];
+  }
+
   function showSolved({ fresh, newBadges = [] }) {
     const box = $('solved');
     box.hidden = false;
     $('solved-h').textContent = G.revealed ? 'Here is the answer' : def.solvedTitle ? def.solvedTitle(G.p) : 'Solved!';
     $('ending').textContent = ''; // no story ending after a puzzle
     $('ending').hidden = !$('ending').textContent;
-    $('solved-text').textContent = G.revealed ? 'This one does not count as solved. The next one will.' : `${G.p.difficulty.name} in ${fmtTime(G.ms)}${G.hints ? ` with ${G.hints} hint${G.hints === 1 ? '' : 's'}` : ' with no hints'}${G.mistakes ? `, ${G.mistakes} mistake${G.mistakes === 1 ? '' : 's'}` : ''}.`;
+    $('solved-text').textContent = G.revealed ? 'Here is the whole answer. You\'ll get the next one!' : `${praiseOf(G.p.fingerprint || G.ms)} ${G.p.difficulty.name} in ${fmtTime(G.ms)}${G.hints ? ` with ${G.hints} hint${G.hints === 1 ? '' : 's'}` : ' with no hints'}${G.mistakes ? `, ${G.mistakes} mistake${G.mistakes === 1 ? '' : 's'}` : ''}.`;
     showReview();
     root.querySelector(`#${P}-solved .gk-feel`).hidden = G.revealed;
     $('share').hidden = G.revealed;
