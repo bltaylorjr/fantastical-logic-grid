@@ -103,6 +103,26 @@ export const HOUSE_TUNING = [
       "clueWeights": {}
     },
     "storyPrefs": {}
+  },
+  {
+    "from": "2026-12-22",
+    "reasons": [
+      "Daily Easy puzzles: a little tougher within the level (0.15 to 0.25), following what everyone's games taught the shared learning.",
+      "Daily puzzles use a few more \"Not a match\" clues (weight 1 to 1.15), because players rate puzzles with them higher."
+    ],
+    "daily": {
+      "effort": {
+        "basic": 0.15,
+        "easy": 0.25,
+        "medium": -0.15,
+        "hard": -0.15,
+        "expert": -0.05
+      },
+      "clueWeights": {
+        "not": 1.15
+      }
+    },
+    "storyPrefs": {}
   }
 ];
 
