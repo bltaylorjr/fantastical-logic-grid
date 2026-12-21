@@ -306,6 +306,8 @@ const SPOKEN = [
   [/(?<!\b(?:the|The|a|added|planted|fresh|some|with|of|Saint|St\.) )\bBasil\b/g, 'Bazzle'],
   // The name Bea is said "Bee", not "Bay-uh" (player report PZ-94C347EF).
   [/\bBea\b/g, 'Bee'],
+  // The name Levon is said "LEE-vohn" (player report PZ-QJ9EWZAF).
+  [/\bLevon\b/g, 'Lee-vohn'],
   [/\bHooray\b/g, 'Hurray'],
   [/\bhooray\b/g, 'hurray'],
   [/\(([^)]*)\)/g, ', $1,'],

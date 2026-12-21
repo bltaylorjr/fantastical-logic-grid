@@ -2,7 +2,7 @@
 // man, in every theme, topic and portrait style. Run: node scripts/test-gender.mjs
 import { THEMES } from '../engine/src/themes.js';
 import { TOPICS } from '../engine/src/topics.js';
-import { genderOf, KNOWN_NAMES, setChosenGenders } from '../web/js/gender.js';
+import { genderOf, KNOWN_NAMES, setChosenGenders, roleGenders } from '../web/js/gender.js';
 import { portrait, LOOKS, loadPortraits } from '../web/js/portraits.js';
 import { portraitSvg } from '../web/js/art.js';
 import * as dicebear from '../web/vendor/dicebear/dicebear.js';
@@ -71,4 +71,27 @@ if (!['f', 'm'].includes(genderOf('Zed')) || genderOf('Ada') !== 'f') { failed++
 else console.log('ok  a shared puzzle cannot put anything but f or m in a gender');
 setChosenGenders([]);
 console.log(failed ? `${failed} failed` : `ok  ${count} names across ${casts.length} casts: portraits and voices agree`);
+// A player's own puzzle whose list is headed by a role (PZ-5XBWY5Z5): the
+// daughters-in-law are women and the fathers-in-law men, whatever the names.
+{
+  const p = { categories: [
+    { name: 'Daughter-in-law', items: [{ label: 'Jennifer' }, { label: 'Lauren' }, { label: 'Cissy' }, { label: 'Robin' }] },
+    { name: 'Father-in-law', items: [{ label: 'Jerome' }, { label: 'Ashley' }, { label: 'Kim' }, { label: 'Mitch' }] },
+    { name: 'Gift', items: [{ label: 'Belt' }, { label: 'Wallet' }, { label: 'Shirt' }, { label: 'Tools' }] },
+    { name: 'Moms and dads', items: [{ label: 'Pat' }, { label: 'Sam' }, { label: 'Jo' }, { label: 'Lee' }] },
+  ] };
+  setChosenGenders([...roleGenders(p), { name: 'Robin', gender: 'm' }]);
+  for (const n of ['Jennifer', 'Lauren', 'Cissy']) assert(genderOf(n) === 'f', `${n}, a daughter-in-law, is a woman`);
+  for (const n of ['Jerome', 'Ashley', 'Kim', 'Mitch']) assert(genderOf(n) === 'm', `${n}, a father-in-law, is a man`);
+  assert(genderOf('Robin') === 'm', 'a gender the puzzle\'s own characters set wins over the role');
+  assert(!roleGenders(p).some((c) => ['Belt', 'Pat'].includes(c.name)), 'lists that are not people, or mixed roles, are left alone');
+  for (const name of ['Grandmothers', 'Ladies', 'Queen', 'Sisters', 'Brides']) assert(roleGenders({ categories: [{ name, items: [{ label: 'X' }] }] })[0]?.gender === 'f', `"${name}" is a women's role`);
+  for (const name of ['Grandfathers', 'Gentlemen', 'King', 'Brothers', 'Husband']) assert(roleGenders({ categories: [{ name, items: [{ label: 'X' }] }] })[0]?.gender === 'm', `"${name}" is a men's role`);
+  for (const name of ['Manager', 'Mansion', 'Sonnet', 'Snowman', 'Person', 'Character', 'Hero']) assert(!roleGenders({ categories: [{ name, items: [{ label: 'X' }] }] }).length, `"${name}" says nothing about gender`);
+  // Built-in lists headed by a role name (science heroes are women and men) keep their own genders.
+  const built = [...THEMES.flatMap((t) => t.categories || []), ...Object.values(TOPICS).flat().flatMap((t) => t.categories || [])];
+  for (const c of built) assert(!roleGenders({ categories: [{ name: c.name, items: [{ label: 'X' }] }] }).length, `built-in list "${c.name}" is not read as a role`);
+  setChosenGenders([]);
+}
+
 process.exitCode = failed ? 1 : 0;
