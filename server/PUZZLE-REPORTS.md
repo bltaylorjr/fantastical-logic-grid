@@ -191,6 +191,35 @@ It also runs by hand (Actions > Report fixes > Run workflow) with tracking
 ids and a note, for a fix made some other way. A report already done is left
 alone.
 
+## Hand repairs: a change the player asked for
+
+Some reports ask for a change to a sound puzzle that the doctor cannot make by
+itself, mostly on players' own puzzles: a different level, other headings, a
+story line added or taken out, a reworded item, or the right faces for the
+characters (a `characters` list with `gender`). The team, or the doctor's
+daily code-fix task, edits a copy of the reported puzzle and sends it back.
+The Worker checks it like a shared puzzle, keeps it 30 days under a private
+link, marks the report **Repaired** (strategy "Fixed by hand") and its problem
+**Addressed** with the note, and emails the player who asked the usual
+"We fixed the puzzle you reported" email with **What we found** (what they
+asked for) and **What we did**, both in everyday words.
+
+Two ways to send one:
+
+- **Admin app.** Error tracking > the report > **Download the reported
+  puzzle**, open it in the game, change it, save it to a file, then **Send a
+  fixed copy** and pick that file.
+- **Sealed, from a session.** The puzzle is the player's own writing and this
+  repository is public, so it never passes through GitHub readable. The
+  encrypted Daily player report run gives `repairKey` (the server's public
+  repair key, `GET /admin/v1/puzzle-reports/repair-key`) and the reported
+  puzzles for no-fault reports. Write `repairs.json` (`{"repairs":[{"tracking",
+  "puzzle","found","note"}]}`, up to 10) outside the repo, run
+  `node scripts/hand-repair.mjs seal KEY < repairs.json`, and run the
+  **Hand repair** Action with the sealed text. Only the Worker holds the
+  private half of the key (table `repair_keys`). The log shows counts and
+  tracking ids only.
+
 ## Learning: self-diagnosis and self-repair
 
 `fault_patterns` keeps one row per kind of fault: for puzzles, fault +

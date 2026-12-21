@@ -182,10 +182,15 @@ def main():
         waiting = []
         for status in ('needs_fix', 'page', 'manual', 'no_fault'):
             waiting += get(f'/admin/v1/error-tracking?status={status}').get('reports', [])
-        # The puzzles themselves for the ones the puzzle maker gets wrong, to reproduce them.
-        for r in [w for w in waiting if w.get('status') == 'needs_fix' and w.get('hasPuzzle')][:10]:
+        # The puzzles themselves: the ones the puzzle maker gets wrong, to
+        # reproduce them, then the sound ones a player asked to change (a
+        # hand repair, scripts/hand-repair.mjs, sealed with the repair key).
+        ask = [w for w in waiting if w.get('status') == 'needs_fix' and w.get('hasPuzzle')][:10]
+        ask += [w for w in waiting if w.get('status') == 'no_fault' and w.get('hasPuzzle')][:10]
+        for r in ask:
             r['puzzle'] = get(f'/admin/v1/puzzle-reports/{int(r["id"])}/puzzle').get('save', {}).get('puzzle')
-        print_encrypted({'errors': errors, 'problems': problems, 'ideas': ideas, 'waiting': waiting})
+        repair_key = get('/admin/v1/puzzle-reports/repair-key').get('key')
+        print_encrypted({'errors': errors, 'problems': problems, 'ideas': ideas, 'waiting': waiting, 'repairKey': repair_key})
 
     since_day = (datetime.now(timezone.utc) - timedelta(days=1)).strftime('%Y-%m-%d')
     since_ms = time.time() * 1000 - DAY_MS - 3600_000  # a little overlap with yesterday's run

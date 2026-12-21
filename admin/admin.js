@@ -734,7 +734,7 @@ document.addEventListener('click', async (e) => {
 // the puzzle doctor has learned (server/src/puzzle-reports.js).
 const FAULT_NAMES = { false_clue: 'A clue was not true', not_unique: 'More than one answer', contradiction: 'Clues disagreed', wrong_answer: 'Checked against the wrong answer',
   answer_key: 'Wrong answer key', solution: 'Mixed-up answer', blank_clue: 'Blank clue', blank_label: 'Blank name', question: 'Question answer missing', unreadable: 'Damaged puzzle', display: 'Display problem', page_issue: 'Web page issue' };
-const STRATEGY_NAMES = { 'same-settings': 'Same story, rebuilt', 'same-theme': 'Same theme, rebuilt', 'all-options': 'All settings, rebuilt', 'new-seed': 'New story, same theme' };
+const STRATEGY_NAMES = { 'same-settings': 'Same story, rebuilt', 'same-theme': 'Same theme, rebuilt', 'all-options': 'All settings, rebuilt', 'new-seed': 'New story, same theme', hand: 'Fixed by hand' };
 let etMore = null;
 let etLogMore = null;
 // The errors database (error_log): every step of every report.
@@ -831,6 +831,7 @@ async function etOpen(id) {
     ${storyHtml(r.story, 'Storyline as reported')}${storyHtml(r.repairedStory, 'Storyline as repaired')}
     <div class="row">${r.hasPuzzle ? `<button class="btn small" type="button" data-report-file="${Number(r.id)}" data-tracking="${esc(r.tracking)}">Download the reported puzzle</button>` : ''}
       ${['needs_fix', 'no_fault'].includes(r.status) && r.hasPuzzle && can('admin') ? `<button class="btn small" type="button" data-report-retry="${Number(r.id)}">Check again</button>` : ''}
+      ${['needs_fix', 'no_fault', 'manual'].includes(r.status) && r.category === 'puzzle' && r.hasPuzzle ? `<button class="btn small" type="button" data-et-fixed="${Number(r.id)}">Send a fixed copy</button>` : ''}
       ${['needs_fix', 'no_fault', 'manual', 'page'].includes(r.status) ? `<button class="btn small primary" type="button" data-et-done="${Number(r.id)}">Mark done with a note</button>` : ''}</div>`;
   panel.hidden = false;
   panel.scrollIntoView({ block: 'start' });
@@ -868,6 +869,28 @@ document.addEventListener('click', async (e) => {
     $('#et-rows').insertAdjacentHTML('beforeend', d.reports.map(etRowHtml).join(''));
     etMore = d.more;
     if (!etMore) $('#et-more').remove();
+    return;
+  }
+  // A hand repair: the player asked for a change the doctor cannot make (a
+  // level, headers, a story line, the right faces). Download the puzzle, change
+  // it in the game and save it to a file, then send that file here: the player
+  // gets the fixed copy by email, like an automatic repair.
+  const fixed = e.target.closest('[data-et-fixed]');
+  if (fixed) {
+    const pick = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json' });
+    pick.onchange = async () => {
+      const file = pick.files && pick.files[0];
+      if (!file) return;
+      let puzzle;
+      try { const data = JSON.parse(await file.text()); puzzle = (data && data.save && data.save.puzzle) || (data && data.puzzle) || data; } catch { puzzle = null; }
+      if (!puzzle || !Array.isArray(puzzle.categories)) { toast('That file is not a puzzle file saved from the game.'); return; }
+      const v = await ask({ title: 'Send a fixed copy', text: `Fixed puzzle: ${esc(String(puzzle.title || file.name))}. The player who asked is emailed a link that adds it to their Saved puzzles. Use plain, everyday words: the player reads both.`, ok: 'Send',
+        fields: [{ name: 'found', label: 'What the player asked for', type: 'textarea' }, { name: 'note', label: 'What we changed', type: 'textarea' }],
+        check: (x) => (x.note.trim() ? plainWords(x.note) : 'Write what was changed.') });
+      if (!v) return;
+      if (await act(fixed, () => api(`puzzle-reports/${Number(fixed.dataset.etFixed)}/hand-repair`, { method: 'POST', body: { puzzle, found: v.found.trim(), note: v.note.trim() } }), 'Fixed copy saved and sent.')) show('errortracking', { keepFocus: true });
+    };
+    pick.click();
     return;
   }
   const done = e.target.closest('[data-et-done]');
