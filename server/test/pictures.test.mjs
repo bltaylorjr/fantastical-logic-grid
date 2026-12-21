@@ -32,5 +32,12 @@ test('scenes ask for few, whole, distant people', async () => {
 test('devices repaint scenes made with the old crowd wording', async () => {
   const { readFileSync } = await import('node:fs');
   const ai = readFileSync(new URL('../../web/js/ai.js', import.meta.url), 'utf8');
-  assert.match(ai, /\|scene-v4`/);
+  assert.match(ai, /\|scene-v5`/);
+});
+
+test('named places get plain fronts, so no misspelled sign is painted', () => {
+  const out = wordless('Elves run past the train station and the bakery.');
+  assert.match(out, /train station with plain unlettered fronts/);
+  assert.match(out, /bakery with plain unlettered fronts/);
+  assert.equal(wordless(out), out, 'running it twice changes nothing');
 });
