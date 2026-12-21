@@ -108,7 +108,7 @@ const shots = process.env.NP_SHOTS;
     g = await G();
     assert(g.solved, 'a Rival Grid game plays to the end');
     assert(g.owner.filter((o) => o === 1).length + g.owner.filter((o) => o === 2).length === g.p.givens.filter((d) => !d).length, 'every open cell went to you or the rival');
-    assert(/You win|draw|rival wins/i.test(await page.textContent('#np-solved-h')), 'the end says who won');
+    assert(/You win|draw|rival got there first/i.test(await page.textContent('#np-solved-h')), 'the end says who won');
     assert(/claimed/.test(await page.textContent('#np-solved-text')), 'the end gives the score');
 
     // ---- Chain Reaction ----

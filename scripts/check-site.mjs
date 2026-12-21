@@ -138,6 +138,7 @@ for (const bot of ['*', 'googlebot', 'bingbot']) if (groups.some((g) => g.block 
 
 // Links to other websites (nightly only).
 if (external) {
+  const BOT_WALLS = /(^|\.)(amazon\.[a-z.]+|reddit\.com|redditinc\.com)$/i;
   const check = async (href) => {
     for (let i = 0; i < 2; i++) {
       try {
@@ -145,6 +146,10 @@ if (external) {
         let r = await fetch(href, { ...opts, method: 'HEAD' });
         if (r.status === 405 || r.status === 403 || r.status === 501) r = await fetch(href, { ...opts, method: 'GET' });
         if (r.status < 400 || r.status === 429) return null;
+        // Amazon and Reddit turn away every automated visitor from a cloud
+        // server (403/503) though the page is fine for people; a 404 there
+        // is still reported.
+        if ((r.status === 403 || r.status === 503) && BOT_WALLS.test(new URL(href).hostname)) return null;
         if (i === 1) return `answers ${r.status}`;
       } catch (e) { if (i === 1) return e.cause?.code || e.name; }
       await new Promise((r) => setTimeout(r, 3000));
