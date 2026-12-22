@@ -58,7 +58,7 @@ import * as licenseDownload from './license-download.js';
 import { addCloseButtons, closeDialog } from './dialog-close.js';
 import * as games from './games.js';
 import * as portalAds from './portal-ads.js';
-import { knownMode, modeName, tableSvg, labSize, labRecord, labTuningFor, labNext } from './lab.js';
+import { knownMode, modeName, tableSvg, seatKeySvg, labSize, labRecord, labTuningFor, labNext } from './lab.js';
 
 addCloseButtons();
 
@@ -1211,6 +1211,8 @@ function openGame(save, { fresh = false } = {}) {
   $('#p-meta').innerHTML = [...(save.daily ? [`Daily puzzle · ${daily.longDate(save.daily)}`] : []), ...(save.editionLabel ? [save.editionLabel] : []), puzzle.difficulty.name, puzzle.theme.name, ...(puzzle.topic && puzzle.topic.id !== 'any' ? [puzzle.topic.name] : []), `${K} categories × ${N} items`, `${puzzle.clues.length} clues`].map((t) => `<span class="pill">${esc(t)}</span>`).join('');
   const paras = puzzle.story.paragraphs;
   $('#p-story').innerHTML = paras.map((p, i) => `<p${i === paras.length - 1 ? ' class="goal"' : ''}>${esc(p)}</p>`).join('');
+  // A Seating Plan shows its picture key with the story: where each seat is.
+  $('#p-story').insertAdjacentHTML('beforeend', seatKeySvg(puzzle));
   characters.useFor(puzzle);
   const teller = narratorOf(puzzle);
   $('#told-by').hidden = !teller;

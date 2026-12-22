@@ -50,6 +50,36 @@ export function tableSvg(puzzle) {
     + `<figcaption class="help">${esc(seatCat.name)}s numbered clockwise. Each guest's left is the next ${esc(seatCat.name.toLowerCase())} clockwise.</figcaption></figure>`;
 }
 
+// The picture key shown with a Seating Plan while it is played (player report
+// PZ-AKZ2UF68: the words alone were hard to follow): the empty round table
+// with its seats numbered clockwise from the top, an arrow for clockwise, and
+// what "on the left" and "directly across" mean, drawn from Seat 1.
+export function seatKeySvg(puzzle) {
+  if (!puzzle || puzzle.mode !== 'seating' || !puzzle.table) return '';
+  const seatCat = puzzle.categories.find((c) => c.id === puzzle.table.category);
+  if (!seatCat) return '';
+  const N = seatCat.items.length;
+  const seat = seatCat.name.toLowerCase();
+  const W = 300, cx = W / 2, cy = W / 2 + 6, R = 62, r = R + 30;
+  const at = (i, d) => { const a = -Math.PI / 2 + (2 * Math.PI * i) / N; return [cx + Math.cos(a) * d, cy + Math.sin(a) * d]; };
+  const f = (v) => v.toFixed(1);
+  const seats = seatCat.items.map((it, i) => {
+    const [x, y] = at(i, r);
+    return `<circle cx="${f(x)}" cy="${f(y)}" r="17" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="${i === 0 ? 2.5 : 1.5}"/><text x="${f(x)}" y="${f(y + 5)}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${i + 1}</text>`;
+  }).join('');
+  // Clockwise arrow just inside the table edge, from the top towards seat 2.
+  const [ax, ay] = at(0.15, R - 12), [bx, by] = at(0.85, R - 12);
+  const clock = `<path d="M${f(ax)} ${f(ay)} A${R - 12} ${R - 12} 0 0 1 ${f(bx)} ${f(by)}" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#sk-arrow)"/>`;
+  const across = N % 2 === 0 ? (() => { const [x1, y1] = at(0, r - 18), [x2, y2] = at(N / 2, r - 18); return `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>`; })() : '';
+  const label = `Picture key: ${N} ${seat}s around a round table, numbered 1 to ${N} clockwise from the top. The ${seat} on the left of ${seatCat.items[0].label} is ${seatCat.items[1].label}.${N % 2 === 0 ? ` Directly across from ${seatCat.items[0].label} is ${seatCat.items[N / 2].label}.` : ''}`;
+  const lines = [`${esc(seatCat.name)}s go clockwise: 1, 2, 3 and on round to ${N}, and ${N} is next to 1.`,
+    `Everyone faces the middle, so a guest's left is the next ${esc(seat)} clockwise: the left of ${esc(seatCat.items[0].label)} is ${esc(seatCat.items[1].label)}.`,
+    ...(N % 2 === 0 ? [`"Directly across" is halfway round (the dashed line): ${esc(seatCat.items[0].label)} is across from ${esc(seatCat.items[N / 2].label)}.`] : [])];
+  return `<figure class="seat-key"><svg viewBox="0 0 ${W} ${W + 12}" role="img" aria-label="${esc(label)}"><defs><marker id="sk-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`
+    + `<circle cx="${cx}" cy="${cy}" r="${R}" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2"/>${across}${clock}${seats}</svg>`
+    + `<figcaption><b>Picture key</b><ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul></figcaption></figure>`;
+}
+
 // The grid size a puzzle style uses at a difficulty: [categories, items].
 export const labSize = (mode, tier) => (LAB_SIZES[mode] && LAB_SIZES[mode][tier]) || null;
 
