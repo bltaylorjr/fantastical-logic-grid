@@ -1263,3 +1263,10 @@ html[data-portal] [data-cmd=account], html[data-portal] [data-cmd=site], html[da
 html[data-portal] [data-cmd=mail], html[data-portal] #support-link, html[data-portal] #support-ask,
 html[data-portal] #supporters-go, html[data-portal] #challenge-btn, html[data-portal] #share-result,
 html[data-portal] #mail-invite, html[data-portal] #daily-email-signin { display: none !important; }
+
+/* Seating Plan picture key with the story (web/js/lab.js seatKeySvg). */
+.seat-key { margin: 12px auto 4px; max-width: 520px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: center; color: var(--text); }
+.seat-key svg { width: min(220px, 70vw); height: auto; flex: none; }
+.seat-key figcaption { flex: 1 1 220px; font-size: .95em; }
+.seat-key figcaption ul { margin: 4px 0 0; padding-left: 1.1em; }
+.seat-key figcaption li { margin: 2px 0; }

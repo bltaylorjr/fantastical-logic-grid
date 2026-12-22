@@ -36,7 +36,7 @@ const dir = process.env.FLG_E2E_DIR || path.join(__dirname, '..', 'dist', 'web')
     }
   });
   const meta = (key) => page.evaluate(async (k) => (await import('./js/store.js')).getMeta(k, null), key);
-  const play = async (mode, tier, theme, { beats = true } = {}) => {
+  const play = async (mode, tier, theme, { beats = true, beforeSolve = null } = {}) => {
     await page.check(`input[name=puzzle-mode][value=${mode}]`, { force: true });
     await page.check(`input[name=tier][value=${tier}]`, { force: true });
     await page.check(`input[name=theme][value=${theme}]`, { force: true });
@@ -52,6 +52,8 @@ const dir = process.env.FLG_E2E_DIR || path.join(__dirname, '..', 'dist', 'web')
     assert(pills.includes(mode === 'timeline' ? 'Timeline Case' : 'Seating Plan'), `${mode}: the puzzle's details name its style (${pills.join(', ')})`);
     assert(p.mode === mode, `${mode}: a ${tier} ${mode} puzzle (${p.clues.length} clues: ${[...new Set(p.types)].join(', ')})`);
     assert(p.theme === theme, `${mode}: set in the chosen theme (${p.theme}, "${p.title}", cast: ${p.cast}s)`);
+    if (mode !== 'seating') assert(!(await page.locator('#p-story .seat-key').count()), `${mode}: no seating picture key`);
+    if (beforeSolve) await beforeSolve();
     await page.click('[data-act=hint]');
     await page.waitForSelector('#hintbox:not([hidden])', { timeout: 30000 });
     const hint = (await page.textContent('#hintbox')).replace(/\s+/g, ' ').trim();
@@ -97,7 +99,15 @@ const dir = process.env.FLG_E2E_DIR || path.join(__dirname, '..', 'dist', 'web')
     assert(await page.isChecked('input[name=puzzle-mode][value=timeline]'), 'the picked style is remembered');
     const race = await page.evaluate(() => window.__flg.raceOptions());
     assert(!race.mode && race.categories, 'a race is always a Classic puzzle');
-    await play('seating', 'easy', 'scifi');
+    await play('seating', 'easy', 'scifi', { beforeSolve: async () => {
+      // The picture key (PZ-AKZ2UF68): the empty table, seats numbered clockwise, with left and across explained.
+      const key = page.locator('#p-story .seat-key');
+      assert(await key.count() === 1 && await key.isVisible(), 'seating: the picture key shows with the story while playing');
+      const seats = await page.evaluate(() => window.__flg.state.puzzle.table.seats);
+      assert(await key.locator('svg text').count() === seats, 'seating: the key numbers every seat');
+      assert(/clockwise/.test(await key.textContent()) && /left/.test(await key.textContent()), 'seating: the key says which way is clockwise and which way is left');
+      assert(/Picture key/.test(await key.locator('svg').getAttribute('aria-label')), 'seating: the key picture has a text description');
+    } });
     assert(await page.locator('#mode-table svg circle').count() >= 6, 'seating: the round table is drawn on the solved panel');
     // The story moments' own switch (director.js): ?beats=0 turns them off on this device. Old ?lab=1 links still open normally.
     await page.goto(`http://localhost:${PORT}/?beats=0&lab=1`);
