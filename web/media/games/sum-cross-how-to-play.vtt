@@ -111,151 +111,147 @@ Not sure where to start? Hint begins with a
 gentle nudge.
 
 24
-00:01:55.380 --> 00:02:01.447
-First: 24 in 3 cells can only be 7 + 8 + 9
-here,
+00:01:55.380 --> 00:02:05.684
+First: 29 in 5 cells can only be 2 + 5 + 6 + 7
++ 9, or 2 + 4 + 6 + 8 + 9,
 
 25
-00:02:01.467 --> 00:02:09.226
-so the 24 down at row 1, column 3 has no 1, 2,
-3, 4, 5 or 6.
+00:02:05.704 --> 00:02:15.754
+or 2 + 3 + 7 + 8 + 9 here, so the 29 down at
+row 1, column 4 has no 1.
 
 26
-00:02:10.276 --> 00:02:12.943
+00:02:16.804 --> 00:02:19.471
 Ask again, and it shows where to look.
 
 27
-00:02:13.293 --> 00:02:15.555
-Look at row 3, column 2.
+00:02:19.821 --> 00:02:22.190
+Look at row 6, column 5.
 
 28
-00:02:16.605 --> 00:02:20.275
+00:02:23.240 --> 00:02:26.910
 Once more, and it explains why, in plain
 words.
 
 29
-00:02:20.625 --> 00:02:27.762
-The 23 across at row 3, column 1 needs a 6 (it
-can only be 6 + 8 + 9),
+00:02:27.260 --> 00:02:33.297
+The 4 across at row 6, column 3 needs a 1 (it
+can only be 1 + 3),
 
 30
-00:02:27.782 --> 00:02:34.066
-and row 3, column 2 is the only cell in it
+00:02:33.317 --> 00:02:39.058
+and row 6, column 5 is the only cell in it
 that can take it.
 
 31
-00:02:34.416 --> 00:02:38.278
+00:02:39.408 --> 00:02:43.270
 Then make the move yourself, or let the hint
 fill it in.
 
 32
-00:02:39.328 --> 00:02:42.735
+00:02:44.320 --> 00:02:47.727
 That's the whole game: find the move the rules
 force,
 
 33
-00:02:42.755 --> 00:02:45.686
+00:02:47.747 --> 00:02:50.678
 make it, and look again. No guessing, ever.
 
 34
-00:02:46.736 --> 00:02:48.102
+00:02:51.728 --> 00:02:53.094
 The next step.
 
 35
-00:02:48.452 --> 00:02:54.466
-The 15 down at row 2, column 2 needs a 9 (it
-can only be 6 + 9),
+00:02:53.444 --> 00:03:01.310
+The 12 down at row 2, column 5 needs a 2 (it
+can only be 1 + 2 + 4 + 5,
 
 36
-00:02:54.486 --> 00:03:00.293
-and row 4, column 2 is the only cell in it
-that can take it.
+00:03:01.330 --> 00:03:10.255
+or 1 + 2 + 3 + 6), and row 5, column 5 is the
+only cell in it that can take it.
 
 37
-00:03:01.343 --> 00:03:02.645
+00:03:11.305 --> 00:03:12.607
 And the next.
 
 38
-00:03:02.995 --> 00:03:09.452
-Row 4, column 6 can only be 5: it has to fit
-the 7 down at row 3,
+00:03:12.957 --> 00:03:19.016
+The 4 across at row 6, column 3 needs a 3 (it
+can only be 1 + 3),
 
 39
-00:03:09.472 --> 00:03:14.035
-column 6 and the 35 across at row 4, column 1,
+00:03:19.036 --> 00:03:24.798
+and row 6, column 4 is the only cell in it
+that can take it.
 
 40
-00:03:14.055 --> 00:03:19.187
-and every other number is used or does not add
-up.
-
-41
-00:03:20.237 --> 00:03:25.294
+00:03:25.848 --> 00:03:30.905
 Undo and Redo take back any move. Erase clears
 the cell you are on.
 
-42
-00:03:26.344 --> 00:03:29.502
+41
+00:03:31.955 --> 00:03:35.113
 Notes lets you pencil in what a cell could be.
 
-43
-00:03:29.852 --> 00:03:34.074
+42
+00:03:35.463 --> 00:03:39.685
 Fill notes writes in every number each empty
 cell could still be,
 
-44
-00:03:34.094 --> 00:03:36.594
+43
+00:03:39.705 --> 00:03:42.205
 so you can cross them off as you go.
 
-45
-00:03:37.644 --> 00:03:43.490
+44
+00:03:43.255 --> 00:03:49.101
 Check finds any mistakes and marks them in
 red. Or switch on Show mistakes as I play.
 
-46
-00:03:44.540 --> 00:03:47.570
+45
+00:03:50.151 --> 00:03:53.181
 Rules and keys keeps the rules close by.
 
-47
-00:03:47.920 --> 00:03:52.337
+46
+00:03:53.531 --> 00:03:57.947
 Print the puzzle, save it to a file, or start
 a new one from here too.
 
-48
-00:03:53.387 --> 00:03:56.801
+47
+00:03:58.997 --> 00:04:02.411
 Keep going the same way until the puzzle is
 done.
 
-49
-00:03:57.151 --> 00:04:00.700
+48
+00:04:02.761 --> 00:04:06.310
 Solved! Rate the puzzle, and tell the game how
 it felt.
 
-50
-00:04:00.720 --> 00:04:03.530
+49
+00:04:06.330 --> 00:04:09.141
 Your answer tunes the next puzzle to you.
 
-51
-00:04:04.580 --> 00:04:08.783
+50
+00:04:10.191 --> 00:04:14.394
 Watch the solution replays the logic, one step
 at a time.
 
-52
-00:04:09.133 --> 00:04:14.553
+51
+00:04:14.744 --> 00:04:20.163
 Next puzzle is always a new one. Share my
 result sends your time to friends.
 
-53
-00:04:15.603 --> 00:04:19.327
+52
+00:04:21.213 --> 00:04:24.937
 Back on the setup page, your puzzles save as
 you play,
 
-54
-00:04:19.347 --> 00:04:22.963
+53
+00:04:24.957 --> 00:04:28.574
 and Stats and badges keeps your times and
 rewards.
 
-55
-00:04:24.013 --> 00:04:27.790
+54
+00:04:29.624 --> 00:04:33.401
 Play Sum Cross free, at thelogicgrid.com.
 

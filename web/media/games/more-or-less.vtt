@@ -25,20 +25,25 @@ Every step has a reason, and Hint explains it
 in plain words.
 
 6
-00:00:26.864 --> 00:00:30.427
-In row 3, 1 can only go in column 1.
+00:00:26.864 --> 00:00:29.475
+Row 1, column 3 can only be 2:
 
 7
-00:00:31.477 --> 00:00:35.382
+00:00:29.495 --> 00:00:36.486
+every other number is already in its row or
+column, or does not fit the signs.
+
+8
+00:00:37.536 --> 00:00:41.441
 Each move follows from the last. No guessing,
 ever.
 
-8
-00:00:36.432 --> 00:00:41.638
+9
+00:00:42.491 --> 00:00:47.697
 Solved. One answer, reached by logic alone,
 and a new puzzle every time.
 
-9
-00:00:42.688 --> 00:00:46.422
+10
+00:00:48.747 --> 00:00:52.481
 Play More or Less free, at thelogicgrid.com.
 

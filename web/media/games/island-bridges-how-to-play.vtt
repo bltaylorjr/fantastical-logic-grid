@@ -120,144 +120,130 @@ Not sure where to start? Hint begins with a
 gentle nudge.
 
 26
-00:02:00.829 --> 00:02:03.945
-Look at the 4 at row 1, column 2.
+00:02:00.829 --> 00:02:04.009
+Look at the 1 at row 2, column 7.
 
 27
-00:02:04.995 --> 00:02:07.662
+00:02:05.059 --> 00:02:07.726
 Ask again, and it shows where to look.
 
 28
-00:02:08.012 --> 00:02:10.765
-There are 2 places that need a bridge there.
+00:02:08.076 --> 00:02:10.807
+There is one place that needs a bridge there.
 
 29
-00:02:11.815 --> 00:02:15.485
+00:02:11.857 --> 00:02:15.527
 Once more, and it explains why, in plain
 words.
 
 30
-00:02:15.835 --> 00:02:19.199
-The 4 at row 1, column 2 needs 4 bridges,
+00:02:15.877 --> 00:02:19.159
+The 1 at row 2, column 7 needs 1 bridge,
 
 31
-00:02:19.219 --> 00:02:25.478
-and that is all its 2 neighbours can take, so
+00:02:19.179 --> 00:02:25.521
+and that is all its one neighbour can take, so
 it gets every bridge it can.
 
 32
-00:02:25.828 --> 00:02:29.690
+00:02:25.871 --> 00:02:29.733
 Then make the move yourself, or let the hint
 fill it in.
 
 33
-00:02:30.740 --> 00:02:34.147
+00:02:30.783 --> 00:02:34.190
 That's the whole game: find the move the rules
 force,
 
 34
-00:02:34.167 --> 00:02:37.098
+00:02:34.210 --> 00:02:37.141
 make it, and look again. No guessing, ever.
 
 35
-00:02:38.148 --> 00:02:39.514
+00:02:38.191 --> 00:02:39.557
 The next step.
 
 36
-00:02:39.864 --> 00:02:43.146
-The 1 at row 3, column 1 needs 1 bridge,
+00:02:39.907 --> 00:02:43.431
+The 3 at row 5, column 7 needs 3 bridges,
 
 37
-00:02:43.166 --> 00:02:49.507
-and that is all its one neighbour can take, so
-it gets every bridge it can.
-
-38
-00:02:50.557 --> 00:02:51.859
-And the next.
-
-39
-00:02:52.209 --> 00:02:57.072
-The 2 at row 6, column 1 has room for only 1
-bridge more,
-
-40
-00:02:57.092 --> 00:03:00.242
-so the bridge between the 2 at row 6,
-
-41
-00:03:00.262 --> 00:03:04.610
-column 1 and the 3 to its right can have at
-most 1.
-
-42
-00:03:04.630 --> 00:03:08.122
-The 2 at row 6, column 1 needs 2 bridges,
-
-43
-00:03:08.142 --> 00:03:14.631
+00:02:43.451 --> 00:02:49.998
 and that is all its 2 neighbours can take, so
 it gets every bridge it can.
 
-44
-00:03:15.681 --> 00:03:20.738
+38
+00:02:51.048 --> 00:02:52.350
+And the next.
+
+39
+00:02:52.700 --> 00:02:56.049
+The 1 at row 7, column 2 needs 1 bridge,
+
+40
+00:02:56.069 --> 00:03:02.535
+and that is all its one neighbour can take, so
+it gets every bridge it can.
+
+41
+00:03:03.585 --> 00:03:08.642
 Undo and Redo take back any move. Erase clears
 the cell you are on.
 
-45
-00:03:21.788 --> 00:03:27.613
+42
+00:03:09.692 --> 00:03:15.517
 Switch the pen between Bridge and Cross. A
 cross marks a place you know stays empty.
 
-46
-00:03:28.663 --> 00:03:34.509
+43
+00:03:16.567 --> 00:03:22.413
 Check finds any mistakes and marks them in
 red. Or switch on Show mistakes as I play.
 
-47
-00:03:35.559 --> 00:03:38.589
+44
+00:03:23.463 --> 00:03:26.493
 Rules and keys keeps the rules close by.
 
-48
-00:03:38.939 --> 00:03:43.355
+45
+00:03:26.843 --> 00:03:31.259
 Print the puzzle, save it to a file, or start
 a new one from here too.
 
-49
-00:03:44.405 --> 00:03:47.819
+46
+00:03:32.309 --> 00:03:35.723
 Keep going the same way until the puzzle is
 done.
 
-50
-00:03:48.169 --> 00:03:51.718
+47
+00:03:36.073 --> 00:03:39.622
 Solved! Rate the puzzle, and tell the game how
 it felt.
 
-51
-00:03:51.738 --> 00:03:54.549
+48
+00:03:39.642 --> 00:03:42.453
 Your answer tunes the next puzzle to you.
 
-52
-00:03:55.599 --> 00:03:59.802
+49
+00:03:43.503 --> 00:03:47.706
 Watch the solution replays the logic, one step
 at a time.
 
-53
-00:04:00.152 --> 00:04:05.571
+50
+00:03:48.056 --> 00:03:53.475
 Next puzzle is always a new one. Share my
 result sends your time to friends.
 
-54
-00:04:06.621 --> 00:04:10.345
+51
+00:03:54.525 --> 00:03:58.249
 Back on the setup page, your puzzles save as
 you play,
 
-55
-00:04:10.365 --> 00:04:13.982
+52
+00:03:58.269 --> 00:04:01.886
 and Stats and badges keeps your times and
 rewards.
 
-56
-00:04:15.032 --> 00:04:19.065
+53
+00:04:02.936 --> 00:04:06.969
 Play Island Bridges free, at thelogicgrid.com.
 

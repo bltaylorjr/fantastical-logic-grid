@@ -162,88 +162,86 @@ make it, and look again. No guessing, ever.
 The next step.
 
 35
-00:02:41.284 --> 00:02:45.443
-A 0 means the loop uses none of its four
-sides,
+00:02:41.284 --> 00:02:44.854
+The 3 in row 3, column 3 needs 3 lines,
 
 36
-00:02:45.463 --> 00:02:51.482
-so every side of row 3, column 5 is empty.
-Mark them with a cross.
+00:02:44.874 --> 00:02:51.375
+and only 3 of its sides are still open, so the
+loop uses all of them.
 
 37
-00:02:52.532 --> 00:02:53.834
+00:02:52.425 --> 00:02:53.727
 And the next.
 
 38
-00:02:54.184 --> 00:02:58.396
-A 0 means the loop uses none of its four
-sides,
+00:02:54.077 --> 00:02:57.670
+The 3 in row 4, column 3 needs 3 lines,
 
 39
-00:02:58.416 --> 00:03:04.510
-so every side of row 5, column 5 is empty.
-Mark them with a cross.
+00:02:57.690 --> 00:03:04.233
+and only 3 of its sides are still open, so the
+loop uses all of them.
 
 40
-00:03:05.560 --> 00:03:10.617
+00:03:05.283 --> 00:03:10.339
 Undo and Redo take back any move. Erase clears
 the cell you are on.
 
 41
-00:03:11.667 --> 00:03:17.427
+00:03:11.389 --> 00:03:17.150
 Switch the pen between Line and Cross. A cross
 marks a place you know stays empty.
 
 42
-00:03:18.477 --> 00:03:24.323
+00:03:18.200 --> 00:03:24.046
 Check finds any mistakes and marks them in
 red. Or switch on Show mistakes as I play.
 
 43
-00:03:25.373 --> 00:03:28.403
+00:03:25.096 --> 00:03:28.126
 Rules and keys keeps the rules close by.
 
 44
-00:03:28.753 --> 00:03:33.170
+00:03:28.476 --> 00:03:32.893
 Print the puzzle, save it to a file, or start
 a new one from here too.
 
 45
-00:03:34.220 --> 00:03:37.634
+00:03:33.943 --> 00:03:37.357
 Keep going the same way until the puzzle is
 done.
 
 46
-00:03:37.984 --> 00:03:41.533
+00:03:37.707 --> 00:03:41.256
 Solved! Rate the puzzle, and tell the game how
 it felt.
 
 47
-00:03:41.553 --> 00:03:44.363
+00:03:41.276 --> 00:03:44.086
 Your answer tunes the next puzzle to you.
 
 48
-00:03:45.413 --> 00:03:49.617
+00:03:45.136 --> 00:03:49.339
 Watch the solution replays the logic, one step
 at a time.
 
 49
-00:03:49.967 --> 00:03:55.386
+00:03:49.689 --> 00:03:55.109
 Next puzzle is always a new one. Share my
 result sends your time to friends.
 
 50
-00:03:56.436 --> 00:04:00.160
+00:03:56.159 --> 00:03:59.883
 Back on the setup page, your puzzles save as
 you play,
 
 51
-00:04:00.180 --> 00:04:03.797
+00:03:59.903 --> 00:04:03.519
 and Stats and badges keeps your times and
 rewards.
 
 52
-00:04:04.847 --> 00:04:08.538
+00:04:04.569 --> 00:04:08.261
 Play Loop Line free, at thelogicgrid.com.
 
