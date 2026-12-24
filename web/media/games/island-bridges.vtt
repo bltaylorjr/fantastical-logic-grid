@@ -30,25 +30,25 @@ Every step has a reason, and Hint explains it
 in plain words.
 
 7
-00:00:27.653 --> 00:00:31.086
-The 4 at row 1, column 7 needs 4 bridges,
+00:00:27.653 --> 00:00:30.883
+The 1 at row 1, column 3 needs 1 bridge,
 
 8
-00:00:31.106 --> 00:00:37.489
-and that is all its 2 neighbours can take, so
+00:00:30.903 --> 00:00:37.147
+and that is all its one neighbour can take, so
 it gets every bridge it can.
 
 9
-00:00:38.539 --> 00:00:42.443
+00:00:38.197 --> 00:00:42.102
 Each move follows from the last. No guessing,
 ever.
 
 10
-00:00:43.493 --> 00:00:48.699
+00:00:43.152 --> 00:00:48.358
 Solved. One answer, reached by logic alone,
 and a new puzzle every time.
 
 11
-00:00:49.749 --> 00:00:53.782
+00:00:49.408 --> 00:00:53.441
 Play Island Bridges free, at thelogicgrid.com.
 

@@ -117,139 +117,149 @@ Not sure where to start? Hint begins with a
 gentle nudge.
 
 25
-00:01:56.084 --> 00:01:58.623
-Look for a 1 at the edge of the grid.
+00:01:56.084 --> 00:02:00.334
+First: 3 buildings are seen from the left of
+row 1.
 
 26
-00:01:59.673 --> 00:02:02.341
-Ask again, and it shows where to look.
+00:02:00.354 --> 00:02:06.613
+A building too tall too close to that edge
+would hide too many of the rest,
 
 27
-00:02:02.691 --> 00:02:05.081
-Look at row 3, column 1.
+00:02:06.633 --> 00:02:12.895
+so row 1, column 1 can be at most 2 and row 1,
+column 2 can be at most 3.
 
 28
-00:02:06.131 --> 00:02:09.801
+00:02:13.945 --> 00:02:16.613
+Ask again, and it shows where to look.
+
+29
+00:02:16.963 --> 00:02:19.097
+Look at row 1, column 1.
+
+30
+00:02:20.147 --> 00:02:23.817
 Once more, and it explains why, in plain
 words.
 
-29
-00:02:10.151 --> 00:02:15.507
-Only 1 building is seen from the left of row
-3, so the tallest,
-
-30
-00:02:15.527 --> 00:02:20.199
-4, must stand right at that edge, in row 3,
-column 1.
-
 31
-00:02:20.549 --> 00:02:24.411
+00:02:24.167 --> 00:02:31.129
+Row 1, column 1 can only be 2: every other
+number is already in its row or column,
+
+32
+00:02:31.149 --> 00:02:34.109
+or does not fit the edge numbers.
+
+33
+00:02:34.459 --> 00:02:38.321
 Then make the move yourself, or let the hint
 fill it in.
 
-32
-00:02:25.461 --> 00:02:28.869
+34
+00:02:39.371 --> 00:02:42.778
 That's the whole game: find the move the rules
 force,
 
-33
-00:02:28.889 --> 00:02:31.819
+35
+00:02:42.798 --> 00:02:45.729
 make it, and look again. No guessing, ever.
 
-34
-00:02:32.869 --> 00:02:34.235
+36
+00:02:46.779 --> 00:02:48.145
 The next step.
 
-35
-00:02:34.585 --> 00:02:41.669
-Row 2, column 1 can only be 3: every other
-number is already in its row or column,
-
-36
-00:02:41.689 --> 00:02:44.698
-or does not fit the edge numbers.
-
 37
-00:02:45.748 --> 00:02:47.050
-And the next.
+00:02:48.495 --> 00:02:55.578
+Row 1, column 2 can only be 3: every other
+number is already in its row or column,
 
 38
-00:02:47.400 --> 00:02:54.393
-Row 4, column 1 can only be 2: every other
-number is already in its row or column,
-
-39
-00:02:54.413 --> 00:02:57.385
+00:02:55.598 --> 00:02:58.607
 or does not fit the edge numbers.
 
+39
+00:02:59.657 --> 00:03:00.959
+And the next.
+
 40
-00:02:58.435 --> 00:03:03.491
+00:03:01.309 --> 00:03:08.484
+Row 1, column 4 can only be 4: every other
+number is already in its row or column,
+
+41
+00:03:08.504 --> 00:03:11.550
+or does not fit the edge numbers.
+
+42
+00:03:12.600 --> 00:03:17.657
 Undo and Redo take back any move. Erase clears
 the cell you are on.
 
-41
-00:03:04.541 --> 00:03:07.699
+43
+00:03:18.707 --> 00:03:21.865
 Notes lets you pencil in what a cell could be.
 
-42
-00:03:08.049 --> 00:03:12.272
+44
+00:03:22.215 --> 00:03:26.437
 Fill notes writes in every number each empty
 cell could still be,
 
-43
-00:03:12.292 --> 00:03:14.791
+45
+00:03:26.457 --> 00:03:28.957
 so you can cross them off as you go.
 
-44
-00:03:15.841 --> 00:03:21.687
+46
+00:03:30.007 --> 00:03:35.853
 Check finds any mistakes and marks them in
 red. Or switch on Show mistakes as I play.
 
-45
-00:03:22.737 --> 00:03:25.767
+47
+00:03:36.903 --> 00:03:39.933
 Rules and keys keeps the rules close by.
 
-46
-00:03:26.117 --> 00:03:30.534
+48
+00:03:40.283 --> 00:03:44.699
 Print the puzzle, save it to a file, or start
 a new one from here too.
 
-47
-00:03:31.584 --> 00:03:34.998
+49
+00:03:45.749 --> 00:03:49.163
 Keep going the same way until the puzzle is
 done.
 
-48
-00:03:35.348 --> 00:03:38.897
+50
+00:03:49.513 --> 00:03:53.062
 Solved! Rate the puzzle, and tell the game how
 it felt.
 
-49
-00:03:38.917 --> 00:03:41.727
+51
+00:03:53.082 --> 00:03:55.893
 Your answer tunes the next puzzle to you.
 
-50
-00:03:42.777 --> 00:03:46.981
+52
+00:03:56.943 --> 00:04:01.146
 Watch the solution replays the logic, one step
 at a time.
 
-51
-00:03:47.331 --> 00:03:52.750
+53
+00:04:01.496 --> 00:04:06.915
 Next puzzle is always a new one. Share my
 result sends your time to friends.
 
-52
-00:03:53.800 --> 00:03:57.524
+54
+00:04:07.965 --> 00:04:11.689
 Back on the setup page, your puzzles save as
 you play,
 
-53
-00:03:57.544 --> 00:04:01.161
+55
+00:04:11.709 --> 00:04:15.326
 and Stats and badges keeps your times and
 rewards.
 
-54
-00:04:02.211 --> 00:04:05.795
+56
+00:04:16.376 --> 00:04:19.961
 Play Skyline free, at thelogicgrid.com.
 
