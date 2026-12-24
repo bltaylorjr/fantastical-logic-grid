@@ -39,7 +39,7 @@ function frame(game, key, inner, { guidance = true, id = `w-${key}` } = {}) {
   </div>`;
 }
 
-const textInput = (key, value, max, id = `w-${key}`) => `<input type="text" id="${id}" data-k="${key}" value="${esc(value)}" maxlength="${max || 200}" aria-describedby="${id}-h" autocomplete="off">`;
+const textInput = (key, value, max, id = `w-${key}`) => `<input type="text" spellcheck="true" id="${id}" data-k="${key}" value="${esc(value)}" maxlength="${max || 200}" aria-describedby="${id}-h" autocomplete="off">`;
 
 function control(game, key, entry, ctx) {
   const f = FIELDS[game][key];
@@ -47,7 +47,7 @@ function control(game, key, entry, ctx) {
   const id = `w-${key}`;
   switch (f.type) {
     case 'textarea':
-      return `<textarea id="${id}" data-k="${key}" rows="4" maxlength="${f.max}" aria-describedby="${id}-h">${esc(v)}</textarea><p class="w-count" data-count-for="${key}">${String(v || '').length} of ${f.max} characters</p>`;
+      return `<textarea spellcheck="true" id="${id}" data-k="${key}" rows="4" maxlength="${f.max}" aria-describedby="${id}-h">${esc(v)}</textarea><p class="w-count" data-count-for="${key}">${String(v || '').length} of ${f.max} characters</p>`;
     case 'select':
       return `<select id="${id}" data-k="${key}" aria-describedby="${id}-h">${f.blank ? opt('', f.blank, v) : ''}${f.options.map(([o, l]) => opt(o, l, v)).join('')}</select>`;
     case 'theme':
@@ -59,11 +59,11 @@ function control(game, key, entry, ctx) {
     case 'consent':
       return `<label class="check w-consent"><input type="checkbox" data-k="consent"${v ? ' checked' : ''}> <span>${esc(f.help)}</span></label>`;
     case 'cast':
-      return `<div class="w-pair"><div><label for="${id}-one">One</label><input type="text" id="${id}-one" data-k="cast.one" value="${esc(v?.one)}" maxlength="${f.max}" aria-describedby="${id}-h" autocomplete="off" placeholder="guest"></div>
-        <div><label for="${id}-many">More than one</label><input type="text" id="${id}-many" data-k="cast.many" value="${esc(v?.many)}" maxlength="${f.max}" aria-describedby="${id}-h" autocomplete="off" placeholder="guests"></div></div>`;
+      return `<div class="w-pair"><div><label for="${id}-one">One</label><input type="text" spellcheck="true" id="${id}-one" data-k="cast.one" value="${esc(v?.one)}" maxlength="${f.max}" aria-describedby="${id}-h" autocomplete="off" placeholder="guest"></div>
+        <div><label for="${id}-many">More than one</label><input type="text" spellcheck="true" id="${id}-many" data-k="cast.many" value="${esc(v?.many)}" maxlength="${f.max}" aria-describedby="${id}-h" autocomplete="off" placeholder="guests"></div></div>`;
     case 'list': {
       const list = Array.isArray(v) ? v : [];
-      return `<ol class="w-list">${list.map((n, i) => `<li><label class="sr-only" for="${id}-${i}">Name ${i + 1}</label><input type="text" id="${id}-${i}" data-k="names.${i}" value="${esc(n)}" maxlength="${f.itemMax}" autocomplete="off">
+      return `<ol class="w-list">${list.map((n, i) => `<li><label class="sr-only" for="${id}-${i}">Name ${i + 1}</label><input type="text" spellcheck="true" id="${id}-${i}" data-k="names.${i}" value="${esc(n)}" maxlength="${f.itemMax}" autocomplete="off">
         ${list.length > MIN_NAMES ? `<button class="btn quiet small" type="button" data-act="name-remove" data-i="${i}" aria-label="Remove name ${i + 1}${n ? `, ${esc(n)}` : ''}">Remove</button>` : ''}</li>`).join('')}</ol>
         <p class="w-count">${list.filter((x) => String(x).trim()).length} of ${MAX_NAMES} names</p>
         ${list.length < MAX_NAMES ? '<button class="btn small" type="button" data-act="name-add">Add a name</button>' : ''}`;
@@ -75,15 +75,15 @@ function control(game, key, entry, ctx) {
         const items = splitItems(c.items).map((x) => String(x).trim()).filter(Boolean);
         const itemsText = Array.isArray(c.items) ? c.items.filter((x) => String(x).trim()).join(', ') : c.items || '';
         return `<fieldset class="w-cat" data-cat="${i}"><legend>List ${i + 1}${c.name ? `: ${esc(c.name)}` : ''}</legend>
-          <div class="w-sub" data-sub="catName${i}"><label for="${id}-${i}-name">List name</label><input type="text" id="${id}-${i}-name" data-k="categories.${i}.name" value="${esc(c.name)}" maxlength="30" autocomplete="off" placeholder="Room"><p class="w-msg" data-msg-for="catName${i}" role="status"></p></div>
-          <div class="w-sub" data-sub="catItems${i}"><label for="${id}-${i}-items">Items, separated by commas</label><input type="text" id="${id}-${i}-items" data-k="categories.${i}.items" value="${esc(itemsText)}" maxlength="400" autocomplete="off" placeholder="Library, Kitchen, Garden, Attic">
+          <div class="w-sub" data-sub="catName${i}"><label for="${id}-${i}-name">List name</label><input type="text" spellcheck="true" id="${id}-${i}-name" data-k="categories.${i}.name" value="${esc(c.name)}" maxlength="30" autocomplete="off" placeholder="Room"><p class="w-msg" data-msg-for="catName${i}" role="status"></p></div>
+          <div class="w-sub" data-sub="catItems${i}"><label for="${id}-${i}-items">Items, separated by commas</label><input type="text" spellcheck="true" id="${id}-${i}-items" data-k="categories.${i}.items" value="${esc(itemsText)}" maxlength="400" autocomplete="off" placeholder="Library, Kitchen, Garden, Attic">
             <p class="w-count">${items.length} ${items.length === 1 ? 'item' : 'items'}${n ? ` · you have ${n} names, so list ${n}` : ''}</p><p class="w-msg" data-msg-for="catItems${i}" role="status"></p></div>
           <div class="w-sub"><label for="${id}-${i}-order">Are the items in order?</label><select id="${id}-${i}-order" data-k="categories.${i}.order">${ORDERS.map(([o, l]) => opt(o, l, c.order || '')).join('')}</select>
             <p class="help w-guide"${ctx.guidance ? '' : ' hidden'}>For times, prices, ages or sizes, list the items first to last and choose the order. The wizard can then write clues like "arrived earlier than".</p></div>
           <details class="w-phrase"${c.pos ? ' open' : ''}><summary>Word the clues yourself (optional)</summary>
             <p class="help">How a clue says a match and a non-match. Leave both empty and the wizard words them for you.</p>
-            <div class="w-pair"><div><label for="${id}-${i}-pos">A match</label><input type="text" id="${id}-${i}-pos" data-k="categories.${i}.pos" value="${esc(c.pos)}" maxlength="40" placeholder="was in the"></div>
-            <div><label for="${id}-${i}-neg">Not a match</label><input type="text" id="${id}-${i}-neg" data-k="categories.${i}.neg" value="${esc(c.neg)}" maxlength="40" placeholder="was not in the"></div></div>
+            <div class="w-pair"><div><label for="${id}-${i}-pos">A match</label><input type="text" spellcheck="true" id="${id}-${i}-pos" data-k="categories.${i}.pos" value="${esc(c.pos)}" maxlength="40" placeholder="was in the"></div>
+            <div><label for="${id}-${i}-neg">Not a match</label><input type="text" spellcheck="true" id="${id}-${i}-neg" data-k="categories.${i}.neg" value="${esc(c.neg)}" maxlength="40" placeholder="was not in the"></div></div>
             <p class="w-msg" data-msg-for="catPhrase${i}" role="status"></p>
           </details>
           ${cats.length > MIN_CATEGORIES ? `<button class="btn quiet small" type="button" data-act="cat-remove" data-i="${i}">Remove list ${i + 1}</button>` : ''}
