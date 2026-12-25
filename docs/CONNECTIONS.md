@@ -939,7 +939,7 @@ uses a secret, variable or binding that is not listed there.
 | `INSTAGRAM_ACCOUNT_ID` | GitHub repository secret | The Instagram business account id linked to the Page (a number). |
 | `DAILY_PUZZLE_SOCIAL` | GitHub repository variable | Value: `off` Only to pause the daily puzzle post to the Facebook Page and Instagram (.github/workflows/daily-puzzle-social.yml). Delete it to post again. Optional. |
 | `SOCIAL_SITES_OFF` | GitHub repository variable | Value: `none` Sites to post nothing to: no daily puzzle, no scheduled ads, no post-by-hand reminders (scripts/marketing-post.py). Threads is switched off by default; Facebook and Instagram post again since 2 Dec 2026, at most one daily puzzle and one ad a day each, to keep within Meta's posting rules. Set it to `none` to post everywhere, or list the sites to skip, for example `facebook,instagram`. Optional. |
-| `DAILY_PUZZLE_GAMES` | GitHub repository variable | Value: `np,cm,sc,pg,ml,sk,sf,ll,ib` Which other games' daily puzzles are posted after the Logic Grid's (scripts/social-games.mjs): leave it unset for all nine, list some (for example `np,cm`), or `none` for the Logic Grid only. Optional. |
+| `DAILY_PUZZLE_GAMES` | GitHub repository variable | Value: `np,cm,sc,pg,ml,sk,sf,ll,ib,cw` Which other games' daily puzzles are posted after the Logic Grid's (scripts/social-games.mjs): leave it unset for all ten, list some (for example `np,cm`), or `none` for the Logic Grid only. Optional. |
 
 **Steps:**
 

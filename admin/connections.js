@@ -676,7 +676,7 @@ export const CONNECTIONS = [
       { name: 'INSTAGRAM_ACCOUNT_ID', where: 'github-secret', note: 'The Instagram business account id linked to the Page (a number).' },
       { name: 'DAILY_PUZZLE_SOCIAL', where: 'github-variable', optional: true, value: 'off', note: 'Only to pause the daily puzzle post to the Facebook Page and Instagram (.github/workflows/daily-puzzle-social.yml). Delete it to post again.' },
       { name: 'SOCIAL_SITES_OFF', where: 'github-variable', optional: true, value: 'none', note: 'Sites to post nothing to: no daily puzzle, no scheduled ads, no post-by-hand reminders (scripts/marketing-post.py). Threads is switched off by default; Facebook and Instagram post again since 2 Dec 2026, at most one daily puzzle and one ad a day each, to keep within Meta\'s posting rules. Set it to `none` to post everywhere, or list the sites to skip, for example `facebook,instagram`.' },
-      { name: 'DAILY_PUZZLE_GAMES', where: 'github-variable', optional: true, value: 'np,cm,sc,pg,ml,sk,sf,ll,ib', note: 'Which other games\' daily puzzles are posted after the Logic Grid\'s (scripts/social-games.mjs): leave it unset for all nine, list some (for example `np,cm`), or `none` for the Logic Grid only.' },
+      { name: 'DAILY_PUZZLE_GAMES', where: 'github-variable', optional: true, value: 'np,cm,sc,pg,ml,sk,sf,ll,ib,cw', note: 'Which other games\' daily puzzles are posted after the Logic Grid\'s (scripts/social-games.mjs): leave it unset for all ten, list some (for example `np,cm`), or `none` for the Logic Grid only.' },
     ],
     steps: [
       'Make the Facebook Page for the game (https://www.facebook.com/pages/create).',

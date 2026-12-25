@@ -1,10 +1,10 @@
-// Tests for every other game's daily puzzle (all nine) (scripts/game-daily.mjs) and its
+// Tests for every other game's daily puzzle (all ten) (scripts/game-daily.mjs) and its
 // social posts (scripts/social-games.mjs), offline: for eight days (every weekday),
 // each game's daily puzzle is the very one the game itself makes (its own
 // dailyOptions), passes every check, and its captions fit each site's limit.
 // Also: the admin's highest level and daily switch are followed.
 import assert from 'node:assert/strict';
-import { DAILY_GAMES, dailyPuzzle, checkDaily, dailyOn, gameById } from './game-daily.mjs';
+import { DAILY_GAMES, dailyPuzzle, checkDaily, dailyOn, gameById, dailySummary } from './game-daily.mjs';
 
 const ui = {
   np: await import('../modules/number-place/ui.js'),
@@ -16,6 +16,7 @@ const ui = {
   sf: await import('../modules/star-field/ui.js'),
   ll: await import('../modules/loop-line/ui.js'),
   ib: await import('../modules/island-bridges/ui.js'),
+  cw: await import('../modules/crossword/ui.js'),
 };
 const day = (i) => new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10);
 
@@ -53,6 +54,27 @@ for (let i = 0; i < 8; i++) {
   const gone = { ...q, solution: q.solution.slice() };
   gone.solution[gone.solution.findIndex((v) => v === 1 || v === 2)] = 3;
   assert.ok(checkDaily(h, gone, day(2)).length, 'a broken Island Bridges answer was not caught');
+}
+
+// A Crossword whose grid no longer spells an answer is caught.
+{
+  const g = gameById('cw'), p = dailyPuzzle(g, day(2), null);
+  const bad = { ...p, solution: p.solution.slice() };
+  const at = p.across[0].cells[0];
+  bad.solution[at] = (bad.solution[at] % 26) + 1;
+  assert.ok(checkDaily(g, bad, day(2)).length, 'a broken Crossword answer was not caught');
+}
+
+// The daily email's list (daily/games.json): every game, its play link, and no answers.
+{
+  const base = 'https://thelogicgrid.com';
+  for (const g of DAILY_GAMES) {
+    const x = dailySummary(g, dailyPuzzle(g, day(0), null), day(0), base);
+    assert.equal(x.play, `${base}/${g.page}?play=daily`, `${g.name}: email play link`);
+    for (const k of ['game', 'name', 'title', 'level', 'size']) assert.ok(typeof x[k] === 'string' && x[k] && !/undefined|NaN/.test(x[k]), `${g.name}: email ${k}`);
+    assert.ok(!('solution' in x) && !JSON.stringify(x).includes('"solution"'), `${g.name}: the email list must not hold the answer`);
+  }
+  assert.ok(DAILY_GAMES.some((g) => g.id === 'cw'), 'the Crossword is one of the daily games');
 }
 
 // Admin switches: the highest level caps a kit game's daily level; daily off skips the game.
