@@ -1,0 +1,2 @@
+# Bundled daily cases hold answers for days not yet out: build them, never commit them.
+src/server/cases.json

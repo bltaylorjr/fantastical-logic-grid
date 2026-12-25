@@ -2490,7 +2490,7 @@ async function renderDailyEmail() {
   if (!box) return;
   if (isPortal || !dailyEmail.available()) { box.hidden = true; return; }
   if (!signedIn()) {
-    box.innerHTML = '<button class="btn quiet small" type="button" id="daily-email-signin">Get each day\'s puzzle by email</button> <span class="help">Free, with a sign-in.</span>';
+    box.innerHTML = '<button class="btn quiet small" type="button" id="daily-email-signin">Get each day\'s puzzles by email</button> <span class="help">Free, with a sign-in.</span>';
     box.hidden = false;
     $('#daily-email-signin').onclick = () => openAccount();
     return;
@@ -2498,8 +2498,8 @@ async function renderDailyEmail() {
   const st = await dailyEmail.status();
   if (!st || !$('#daily-email')) { box.hidden = true; return; }
   box.innerHTML = st.verified || st.on
-    ? `<label class="check"><input type="checkbox" id="daily-email-on"${st.on ? ' checked' : ''}> Email me each day's puzzle</label> <span class="help" id="daily-email-note" aria-live="polite"></span>`
-    : '<p class="help">To get each day\'s puzzle by email, first confirm your email address with the link we sent when you made your account.</p>';
+    ? `<label class="check"><input type="checkbox" id="daily-email-on"${st.on ? ' checked' : ''}> Email me each day's puzzles (every game)</label> <span class="help" id="daily-email-note" aria-live="polite"></span>`
+    : '<p class="help">To get each day\'s puzzles by email, first confirm your email address with the link we sent when you made your account.</p>';
   box.hidden = false;
   const cb = $('#daily-email-on');
   if (!cb) return;

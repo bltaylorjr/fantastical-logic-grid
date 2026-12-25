@@ -1,9 +1,10 @@
 // The Reddit app's server logic with a stand-in Redis: loading the website's
-// case once, hiding the answers, the solve check, times and the board.
+// case from the bundle, hiding the answers, the solve check, times and the board.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generatePuzzle } from '../../engine/src/index.js';
-import { loadCase, forPlayer, startClock, solve, leaderboard, postTitle, caseNumber, cleanMarks } from '../src/server/logic.js';
+import { loadCase, forPlayer, startClock, solve, leaderboard, postTitle, caseNumber, cleanMarks, todayEastern } from '../src/server/logic.js';
+import { readFileSync } from 'node:fs';
 
 function fakeRedis() {
   const kv = new Map();
@@ -33,14 +34,25 @@ test('case numbers and post titles match the website', () => {
   assert.match(postTitle('2026-12-04', puzzle), /^Daily Case File #41: .+ \(Easy\)$/);
 });
 
-test('the case is read from the website once, then kept', async () => {
+test('the case comes from the bundled cases, then stays the same', async () => {
   const redis = fakeRedis();
-  let calls = 0;
-  const fetcher = async (url) => { calls++; assert.equal(url, 'https://thelogicgrid.com/daily/puzzles/2026-12-04.json'); return { ok: true, json: async () => ({ date: '2026-12-04', puzzle }) }; };
-  assert.equal((await loadCase('2026-12-04', { redis, fetcher })).title, puzzle.title);
-  await loadCase('2026-12-04', { redis, fetcher });
-  assert.equal(calls, 1);
-  await assert.rejects(loadCase('../../etc', { redis, fetcher }));
+  const bundle = { cases: { '2026-12-04': puzzle } };
+  assert.equal((await loadCase('2026-12-04', { redis, bundle })).title, puzzle.title);
+  // A later upload with a different case for that day does not change it.
+  const other = generatePuzzle({ difficulty: 'easy', theme: 'mystery', seed: 'reddit-test-2' });
+  assert.equal((await loadCase('2026-12-04', { redis, bundle: { cases: { '2026-12-04': other } } })).title, puzzle.title);
+  await assert.rejects(loadCase('2026-12-05', { redis, bundle }), /no case for 2026-12-05/);
+  await assert.rejects(loadCase('../../etc', { redis, bundle }));
+});
+
+test('days run on Eastern time, like the website', () => {
+  assert.equal(todayEastern(Date.parse('2026-12-25T03:00:00Z')), '2026-12-24');
+  assert.equal(todayEastern(Date.parse('2026-12-25T11:05:00Z')), '2026-12-25');
+});
+
+test('the app asks Reddit for no outside domains', () => {
+  const cfg = JSON.parse(readFileSync(new URL('../devvit.json', import.meta.url), 'utf8'));
+  assert.equal(cfg.permissions.http, undefined);
 });
 
 test('players never get the answers', () => {

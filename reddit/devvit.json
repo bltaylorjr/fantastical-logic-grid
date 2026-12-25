@@ -13,7 +13,6 @@
     "entry": "index.cjs"
   },
   "permissions": {
-    "http": { "enable": true, "domains": ["thelogicgrid.com"] },
     "redis": true
   },
   "scheduler": {
