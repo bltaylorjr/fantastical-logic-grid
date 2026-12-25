@@ -139,7 +139,7 @@ const assert = (c, m) => { if (!c) throw new Error(`FAIL: ${m}`); console.log(`o
     await F.click('[data-cmd=numberplace]');
     await F.waitForSelector('#screen-np:not([hidden])');
     const npSent = await report('The hard puzzle had two answers.');
-    assert(npSent.puzzleKind && /NINETIMESNINE puzzle/.test(npSent.about), 'Report a Problem on NINETIMESNINE starts as a NINETIMESNINE puzzle problem');
+    assert(npSent.puzzleKind && /puzzle in NINETIMESNINE/.test(npSent.about), 'Report a Problem on NINETIMESNINE starts as a NINETIMESNINE puzzle problem');
     const sentReport = sent.find((x) => x.path === '/v1/puzzle-report');
     assert(sentReport && sentReport.body.game === 'number-place' && !sentReport.body.puzzle && sentReport.body.where === 'NINETIMESNINE screen', 'the report is marked as NINETIMESNINE\'s, with no Logic Grid puzzle');
     // (The Ideas box is hidden now that Submit Puzzle Ideas replaced it; the

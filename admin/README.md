@@ -12,7 +12,10 @@ the buttons at the top of the menu; the menu then shows that dashboard's
 sections. Every address (`#daily`, `#settings`, ...) still works and opens
 its own dashboard.
 
-- **The Logic Grid** (the app, shared by every game): Overview, Status (live), Visitors,
+- **The Logic Grid** (the app, shared by every game): Overview, Status (live),
+  **Game stats and operations** (`#gamestats`: all 11 games side by side and each
+  on its own, then app errors, versions, platforms, accounts, alerts and the
+  nightly cleanup; `server/src/game-stats.js`), Visitors,
   Usage and free limits, Search, Website, Marketing, Books and covers, Amazon KDP, Communication, Error
   tracking, Players, Screen names, Supporters, App keys, **App settings and
   switches** (sign-in, messages, ideas and problems, languages, support,

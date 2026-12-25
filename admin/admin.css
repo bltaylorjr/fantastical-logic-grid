@@ -680,3 +680,9 @@ label.check { display: inline-flex; gap: 6px; align-items: center; }
 /* Player profile (Players > a player): heading row with its own Period. */
 .profile > .row { justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 .profile h4 { margin: 18px 0 6px; }
+
+/* Game stats and operations: each game opens on its own; two columns side by side on wide screens. */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.gs-game > summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.gs-game > summary h3 { display: inline; margin: 0; }
+.gs-game[open] > summary { margin-bottom: 8px; }

@@ -47,6 +47,7 @@
 //   POST /admin/v1/players/:uid/(rename|ban|unban|reset-scores|delete)
 //   GET/POST /admin/v1/settings        feature switches and limits (settings.js)
 //   GET  /admin/v1/number-place        NINETIMESNINE games by level (number-place.js)
+//   GET  /admin/v1/game-stats?days=   every game's numbers side by side + operations (game-stats.js)
 //   GET  /admin/v1/kit-game/:game      Cage Math, Sum Cross or Picture Grid games by level (kit-games.js)
 //   GET/POST /admin/v1/announcements   messages in the game; POST .../:id/(end|delete)
 //   GET  /admin/v1/inbox?type=&status=&q=&game=  Communication: messages, ideas, problems, errors and emails in one list (messages.js)
@@ -99,8 +100,9 @@ import { verifyIdToken, AuthError } from './auth.js';
 import { checkName, cleanName, nameKey, hasBlockedWords } from './names.js';
 import { deleteCompeteStatements, clearBoardCache } from './compete.js';
 import { SETTINGS, CELEBRATIONS, getSettings, checkSetting, saveSetting, themeList } from './settings.js';
-import { npSummary, NP_TUNING_CACHE_KEY } from './number-place.js';
+import { npSummary, npFeedback, NP_TUNING_CACHE_KEY } from './number-place.js';
 import { kitSummary, kitTuningKey } from './kit-games.js';
+import { gameStats, GAME_LIST } from './game-stats.js';
 import { TUNING_CACHE_KEY } from './learn.js';
 import { refreshSearch, searchSnapshots, lastTry, REFRESH_GAP_MS, checkBingReport, acceptBingReport } from './search.js';
 import { workshopOptions, addPart, draftParts } from './workshop.js';
@@ -851,7 +853,7 @@ const ROUTES = [
     await saveSetting(env, body.key, value, who.actor);
     analyticsCache.clear();
     if (String(body.key).startsWith('np_')) await caches.default.delete(new Request(NP_TUNING_CACHE_KEY));
-    const kit = /^(cm|sc|pg|ml|sk|sf|ll|ib)_/.exec(String(body.key));
+    const kit = /^(cm|sc|pg|ml|sk|sf|ll|ib|cw)_/.exec(String(body.key));
     if (kit) await caches.default.delete(new Request(kitTuningKey(kit[1])));
     return { body: { key: body.key, value }, target: body.key, detail: { from: before, to: value } };
   }],
@@ -860,7 +862,9 @@ const ROUTES = [
   ['GET', /^number-place$/, 'viewer', 'numberplace.view', async ({ env, url }) => ({ body: await npSummary(env, daysParam(url, 90)) })],
   // The grid-kit games (Cage Math, Sum Cross, Picture Grid, More or Less, Skyline,
   // Star Field, Loop Line, Island Bridges): each its own section, the same way.
-  ['GET', /^kit-game\/(cm|sc|pg|ml|sk|sf|ll|ib)$/, 'viewer', 'kitgame.view', async ({ env, url, params: [game] }) => ({ body: await kitSummary(env, game, daysParam(url, 90)), quiet: true })],
+  // Every game's numbers side by side, and the running of the app (game-stats.js).
+  ['GET', /^game-stats$/, 'viewer', 'gamestats.view', async ({ env, url }) => ({ body: await gameStats(env, daysParam(url, 90)), quiet: true })],
+  ['GET', /^kit-game\/(cm|sc|pg|ml|sk|sf|ll|ib|cw)$/, 'viewer', 'kitgame.view', async ({ env, url, params: [game] }) => ({ body: { ...await kitSummary(env, game, daysParam(url, 90)), feedback: await npFeedback(env, GAME_LIST.find((g) => g.key === game).fb) }, quiet: true })],
 
   ['GET', /^announcements$/, 'viewer', 'announcements.view', async ({ env, now }) => {
     const { results } = await env.DB.prepare(`SELECT id, text, level, starts_at AS startsAt, ends_at AS endsAt, created_by AS createdBy, created_at AS createdAt

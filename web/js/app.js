@@ -1113,11 +1113,11 @@ function exportSave(save) {
 // Report a Problem (puzzle-report.js), in the footer under every screen. On a
 // puzzle it starts as a Puzzle Problem with that puzzle and its picture;
 // elsewhere as a Web Page Issue naming the screen.
-// On the NINETIMESNINE screen it is marked as NINETIMESNINE's, so each game's
-// reports are kept apart, and starts as a Puzzle Problem.
+// On another game's screen (NINETIMESNINE, Cage Math, ...) it is marked as that
+// game's, so each game's reports are kept apart, and starts as a Puzzle Problem.
 const SCREEN_NAMES = { 'screen-home': 'Home screen', 'screen-play': 'Puzzle screen', 'screen-learn': 'How to play', 'screen-np': 'NINETIMESNINE screen' };
 // The game the player is in, for reports and ideas.
-const gameNow = () => (currentScreen === 'np' ? 'number-place' : 'logic-grid');
+const gameNow = () => (currentScreen === 'np' ? 'number-place' : kitGames.byScreen(currentScreen) || 'logic-grid');
 $('#report-problem').onclick = () => {
   const screen = $$('main.screen').find((m) => !m.hidden);
   const where = SCREEN_NAMES[screen?.id] || screen?.id || 'Game';
@@ -1125,7 +1125,7 @@ $('#report-problem').onclick = () => {
   let image = '';
   if (onPuzzle) { try { image = sceneSvg(S.save.puzzle, 5, { animate: false }); } catch (e) { /* sent without it */ } }
   const game = gameNow();
-  puzzleReport.open({ puzzle: onPuzzle ? S.save.puzzle : null, image, where: onPuzzle ? `${where}: ${S.save.name}` : where, game, kind: game === 'number-place' ? 'puzzle' : undefined });
+  puzzleReport.open({ puzzle: onPuzzle ? S.save.puzzle : null, image, where: onPuzzle ? `${where}: ${S.save.name}` : where, game, kind: game !== 'logic-grid' ? 'puzzle' : undefined });
 };
 
 // The link in the "we fixed the puzzle you reported" email: the repaired

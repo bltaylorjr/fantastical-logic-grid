@@ -13,7 +13,7 @@
 // "A storyline idea" also shows a "Which theme is it for?" list of the themes
 // players can pick (admin-switched-off ones are left out); the chosen theme
 // id goes along and shows in the admin inbox.
-// game: which game the box was opened from ('logic-grid' or 'number-place'),
+// game: which game the box was opened from ('logic-grid', 'number-place', 'cage-math', ...),
 // sent along so each game's ideas are kept apart in the admin dashboard. The
 // theme list is the Logic Grid's, so it is hidden for other games.
 import { CLOUD, CLOUD_URL } from './cloud-config.js';
@@ -23,6 +23,12 @@ import { platform } from './errors.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 let game = 'logic-grid';
+// The same list as the Worker's (server/src/feedback.js GAMES).
+const GAME_NAMES = {
+  'logic-grid': 'The Fantastical Logic Grid', 'number-place': 'NINETIMESNINE', 'cage-math': 'Cage Math', 'sum-cross': 'Sum Cross',
+  'picture-grid': 'Picture Grid', 'more-or-less': 'More or Less', skyline: 'Skyline', 'star-field': 'Star Field', 'loop-line': 'Loop Line',
+  'island-bridges': 'Island Bridges', crossword: 'Crossword',
+};
 
 const REPLY_WORDS = {
   queued: 'We\'ll email you a thank-you note soon.',
@@ -81,9 +87,10 @@ let wired = false;
 // engine's theme list ({ id, name }), for the storyline idea's theme picker.
 // from: the game it was opened from.
 export function open(openDialog, { kind = 'idea', themes = [], from = 'logic-grid' } = {}) {
-  game = from === 'number-place' ? 'number-place' : 'logic-grid';
+  game = GAME_NAMES[from] ? from : 'logic-grid';
   const dlg = $('#dlg-feedback');
   $('#feedback-game').hidden = game === 'logic-grid';
+  $('#feedback-game b').textContent = GAME_NAMES[game];
   if (!wired) {
     wired = true;
     for (const form of dlg.querySelectorAll('form')) form.addEventListener('submit', (e) => { e.preventDefault(); send(form); });

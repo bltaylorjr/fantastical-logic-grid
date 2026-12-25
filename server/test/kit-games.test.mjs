@@ -59,8 +59,8 @@ test('a play record is cleaned: unknown games, levels, sizes and techniques are 
 
 // Each game's sizes, steps and typical times here must match the game itself
 // (modules/<game>/game.js) and its engine's list of steps.
-const NEW_GAMES = [['ml', 'more-or-less', 'ML_TECHNIQUES'], ['sk', 'skyline', 'SK_TECHNIQUES'], ['sf', 'star-field', 'SF_TECHNIQUES'], ['ll', 'loop-line', 'LL_TECHNIQUES'], ['ib', 'island-bridges', 'IB_TECHNIQUES']];
-test('More or Less, Skyline, Star Field, Loop Line and Island Bridges match their games', async () => {
+const NEW_GAMES = [['ml', 'more-or-less', 'ML_TECHNIQUES'], ['sk', 'skyline', 'SK_TECHNIQUES'], ['sf', 'star-field', 'SF_TECHNIQUES'], ['ll', 'loop-line', 'LL_TECHNIQUES'], ['ib', 'island-bridges', 'IB_TECHNIQUES'], ['cw', 'crossword', 'CW_TECHNIQUES']];
+test('More or Less, Skyline, Star Field, Loop Line, Island Bridges and Crossword match their games', async () => {
   for (const [id, dir, techs] of NEW_GAMES) {
     const { def } = await import(pathToFileURL(join(root, '..', 'modules', dir, 'game.js')).href);
     const engine = await import(pathToFileURL(join(root, '..', 'engine', 'src', `${dir}.js`)).href);

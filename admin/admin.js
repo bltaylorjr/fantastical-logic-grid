@@ -348,6 +348,7 @@ views.overview = async () => {
       ${tile('Free voices today', `${fmt(d.voices.today)} <span class="muted">/ ${fmt(d.voices.cap)}</span>`, d.voices.enabled ? meter(d.voices.today, d.voices.cap) : 'Switched off', '#details/voices')}
       ${tile('AI pictures today', `${fmt(d.pictures.today)} <span class="muted">/ ${fmt(d.pictures.cap)}</span>`, d.pictures.mode !== 'none' ? meter(d.pictures.today, d.pictures.cap) : 'Switched off', '#details/pictures')}
       ${tile('Error reports', fmt(errors), 'in this period', can('moderator') ? '#errortracking' : '#errors')}
+      ${tile('Every game', 'Game stats', 'all 11 games side by side, and operations', '#gamestats')}
     </div>
     <div class="charts">
       ${bars('Games finished per day', g.byDay, { second: g.solvedByDay, labels, names: ['Finished', 'Solved'] })}
@@ -760,7 +761,26 @@ const svgUrl = (svg) => {
   return `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(own)))}`;
 };
 
-const GAME_NAMES = { 'logic-grid': 'The Fantastical Logic Grid', 'number-place': 'NINETIMESNINE' };
+// Every game, by the id ideas and reports carry (server/src/feedback.js GAMES).
+const GAME_NAMES = {
+  'logic-grid': 'The Fantastical Logic Grid', 'number-place': 'NINETIMESNINE', 'cage-math': 'Cage Math', 'sum-cross': 'Sum Cross',
+  'picture-grid': 'Picture Grid', 'more-or-less': 'More or Less', skyline: 'Skyline', 'star-field': 'Star Field', 'loop-line': 'Loop Line',
+  'island-bridges': 'Island Bridges', crossword: 'Crossword',
+};
+// The same games by their play id (cm, sc, ...), for the game sections' links.
+const GAME_FB = { cm: 'cage-math', sc: 'sum-cross', pg: 'picture-grid', ml: 'more-or-less', sk: 'skyline', sf: 'star-field', ll: 'loop-line', ib: 'island-bridges', cw: 'crossword' };
+// The Game filters in Communication and Error tracking list every game.
+for (const sel of ['#comm-game', '#et-game']) {
+  const el = $(sel);
+  if (!el) continue;
+  for (const [id, name] of Object.entries(GAME_NAMES)) if (!el.querySelector(`option[value="${id}"]`)) el.add(new Option(name, id));
+}
+function openGameInbox(game) {
+  $('input[name=comm-tab][value=inbox]').checked = true;
+  $('#comm-type').value = 'all';
+  $('#comm-game').value = game;
+  location.hash = '#communication';
+}
 function etRowHtml(r) {
   const [cls, words] = REPORT_STATES[r.status] || ['', r.status];
   return `<tr>
@@ -1588,12 +1608,13 @@ $('#np-body').onclick = (e) => {
 $('#np-days').onchange = () => show('numberplace', { keepFocus: true });
 
 // The grid-kit games (Cage Math, Sum Cross, Picture Grid, More or Less, Skyline,
-// Star Field, Loop Line, Island Bridges): one section each, the same shape as
+// Star Field, Loop Line, Island Bridges, Crossword): one section each, the same shape as
 // NINETIMESNINE's (server/src/kit-games.js), with its own settings group.
 const KIT_SECTIONS = {
   cm: { view: 'cagemath', group: 'Cage Math' }, sc: { view: 'sumcross', group: 'Sum Cross' }, pg: { view: 'picturegrid', group: 'Picture Grid' },
   ml: { view: 'moreorless', group: 'More or Less' }, sk: { view: 'skyline', group: 'Skyline' }, sf: { view: 'starfield', group: 'Star Field' },
   ll: { view: 'loopline', group: 'Loop Line' }, ib: { view: 'islandbridges', group: 'Island Bridges' },
+  cw: { view: 'crossword', group: 'Crossword', fb: 'crossword' },
 };
 const KIT_TECH_NAMES = {
   cm: { nakedSingle: 'Only number left', hiddenSingle: 'Only place left', cageCombo: 'Cage combinations', cageLine: 'Cage claims a line', nakedPair: 'Matching pair', hiddenPair: 'Hidden pair', nakedTriple: 'Matching three', cageTotal: 'Line total' },
@@ -1604,6 +1625,7 @@ const KIT_TECH_NAMES = {
   sk: { nakedSingle: 'Only number left', hiddenSingle: 'Only place left', edgeOne: 'Edge 1', edgeAll: 'Edge sees all', distance: 'Distance limits', visibility: 'Visibility counting', nakedPair: 'Matching pair', hiddenPair: 'Hidden pair', nakedTriple: 'Matching three' },
   sf: { neighbour: 'Stars never touch', finished: 'Finished line or region', onlyPlace: 'Only room left', squeeze: 'Region claims a line', touchAll: 'Touching every choice', blocks: 'One star per 2×2 block', noRoom: 'No room left', groups: 'Regions share lines', chain: 'Following it through' },
   ll: { zero: 'A zero', full: 'Finished number', fill: 'Every open side', dotFull: 'Two lines at a dot', deadEnd: 'Dead end', goOn: 'A line must go on', closed: 'The loop is closed', corner: 'Corner rule', smallLoop: 'No early loops', enter: 'A line into a 1 or a 3', threes: 'Two 3s side by side', pass2: 'A line through a 2', diag3: 'Two 3s corner to corner', whatIf: 'Follow it through' },
+  cw: { easy: 'Start with an easy clue', crossing: 'Use the crossing letters', theme: 'Crack the theme', tough: 'A tricky clue' },
   ib: { cross: 'Bridges can\'t cross', full: 'Island is complete', room: 'Not enough room', only: 'Every bridge it can get', must: 'Not enough without it', isolate: 'Don\'t close off a group', reach: 'Must reach the rest', whatIf: 'Follow it through' },
 };
 for (const [id, k] of Object.entries(KIT_SECTIONS)) {
@@ -1637,6 +1659,12 @@ for (const [id, k] of Object.entries(KIT_SECTIONS)) {
         ${d.stuck.length ? table([{ label: 'Step' }, { label: 'Hints asked', num: true }], d.stuck.map((s) => [esc(KIT_TECH_NAMES[id][s.technique] || s.technique), s.count])) : '<p class="muted">No hints asked yet.</p>'}
         <p class="muted">Players who keep asking about a step get practice puzzles that need it (Practice puzzles, below).</p>
       </div>
+      ${d.feedback ? `<div class="card"><h2>Ideas and problems from ${esc(d.name)}</h2>
+        ${table([{ label: 'Box' }, { label: 'New', num: true }, { label: 'Approved', num: true }, { label: 'Addressed', num: true }, { label: 'Done', num: true }],
+    [['Ideas', d.feedback.idea], ['Problems', d.feedback.problem]].map(([label, c]) => [label, fmt(c.new || 0), fmt(c.approved || 0), fmt(c.addressed || 0), fmt(c.done || 0)]))}
+        <p>Report a Problem from the ${esc(d.name)} screen: ${fmt(d.feedback.reports.puzzle)} puzzle, ${fmt(d.feedback.reports.webstructure)} web page.</p>
+        <div class="row">${can('moderator') ? `<button class="btn small" type="button" data-kit-inbox="${esc(GAME_FB[id])}">Read them in Communication</button>` : ''}<button class="btn small" type="button" data-kit-errors="${esc(GAME_FB[id])}">Open in Error tracking</button></div>
+      </div>` : ''}
       <div class="card"><h2>${esc(d.name)} settings</h2>${editable ? '' : '<p class="note">You can see the settings. Changing them needs the admin role.</p>'}
         ${list.map((s) => `<div class="setting"><div><b id="lbl-${s.key}">${esc(s.label)}</b><p class="help">${esc(s.help)}</p>${s.updatedBy ? `<p class="meta">Changed by ${esc(s.updatedBy)} on ${when(s.updatedAt)}</p>` : ''}</div><div>${control(s)}</div></div>`).join('')}
       </div>`;
@@ -1651,6 +1679,10 @@ for (const [id, k] of Object.entries(KIT_SECTIONS)) {
     if (c) save(c.dataset.kitKey, c.checked, c);
   };
   $(`#kit-${id}-body`).onclick = (e) => {
+    const inbox = e.target.closest('[data-kit-inbox]');
+    if (inbox) { openGameInbox(inbox.dataset.kitInbox); return; }
+    const errs = e.target.closest('[data-kit-errors]');
+    if (errs) { $('#et-game').value = errs.dataset.kitErrors; location.hash = '#errortracking'; return; }
     const b = e.target.closest('button[data-kit-save]');
     if (!b) return;
     const input = $(`#kitset-${b.dataset.kitSave}`);
@@ -1658,6 +1690,99 @@ for (const [id, k] of Object.entries(KIT_SECTIONS)) {
   };
   $(`#kit-${id}-days`).onchange = () => show(k.view, { keepFocus: true });
 }
+// Game stats and operations (server/src/game-stats.js): every game side by
+// side, then each game on its own, then the running of the app. A game's name
+// opens its own dashboard.
+const PLATFORM_LABELS = { web: 'Browser', desktop: 'Windows app', android: 'Android app', ios: 'iPhone/iPad app' };
+const LEVEL_LABELS = { ...NP_LEVEL_NAMES, ...TIER_NAMES };
+views.gamestats = async () => {
+  const d = await api(`game-stats?days=${$('#gs-days').value}`);
+  const pctOf = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '–');
+  const trend = (now, before) => {
+    if (!before) return now ? 'new this period' : '–';
+    const c = Math.round(((now - before) / before) * 100);
+    return c === 0 ? 'same as before' : `${c > 0 ? 'up' : 'down'} ${Math.abs(c)}%`;
+  };
+  const mins = (m) => (m == null ? '–' : `${m} min`);
+  const stars = (g) => (g.rated ? `${g.rating} (${fmt(g.rated)})` : '–');
+  const feelText = (f) => (f.easy + f.right + f.hard ? `${f.easy} / ${f.right} / ${f.hard}` : '–');
+  const link = (g) => `<a href="#${esc(g.view)}">${esc(g.name)}</a>`;
+  const labels = d.dayList;
+  const t = d.totals;
+  const busiest = [...d.games].sort((a, b) => b.games - a.games)[0];
+  const sideBySide = table([
+    { label: 'Game' }, { label: 'Games', num: true }, { label: 'Change', num: true }, { label: 'Solved', num: true }, { label: 'Answer shown', num: true }, { label: 'Given up', num: true },
+    { label: 'Typical time', num: true }, { label: 'Hints a game', num: true }, { label: 'Mistakes a game', num: true }, { label: 'Stars (ratings)', num: true },
+    { label: 'Felt easy / right / hard' }, { label: 'Daily puzzles', num: true }, { label: 'Last played' },
+  ], d.games.map((g) => [link(g), fmt(g.games), esc(trend(g.games, g.previous)), pctOf(g.solved, g.games), fmt(g.revealed), fmt(g.abandoned),
+    mins(g.minutes), g.hints ?? '–', g.mistakes ?? '–', stars(g), feelText(g.feel), fmt(g.daily), esc(g.lastPlayed || 'not yet')]));
+  const people = table([
+    { label: 'Game' }, { label: 'Races', num: true }, { label: 'Race entries', num: true }, { label: 'Finished', num: true }, { label: 'Scores', num: true }, { label: 'Players scoring', num: true },
+    { label: 'Ideas', num: true }, { label: 'Problems', num: true }, { label: 'Waiting (ideas / problems)', num: true }, { label: 'Reports', num: true }, { label: 'Reports open', num: true },
+  ], d.games.map((g) => [link(g), fmt(g.races), fmt(g.raceEntries), fmt(g.raceFinished), fmt(g.scores), fmt(g.scorePlayers),
+    fmt(g.ideas), fmt(g.problems), `${fmt(g.ideasOpen)} / ${fmt(g.problemsOpen)}`, fmt(g.reports), g.reportsOpen ? `<b>${fmt(g.reportsOpen)}</b>` : '0']));
+  const each = d.games.map((g) => `
+    <details class="card gs-game" data-gs-game="${esc(g.key)}">
+      <summary><h3>${esc(g.name)}</h3> <span class="muted">${fmt(g.games)} ${g.games === 1 ? 'game' : 'games'}, ${pctOf(g.solved, g.games)} solved</span></summary>
+      <div class="tiles">
+        ${tile('Games finished', fmt(g.games), esc(trend(g.games, g.previous)))}
+        ${tile('Solved', pctOf(g.solved, g.games), `${fmt(g.solved)} of ${fmt(g.games)}`)}
+        ${tile('Typical solve time', mins(g.minutes), 'average of solved games')}
+        ${tile('Hints a game', g.hints ?? '–', `${g.mistakes ?? '–'} mistakes a game`)}
+        ${tile('Stars', g.rated ? `${g.rating} / 5` : '–', `${fmt(g.rated)} ${g.rated === 1 ? 'rating' : 'ratings'}`)}
+        ${tile('Daily puzzles', fmt(g.daily), 'finished in this period')}
+        ${tile('Races', fmt(g.races), `${fmt(g.raceEntries)} entries, ${fmt(g.raceFinished)} finished`)}
+        ${tile('Open reports', fmt(g.reportsOpen), `${fmt(g.reports)} new in this period`)}
+      </div>
+      <div class="charts">${bars(`${g.name}: games per day`, g.perDay, { labels })}</div>
+      <div class="cols">
+        <div><h4>On which app</h4>${table([{ label: 'App' }, { label: 'Games', num: true }, { label: 'Share', num: true }], g.platforms.map((p) => [esc(PLATFORM_LABELS[p.id] || p.id), fmt(p.n), pctOf(p.n, g.games)]), 'No games yet.', { csv: false })}</div>
+        <div><h4>By level</h4>${table([{ label: 'Level' }, { label: 'Games', num: true }, { label: 'Solved', num: true }], g.levels.map((l) => [esc(LEVEL_LABELS[l.id] || l.id), fmt(l.n), pctOf(l.solved, l.n)]), 'No games yet.', { csv: false })}</div>
+      </div>
+      <p><a class="btn small" href="#${esc(g.view)}">Open the ${esc(g.name)} dashboard</a></p>
+    </details>`).join('');
+  const o = d.ops;
+  const upkeepAge = o.lastCleanup ? Math.round((d.checkedAt - o.lastCleanup) / 3600000) : null;
+  $('#gs-body').innerHTML = `
+    <div class="tiles">
+      ${tile('Games finished, every game', fmt(t.games), esc(trend(t.games, t.previous)))}
+      ${tile('Solved', pctOf(t.solved, t.games), `${fmt(t.solved)} games`)}
+      ${tile('Most played', busiest && busiest.games ? esc(busiest.name) : '–', busiest && busiest.games ? `${fmt(busiest.games)} games` : '')}
+      ${tile('Games with play', `${d.games.filter((g) => g.games).length} <span class="muted">/ ${d.games.length}</span>`, 'had a finished game')}
+      ${tile('Races started', fmt(t.races), 'all games')}
+      ${tile('Open puzzle reports', fmt(t.reportsOpen), `${fmt(t.reports)} new in this period`, can('moderator') ? '#errortracking' : null)}
+    </div>
+    <div class="charts">${bars('Games finished per day, every game', t.perDay, { labels })}</div>
+    <div class="card"><h2>Every game side by side</h2>
+      <p class="muted">Since ${esc(d.since)}. Change compares with the ${fmt(d.days)} days before. Typical time is the average of solved games. Games only count when the player has Learn from how I play on and the game's learning switch is on.</p>
+      ${sideBySide}
+    </div>
+    <div class="card"><h2>Races, scores, ideas and reports by game</h2>${people}
+      <p class="muted">Waiting counts every idea and problem not yet looked at, from any time. Reports open counts Report a Problem reports still being checked or needing the team.</p>
+    </div>
+    <h2>Each game on its own</h2>
+    ${each}
+    <h2>Operations</h2>
+    <div class="tiles">
+      ${tile('App errors', fmt(o.errors.n), `${fmt(o.errors.kinds)} different ${o.errors.kinds === 1 ? 'error' : 'errors'}`, can('moderator') ? '#errortracking' : '#errors')}
+      ${tile('New accounts', fmt(o.accounts.made), `${fmt(o.accounts.deleted)} deleted`, '#players')}
+      ${tile('Visits', fmt((o.visits.guest || 0) + (o.visits.player || 0)), `${fmt(o.visits.player || 0)} by players, ${fmt(o.visits.guest || 0)} by guests`, '#visitors')}
+      ${tile('Guest puzzles today', fmt(o.guestsToday.puzzles), `on ${fmt(o.guestsToday.devices)} ${o.guestsToday.devices === 1 ? 'device' : 'devices'}`)}
+      ${tile('Alerts waiting to send', fmt(o.alertsWaiting), 'owner alerts in the queue', '#settings')}
+      ${tile('Nightly cleanup', o.lastCleanup ? (upkeepAge > 30 ? `<span class="badge bad">${fmt(upkeepAge)} h ago</span>` : `${fmt(upkeepAge)} h ago`) : 'never', o.lastCleanup ? when(o.lastCleanup) : 'has not run yet', '#status')}
+    </div>
+    <div class="charts">${bars('App errors per day', o.errors.perDay, { labels })}</div>
+    <div class="cols">
+      <div class="card"><h3>Most common errors</h3>${table([{ label: 'Error' }, { label: 'App' }, { label: 'Version' }, { label: 'Times', num: true }, { label: 'Last seen' }],
+    o.errors.top.map((e) => [esc(e.message), esc(PLATFORM_LABELS[e.platform] || e.platform), esc(e.version), fmt(e.n), esc(e.last)]), 'No app errors in this period.')}</div>
+      <div class="card"><h3>App versions players are on (last 7 days)</h3>${table([{ label: 'Version' }, { label: 'Games', num: true }], o.versions.map((v) => [esc(v.id), fmt(v.n)]), 'No games with a version yet.')}
+        <h3>Apps, every game</h3>${table([{ label: 'App' }, { label: 'Games', num: true }, { label: 'Share', num: true }], t.platforms.map((p) => [esc(PLATFORM_LABELS[p.id] || p.id), fmt(p.n), pctOf(p.n, t.games)]), 'No games yet.')}</div>
+    </div>
+    <p class="muted">Service health, free limits, scheduled jobs and backups are checked live on <a href="#status">Status (live)</a> and <a href="#usage">Usage and free limits</a>.</p>`;
+};
+$('#gs-days').onchange = () => show('gamestats', { keepFocus: true });
+$('#gs-refresh').onclick = () => show('gamestats', { keepFocus: true });
+
 const KIT_GROUP_DASH = Object.fromEntries(Object.entries(KIT_SECTIONS).map(([id, k]) => [k.group, id]));
 
 // Which dashboard each settings group belongs to. The Fantastical Logic
@@ -2363,7 +2488,7 @@ const MIN_ROLE = { ...Object.fromEntries($$('#nav-list a').map((a) => [a.hash.sl
 // address (#daily, #settings, ...) still works and opens its own dashboard.
 const DASH_HOME = {
   main: 'overview', flg: 'fantastical', ntn: 'numberplace', cm: 'cagemath', sc: 'sumcross', pg: 'picturegrid',
-  ml: 'moreorless', sk: 'skyline', sf: 'starfield', ll: 'loopline', ib: 'islandbridges', vault: 'vault',
+  ml: 'moreorless', sk: 'skyline', sf: 'starfield', ll: 'loopline', ib: 'islandbridges', cw: 'crossword', vault: 'vault',
 };
 const dashOf = (view) => $(`#nav-list a[href="#${view}"]`)?.closest('li')?.dataset.dash;
 function setDash(dash) {

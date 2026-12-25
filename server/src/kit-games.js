@@ -1,12 +1,12 @@
 // The grid-kit games' part of the shared learning service (modules/grid-kit:
 // Cage Math, Sum Cross, Picture Grid, More or Less, Skyline, Star Field, Loop
-// Line, Island Bridges). The only data these games share with the
+// Line, Island Bridges, Crossword). The only data these games share with the
 // rest of the app: anonymous summaries of finished puzzles, and the tuning
 // worked out from everyone's games. One table (kit_plays) with a game column.
 //
-//   POST /v1/learn/(cm|sc|pg|ml|sk|sf|ll|ib)/plays    summaries of finished puzzles
-//   GET  /v1/learn/(cm|sc|pg|ml|sk|sf|ll|ib)/tuning   toughness per level from everyone's games
-//   GET  /admin/v1/kit-game/(cm|sc|pg|ml|sk|sf|ll|ib) the admin section: how each level is going
+//   POST /v1/learn/(cm|sc|pg|ml|sk|sf|ll|ib|cw)/plays    summaries of finished puzzles
+//   GET  /v1/learn/(cm|sc|pg|ml|sk|sf|ll|ib|cw)/tuning   toughness per level from everyone's games
+//   GET  /admin/v1/kit-game/(cm|sc|pg|ml|sk|sf|ll|ib|cw) the admin section: how each level is going
 //
 // Each game's settings are in its own group (settings.js): cm_*, sc_*, pg_*, ml_*, ...
 import { getSettings } from './settings.js';
@@ -20,6 +20,7 @@ export const KIT_GAMES = {
   sf: { name: 'Star Field', sizes: [5, 6, 7, 8, 9, 10, 11], techniques: ['neighbour', 'finished', 'onlyPlace', 'squeeze', 'touchAll', 'blocks', 'noRoom', 'groups', 'chain'] },
   ll: { name: 'Loop Line', sizes: [5, 6, 7, 8, 10, 12], techniques: ['zero', 'full', 'fill', 'dotFull', 'deadEnd', 'goOn', 'closed', 'corner', 'smallLoop', 'enter', 'threes', 'pass2', 'diag3', 'whatIf'] },
   ib: { name: 'Island Bridges', sizes: [7, 9, 10, 11, 12, 13, 15], techniques: ['cross', 'full', 'room', 'only', 'must', 'isolate', 'reach', 'whatIf'] },
+  cw: { name: 'Crossword', sizes: [5, 7, 9, 11, 13], techniques: ['easy', 'crossing', 'theme', 'tough'] },
 };
 export const KIT_LEVELS = ['basic', 'easy', 'medium', 'hard', 'expert', 'master'];
 export const kitTuningKey = (game) => `https://flg-cloud.internal/v1/learn/${game}/tuning`;
@@ -33,6 +34,7 @@ const PAR_MIN = {
   sf: { basic: 1.5, easy: 3, medium: 7, hard: 12, expert: 20, master: 30 },
   ll: { basic: 1.5, easy: 3, medium: 7, hard: 12, expert: 20, master: 30 },
   ib: { basic: 1.5, easy: 3, medium: 6, hard: 10, expert: 15, master: 25 },
+  cw: { basic: 1.5, easy: 4, medium: 8, hard: 15, expert: 25, master: 35 },
 };
 const PLATFORMS = new Set(['web', 'desktop', 'android', 'ios']);
 const MODES = new Set(['free', 'daily', 'file']);

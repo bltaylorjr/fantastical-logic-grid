@@ -14,8 +14,8 @@
 // fixed: the email apologizes, explains in plain words what was wrong and what
 // was done, and links back here with ?repaired=<token>, which puts the repaired
 // puzzle in Saved puzzles (openRepaired below).
-// The report also says which game it came from (game: 'logic-grid' or
-// 'number-place'), so each game's reports are kept apart in the dashboard.
+// The report also says which game it came from (game: 'logic-grid',
+// 'number-place', 'cage-math', ...), so each game's reports are kept apart in the dashboard.
 // Only Logic Grid puzzles go with a report: the puzzle doctor checks those.
 import { CLOUD, CLOUD_URL } from './cloud-config.js';
 import { feature } from './remote-config.js';
@@ -31,7 +31,7 @@ export const available = () => !!CLOUD_URL && feature('feedback');
 // game the game it was opened from.
 export function open(ctx = {}) {
   if (!available()) return;
-  const game = ctx.game === 'number-place' ? 'number-place' : 'logic-grid';
+  const game = /^[a-z-]{3,20}$/.test(ctx.game || '') ? ctx.game : 'logic-grid';
   const puzzle = game === 'logic-grid' ? ctx.puzzle || null : null;
   const p = platform();
   openReportPage('report/?from=game', {

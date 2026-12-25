@@ -88,12 +88,14 @@
       <button type="button" data-dash="sf" aria-pressed="false">Star Field <span class="dash-sub">Game</span></button>
       <button type="button" data-dash="ll" aria-pressed="false">Loop Line <span class="dash-sub">Game</span></button>
       <button type="button" data-dash="ib" aria-pressed="false">Island Bridges <span class="dash-sub">Game</span></button>
+      <button type="button" data-dash="cw" aria-pressed="false">Crossword <span class="dash-sub">Game</span></button>
       <button type="button" data-dash="vault" data-min="owner" aria-pressed="false" hidden>Passwords <span class="dash-sub">Owner only, locked with your master password</span></button>
     </div>
     <ul id="nav-list" data-current="main">
       <li data-dash="main"><a href="#overview" data-min="viewer">Overview</a></li>
       <li data-dash="main"><a href="#status" data-min="viewer">Status (live) <span class="count" id="count-status" hidden></span></a></li>
       <li data-dash="main"><a href="#analysis" data-min="viewer">Analysis and self-tuning <span class="count" id="count-analysis" hidden></span></a></li>
+      <li data-dash="main"><a href="#gamestats" data-min="viewer">Game stats and operations</a></li>
       <li data-dash="main"><a href="#visitors" data-min="viewer">Visitors</a></li>
       <li data-dash="main"><a href="#usage" data-min="viewer">Usage and free limits</a></li>
       <li data-dash="main"><a href="#search" data-min="viewer">Search (Google and Bing)</a></li>
@@ -147,6 +149,7 @@
       <li data-dash="sf"><a href="#starfield" data-min="viewer">Star Field</a></li>
       <li data-dash="ll"><a href="#loopline" data-min="viewer">Loop Line</a></li>
       <li data-dash="ib"><a href="#islandbridges" data-min="viewer">Island Bridges</a></li>
+      <li data-dash="cw"><a href="#crossword" data-min="viewer">Crossword</a></li>
       <li data-dash="vault"><a href="#vault" data-min="owner">Passwords</a></li>
     </ul>
   </nav>
@@ -160,6 +163,17 @@
         <div class="field inline"><label for="ov-days">Period</label><select id="ov-days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
       </div>
       <div id="ov-body"><p class="muted">Loading…</p></div>
+    </section>
+
+    <section data-view="gamestats" hidden aria-labelledby="h-gamestats">
+      <div class="head"><h1 id="h-gamestats">Game stats and operations</h1>
+        <div class="row">
+          <div class="field inline"><label for="gs-days">Period</label><select id="gs-days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+          <button class="btn" type="button" id="gs-refresh">Refresh</button>
+        </div>
+      </div>
+      <p class="muted">Every game's numbers on their own and side by side: finished games, how many were solved, typical time, hints, ratings, how they felt, daily puzzles, races, ideas, problems and reports. Below them is the running of the app for the same period. Counts only, nothing personal. Press a game's name to open its own dashboard; the live health of every service is on <a href="#status">Status (live)</a>.</p>
+      <div id="gs-body"><p class="muted">Loading…</p></div>
     </section>
 
     <section data-view="analysis" hidden aria-labelledby="h-analysis">
@@ -661,6 +675,14 @@
       </div>
       <p class="muted">The bridge game's own switches and numbers. Everyone sees it in the app and on its own website page unless it is switched off below. It shares only anonymous play summaries with the rest of the app, for learning. App-wide switches are under App settings and switches.</p>
       <div id="kit-ib-body" data-kit-body="ib"><p class="muted">Loading…</p></div>
+    </section>
+
+    <section data-view="crossword" hidden aria-labelledby="h-crossword">
+      <div class="head"><h1 id="h-crossword">Crossword</h1>
+        <div class="field inline"><label for="kit-cw-days">Period</label><select id="kit-cw-days" data-kit-days="cw"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+      </div>
+      <p class="muted">The word game's own switches and numbers. Everyone sees it in the app and on its own website page unless it is switched off below. It shares only anonymous play summaries with the rest of the app, for learning. App-wide switches are under App settings and switches.</p>
+      <div id="kit-cw-body" data-kit-body="cw"><p class="muted">Loading…</p></div>
     </section>
 
     <section data-view="numberplace" hidden aria-labelledby="h-numberplace">
