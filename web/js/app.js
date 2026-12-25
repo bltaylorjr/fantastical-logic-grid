@@ -2410,6 +2410,23 @@ async function renderEditions(saves) {
     box.append(el('h3', null, 'Puzzle of the week'), title, meta,
       editionButton(key, 'btn', sv ? (sv.solved ? 'Open the puzzle of the week' : 'Continue the puzzle of the week') : 'Play the puzzle of the week'));
   }
+  // A special edition just out (today or yesterday, Eastern) gets its own box
+  // with the team's note, so nobody misses it; older ones stay in the list.
+  const fresh = list.filter((x) => x.date >= daily.addDays(daily.puzzleDay(), -1));
+  const nbox = $('#special-new');
+  nbox.hidden = !fresh.length;
+  nbox.replaceChildren(...fresh.flatMap((x) => {
+    const key = editions.specialKey(x.id);
+    const sv = saves.find((s) => s.edition === key);
+    const title = el('p', 'daily-title');
+    title.append(el('b', null, x.editionTitle));
+    const meta = el('p', 'daily-meta');
+    const pills = [daily.longDate(x.date), x.difficultyName, x.themeName, `${Number(x.categories) || 0} × ${Number(x.items) || 0}`];
+    if (sv) pills.push(sv.solved ? 'Finished' : `${Number(sv.percent) || 0}% done`);
+    pills.forEach((t, i) => { if (i) meta.append(' '); meta.append(pill(t)); });
+    return [el('h3', null, 'New special edition'), title, ...(x.note ? [el('p', 'help', x.note)] : []), meta,
+      editionButton(key, 'btn', sv ? (sv.solved ? 'Open the special edition' : 'Continue the special edition') : 'Play the special edition')];
+  }));
   $('#specials-box').hidden = !list.length;
   $('#specials-list').replaceChildren(...list.map((x) => {
     const key = editions.specialKey(x.id);

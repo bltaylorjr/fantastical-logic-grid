@@ -17,6 +17,8 @@ import { join, dirname } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { gridTable, answerKey } from './worksheet.mjs';
+import { verifyWith } from '../engine/src/guard.js';
+import { SPEC as FLG_SPEC } from '../engine/src/flg-ops.js';
 import { writeGamePage, writeHubPages, contactLink, OWN_PAGES, howToPath } from './hub.mjs';
 import { writeGuides } from './game-guides.mjs';
 import { copyrightLine, trademarkLine, ALL_NAMES } from '../web/js/legal.js';
@@ -101,7 +103,25 @@ async function readDailyPlan(base) {
 // Like the daily plan: the Worker first, then the copy the live site
 // published, and with FLG_DAILY_PLAN_REQUIRED=1 no rebuild without one of them,
 // because a missing edition would change the stories of later days.
+// Editions shipped from the repository (scripts/specials-built-in.json), for a
+// day the planner can no longer add, join the list; a planned one with the
+// same id wins.
+const BUILT_IN_SPECIALS = JSON.parse(readFileSync(new URL('./specials-built-in.json', import.meta.url), 'utf8')).specials;
 async function readSpecials(base) {
+  const planned = await readPlannedSpecials(base);
+  const ids = new Set(planned.map((e) => e.id));
+  return [...planned, ...cleanSpecials(BUILT_IN_SPECIALS).filter((e) => !ids.has(e.id))]
+    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}
+// Only the known fields, checked, so nothing else from the network is kept or written.
+function cleanSpecials(rows) {
+  const str = (v, max) => String(v ?? '').slice(0, max);
+  const num = (v) => (Number.isInteger(v) && v >= 3 && v <= 8 ? v : null);
+  return rows.filter((r) => r && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && /^se-[\w-]{1,40}$/.test(r.id) && r.title)
+    .map((r) => ({ id: r.id, date: r.date, title: str(r.title, 80), note: str(r.note, 400), theme: r.theme ? str(r.theme, 40) : null, ...(r.topic ? { topic: str(r.topic, 40) } : {}), difficulty: r.difficulty ? str(r.difficulty, 20) : null, categories: num(r.categories), items: num(r.items) }))
+    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}
+async function readPlannedSpecials(base) {
   const get = async (u) => {
     const res = await fetch(u, { signal: AbortSignal.timeout(15000) });
     if (res.status === 404) return null;
@@ -116,12 +136,7 @@ async function readSpecials(base) {
     try {
       const rows = await get(u);
       if (!rows) { missing++; continue; }
-      // Only the known fields, checked, so nothing else from the network is kept or written.
-      const str = (v, max) => String(v ?? '').slice(0, max);
-      const num = (v) => (Number.isInteger(v) && v >= 3 && v <= 8 ? v : null);
-      return rows.filter((r) => r && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && /^se-[\w-]{1,40}$/.test(r.id) && r.title)
-        .map((r) => ({ id: r.id, date: r.date, title: str(r.title, 80), note: str(r.note, 400), theme: r.theme ? str(r.theme, 40) : null, difficulty: r.difficulty ? str(r.difficulty, 20) : null, categories: num(r.categories), items: num(r.items) }))
-        .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+      return cleanSpecials(rows);
     } catch (e) { console.warn(`Special editions: ${e.message}`); }
   }
   // Both answered "not found": no editions yet (before the first one is planned).
@@ -614,6 +629,10 @@ ${playBtn(up, `Play a ${t.name.toLowerCase()} puzzle`, false)}
     ...specials.filter((e) => e.date <= today).map((e) => `specials/${e.id}.json`),
   ]);
   if (published.size) console.log(`Kept ${published.size} already published puzzles as they are.`);
+  // Every published story is taken before any new puzzle is made: an edition
+  // added on its own day comes before that day's (already published) daily in
+  // the chain, and must not pick the daily's story.
+  for (const p of published.values()) used.add(p.story.id);
   const kept = (path) => {
     const p = published.get(path);
     if (p) used.add(p.story.id);
@@ -638,7 +657,16 @@ ${playBtn(up, `Play a ${t.name.toLowerCase()} puzzle`, false)}
       const theme = THEMES.some((t) => t.id === e.theme) ? e.theme : THEMES[(i + 5) % THEMES.length].id;
       const difficulty = TIERS[e.difficulty] ? e.difficulty : 'hard';
       const size = e.categories && e.items ? { categories: e.categories, items: e.items } : {};
-      const p = kept(`specials/${e.id}.json`) || fresh({ difficulty, theme, ...size }, `special-${e.id}`);
+      const topic = e.topic && getTopics(theme).some((t) => t.id === e.topic) ? { topic: e.topic } : {};
+      let p = kept(`specials/${e.id}.json`);
+      if (!p) {
+        p = fresh({ difficulty, theme, ...topic, ...size }, `special-${e.id}`);
+        // A new special edition goes out to every player at once, so it is
+        // checked a second time (one answer, solvable without guessing, story
+        // and clues match the grid) and the build stops rather than ship a bad one.
+        const v = verifyWith(FLG_SPEC, p);
+        if (!v.ok) throw new Error(`Special edition ${e.id} failed its puzzle check: ${v.problems.join('; ')}`);
+      }
       specialPuzzles.set(e.id, { edition: e, puzzle: p });
       extraStories.push([d, p.story.id]);
     }
