@@ -1179,8 +1179,8 @@ def daily_puzzle(game=''):
 def main():
     if MODE == 'daily-puzzle':
         # The Fantastical Logic Grid first, then every other game's daily puzzle
-        # (SOCIAL_GAMES, default np,cm,sc,pg,ml,sk,sf,ll,ib). One game failing never stops the others.
-        games = [''] + [g.strip() for g in (env('SOCIAL_GAMES') or 'np,cm,sc,pg,ml,sk,sf,ll,ib').split(',') if g.strip()]
+        # (SOCIAL_GAMES, default np,cm,sc,pg,ml,sk,sf,ll,ib,cw). One game failing never stops the others.
+        games = [''] + [g.strip() for g in (env('SOCIAL_GAMES') or 'np,cm,sc,pg,ml,sk,sf,ll,ib,cw').split(',') if g.strip()]
         codes = []
         for g in games:
             try:

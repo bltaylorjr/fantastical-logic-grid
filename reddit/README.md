@@ -4,17 +4,31 @@ A Reddit app (Devvit Web) that posts the website's daily puzzle to the game's
 subreddit every morning (11:05 UTC, about 6 am Eastern) and lets people solve
 it right in the post. Admin: **Editions > Reddit daily game**.
 
-- `src/server/index.js`: Devvit's server. Reads the day's case from
-  `https://thelogicgrid.com/daily/puzzles/<date>.json` once and keeps it in
-  Redis, sends it to the post without the answers, checks a solve on the
+- `src/server/index.js`: Devvit's server. Takes the day's case from the cases bundled
+  with the app (`src/server/cases.json`) and keeps it in Redis, sends it to the post without the answers, checks a solve on the
   server, times it from when that player first opened the case, and keeps
   the day's board of fastest solvers.
 - `src/server/logic.js`: the parts that do not need Reddit (tested in
   `test/logic.test.mjs`).
 - `src/client/`: the post's page: story, clues and the grid (tap: X, then ●).
 - `devvit.json`: the post, the server, the daily cron, the install trigger, a
-  moderator menu item **Post today's case**, and permission to fetch only
-  `thelogicgrid.com`.
+  moderator menu item **Post today's case**. No fetch permission: the app
+  makes no outside requests.
+- `scripts/bundle-cases.mjs`: run by `npm run build`. Writes
+  `src/server/cases.json`: yesterday, today and the next 60 days of the
+  website's daily puzzle, from the site's own daily chain (`dailyChain` in
+  `scripts/seo.mjs`), so Reddit and the website get the same case. It holds
+  answers for days not yet out, so it is git-ignored and only goes into the
+  app's server bundle.
+
+## Fetch Domains
+
+None. Reddit's HTTP fetch policy refuses personal domains, so instead of
+fetching `thelogicgrid.com` the app carries its cases. The **Reddit app**
+workflow uploads a fresh set on the 1st of every month (about 60 days ahead,
+so a missed month still leaves a month of cases). A change planned in the
+admin dashboard for a day already bundled reaches Reddit with the next upload;
+a day already played on Reddit never changes.
 
 ## Build and upload
 
@@ -39,8 +53,7 @@ The **Reddit app** workflow (`.github/workflows/reddit-app.yml`, admin
 4. Press **Build now** on the admin page; then install the app on the
    subreddit from https://developers.reddit.com/my/apps. It posts the first
    case when installed and a new one each morning.
-5. Reddit reviews apps that fetch outside sites (`thelogicgrid.com`); until it
-   approves, the app installs but cannot post. First add the terms
+5. Before publishing, add the terms
    (`https://thelogicgrid.com/terms/`) and privacy (`https://thelogicgrid.com/privacy/`)
    links at https://developers.reddit.com/apps/logic-grid-daily/developer-settings,
    then run `npx devvit publish` (unlisted). Approval comes by email.

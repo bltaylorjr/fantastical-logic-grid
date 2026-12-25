@@ -2,16 +2,17 @@
 // can be tested on their own (test/logic.test.mjs). index.js wires them to
 // Devvit's server, Redis and Reddit API.
 //
-// The puzzle is the website's own daily puzzle (thelogicgrid.com/daily/), so
+// The puzzle is the website's own daily puzzle (thelogicgrid.com/daily/),
+// bundled into the app at upload time (no outside requests), so
 // Reddit players and website players solve the same case each day. A solve
 // counts only when the server checks the marks against the answer, and the
 // time runs from when that player first opened the case (kept on the server).
 import { isSolved } from '../../../engine/src/play.js';
 
-export const SITE = 'https://thelogicgrid.com';
 export const CASE_START = '2026-10-25'; // Case #1, as on the website (web/js/daily.js)
 export const caseNumber = (d) => Math.round((Date.parse(`${d}T00:00:00Z`) - Date.parse(`${CASE_START}T00:00:00Z`)) / 86400_000) + 1;
-export const todayUtc = (now = Date.now()) => new Date(now).toISOString().slice(0, 10);
+// Days run on US Eastern time, like the website's daily puzzle.
+export const todayEastern = (now = Date.now()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(now));
 const DATE = /^20\d\d-\d\d-\d\d$/;
 export const validDate = (d) => typeof d === 'string' && DATE.test(d);
 
@@ -23,16 +24,17 @@ export function forPlayer(puzzle) {
   return { ...rest, questions: puzzle.questions.map(({ answer, ...q }) => q) };
 }
 
-// Reads the website's daily puzzle for a date, once, then keeps it in Redis.
-export async function loadCase(date, { redis, fetcher }) {
+// Finds the day's case in the cases bundled with the app (src/server/cases.json,
+// written by scripts/bundle-cases.mjs from the website's own daily chain), so
+// the app makes no outside requests. The first time a day is used it is kept
+// in Redis, so a later upload can never change a case people already played.
+export async function loadCase(date, { redis, bundle }) {
   if (!validDate(date)) throw new Error('bad date');
   const key = `case:${date}`;
   const kept = await redis.get(key);
   if (kept) return JSON.parse(kept);
-  const res = await fetcher(`${SITE}/daily/puzzles/${date}.json`);
-  if (!res.ok) throw new Error(`The website has no case for ${date} yet.`);
-  const { puzzle } = await res.json();
-  if (!puzzle?.categories || !puzzle?.solution) throw new Error('The case file was not readable.');
+  const puzzle = bundle?.cases?.[date];
+  if (!puzzle?.categories || !puzzle?.solution) throw new Error(`This version of the app has no case for ${date}.`);
   await redis.set(key, JSON.stringify(puzzle));
   return puzzle;
 }

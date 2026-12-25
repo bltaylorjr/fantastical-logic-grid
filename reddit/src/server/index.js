@@ -6,7 +6,9 @@
 //   POST /internal/menu/post-today        moderator menu: post it now
 //   POST /internal/on-install             post the first case when installed
 import { createServer, context, getServerPort, reddit, redis } from '@devvit/web/server';
-import { loadCase, forPlayer, startClock, solve, leaderboard, postTitle, todayUtc, validDate } from './logic.js';
+import { loadCase, forPlayer, startClock, solve, leaderboard, postTitle, todayEastern, validDate } from './logic.js';
+// The cases bundled at upload time (scripts/bundle-cases.mjs); see logic.js.
+import bundle from './cases.json';
 
 // Devvit refuses replies without a Content-Length, so always send one.
 const json = (res, status, body) => {
@@ -22,22 +24,20 @@ const readBody = (req) => new Promise((resolve) => {
 
 async function postDate() {
   const d = context.postData?.date;
-  return validDate(d) ? d : todayUtc();
+  return validDate(d) ? d : todayEastern();
 }
 
-// The website publishes each UTC day's case just after midnight Eastern
-// (04:17 or 05:17 UTC), so before then "today" has no case yet: post the
-// newest one there is, yesterday's, rather than failing.
+// If today's case is somehow missing, post the newest one there is rather than failing.
 const dayBefore = (d) => new Date(Date.parse(`${d}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
 
 async function postToday() {
-  let date = todayUtc();
+  let date = todayEastern();
   let puzzle;
   try {
-    puzzle = await loadCase(date, { redis, fetcher: fetch });
+    puzzle = await loadCase(date, { redis, bundle });
   } catch (e) {
     date = dayBefore(date);
-    puzzle = await loadCase(date, { redis, fetcher: fetch }).catch(() => { throw e; });
+    puzzle = await loadCase(date, { redis, bundle }).catch(() => { throw e; });
   }
   const done = await redis.get(`posted:${context.subredditName}:${date}`);
   if (done) return { navigateTo: `https://www.reddit.com/comments/${done}` };
@@ -58,7 +58,7 @@ const routes = {
   'GET /api/summary': async () => {
     const date = await postDate();
     const user = context.userId || null;
-    const puzzle = await loadCase(date, { redis, fetcher: fetch });
+    const puzzle = await loadCase(date, { redis, bundle });
     const solved = user ? await redis.zScore(`board:${date}`, user) : null;
     const board = await leaderboard(date, user, { redis });
     return { date, title: puzzle.title, difficulty: puzzle.difficulty?.name || '', solvers: board.solvers, solvedIn: solved ?? null };
@@ -66,7 +66,7 @@ const routes = {
   'GET /api/case': async () => {
     const date = await postDate();
     const user = context.userId || null;
-    const puzzle = await loadCase(date, { redis, fetcher: fetch });
+    const puzzle = await loadCase(date, { redis, bundle });
     const started = user ? await startClock(date, user, { redis, now: Date.now() }) : null;
     const solved = user ? await redis.zScore(`board:${date}`, user) : null;
     return { date, puzzle: forPlayer(puzzle), started, solvedIn: solved ?? null, board: await leaderboard(date, user, { redis }), signedIn: !!user };
@@ -75,7 +75,7 @@ const routes = {
     const date = await postDate();
     const user = context.userId;
     if (!user) return { ok: false, why: 'Sign in to Reddit to go on the board.' };
-    const puzzle = await loadCase(date, { redis, fetcher: fetch });
+    const puzzle = await loadCase(date, { redis, bundle });
     const r = await solve(date, user, body.marks, { redis, puzzle, now: Date.now() });
     if (!r.ok) return r;
     const board = await leaderboard(date, user, { redis });
@@ -90,8 +90,7 @@ const routes = {
     try { return { showToast: 'Today\'s case is posted.', ...(await postToday()) }; }
     catch (e) { return { showToast: `Could not post: ${String(e.message || e)}` }; }
   },
-  // Never fail the install: until Reddit approves fetching thelogicgrid.com
-  // the first post cannot be made, and the morning task posts it later.
+  // Never fail the install: the morning task posts the case later if this fails.
   'POST /internal/on-install': async () => { await postToday().catch((e) => console.log(`First post skipped: ${e.message || e}`)); return {}; },
 };
 
