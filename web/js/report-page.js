@@ -18,6 +18,12 @@ import { feature } from './remote-config.js';
 import { platform } from './platform.js';
 import { takeHandoff, takeScreenshot, forgetScreenshot } from './report-handoff.js';
 
+// Each game's name, by the id the report carries (server/src/feedback.js GAMES).
+const GAME_NAMES = {
+  'number-place': 'NINETIMESNINE', 'cage-math': 'Cage Math', 'sum-cross': 'Sum Cross', 'picture-grid': 'Picture Grid', 'more-or-less': 'More or Less',
+  skyline: 'Skyline', 'star-field': 'Star Field', 'loop-line': 'Loop Line', 'island-bridges': 'Island Bridges', crossword: 'Crossword',
+};
+
 // Opened in a window over The Logic Grid's front page (?embed=1, js/hub.js):
 // Back, Cancel and Done close that window instead of leaving the front page.
 const EMBEDDED = (() => { try { return window.top !== window.self && window.parent.location.origin === location.origin && new URLSearchParams(location.search).get('embed') === '1'; } catch (e) { return false; } })();
@@ -88,7 +94,7 @@ function about() {
   $('#rp-about').textContent = kind() === 'page'
     ? `Tell us what looked wrong or did not work${ctx.where ? ` on ${ctx.where.split(':')[0]}` : ' on the page'}. We also send which ${fromSite ? 'page' : 'screen'} it was, the app version and your window size, nothing personal.`
     : p ? `About the puzzle “${p.title}”. The puzzle and its picture are sent with your report, so our puzzle doctor can check it and fix it straight away.`
-      : ctx.game === 'number-place' ? 'About a NINETIMESNINE puzzle. Tell us its level and what went wrong, and add a screenshot if you can. The team will look into it.'
+      : ctx.game && ctx.game !== 'logic-grid' ? `About a puzzle in ${GAME_NAMES[ctx.game] || 'another game'}. Tell us its level and what went wrong, and add a screenshot if you can. The team will look into it.`
         : 'Open the puzzle in the game and report it from there, so it is sent with your report. Or tell us which puzzle it was, and add a screenshot if you can.';
 }
 for (const r of form.querySelectorAll('input[name=kind]')) r.addEventListener('change', about);

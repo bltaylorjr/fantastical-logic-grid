@@ -36,7 +36,12 @@ const THEME_IDS = new Set(THEMES.map((t) => t.id));
 export const themeName = (id) => (THEMES.find((t) => t.id === id) || {}).name || id || '';
 const PLATFORMS = new Set(['web', 'desktop', 'android', 'ios']);
 // The games a message can come from, and their names in the dashboard.
-export const GAMES = { 'logic-grid': 'The Fantastical Logic Grid', 'number-place': 'NINETIMESNINE' };
+// Every game in the app, by the id the game sends (its card id in web/js/games.js).
+export const GAMES = {
+  'logic-grid': 'The Fantastical Logic Grid', 'number-place': 'NINETIMESNINE', 'cage-math': 'Cage Math', 'sum-cross': 'Sum Cross',
+  'picture-grid': 'Picture Grid', 'more-or-less': 'More or Less', skyline: 'Skyline', 'star-field': 'Star Field', 'loop-line': 'Loop Line',
+  'island-bridges': 'Island Bridges', crossword: 'Crossword',
+};
 export const cleanGame = (g) => (Object.hasOwn(GAMES, g) ? g : 'logic-grid');
 const MAX_NEW_PER_DAY = 500;
 

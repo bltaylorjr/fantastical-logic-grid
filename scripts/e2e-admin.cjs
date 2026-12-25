@@ -286,7 +286,7 @@ const SHOTS = process.env.SHOTS;
     await page.selectOption('#comm-game', 'all');
     await db.prepare("DELETE FROM feedback WHERE game = 'number-place'").run();
     // Every grid-kit game has its own section too.
-    const KIT = [['cagemath', 'cm', 'Cage Math'], ['sumcross', 'sc', 'Sum Cross'], ['picturegrid', 'pg', 'Picture Grid'], ['moreorless', 'ml', 'More or Less'], ['skyline', 'sk', 'Skyline'], ['starfield', 'sf', 'Star Field'], ['loopline', 'll', 'Loop Line'], ['islandbridges', 'ib', 'Island Bridges']];
+    const KIT = [['cagemath', 'cm', 'Cage Math'], ['sumcross', 'sc', 'Sum Cross'], ['picturegrid', 'pg', 'Picture Grid'], ['moreorless', 'ml', 'More or Less'], ['skyline', 'sk', 'Skyline'], ['starfield', 'sf', 'Star Field'], ['loopline', 'll', 'Loop Line'], ['islandbridges', 'ib', 'Island Bridges'], ['crossword', 'cw', 'Crossword']];
     assert(!(await page.locator(KIT.map(([, id]) => `#settings-body [data-key^=${id}_]`).join(', ')).count()), 'the grid-kit games\' settings are not in the shared Settings page');
     for (const [view, id, name] of KIT) {
       await openSection(page, view);
@@ -294,6 +294,21 @@ const SHOTS = process.env.SHOTS;
       const text = await page.textContent(`#kit-${id}-body`);
       assert(text.includes(`${name} settings`) && /Games since/.test(text), `the ${name} section shows its games and settings`);
     }
+    await openSection(page, 'cagemath');
+    await page.waitForSelector('#kit-cm-body [data-kit-errors]');
+    assert(/Ideas and problems from Cage Math/.test(await page.textContent('#kit-cm-body')), 'each grid-kit game counts its own ideas and problems');
+    // Game stats and operations: every game side by side, each on its own, and the running of the app.
+    await db.prepare("INSERT INTO kit_plays (game, day, platform, level, size, outcome, minutes, hints, mistakes, mode) VALUES ('ll', ?1, 'web', 'easy', 6, 'solved', 3, 0, 0, 'free')").bind(new Date().toISOString().slice(0, 10)).run();
+    await openSection(page, 'gamestats');
+    await page.waitForSelector('#gs-body details.gs-game[data-gs-game=cw]');
+    const gs = await page.textContent('#gs-body');
+    assert(/Every game side by side/.test(gs) && /Operations/.test(gs) && /App versions players are on/.test(gs), 'the Game stats page shows every game and the operations');
+    assert(await page.locator('#gs-body details.gs-game').count() === 11, 'each of the 11 games has its own part');
+    await page.locator('#gs-body details.gs-game[data-gs-game=ll] summary').click();
+    assert(/Loop Line: games per day/.test(await page.textContent('#gs-body details.gs-game[data-gs-game=ll]')), 'a game opens to its own numbers');
+    await page.click('#gs-body table a[href="#loopline"]');
+    await page.waitForSelector('#kit-ll-body input[data-kit-key=ll_daily_enabled]');
+    assert(true, 'a game\'s name opens its own dashboard');
     await openSection(page, 'picturegrid');
     await page.locator('#kit-pg-body input[data-kit-key=pg_daily_enabled]').uncheck();
     assert(await until('pg_daily_enabled', false), 'a Picture Grid setting is saved from its own section');
