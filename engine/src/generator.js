@@ -6,7 +6,8 @@
 // does not need. The result is graded against the chosen difficulty tier.
 import { makeRng } from './rng.js';
 import { THEMES, getTheme } from './themes.js';
-import { resolveTopic, buildScenario } from './topics.js';
+import { resolveTopic, buildScenario, getTopics } from './topics.js';
+import { isNeutral, neutralScenario } from './neutral.js';
 import { TIERS, CLUE_TYPES, SIZE_LIMITS } from './tiers.js';
 import { candidateStream, clueHolds } from './clues.js';
 import { isSolvable, solveWithTrace, TECHNIQUE_NAMES } from './solver.js';
@@ -53,10 +54,20 @@ function resolveOptions(opts = {}) {
   const theme = world ? world.theme : opts.theme && opts.theme !== 'random' ? getTheme(opts.theme) : themeWeights ? getTheme(rng.weighted(themeWeights)) : rng.pick(THEMES);
   if (!theme) throw new Error(`Unknown theme "${opts.theme}". Try one of: ${THEMES.map((t) => t.id).join(', ')}`);
   // A topic only makes sense within a chosen theme; a random theme gets a random topic.
-  const topic = world ? world.topic : resolveTopic(theme, opts.theme && opts.theme !== 'random' ? opts.topic : null, rng);
-  const scenario = world ? world.scenario : buildScenario(theme, topic);
+  // neutral (neutral.js): no alcohol, gambling or pork. A topic picked at
+  // random that is about one of them is swapped for another; a topic the
+  // player chose stays, with only its neutral items.
+  const neutral = !!opts.neutral && !world;
+  const pickedTopic = opts.theme && opts.theme !== 'random' ? opts.topic : null;
+  let topic = world ? world.topic : resolveTopic(theme, pickedTopic, rng);
+  if (neutral && (!pickedTopic || pickedTopic === 'any' || pickedTopic === 'random') && !isNeutral(`${topic.name} ${topic.description}`)) {
+    const clean = getTopics(theme.id).filter((t) => isNeutral(`${t.name} ${t.description}`));
+    if (clean.length) topic = rng.pick(clean);
+  }
+  let scenario = world ? world.scenario : buildScenario(theme, topic);
   let K = clamp(opts.categories || tier.defaultSize[0], SIZE_LIMITS.categories);
   let N = clamp(opts.items || tier.defaultSize[1], SIZE_LIMITS.items);
+  if (neutral && !playerStory) scenario = neutralScenario(scenario, K, N) || scenario;
   // A custom world has only the categories and items the educator wrote.
   if (world) {
     K = Math.max(SIZE_LIMITS.categories[0], Math.min(K, scenario.categories.length + 1));
@@ -84,7 +95,7 @@ function resolveOptions(opts = {}) {
   return { tier, seed, rng, theme, topic, scenario, K, N, customSize, weights, clueCount, questions, effort,
     extraParts: opts.storyParts, storyPrefs: opts.storyPrefs, storyFacts: opts.storyFacts,
     answer: world && Array.isArray(opts.answer) ? opts.answer : null,
-    customNames: opts.customNames, customTitle: opts.title, usedStories: opts.usedStories || [], timeLimitMs: opts.timeLimitMs ?? null,
+    customNames: opts.customNames, customTitle: opts.title, usedStories: opts.usedStories || [], timeLimitMs: opts.timeLimitMs ?? null, neutral,
     maxAttempts: opts.maxAttempts ?? 60 };
 }
 
@@ -307,7 +318,7 @@ function finalize(o, best, elapsedMs) {
   const story = scenario.modeStory ? scenario.modeStory({ rng, goal, model, L, customTitle: o.customTitle })
     : scenario.custom ? customStory({ scenario, goal, model, L, customTitle: o.customTitle, seed: o.seed })
     : buildStory({ rng, scenario, goal, model, L, customTitle: o.customTitle, usedStories: o.usedStories,
-      extraParts: o.extraParts, storyPrefs: prefsFor(o.storyPrefs, theme.id, scenario.key), facts: o.storyFacts !== false });
+      extraParts: o.extraParts, storyPrefs: prefsFor(o.storyPrefs, theme.id, scenario.key), facts: o.storyFacts !== false, neutral: o.neutral });
   const goalAbout = { cat: model.goal.cat, item: null };
   // buildStory picked the goal item; recover it from the answer for questions.
   goalAbout.item = sol[model.goal.cat][story.goalAnswer.item];
@@ -330,7 +341,7 @@ function finalize(o, best, elapsedMs) {
     version: ENGINE_VERSION,
     id: `${theme.id}-${topic.id}-${tier.id}-${K}x${N}-${o.seed}`,
     seed: o.seed,
-    options: { difficulty: tier.id, theme: theme.id, topic: topic.id, categories: K, items: N, clueCount: o.clueCount, clueTypes: Object.keys(o.weights), questions: o.questions, ...(scenario.custom ? { custom: scenario.custom } : {}), ...(o.mode ? { mode: o.mode } : {}) },
+    options: { difficulty: tier.id, theme: theme.id, topic: topic.id, categories: K, items: N, clueCount: o.clueCount, clueTypes: Object.keys(o.weights), questions: o.questions, ...(scenario.custom ? { custom: scenario.custom } : {}), ...(o.mode ? { mode: o.mode } : {}), ...(o.neutral ? { neutral: true } : {}) },
     // Lab modes: which one, and the table's size for the solved panel's picture.
     ...(o.mode ? { mode: o.mode } : {}),
     ...(o.mode === 'seating' ? { table: { seats: N, category: cats[model.goal.cat].id } } : {}),

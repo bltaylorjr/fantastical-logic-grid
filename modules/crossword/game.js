@@ -80,8 +80,11 @@ function addStyle(el) {
   doc.head.append(s);
 }
 
+// The answers are English words, so the clues stay in English in every
+// language (the page translator would reword them and lose the letter counts
+// and wordplay the answers depend on).
 function clueLists(p) {
-  const row = (e, d) => `<li data-n="${e.n}" data-d="${d}"><button type="button" data-cell="${e.cells[0]}" data-dir="${d}"><b>${e.n}</b><span>${esc(e.clue)}</span></button></li>`;
+  const row = (e, d) => `<li data-n="${e.n}" data-d="${d}"><button type="button" data-cell="${e.cells[0]}" data-dir="${d}"><b>${e.n}</b><span translate="no" lang="en">${esc(e.clue)}</span></button></li>`;
   return `${p.theme ? `<p class="cw-note"><b>${esc(p.theme.title)}.</b> ${esc(p.theme.note)}</p>` : ''}
     <section aria-label="Across clues"><h3>Across</h3><ol>${p.across.map((e) => row(e, 'A')).join('')}</ol></section>
     <section aria-label="Down clues"><h3>Down</h3><ol>${p.down.map((e) => row(e, 'D')).join('')}</ol></section>`;
@@ -201,7 +204,7 @@ export const def = {
     el.innerHTML = html;
     // The clue bar above the grid, and the clue lists beside it.
     const wrap = el.closest('.gk-board-wrap');
-    if (wrap && !wrap.querySelector('.cw-bar')) wrap.insertAdjacentHTML('afterbegin', '<p class="cw-bar" aria-live="polite"></p>');
+    if (wrap && !wrap.querySelector('.cw-bar')) wrap.insertAdjacentHTML('afterbegin', '<p class="cw-bar" aria-live="polite" translate="no" lang="en"></p>');
     const app = el.closest('.gk-app');
     const box = app?.querySelector('#cw-clues');
     if (box && el.id === 'cw-board') {

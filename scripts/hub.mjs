@@ -530,6 +530,7 @@ ${verification}
 <link rel="preload" href="fonts/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
 <script src="js/hub.js" data-hub${cloud ? ` data-cloud="${esc(cloud)}"` : ''}></script>
 <script type="module" src="js/page-visit.js"></script>
+<script type="module" src="js/site-lang.js"></script>
 <script type="application/ld+json">${json(website)}</script>
 <script type="application/ld+json">${json(list)}</script>
 <style>${HUB_CSS}</style>
@@ -541,6 +542,7 @@ ${verification}
 <header class="top">
 <a class="brand" href="./" aria-label="The Logic Grid home">${LOGO}<span>The Logic Grid</span></a>
 <div class="top-actions">
+<div data-lang-menu></div>
 <a class="hdr-btn" href="account/">Account</a>
 ${themeSelect}
 </div>
@@ -631,6 +633,7 @@ ${og(g.name, npDescription, g.page)}
 <script src="../js/hub.js"></script>
 <script type="module" src="../${g.script}"></script>
 <script type="module" src="../js/page-visit.js"></script>
+<script type="module" src="../js/site-lang.js"></script>
 <script type="application/ld+json">${json(npGame)}</script>
 <style>
 .np-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--hairline); background: var(--surface-2); }
@@ -658,7 +661,7 @@ dialog.ovl::backdrop { background: rgb(8 10 20 / .45); }
 <body>
 <header class="np-top">
 <a class="brand" href="../">${LOGO}<span>The Logic Grid</span></a>
-<nav aria-label="Games"><a class="btn quiet small" href="../">‹ The Logic Grid home</a><a class="btn small" href="rules/">Rules and how to play</a>${g.wizard ? `<a class="btn small" href="../wizard/?game=${g.id}">Submit Puzzle Ideas</a>` : ''}</nav>
+<nav aria-label="Games"><a class="btn quiet small" href="../">‹ The Logic Grid home</a><a class="btn small" href="rules/">Rules and how to play</a>${g.wizard ? `<a class="btn small" href="../wizard/?game=${g.id}">Submit Puzzle Ideas</a>` : ''}<div data-lang-menu></div></nav>
 </header>
 <main id="screen-${g.root}" class="screen" tabindex="-1"${kit ? ` data-kit-game="${g.id}"` : ''}>
 <h1 class="sr-only">${esc(g.name)}</h1>
@@ -723,6 +726,7 @@ ${og('NINETIMESNINE rules and how to play', rulesDescription, 'ninetimesnine/rul
 <link rel="stylesheet" href="../../modules/number-place/ui.css">
 <script src="../../js/hub.js"></script>
 <script type="module" src="../../js/page-visit.js"></script>
+<script type="module" src="../../js/site-lang.js"></script>
 ${rulesSchema.map((x) => `<script type="application/ld+json">${json(x)}</script>`).join('\n')}
 <style>
 .np-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--hairline); background: var(--surface-2); }
@@ -754,7 +758,7 @@ ${rulesSchema.map((x) => `<script type="application/ld+json">${json(x)}</script>
 <body>
 <header class="np-top">
 <a class="brand" href="../../">${LOGO}<span>The Logic Grid</span></a>
-<nav aria-label="NINETIMESNINE"><a class="btn quiet small" href="../../">‹ The Logic Grid home</a><a class="btn small primary" href="../">Play NINETIMESNINE</a></nav>
+<nav aria-label="NINETIMESNINE"><a class="btn quiet small" href="../../">‹ The Logic Grid home</a><a class="btn small primary" href="../">Play NINETIMESNINE</a><div data-lang-menu></div></nav>
 </header>
 <main id="main" class="rules np-app" tabindex="-1">
 <h1>NINETIMESNINE rules and how to play</h1>

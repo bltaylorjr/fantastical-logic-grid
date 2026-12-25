@@ -1,3 +1,14 @@
+// 'f' or 'm' only when the game knows (its own cast lists or the puzzle's own
+// characters), null for a guess: the clue writer (clue-lang.js) then words a
+// clue so that it needs no gender.
+export function knownGender(name) {
+  const full = String(name || '').trim();
+  if (chosen.has(full)) return chosen.get(full) === 'f' ? 'f' : 'm';
+  const first = full.split(/\s+/)[0];
+  const cap = first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
+  return FEMALE.has(cap) ? 'f' : MALE.has(cap) ? 'm' : null;
+}
+
 // Whether a character is a woman or a man. The portrait and the voice both ask
 // here, so a character never looks like one and sounds like the other.
 // Every name in every theme and topic is listed (scripts/test-gender.mjs

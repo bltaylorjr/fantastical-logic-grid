@@ -343,6 +343,7 @@ td.c.auto { background-image: radial-gradient(circle, var(--border) 1px, transpa
 .clue-list label:hover { background: var(--cross); }
 .clue-list input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
 .clue-list li.used .txt { color: var(--muted); text-decoration: line-through; }
+.clue-list .txt.clue-en::after { content: "EN"; margin-inline-start: .4em; padding: 0 .35em; border: 1px solid var(--hairline); border-radius: 4px; font-size: .7em; font-weight: 700; color: var(--muted); vertical-align: .15em; }
 .clue-list li.used .num::after { content: " ✓"; }
 .clue-list li.hinted label { outline: 3px dashed var(--hint); outline-offset: -2px; }
 .q-list { margin: 0 0 12px; padding-left: 1.4em; display: grid; gap: 12px; }

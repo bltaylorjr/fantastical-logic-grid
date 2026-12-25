@@ -309,5 +309,9 @@ export function showEnglish(on) {
   notify();
 }
 
+// The locale for dates and numbers: the chosen language's, or the browser's
+// own (its region's) in English.
+export const locale = () => (isEnglish() ? undefined : tagOf(lang));
+
 // The language a device voice should speak, as a tag such as 'es'.
 export const speechTag = () => (isEnglish() ? 'en-US' : tagOf(lang));
