@@ -146,6 +146,8 @@ if (!ONLY || ONLY.some((g) => g !== 'flg')) {
     for (const dg of daily.DAILY_GAMES) {
       if (ONLY && !ONLY.includes(dg.id)) continue;
       const p = daily.dailyPuzzle(dg, date, {});
+      // The Crossword has no SAT model: its daily puzzle is checked against its rules instead.
+      if (dg.id === 'cw') { cwChecked++; const r = daily.checkDaily(dg, p, date); if (r.length) failures.push(`Crossword daily ${date}: ${r.join('; ')}`); continue; }
       dailies++;
       recs.push({ g: dg.id, t: p.difficulty.id, seed: p.seed, label: `daily ${date}`, p });
     }
