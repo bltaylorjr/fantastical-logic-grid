@@ -445,7 +445,8 @@ const SHOTS = process.env.SHOTS;
       await page.click('#bk-new', { timeout: 30000 });
       await page.waitForSelector('#bk-tp-find', { timeout: 60000 });
       const groups = await page.evaluate(() => [...document.querySelectorAll('#bk-tp-theme optgroup')].map((g) => `${g.label}:${g.children.length}`));
-      assert(groups.length === 4 && /^Holidays:1[0-9]/.test(groups[0]) && /^Seasons:5$/.test(groups[1]) && /^Special occasions:1[0-9]/.test(groups[2]) && /^General:/.test(groups[3]), `Topic offers each holiday, season and occasion on its own or mixed, and general themes (${groups.join(', ')})`);
+      // Holidays: every Holiday topic (20 since the holidays of many faiths, 2026-12-25) plus a mixed choice.
+      assert(groups.length === 4 && /^Holidays:2[0-9]/.test(groups[0]) && /^Seasons:5$/.test(groups[1]) && /^Special occasions:1[0-9]/.test(groups[2]) && /^General:/.test(groups[3]), `Topic offers each holiday, season and occasion on its own or mixed, and general themes (${groups.join(', ')})`);
       await page.selectOption('#bk-tp-theme', 'holiday/newyear');
       const open1 = await page.evaluate(() => [...document.querySelectorAll('[data-tp-game]:not(:disabled)')].map((x) => x.dataset.tpGame));
       assert(open1.join() === 'flg', `one holiday on its own: only The Logic Grid can tell its stories (${open1.join()})`);
