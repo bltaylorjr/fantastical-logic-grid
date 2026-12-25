@@ -13,7 +13,7 @@
 // everything resolves as on the English page. js/site-lang.js shows the page
 // as it is (no second translation) and moves a player whose language is
 // different to the right version.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const LOCALES = ['es', 'pt', 'fr', 'de', 'hi', 'ar', 'zh', 'ja', 'id', 'tr', 'ru'];
@@ -121,8 +121,9 @@ const hreflangs = (base, built) => [
 // fetchImpl stands in for fetch in the tests.
 export async function writeLocalePages({ site, base, cloud, fetchImpl = globalThis.fetch, languages = LOCALES, minShare = 0.97, budgetMs = 240_000 }) {
   const file = join(site, 'index.html');
-  if (!cloud || !existsSync(file)) return [];
-  const english = readFileSync(file, 'utf8');
+  if (!cloud) return [];
+  let english;
+  try { english = readFileSync(file, 'utf8'); } catch (e) { return []; }
   const texts = new Set();
   mapPage(english, (t) => { texts.add(t); return null; });
   const list = [...texts];
@@ -150,10 +151,12 @@ export async function writeLocalePages({ site, base, cloud, fetchImpl = globalTh
   writeFileSync(file, english.replace('</head>', `${links}\n</head>`));
   // The sitemap lists them next to the English front page.
   const sm = join(site, 'sitemap.xml');
-  if (existsSync(sm)) {
+  let sitemap = null;
+  try { sitemap = readFileSync(sm, 'utf8'); } catch (e) { /* no sitemap in this build */ }
+  if (sitemap) {
     const day = new Date().toISOString().slice(0, 10);
     const add = built.map((l) => `<url><loc>${base}/${l}/</loc><lastmod>${day}</lastmod><priority>0.9</priority></url>`).join('');
-    writeFileSync(sm, readFileSync(sm, 'utf8').replace('</urlset>', `${add}</urlset>`));
+    writeFileSync(sm, sitemap.replace('</urlset>', `${add}</urlset>`));
   }
   return built;
 }
