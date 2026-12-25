@@ -885,5 +885,9 @@ dialog.wide { width: min(760px, calc(100vw - 32px)); }
 .grid-books #kdp-rows tr[aria-current] { background: var(--panel); outline: 2px solid var(--accent); outline-offset: -2px; }
 .grid-books .profile > .row { justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 .grid-books .profile h4 { margin: 18px 0 6px; }
+.grid-books .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.grid-books .gs-game > summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.grid-books .gs-game > summary h3 { display: inline; margin: 0; }
+.grid-books .gs-game[open] > summary { margin-bottom: 8px; }
 .grid-books { padding: 16px max(16px, env(safe-area-inset-left, 0px)) 24px; min-height: 100%; }
 .grid-books h1 { margin-bottom: 4px; }
