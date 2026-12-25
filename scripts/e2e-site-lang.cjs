@@ -131,6 +131,38 @@ export const CLOUD_URL = CLOUD.learnUrl;` }));
     assert(await p2.locator('.lm-offer').count() === 0, 'the offer is made only once');
     await fr.close();
 
+    // ---- The front page saved in Spanish (scripts/site-locales.mjs) for search engines.
+    const fs = require('fs');
+    const site = path.join(__dirname, '..', 'dist', 'site');
+    const keep = ['index.html', 'sitemap.xml'].map((f) => [f, fs.readFileSync(path.join(site, f))]);
+    try {
+      const { writeLocalePages } = await import('./site-locales.mjs');
+      const fetchImpl = async (u, { body }) => { const { to, texts } = JSON.parse(body); return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ texts: texts.map((t) => `‹${to}› ${t}`) }) }; };
+      await writeLocalePages({ site, base: 'https://thelogicgrid.com', cloud: 'https://api.example', fetchImpl, languages: ['es'] });
+      const seo = await context(browser, 'en-US');
+      const p3 = await seo.newPage();
+      watch(p3);
+      await p3.goto(`http://localhost:${PORT}/es/`);
+      await p3.waitForSelector('.lm-btn');
+      assert(await p3.evaluate(() => document.documentElement.lang) === 'es' && /‹es›/.test(await p3.textContent('#hero-title')), 'the saved Spanish front page opens in Spanish');
+      assert(await p3.locator('.lm-btn .lm-now').textContent() === 'Español', 'its menu shows Español');
+      await p3.waitForTimeout(800);
+      assert(!seo.asked.some((a) => /‹es›/.test(a)), 'its Spanish words are not translated a second time');
+      assert(await p3.evaluate(() => JSON.parse(localStorage.getItem('flg.settings')).language) === 'es', 'a visitor from a search keeps Español');
+      await p3.goto(`http://localhost:${PORT}/`);
+      await p3.waitForURL(/\/es\/$/);
+      assert(true, 'the English front page sends a Spanish player to the Spanish one');
+      await p3.click('.lm-btn');
+      await p3.click('.lm-opt[data-code="en-US"]');
+      await p3.waitForURL(`http://localhost:${PORT}/`);
+      await p3.waitForFunction(() => document.documentElement.lang === 'en');
+      assert(true, 'choosing English goes back to the English front page');
+      await seo.close();
+    } finally {
+      for (const [f, b] of keep) fs.writeFileSync(path.join(site, f), b);
+      fs.rmSync(path.join(site, 'es'), { recursive: true, force: true });
+    }
+
     assert(errors.length === 0, `no page errors${errors.length ? `: ${errors.join(' | ')}` : ''}`);
     console.log('\nWebsite language menu checks passed.');
   } catch (e) {

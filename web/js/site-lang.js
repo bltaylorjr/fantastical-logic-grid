@@ -58,7 +58,9 @@ export function choose(code, { apply = true } = {}) {
   s.language = code;
   s.languageOffered = true;
   store.saveSettings(s);
-  if (apply) i18n.setLanguage(code, { tapped: true });
+  if (apply && (pageLang() || versionFor(code)) && goTo(code)) return;
+  // On a saved page in its own language the words are already there.
+  if (apply && pageLang() !== code) i18n.setLanguage(code, { tapped: true });
   dispatchEvent(new CustomEvent('flg-language', { detail: { code } }));
   renderAll();
 }
@@ -125,19 +127,45 @@ function offer() {
   document.body.append(bar);
 }
 
+// The front page is also saved in each starter language (/es/, /hi/...,
+// scripts/site-locales.mjs) for search engines. Those pages say which they
+// are (data-page-lang) and list each other as hreflang links.
+const pageLang = () => document.documentElement.dataset.pageLang || null;
+function versionFor(code) {
+  const links = [...document.querySelectorAll('link[rel=alternate][hreflang]')];
+  const l = code === i18n.DEFAULT ? links.find((x) => x.hreflang === 'en') : links.find((x) => new URL(x.href).pathname.endsWith(`/${code}/`));
+  // The same page on this host (the links name the public site).
+  return l ? new URL(l.href).pathname : null;
+}
+// Moves to the saved version of this page for code, when there is one.
+function goTo(code) {
+  const here = pageLang();
+  if ((here || i18n.DEFAULT) === code) return false;
+  const href = versionFor(code) || (here ? versionFor(i18n.DEFAULT) : null);
+  if (!href) return false;
+  location.replace(href + location.search + location.hash);
+  return true;
+}
+
 function start() {
   const style = document.createElement('style');
   style.textContent = CSS;
   document.head.append(style);
   const spots = [...document.querySelectorAll('[data-lang-menu]')];
-  spots.forEach(mount);
   const game = spots.some((el) => el.dataset.langMenu === 'game');
   if (!game) {
+    const here = pageLang();
+    const s = store.loadSettings();
+    // Someone who arrives on /es/ from a search, and has never chosen, keeps Español.
+    if (here && s.language === i18n.DEFAULT && !s.languageOffered) { s.language = here; s.languageOffered = true; store.saveSettings(s); }
     const code = saved();
-    if (code !== i18n.DEFAULT) i18n.setLanguage(code);
-    offer();
+    if (goTo(code)) return;
+    // Already in its language on a saved page: no second translation.
+    if (code !== i18n.DEFAULT && code !== here) i18n.setLanguage(code);
+    if (!here) offer();
   }
+  spots.forEach(mount);
   // Another tab or page changed it.
-  addEventListener('storage', (e) => { if (e.key && e.key.endsWith('settings')) { renderAll(); if (!game && saved() !== i18n.current()) i18n.setLanguage(saved()); } });
+  addEventListener('storage', (e) => { if (e.key && e.key.endsWith('settings')) { renderAll(); if (!game && !goTo(saved()) && saved() !== pageLang() && saved() !== i18n.current()) i18n.setLanguage(saved()); } });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
