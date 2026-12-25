@@ -73,6 +73,7 @@ const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
     await page.waitForSelector('#weekly-box:not([hidden]) [data-edition]');
     assert((await page.textContent('#weekly-box')).includes(weekly.title), `the Daily puzzle card shows the puzzle of the week ("${weekly.title}")`);
     assert((await page.textContent('#specials-list')).includes('Harvest special'), 'and lists the special edition');
+    assert((await page.textContent('#special-new')).includes('Harvest special') && (await page.textContent('#special-new')).includes('A treat for the harvest.'), 'a special edition just out gets its own box with the team\'s note');
     assert(await page.isVisible('#mail-invite-btn'), 'and invites everyone to the puzzle emails');
     await page.locator('#weekly-box').scrollIntoViewIfNeeded();
     await shot(page, 'mail-1-home');
