@@ -1,0 +1,14 @@
+{
+  "_about": "Special edition puzzles the team ships from the repository, for a day when the admin planner can no longer add one (it only plans from tomorrow on). They join the same story chain as the dailies (scripts/seo.mjs), so a story is never reused. Fields as in server/src/editions.js, plus an optional topic id within the theme. Once a date has come, never change or remove its entry: the published puzzle must stay as players saw it.",
+  "specials": [
+    {
+      "id": "se-2026-12-25-christmas",
+      "date": "2026-12-25",
+      "title": "Christmas Day bonus puzzle",
+      "note": "Merry Christmas! This bonus puzzle is our Christmas gift to all our players. Thank you for playing The Fantastical Logic Grid this year.",
+      "theme": "holiday",
+      "topic": "christmas",
+      "difficulty": "medium"
+    }
+  ]
+}

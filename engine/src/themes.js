@@ -132,7 +132,7 @@ export const THEMES = [
     categories: [
       { id: 'gift', name: 'Gift', pos: 'wrapped the {x}', neg: 'did not wrap the {x}',
         items: ['Snow Globe', 'Toy Train', 'Wool Scarf', 'Board Game', 'Teddy Bear', 'Puzzle Box', 'Paint Set', 'Kite'] },
-      { id: 'treat', name: 'Treat', pos: 'baked the {x}', neg: 'did not bake the {x}',
+      { id: 'treat', name: 'Treat', pos: 'made the {x}', neg: 'did not make the {x}',
         items: ['Gingerbread', 'Sugar Cookies', 'Fruitcake', 'Pumpkin Pie', 'Candy Canes', 'Brownies', 'Cinnamon Rolls', 'Fudge'] },
       { id: 'decoration', name: 'Decoration', pos: 'hung the {x}', neg: 'did not hang the {x}',
         items: ['Wreath', 'Lights', 'Garland', 'Star', 'Stockings', 'Bells', 'Paper Chain', 'Mistletoe'] },
