@@ -23,6 +23,7 @@ export function markup(def) {
       <button class="btn quiet" type="button" id="${P}-howto-btn">How to play</button>
     </p>
     <p class="gk-help" id="${P}-daily-note"></p>
+    <div class="gk-bonus" id="${P}-bonus" hidden></div>
     <form id="${P}-setup" novalidate>
       <fieldset><legend>Difficulty</legend><div class="gk-choices" id="${P}-levels"></div></fieldset>
       <fieldset id="${P}-size-field"><legend>Grid size</legend><div class="gk-choices chips" id="${P}-sizes"></div></fieldset>

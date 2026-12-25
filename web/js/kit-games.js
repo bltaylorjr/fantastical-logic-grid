@@ -11,6 +11,7 @@ import * as guestLimit from './guest-limit.js';
 import { gameLink } from './engine-links.js';
 import { kitGame } from './remote-config.js';
 import * as share from './kit-share.js';
+import { bonusList } from './holiday-bonus.js';
 
 // Card id (games.js) -> engine and screen id, folder and name.
 export const KIT_GAMES = {
@@ -67,6 +68,8 @@ export async function open(card, host = {}) {
         config: config(g.id),
         // Guests get one new puzzle a day, all games together (guest-limit.js).
         allowNew: guestLimit.allowNew, started: guestLimit.started, guestNote: guestLimit.note,
+        // Holiday bonus puzzles (holiday-bonus.js), the same in every game.
+        bonus: bonusList,
       });
       mods[g.id] = ui;
       // Races against other players (only when accounts are on).

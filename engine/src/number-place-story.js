@@ -2,6 +2,7 @@
 // filled, why, and how it ends. A story id is made of its parts, and players
 // pass the ids they have seen back as usedStories so no story repeats.
 import { makeRng } from './rng.js';
+import { HOLIDAYS } from './kit-story-words.js';
 
 // {n} is the grid size. Every theme reads well at 4, 6 or 9.
 export const NP_STORY_THEMES = [
@@ -144,7 +145,26 @@ export function npStoryIds() {
 }
 
 // A fresh story for this seed, skipping ids the player has already seen.
+// A holiday bonus puzzle (theme 'holiday/<topic>'): that holiday's own words
+// and cast from kit-story-words.js HOLIDAYS, the same ones the other games use.
+function holidayStory(seed, holiday, size) {
+  const h = HOLIDAYS[holiday];
+  const rng = makeRng(`${seed}:story:holiday/${holiday}`);
+  const place = rng.pick(h.places), thing = rng.pick(h.things);
+  const vars = { place, thing, one: h.cast.one, One: h.cast.one[0].toUpperCase() + h.cast.one.slice(1), many: h.cast.many, Many: h.cast.many[0].toUpperCase() + h.cast.many.slice(1), name: rng.pick(h.names), bits: 'numbers' };
+  const fill = (t) => t.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  return {
+    id: `holiday.${holiday}.${place}.${thing}`.toLowerCase().replace(/[^a-z0-9.]+/g, '-'),
+    theme: { id: 'holiday', name: 'Holiday', world: 'holiday' },
+    title: `The ${place} ${thing}`,
+    intro: `${fill(rng.pick(h.intros))} Place each number once in every row, column and box of the ${size}×${size} grid.`,
+    ending: `The last number drops into place. ${fill(rng.pick(h.endings))}`,
+  };
+}
+
 export function buildNpStory(seed, usedStories = [], size = 9, themeId = null) {
+  if (typeof themeId === 'string' && themeId.startsWith('holiday/') && HOLIDAYS[themeId.slice(8)]) return holidayStory(seed, themeId.slice(8), size);
+  if (typeof themeId === 'string' && themeId.includes('/')) themeId = null; // not one of its own themes
   const rng = makeRng(`${seed}:story`);
   const used = new Set(usedStories);
   const themes = themeId ? NP_STORY_THEMES.filter((t) => t.id === themeId) : NP_STORY_THEMES;

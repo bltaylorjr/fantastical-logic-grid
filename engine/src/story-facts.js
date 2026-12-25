@@ -34,6 +34,14 @@ const BRIT_DIWALI = 'https://www.britannica.com/topic/Diwali-Hindu-festival';
 const BRIT_LUNAR = 'https://www.britannica.com/topic/Chinese-New-Year';
 const HIST_PATRICK = 'https://www.history.com/articles/st-patricks-day-symbols-and-traditions';
 const HIST_KWANZAA = 'https://www.history.com/articles/kwanzaa-history';
+const HIST_EID = 'https://www.history.com/articles/eid-al-fitr';
+const TAD_ADHA = 'https://www.timeanddate.com/holidays/muslim/eid-al-adha';
+const HIST_NOWRUZ = 'https://www.history.com/articles/nowruz-persian-new-year';
+const HIST_HOLI = 'https://www.history.com/articles/holi';
+const RMC_VAISAKHI = 'https://religionmediacentre.org.uk/factsheets/sikh-vaisakhi/';
+const HIST_PASSOVER = 'https://www.history.com/articles/passover';
+const LR_VESAK = 'https://www.lionsroar.com/vesak-buddha-day/';
+const HIST_RH = 'https://www.history.com/articles/rosh-hashanah-history';
 const NG_BIRTHDAY = 'https://www.nationalgeographic.com/history/article/history-of-birthday-candles';
 const CL_WEDDING = 'https://countrylife.co.uk/luxury/style/curious-questions-brides-throw-bouquets-wear-veils-wear-something-old-new-borrowed-blue-192440';
 const HIST_GRAD = 'https://www.history.com/articles/graduation-traditions-pomp-and-circumstance-cap-and-gown';
@@ -137,6 +145,71 @@ export const STORY_FACTS = {
     { about: [], text: 'Each night of Kwanzaa honors one of its principles, such as unity, purpose or creativity.', source: HIST_KWANZAA },
     { about: ['craft'], text: 'Kwanzaa gifts are chosen to encourage growth, learning and success.', source: HIST_KWANZAA },
     { about: ['display'], text: 'A woven mat called the mkeka stands for history and tradition and holds the holiday\'s symbols.', source: HIST_KWANZAA },
+  ],
+  // Holidays of many faiths (2026-12-25), each fact checked on its page that day.
+  'holiday/eid': [
+    { about: [], text: 'Eid al-Fitr is the festival of breaking the fast, and it marks the end of the holy month of Ramadan.', source: HIST_EID },
+    { about: [], text: 'The date of the festival depends on sightings of the new crescent moon.', source: HIST_EID },
+    { about: ['gift'], text: 'Families gather with friends and relatives, and children are often given games and gifts.', source: HIST_EID },
+    { about: ['sweet'], text: 'Eid treats differ by country, from Turkish delight in Turkey to date-filled cookies in Iraq and honey cake in Yemen.', source: HIST_EID },
+    { about: [], text: 'Before the holiday, many Muslims give to charity so that families in need can enjoy the celebration too.', source: HIST_EID },
+    { about: [], text: 'People greet each other with "Eid Mubarak," which means have a blessed Eid.', source: HIST_EID },
+  ],
+  'holiday/eidadha': [
+    { about: ['dish'], text: 'Eid al-Adha means the festival of sacrifice, and it is sometimes called the salty Eid because of its savory dishes.', source: TAD_ADHA },
+    { about: [], text: 'The festival begins during the Hajj, the great pilgrimage to Mecca.', source: TAD_ADHA },
+    { about: ['neighbor'], text: 'Meat from the festival is shared out, with a portion for the household, a portion for friends and a portion for people in need.', source: TAD_ADHA },
+    { about: ['outfit'], text: 'Many people wear their finest clothes, often new ones, to the morning prayers at the mosque.', source: TAD_ADHA },
+    { about: ['gift'], text: 'People greet each other with "Eid Mubarak" and may exchange small gifts.', source: TAD_ADHA },
+    { about: [], text: 'The festival remembers Ibrahim, whose son was spared when a ram was provided in his place.', source: TAD_ADHA },
+  ],
+  'holiday/nowruz': [
+    { about: [], text: 'Nowruz means new day, and the festival begins at the exact moment of the spring equinox.', source: HIST_NOWRUZ },
+    { about: [], text: 'Nowruz is rooted in the ancient Zoroastrian faith and was celebrated in the old Persian city of Persepolis.', source: HIST_NOWRUZ },
+    { about: ['chore'], text: 'Before the festival, families give their homes a big spring cleaning called khaneh tekani.', source: HIST_NOWRUZ },
+    { about: ['haftsin'], text: 'The haft-sin table is set with special things whose names all begin with the Persian letter sin.', source: HIST_NOWRUZ },
+    { about: [], text: 'At the end of the festival, many families picnic outdoors and toss their grain shoots into water to carry away the old year\'s troubles.', source: HIST_NOWRUZ },
+    { about: [], text: 'The United Nations has set aside a day each spring as the International Day of Nowruz.', source: HIST_NOWRUZ },
+  ],
+  'holiday/holi': [
+    { about: [], text: 'Holi welcomes spring and is celebrated at the full moon of the Hindu month of Phalguna.', source: HIST_HOLI },
+    { about: ['color'], text: 'The colored powder thrown at Holi is called gulal, and each color carries its own meaning.', source: HIST_HOLI },
+    { about: [], text: 'On the night before Holi, people light bonfires and sing and dance around them to let go of bad feelings.', source: HIST_HOLI },
+    { about: [], text: 'The bonfires recall young Prahlad, who was kept safe from the flames, in a tale of good winning over evil.', source: HIST_HOLI },
+    { about: ['sweet'], text: 'A favorite Holi treat is a sweet pastry filled with dried fruits and nuts, said to stand for plenty.', source: HIST_HOLI },
+    { about: [], text: 'Holi is celebrated mainly in South Asia, and today it is enjoyed by people all around the world.', source: HIST_HOLI },
+  ],
+  'holiday/vaisakhi': [
+    { about: [], text: 'Vaisakhi is a Punjabi harvest festival, and it also marks the founding of the Khalsa by Guru Gobind Singh.', source: RMC_VAISAKHI },
+    { about: ['procession'], text: 'A Vaisakhi procession called a nagar kirtan is led by the Panj Pyare, with the Guru Granth Sahib carried on a float.', source: RMC_VAISAKHI },
+    { about: ['seva', 'dish'], text: 'Food is served free to everyone in a community kitchen called the langar.', source: RMC_VAISAKHI },
+    { about: ['color'], text: 'The traditional colors of Vaisakhi are yellow and orange.', source: RMC_VAISAKHI },
+    { about: [], text: 'A sweet food called karah parshad, made of flour, sugar and ghee, is offered at the gurdwara.', source: RMC_VAISAKHI },
+    { about: ['activity'], text: 'Displays of the Sikh martial art called gatka are part of many Vaisakhi celebrations.', source: RMC_VAISAKHI },
+  ],
+  'holiday/passover': [
+    { about: [], text: 'Passover remembers the Israelites leaving slavery in Egypt, a story retold each year at the seder.', source: HIST_PASSOVER },
+    { about: [], text: 'Matzah is eaten because the Israelites left in such a hurry that their bread had no time to rise.', source: HIST_PASSOVER },
+    { about: ['plate'], text: 'A sweet mix of fruit and nuts on the seder plate stands for the mortar used by enslaved workers.', source: HIST_PASSOVER },
+    { about: ['spot'], text: 'A piece of matzah is hidden early in the evening, and the young person who finds it gets a prize.', source: HIST_PASSOVER },
+    { about: ['job'], text: 'The Haggadah, whose name means telling, is read aloud at the seder.', source: HIST_PASSOVER },
+    { about: [], text: 'Before the holiday, families clear their homes of leavened foods such as bread.', source: HIST_PASSOVER },
+  ],
+  'holiday/vesak': [
+    { about: [], text: 'Vesak honors the birth, enlightenment and passing of the Buddha, said to have fallen on the same day, many years apart.', source: LR_VESAK },
+    { about: [], text: 'Vesak is usually held on the full moon of the month of Vesakha, which often falls in May.', source: LR_VESAK },
+    { about: ['offering'], text: 'At the temple, visitors make offerings and sing hymns praising the Buddha, his teaching and the community.', source: LR_VESAK },
+    { about: ['lantern', 'lit'], text: 'In South Korea and Indonesia, paper lanterns are lit and sent floating into the sky and onto the water.', source: LR_VESAK },
+    { about: [], text: 'In Sri Lanka, huge light displays tell stories from the life of the Buddha.', source: LR_VESAK },
+    { about: [], text: 'The United Nations decided to mark Vesak as a day of observance for the whole world.', source: LR_VESAK },
+  ],
+  'holiday/roshhashanah': [
+    { about: [], text: 'Rosh Hashanah means head of the year, and it begins the Jewish new year.', source: HIST_RH },
+    { about: [], text: 'The shofar is a trumpet made from a ram\'s horn, and it is sounded as a call to repentance.', source: HIST_RH },
+    { about: ['food'], text: 'Apples dipped in honey are eaten in the hope that the new year will be sweet.', source: HIST_RH },
+    { about: ['food', 'job'], text: 'The holiday bread is often baked round, perhaps to stand for the circle of life.', source: HIST_RH },
+    { about: [], text: 'At a custom called tashlich, people toss bread into flowing water while saying prayers.', source: HIST_RH },
+    { about: ['card', 'wish'], text: 'People greet each other with "L\'shana tovah," which means for a good year.', source: HIST_RH },
   ],
   'occasion/birthday': [
     { about: [], text: 'Glowing round cakes were once offered to Artemis, the Greek goddess of the moon, and birthday cakes may trace back to them.', source: NG_BIRTHDAY },

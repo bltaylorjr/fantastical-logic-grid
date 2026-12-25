@@ -8,6 +8,7 @@ import * as guestLimit from './guest-limit.js';
 import * as npShare from './np-share.js';
 import { numberPlace as npConfig } from './remote-config.js';
 import { npEngine } from './np-engine.js';
+import { bonusList } from './holiday-bonus.js';
 
 let mod = null;
 let loading = null;
@@ -50,6 +51,7 @@ export async function open(host = {}) {
         config,
         // Guests get one new puzzle a day, all games together (guest-limit.js).
         allowNew: guestLimit.allowNew, started: guestLimit.started, guestNote: guestLimit.note,
+        bonus: bonusList,
       });
       mod = ui;
       // Races against other players (only when accounts are on).

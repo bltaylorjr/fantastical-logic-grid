@@ -12,6 +12,7 @@ export const markup = `
       <button class="btn quiet" type="button" id="np-howto-btn">How to play</button>
     </p>
     <p class="np-help" id="np-daily-note"></p>
+    <div class="np-bonus" id="np-bonus" hidden></div>
     <form id="np-setup" novalidate>
       <fieldset id="np-style-field"><legend>Game style</legend><div class="np-choices np-styles" id="np-styles"></div>
         <p class="np-help np-style-about" id="np-style-about"></p>

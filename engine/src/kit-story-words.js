@@ -314,3 +314,195 @@ export const THEMES = {
     },
   },
 };
+
+// HOLIDAYS: story words for the holiday bonus puzzles (scripts/specials-built-in.json),
+// one entry per holiday topic id under the Holiday theme (more-topics-holiday.js).
+// A bonus puzzle asks for theme 'holiday/<topic>' and gets these words, with
+// the topic's own cast word and names, so a Diwali bonus reads like Diwali and
+// an Eid bonus like Eid. Same rules as THEMES above, and the same slots.
+// Customs here follow the checked facts in story-facts.js (Bobby, 2026-12-25:
+// "verify accuracy and each align with the culture behind it").
+export const HOLIDAYS = {
+  christmas: {
+    cast: { one: 'cousin', many: 'cousins' },
+    names: ['Annie', 'Ben', 'Carly', 'Danny', 'Ella', 'Frank', 'Gwen', 'Henry', 'Ivy', 'Jack'],
+    places: ['Snowy', 'Hollyberry', 'Evergreen', 'Peppermint', 'Frosted', 'Starlight'],
+    things: ['Cottage', 'Kitchen', 'Lodge', 'Parlor'],
+    intros: ['It is Christmas morning at the {place} {thing}, and one last surprise is still wrapped in a puzzle.', '{name} has hidden a Christmas gift at the {place} {thing}. The way to it is a puzzle.'],
+    endings: ['The {many} gather round the tree, and the last gift is opened. Merry Christmas!', 'Carols ring out at the {place} {thing}. Merry Christmas!'],
+    beats: {
+      early: ['Snow is falling softly outside.', '{name} sneaks a cookie from the tray.'],
+      middle: ['Someone starts singing a carol in the next room.', 'The lights on the tree twinkle.'],
+      late: ['The {many} gather by the fire. Nearly time.', '{name} holds out a ribbon and waits for you.'],
+    },
+  },
+  kwanzaa: {
+    cast: { one: 'grandchild', many: 'grandchildren' },
+    names: ['Ayo', 'Bisa', 'Chike', 'Dayo', 'Eshe', 'Femi', 'Jamal', 'Kiara', 'Malik', 'Zuri'],
+    places: ['Harvest', 'Unity', 'First Fruits', 'Kinara', 'Sunrise', 'Drumbeat'],
+    things: ['Table', 'Gathering', 'House', 'Hall'],
+    intros: ['The {many} are setting the {place} {thing} for Kwanzaa, and one part of the plan is a puzzle.', '{name} has made a handmade gift for the {place} {thing}. Its wrapping is a puzzle.'],
+    endings: ['A new candle is lit, and the {many} share what it means to them. Happy Kwanzaa!', 'The drums start up at the {place} {thing}. Happy Kwanzaa!'],
+    beats: {
+      early: ['The woven mat is laid out on the table.', '{name} sets out the harvest fruit.'],
+      middle: ['Drums sound softly from the next room.', 'Grandma tells a story about the family elders.'],
+      late: ['The candles are ready. Almost time.', '{name} lifts the unity cup and waits for you.'],
+    },
+  },
+  lunar: {
+    cast: { one: 'reveler', many: 'revelers' },
+    names: ['Bao', 'Chen', 'Hana', 'Jin', 'Lan', 'Mei', 'Min', 'Tao', 'Wen', 'Yu'],
+    places: ['Red Lantern', 'Golden', 'Plum Blossom', 'Lucky', 'Spring', 'Jade'],
+    things: ['Courtyard', 'Market', 'Street', 'House'],
+    intros: ['The {place} {thing} is ready for the new year, all but one puzzle.', '{name} has a red envelope for whoever solves the {place} {thing} puzzle.'],
+    endings: ['Firecrackers pop, and the {many} cheer for the new year. Happy Lunar New Year!', 'The lion dance reaches the {place} {thing}. Happy Lunar New Year!'],
+    beats: {
+      early: ['The house has been swept clean for luck.', '{name} hangs red paper on the door.'],
+      middle: ['The smell of dumplings drifts from the kitchen.', 'Drums sound from the street. The dragon is coming.'],
+      late: ['Lanterns glow all along the street. Nearly time.', '{name} holds out a red envelope and waits.'],
+    },
+  },
+  eid: {
+    cast: { one: 'cousin', many: 'cousins' },
+    names: ['Amira', 'Bilal', 'Fatima', 'Hamza', 'Layla', 'Omar', 'Samir', 'Yasmin', 'Zain', 'Nadia'],
+    places: ['Crescent', 'Morning', 'Rosewater', 'Golden', 'Moonlit', 'Cardamom'],
+    things: ['House', 'Courtyard', 'Kitchen', 'Garden'],
+    intros: ['The new moon has been sighted, and Eid has come to the {place} {thing}. One gift is still wrapped in a puzzle.', '{name} has a surprise for the cousins at the {place} {thing}, after the Eid prayers.'],
+    endings: ['The {many} hug and say "Eid Mubarak!"', 'Sweets are passed round at the {place} {thing}. Eid Mubarak!'],
+    beats: {
+      early: ['Everyone is back from the morning prayers.', '{name} puts on new Eid clothes.'],
+      middle: ['The smell of butter cookies fills the kitchen.', 'More aunts and uncles arrive with greetings.'],
+      late: ['The table is set for the Eid feast. Nearly time.', '{name} pours the tea and waits for you.'],
+    },
+  },
+  eidadha: {
+    cast: { one: 'relative', many: 'relatives' },
+    names: ['Aisha', 'Idris', 'Karim', 'Mariam', 'Noor', 'Rania', 'Tariq', 'Yusuf', 'Zara', 'Amir'],
+    places: ['Generous', 'Golden', 'Saffron', 'Olive', 'Lantern', 'Cedar'],
+    things: ['Courtyard', 'House', 'Table', 'Garden'],
+    intros: ['The Eid al-Adha feast at the {place} {thing} is nearly ready, all but one puzzle.', '{name} is packing meals to share with the neighbors. The list is a puzzle.'],
+    endings: ['The {many} share the feast with family, friends and neighbors. Eid Mubarak!', 'Everyone at the {place} {thing} says "Eid Mubarak!"'],
+    beats: {
+      early: ['Everyone is back from the mosque in their finest clothes.', '{name} greets the first guests at the gate.'],
+      middle: ['The savory feast simmers on the stove.', 'Meal baskets are lined up by the door for the neighbors.'],
+      late: ['The long table is set. Nearly time.', '{name} pours sweet tea and waits for you.'],
+    },
+  },
+  nowruz: {
+    cast: { one: 'cousin', many: 'cousins' },
+    names: ['Arash', 'Darius', 'Laleh', 'Leila', 'Navid', 'Parisa', 'Roya', 'Shirin', 'Kian', 'Mina'],
+    places: ['Springtime', 'Blossom', 'Equinox', 'Rosewater', 'Pomegranate', 'Wheatgrass'],
+    things: ['House', 'Garden', 'Table', 'Courtyard'],
+    intros: ['Spring is about to arrive at the {place} {thing}, and the new year table needs one more puzzle.', '{name} has finished the spring cleaning at the {place} {thing}. One puzzle is left.'],
+    endings: ['The new year begins, and the {many} hug. Happy Nowruz!', 'Blossoms drift past the {place} {thing}. Happy Nowruz!'],
+    beats: {
+      early: ['The windows sparkle after the spring cleaning.', '{name} sets a mirror on the new year table.'],
+      middle: ['Painted eggs are arranged in a bowl.', 'The wheatgrass is green and tall.'],
+      late: ['The equinox is moments away.', '{name} watches the clock and waits for you.'],
+    },
+  },
+  holi: {
+    cast: { one: 'friend', many: 'friends' },
+    names: ['Arjun', 'Devika', 'Isha', 'Kabir', 'Neha', 'Pooja', 'Rahul', 'Riya', 'Sanjay', 'Vikram'],
+    places: ['Rainbow', 'Marigold', 'Springtime', 'Colorful', 'Sunny', 'Festival'],
+    things: ['Street', 'Courtyard', 'Square', 'Garden'],
+    intros: ['The bonfire burned last night, and today the {place} {thing} is ready for color. One puzzle stands in the way.', '{name} has filled the bowls with colored powder. First, a puzzle.'],
+    endings: ['Clouds of color fill the air, and the {many} laugh and hug. Happy Holi!', 'Drums play in the {place} {thing}. Happy Holi!'],
+    beats: {
+      early: ['The first puff of pink powder floats by.', '{name} ties on an old shirt, ready for color.'],
+      middle: ['Drums start up down the street.', 'Someone hands round sweet pastries.'],
+      late: ['Everyone is covered in color. Nearly done.', '{name} holds a handful of powder and waits for you.'],
+    },
+  },
+  easter: {
+    cast: { one: 'cousin', many: 'cousins' },
+    names: ['Annie', 'Ben', 'Carly', 'Danny', 'Ella', 'Frank', 'Gwen', 'Henry', 'Ivy', 'Jack'],
+    places: ['Springtime', 'Daffodil', 'Bluebell', 'Sunrise', 'Blossom', 'Meadow'],
+    things: ['Garden', 'Meadow', 'Cottage', 'Orchard'],
+    intros: ['The Easter egg hunt at the {place} {thing} has one last hiding place, and it is a puzzle.', '{name} has hidden the last basket at the {place} {thing}.'],
+    endings: ['The last egg is found, and the {many} cheer. Happy Easter!', 'Spring flowers nod at the {place} {thing}. Happy Easter!'],
+    beats: {
+      early: ['The first painted egg turns up in the grass.', '{name} swings an empty basket.'],
+      middle: ['Bells ring out across the fields.', 'The baskets are getting heavy.'],
+      late: ['Only one egg is still hidden.', '{name} points to the hedge and waits for you.'],
+    },
+  },
+  vaisakhi: {
+    cast: { one: 'cousin', many: 'cousins' },
+    names: ['Arjan', 'Baldev', 'Harleen', 'Jasleen', 'Jaspal', 'Manveer', 'Mehar', 'Navleen', 'Ranjit', 'Simran'],
+    places: ['Golden Wheat', 'Harvest', 'Marigold', 'Village', 'Sunrise', 'Mustard Field'],
+    things: ['Fair', 'Green', 'Kitchen', 'Lane'],
+    intros: ['The Vaisakhi fair on the {place} {thing} starts soon, and one puzzle stands in the way.', '{name} is helping in the community kitchen. The plan for the day is a puzzle.'],
+    endings: ['The drums boom and the {many} dance. Happy Vaisakhi!', 'Everyone shares the free meal at the {place} {thing}. Happy Vaisakhi!'],
+    beats: {
+      early: ['The wheat fields shine gold in the sun.', '{name} rolls out dough for the community meal.'],
+      middle: ['The procession passes by with music and hymns.', 'Drums sound across the fair.'],
+      late: ['The meal is nearly ready to serve.', '{name} ties on a bright scarf and waits for you.'],
+    },
+  },
+  passover: {
+    cast: { one: 'relative', many: 'relatives' },
+    names: ['Ari', 'Avi', 'Dov', 'Ezra', 'Gideon', 'Miriam', 'Naomi', 'Shira', 'Talia', 'Yael'],
+    places: ['Springtime', 'Candlelit', 'Olive', 'Family', 'Silver', 'Garden'],
+    things: ['Table', 'House', 'Dining Room', 'Kitchen'],
+    intros: ['The seder table at the {place} {thing} is nearly set, all but one puzzle.', '{name} has hidden the afikoman somewhere in the {place} {thing}. Finding it is a puzzle.'],
+    endings: ['The afikoman is found, and the {many} sing together. Happy Passover!', 'Candles glow at the {place} {thing}. Happy Passover!'],
+    beats: {
+      early: ['The house has been cleared of every bread crumb.', '{name} sets out the seder plate.'],
+      middle: ['The story of leaving Egypt is read aloud.', 'Someone asks why this night is different.'],
+      late: ['The children are searching high and low.', '{name} smiles and waits for you.'],
+    },
+  },
+  vesak: {
+    cast: { one: 'volunteer', many: 'volunteers' },
+    names: ['Dilani', 'Hiruni', 'Ishara', 'Malsha', 'Sachini', 'Kasun', 'Nimal', 'Ruwan', 'Sunil', 'Tharindu'],
+    places: ['Full Moon', 'Lotus', 'Lantern', 'Lamplight', 'Peaceful', 'Moonlit'],
+    things: ['Temple', 'Garden', 'Street', 'Pavilion'],
+    intros: ['The full moon of Vesak rises over the {place} {thing}, and one lantern still needs a puzzle solved.', '{name} is setting up the free food stall by the {place} {thing}. The plan is a puzzle.'],
+    endings: ['Lanterns glow all around, and the {many} smile. Happy Vesak!', 'The temple bell rings softly at the {place} {thing}. Happy Vesak!'],
+    beats: {
+      early: ['Paper lanterns are hung along the street.', '{name} arranges flowers at the temple.'],
+      middle: ['The temple bell rings softly.', 'Visitors line up at the free food stall.'],
+      late: ['The moon is high and bright.', '{name} holds a lantern ready and waits for you.'],
+    },
+  },
+  roshhashanah: {
+    cast: { one: 'relative', many: 'relatives' },
+    names: ['Adina', 'Amos', 'Asher', 'Batya', 'Eitan', 'Maya', 'Noam', 'Orly', 'Tamar', 'Yoni'],
+    places: ['Honey', 'Golden', 'Autumn', 'Pomegranate', 'Apple Orchard', 'Sunset'],
+    things: ['Table', 'House', 'Garden', 'Kitchen'],
+    intros: ['The new year begins tonight at the {place} {thing}, and one puzzle is left before dinner.', '{name} has set out apples and honey at the {place} {thing}. First, a puzzle.'],
+    endings: ['The shofar sounds, and the {many} wish each other a sweet new year. L\'shana tovah!', 'Apples and honey are passed round at the {place} {thing}. L\'shana tovah!'],
+    beats: {
+      early: ['A round loaf of bread cools on the counter.', '{name} fills a small dish with honey.'],
+      middle: ['The family walks to the river to toss bread crumbs.', 'Someone polishes the shofar.'],
+      late: ['The candles are ready. Nearly time.', '{name} slices an apple and waits for you.'],
+    },
+  },
+  diwali: {
+    cast: { one: 'sibling', many: 'siblings' },
+    names: ['Aarav', 'Anika', 'Dev', 'Ishaan', 'Kavya', 'Meera', 'Nikhil', 'Priya', 'Rohan', 'Tara'],
+    places: ['Lamplight', 'Golden', 'Marigold', 'Lotus', 'Sparkling', 'Festival'],
+    things: ['House', 'Courtyard', 'Balcony', 'Doorstep'],
+    intros: ['The {place} {thing} glows for Diwali, but one row of lamps waits on a puzzle.', '{name} is drawing a rangoli by the {place} {thing}. The pattern is a puzzle.'],
+    endings: ['Every lamp is lit, and the {many} cheer. Happy Diwali!', 'Light fills the {place} {thing}. Happy Diwali!'],
+    beats: {
+      early: ['The house has been cleaned from top to bottom.', '{name} fills a clay lamp with oil.'],
+      middle: ['Colored powder makes a pattern on the doorstep.', 'Trays of sweets are carried out.'],
+      late: ['Fireworks crackle in the distance.', '{name} holds a small flame and waits for you.'],
+    },
+  },
+  hanukkah: {
+    cast: { one: 'relative', many: 'relatives' },
+    names: ['Abby', 'Benji', 'Dina', 'Eli', 'Hannah', 'Ilan', 'Leah', 'Micah', 'Noa', 'Sam'],
+    places: ['Candlelit', 'Silver', 'Golden', 'Wintry', 'Glowing', 'Starlit'],
+    things: ['Window', 'Kitchen', 'House', 'Table'],
+    intros: ['The menorah is ready in the {place} {thing}, and one puzzle is left before the candles.', '{name} has hidden the chocolate coins in the {place} {thing}. Finding them is a puzzle.'],
+    endings: ['The candles are lit, and the {many} sing together. Happy Hanukkah!', 'The menorah glows in the {place} {thing}. Happy Hanukkah!'],
+    beats: {
+      early: ['Potato pancakes sizzle in the pan.', '{name} polishes the menorah.'],
+      middle: ['A spinning top whirls across the table.', 'Snow falls softly past the window.'],
+      late: ['The helper candle is lit. Nearly time.', '{name} holds a match and waits for you.'],
+    },
+  },
+};
