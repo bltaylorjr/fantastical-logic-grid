@@ -1,10 +1,18 @@
 # Daily puzzle by email
 
-Signed-in players with a confirmed email can tick **Email me each day's puzzle**
+Signed-in players with a confirmed email can tick **Email me each day's puzzles (every game)**
 on the Daily puzzle card. Once a day, at about 7 am Eastern, they get the day's
 puzzle: its title, difficulty, theme and opening paragraph, and a **Play
 today's puzzle** button that opens it in the game (`/?play=daily`, tagged `utm_source=email` and
 `utm_campaign=daily-email`, so the admin Marketing numbers count it).
+
+Under it, **More daily puzzles today** lists every other game's daily puzzle
+(NINETIMESNINE, Cage Math, Sum Cross, Picture Grid, More or Less, Skyline, Star
+Field, Loop Line, Island Bridges, Crossword) with its level and size and a link
+that opens it (`<game>/?play=daily`, tagged `utm_content=<game>`). The list comes
+from `daily/games.json`, written by the site build (`scripts/game-daily.mjs`) with
+the admin's switches, so a game whose daily puzzle is off is left out. If the
+list is missing or not for today, the email goes with the Logic Grid puzzle only.
 
 ## How it works
 

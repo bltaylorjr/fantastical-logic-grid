@@ -63,6 +63,41 @@ def todays_puzzle():
         return json.loads(res.read())
 
 
+def other_games(day):
+    """Today's daily puzzles of the other games (daily/games.json, written by the
+    site build, scripts/game-daily.mjs). Only a list for this very day counts;
+    anything wrong and the email simply goes without it."""
+    try:
+        req = urllib.request.Request(f'{SITE}/daily/games.json', headers={'User-Agent': 'flg-daily-email'})
+        with urllib.request.urlopen(req, timeout=30) as res:
+            data = json.loads(res.read())
+    except (urllib.error.URLError, ValueError, TimeoutError):
+        print('The other games\' daily puzzles could not be read; sending the Logic Grid puzzle only.')
+        return []
+    if not isinstance(data, dict) or data.get('date') != day:
+        print('The other games\' list is not for today yet; sending the Logic Grid puzzle only.')
+        return []
+    games = []
+    for g in data.get('games') or []:
+        if not isinstance(g, dict) or not all(isinstance(g.get(k), str) and g.get(k) for k in ('game', 'name', 'level', 'size', 'play')):
+            continue
+        if not g['play'].startswith(SITE + '/'):
+            continue
+        games.append(g)
+    return games[:12]
+
+
+def game_link(g):
+    sep = '&' if '?' in g['play'] else '?'
+    q = urllib.parse.urlencode({'utm_source': 'email', 'utm_medium': 'email', 'utm_campaign': 'daily-email', 'utm_content': g['game']})
+    return f"{g['play']}{sep}{q}"
+
+
+def game_line(g):
+    title = g.get('title') if isinstance(g.get('title'), str) and g.get('title') != g['name'] else ''
+    return g['name'] + (f': {title}' if title else '') + f" ({g['level']}, {g['size']})"
+
+
 def play_link(day):
     q = urllib.parse.urlencode({'play': 'daily', 'utm_source': 'email', 'utm_medium': 'email', 'utm_campaign': 'daily-email'})
     return f'{SITE}/?{q}'
@@ -75,15 +110,18 @@ def unsubscribe_link(token):
 SUPPORT_LINE = 'The Logic Grid is free, has no ads, and is made by one person. If you enjoy it, you can help keep it going'
 
 
-def content(p, support=''):
+def content(p, support='', games=()):
     """Subject, text and HTML for the day's puzzle; the HTML has {unsub} to fill in.
-    support: the Support page link, sent by the Worker only once support asks are on."""
+    support: the Support page link, sent by the Worker only once support asks are on.
+    games: the other games' daily puzzles today (other_games), listed under it."""
     when = p['date']
     size = f"{p['categories']} categories x {p['items']} items"
     subject = f"Today's logic puzzle: {p['title']}"
     link = play_link(when)
     text = (f"Today's daily puzzle is ready.\n\n{p['title']}\n{p['difficultyName']} · {p['themeName']} · {size}\n\n"
             f"{p['opening']}\n\nPlay it free: {link}\n\nThe same puzzle for everyone today. Solve it to keep your streak going.\n\n"
+            + (("More daily puzzles today, free in every game of the family:\n"
+                + ''.join(f"- {game_line(g)}: {game_link(g)}\n" for g in games) + "\n") if games else '')
             + (f"{SUPPORT_LINE}: {support}\n\n" if support else '')
             + "--\nYou asked for the daily puzzle by email in The Logic Grid. This is a no-reply address; questions go to support@thelogicgrid.com.\n"
             "Unsubscribe with one click: {unsub}\n")
@@ -97,6 +135,13 @@ def content(p, support=''):
             f'<p style="margin:0 0 20px"><a href="{e(link)}" style="display:inline-block;background:#7a3e00;color:#ffffff;text-decoration:none;'
             'padding:12px 20px;border-radius:8px;font-weight:bold">Play today\'s puzzle</a></p>'
             '<p style="margin:0 0 14px">The same puzzle for everyone today. Solve it to keep your streak going.</p>'
+            + (('<h2 style="margin:22px 0 8px;font-size:18px">More daily puzzles today</h2>'
+                '<p style="margin:0 0 8px;font-size:14px;color:#5c5246">Free in every game of the family, the same puzzle for everyone, with its own streak.</p>'
+                '<ul style="margin:0 0 14px;padding-left:20px">'
+                + ''.join(f'<li style="margin:0 0 6px"><a href="{e(game_link(g))}" style="color:#7a3e00;font-weight:bold">{e(g["name"])}</a>'
+                          + (f': {e(g["title"])}' if isinstance(g.get('title'), str) and g.get('title') != g['name'] else '')
+                          + f' <span style="color:#5c5246">({e(g["level"])}, {e(g["size"])})</span></li>' for g in games)
+                + '</ul>') if games else '')
             + (f'<p style="margin:0 0 14px;font-size:14px;color:#5c5246">{e(SUPPORT_LINE)}: <a href="{e(support)}" style="color:#7a3e00">support the game</a>.</p>' if support else '')
             + '<p style="margin:20px 0 0;font-size:13px;color:#5c5246">You asked for the daily puzzle by email in The Logic Grid. '
             'This is a no-reply address; questions go to support@thelogicgrid.com. <a href="{unsub}" style="color:#5c5246">Unsubscribe</a> with one click.</p>'
@@ -197,7 +242,7 @@ def main():
         if not people:
             break
         if mail is None:
-            mail = content(puzzle, claim.get('support') or '')
+            mail = content(puzzle, claim.get('support') or '', other_games(puzzle['date']))
         sent, refused = [], []
         if resend_ok:
             s, f = send_resend(people, mail)
