@@ -296,6 +296,8 @@ export function renderSetup() {
   $('#np-daily-note').hidden = cfg().daily === false;
   $('#np-daily-note').textContent = `${doneToday ? 'You solved today\'s puzzle. ' : ''}Today's puzzle is ${levelName(d.difficulty)}.${sum.streak ? ` Streak: ${sum.streak} day${sum.streak === 1 ? '' : 's'}.` : ''}`;
 
+  renderBonus();
+
   const suggested = learn.suggestLevel();
   const chosen = $('input[name=np-level]:checked')?.value;
   const sBtn = $('#np-suggest');
@@ -393,6 +395,41 @@ function uniqueName(base) {
   return `${base} ${n}`;
 }
 
+// Holiday bonus puzzles: the host's special editions out today or yesterday
+// that name a holiday (deps.bonus). One seed for everyone, the holiday's own
+// story, Medium, classic style, and free for guests like the daily puzzle.
+async function renderBonus() {
+  const box = $('#np-bonus');
+  if (!box || !deps.bonus) return;
+  let list = [];
+  try { list = (await deps.bonus()) || []; } catch (e) { list = []; }
+  box.hidden = !list.length;
+  box.replaceChildren(...list.map((b) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'np-bonus-item';
+    const note = document.createElement('p');
+    note.className = 'np-help';
+    const t = document.createElement('b');
+    t.textContent = b.title;
+    note.append(t, b.note ? ` ${b.note}` : '');
+    const btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.type = 'button';
+    const sv = games()[prefs.bonusGames?.[b.id]];
+    btn.textContent = sv ? (sv.solved ? 'Open the holiday bonus puzzle' : 'Continue the holiday bonus puzzle') : 'Play the holiday bonus puzzle';
+    btn.onclick = () => startBonus(b);
+    wrap.append(note, btn);
+    return wrap;
+  }));
+}
+
+async function startBonus(b) {
+  const have = games()[prefs.bonusGames?.[b.id]];
+  if (have) { resume(have.id); return; }
+  await startNew({ difficulty: 'medium', seed: `bonus-np-${b.id}`, variants: [], theme: b.theme, story: true, usedStories: [], toughness: 0.5 }, { mode: 'bonus' });
+  if (G && G.mode === 'bonus') { prefs.bonusGames = { ...(prefs.bonusGames || {}), [b.id]: G.id }; savePrefs(); save(); }
+}
+
 async function startDaily() {
   if (cfg().daily === false) return;
   const date = todayUtc();
@@ -406,7 +443,7 @@ function resume(id) {
   const saved = games()[id];
   const g = saved && cleanGame(saved);
   if (!g) return;
-  G = { ...g, id: saved.id, mode: ['free', 'daily', 'race', 'file'].includes(saved.mode) ? saved.mode : 'free' };
+  G = { ...g, id: saved.id, mode: ['free', 'daily', 'race', 'file', 'bonus'].includes(saved.mode) ? saved.mode : 'free' };
   if (styled('glyph') && !REALMS[G.realm]) G.realm = 0;
   open();
 }
@@ -1404,7 +1441,7 @@ function wire() {
   $('#np-powers').addEventListener('click', (e) => { const b = e.target.closest('[data-power]'); if (b && G) usePower(b.dataset.power); });
   $('#np-glyphnum').onchange = (e) => { prefs.glyphNums = e.target.checked; savePrefs(); buildPad(); render(); };
   $('#np-again').onclick = () => {
-    if (G.mode === 'daily' || G.mode === 'race') { showView('setup'); return; }
+    if (G.mode === 'daily' || G.mode === 'race' || G.mode === 'bonus') { showView('setup'); return; }
     const p = G.p;
     startNew({ difficulty: p.difficulty.id, size: p.size, variants: p.variants }, { style: G.style });
   };

@@ -6,7 +6,10 @@ import { generateCageMath, countCageMath, solveCageMath, getCageMathHint, checkC
 import { generateSumCross, solveSumCross, getSumCrossHint, checkSumCross, SC_TIERS, SC_TECHNIQUES, runsOf, combosFor } from '../src/sum-cross.js';
 import { generatePictureGrid, solvePictureGrid, countPictureGrid, getPictureGridHint, checkPictureGrid, PG_TIERS, PG_TECHNIQUES, cluesOf } from '../src/picture-grid.js';
 import { kitThemeStory, KIT_THEME_IDS, KIT_THEME_CHOICES } from '../src/kit-story.js';
-import { GAMES as STORY_GAMES, THEMES as STORY_WORDS } from '../src/kit-story-words.js';
+import { GAMES as STORY_GAMES, THEMES as STORY_WORDS, HOLIDAYS } from '../src/kit-story-words.js';
+import { buildNpStory } from '../src/number-place-story.js';
+import { TOPICS } from '../src/topics.js';
+import { readFileSync as readJson } from 'node:fs';
 import { THEMES } from '../src/themes.js';
 import { themeStoryChecks } from './kit-story-checks.js';
 import { THEME_GROUPS, themeForDay, beatsReached, cleanStory } from '../../modules/grid-kit/story.js';
@@ -124,6 +127,35 @@ themeStoryChecks(check, 'pg', generatePictureGrid, pgDef);
     const ok = s && s.theme === theme && s.title && s.intro && s.ending && s.beats.length === 3 && s.beats.every((b) => b && !/\d/.test(b)) && ![s.title, s.intro, s.ending, ...s.beats].some((t) => /[{}]/.test(t));
     check(`story ${game} ${theme} is complete`, ok, JSON.stringify(s));
   }
+  // Holiday bonus puzzles (2026-12-25): every holiday tells its own full
+  // story in every game, with its own cast, and every holiday on the bonus
+  // calendar (scripts/specials-built-in.json) has words in every game.
+  const holidayTopics = TOPICS.holiday;
+  for (const [h, w] of Object.entries(HOLIDAYS)) {
+    const topic = holidayTopics.find((t) => t.id === h);
+    check(`holiday ${h} is a Holiday topic of the main game`, !!topic);
+    check(`holiday ${h} uses that topic's cast`, topic && JSON.stringify(w.names) === JSON.stringify(topic.names || THEMES.find((t) => t.id === 'holiday').names) && w.cast.one && w.cast.many);
+    check(`holiday ${h} has every kind of word`, ['places', 'things', 'intros', 'endings'].every((k) => w[k]?.length >= 2) && ['early', 'middle', 'late'].every((k) => w.beats[k]?.length >= 2));
+    for (const game of Object.keys(STORY_GAMES)) {
+      const s = kitThemeStory(game, `holiday-${h}`, { theme: `holiday/${h}`, picture: 'a kite' });
+      const text = [s.title, s.intro, s.ending, ...s.beats];
+      const ok = s.theme === 'holiday' && s.id.includes(`-holiday-${h}-`) && s.beats.length === 3 && !text.some((t) => /[{}\d]/.test(t)) && w.endings.some((e) => s.ending.endsWith(e.replace(/\{\w+\}/g, '').slice(-12)));
+      check(`holiday story ${game} ${h} is complete and its own`, ok, JSON.stringify(s));
+      check(`holiday story ${game} ${h}: same seed, same story`, JSON.stringify(kitThemeStory(game, `holiday-${h}`, { theme: `holiday/${h}` })) === JSON.stringify(kitThemeStory(game, `holiday-${h}`, { theme: `holiday/${h}` })));
+    }
+    const np = buildNpStory(`holiday-${h}`, [], 9, `holiday/${h}`);
+    check(`NINETIMESNINE holiday story ${h}`, np.id.startsWith(`holiday.${h}.`) && np.theme.id === 'holiday' && ![np.title, np.intro, np.ending].some((t) => /[{}]/.test(t)), JSON.stringify(np));
+  }
+  check('no holiday word holds a digit', !/\d/.test(JSON.stringify(HOLIDAYS)));
+  check('an unknown holiday is still a Holiday story', kitThemeStory('cm', 'x', { theme: 'holiday/nope' }).theme === 'holiday');
+  check('NINETIMESNINE ignores themes that are not its own', !!buildNpStory('x', [], 9, 'holiday/nope').id);
+  const cal = JSON.parse(readJson(new URL('../../scripts/specials-built-in.json', import.meta.url), 'utf8')).specials;
+  for (const e of cal) {
+    check(`bonus ${e.id}: a real theme and topic`, THEMES.some((t) => t.id === e.theme) && (!e.topic || (TOPICS[e.theme] || []).some((t) => t.id === e.topic)));
+    check(`bonus ${e.id}: its holiday has a story in every game`, e.theme !== 'holiday' || !!HOLIDAYS[e.topic]);
+    check(`bonus ${e.id}: id and date agree`, e.id.startsWith(`se-${e.date}-`) && /^se-[\w-]{1,40}$/.test(e.id) && e.note.length <= 400);
+  }
+  check('bonus calendar has no repeated id', new Set(cal.map((e) => e.id)).size === cal.length);
   check('every theme has its own words', THEMES.every((t) => ['places', 'things', 'intros', 'endings'].every((k) => STORY_WORDS[t.id]?.[k]?.length)));
   check('no story word holds a digit', !/\d/.test(JSON.stringify(STORY_WORDS)) && !/\d/.test(JSON.stringify(STORY_GAMES)));
   check('the setup screen lists the main game\'s themes', JSON.stringify(THEME_GROUPS) === JSON.stringify(KIT_THEME_CHOICES));

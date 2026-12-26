@@ -716,7 +716,9 @@ ${playBtn(up, `Play a ${t.name.toLowerCase()} puzzle`, false)}
   for (const w of weeks) writeFileSync(join(site, 'weekly', 'puzzles', `${w}.json`), JSON.stringify({ week: w, puzzle: weekly.get(w) }));
   // Before the first week, an empty one, so the game's request is not an error.
   writeFileSync(join(site, 'weekly', 'latest.json'), JSON.stringify(weeks.length ? { week: weeks[0], ...dailySummary(weekly.get(weeks[0]), weeks[0], false), weeks } : { week: null, weeks: [] }));
-  const specialSummary = ({ edition: e, puzzle: p }) => ({ id: e.id, date: e.date, editionTitle: e.title, note: e.note, ...dailySummary(p, e.date, true) });
+  // theme and topic (ids) let the other games offer the same edition as a bonus
+  // puzzle with a matching story (web/js/holiday-bonus.js).
+  const specialSummary = ({ edition: e, puzzle: p }) => ({ id: e.id, date: e.date, editionTitle: e.title, note: e.note, ...dailySummary(p, e.date, true), topic: p.topic?.id || e.topic || null });
   const outNow = [...specialPuzzles.values()].filter((x) => x.edition.date <= today).reverse();
   mkdirSync(join(site, 'specials'), { recursive: true });
   for (const x of outNow) writeFileSync(join(site, 'specials', `${x.edition.id}.json`), JSON.stringify({ id: x.edition.id, date: x.edition.date, title: x.edition.title, note: x.edition.note, puzzle: x.puzzle }));

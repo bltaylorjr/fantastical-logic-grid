@@ -180,6 +180,8 @@ export function createGame(def) {
     $('theme-field').hidden = quiet() || cfg().stories === false;
     $('daily-note').textContent = `${doneToday ? 'You solved today\'s puzzle. ' : ''}Today's puzzle is ${levelName(d.difficulty)}${$('theme-field').hidden ? '' : `, with a ${themeName(d.theme)} story`}.${sum.streak ? ` Streak: ${sum.streak} day${sum.streak === 1 ? '' : 's'}.` : ''}`;
 
+    renderBonus();
+
     const suggested = learn.suggestLevel();
     const chosen = $('levels').querySelector('input:checked')?.value;
     const sBtn = $('suggest');
@@ -257,6 +259,46 @@ export function createGame(def) {
     let n = 2;
     while (names.has(`${base} ${n}`)) n++;
     return `${base} ${n}`;
+  }
+
+  // ---------- holiday bonus puzzles ----------
+  // The host's special editions out today or yesterday (deps.bonus, from the
+  // website's specials list) that name a holiday: the same seed for everyone,
+  // so every player gets the same gift puzzle, with that holiday's story.
+  // Free for guests too, like the daily puzzle.
+  let bonusList = [];
+  async function renderBonus() {
+    const box = $('bonus');
+    if (!box || !deps.bonus) return;
+    try { bonusList = (await deps.bonus()) || []; } catch (e) { bonusList = []; }
+    box.hidden = !bonusList.length;
+    box.replaceChildren(...bonusList.map((b) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'gk-bonus-item';
+      const note = document.createElement('p');
+      note.className = 'gk-help';
+      const t = document.createElement('b');
+      t.textContent = b.title;
+      note.append(t, b.note ? ` ${b.note}` : '');
+      const btn = document.createElement('button');
+      btn.className = 'btn';
+      btn.type = 'button';
+      const sv = games()[prefs.bonusGames?.[b.id]];
+      btn.textContent = sv ? (sv.solved ? 'Open the holiday bonus puzzle' : 'Continue the holiday bonus puzzle') : 'Play the holiday bonus puzzle';
+      btn.onclick = () => startBonus(b);
+      wrap.append(note, btn);
+      return wrap;
+    }));
+  }
+
+  async function startBonus(b) {
+    const have = games()[prefs.bonusGames?.[b.id]];
+    if (have) { resume(have.id); return; }
+    const lv = levels();
+    const d = lv.some((l) => l.id === 'medium') ? 'medium' : lv[lv.length - 1].id;
+    const level = def.levels.find((l) => l.id === d);
+    await startNew({ difficulty: d, size: level.dailySize || level.sizes[0], seed: `bonus-${P}-${b.id}`, theme: b.theme, story: true, usedStories: [], usedPictures: [], avoid: [], toughness: 0.5 }, { mode: 'bonus' });
+    if (G && G.mode === 'bonus') { prefs.bonusGames = { ...(prefs.bonusGames || {}), [b.id]: G.id }; savePrefs(); save(); }
   }
 
   async function startDaily() {
@@ -891,7 +933,7 @@ export function createGame(def) {
     const num = (x) => (Number.isFinite(+x) && +x >= 0 ? +x : 0);
     return {
       p, v: nums(g.v, def.maxValue || (DIGITS ? 9 : 2)), n: nums(g.n, 1023), dir: g.dir === 'D' ? 'D' : 'A', undo: hist(g.undo), redo: hist(g.redo),
-      name: String(g.name || def.titleOf(p)).slice(0, 80), mode: ['free', 'daily', 'file', 'race'].includes(g.mode) ? g.mode : 'file',
+      name: String(g.name || def.titleOf(p)).slice(0, 80), mode: ['free', 'daily', 'file', 'race', 'bonus'].includes(g.mode) ? g.mode : 'file',
       daily: /^\d{4}-\d{2}-\d{2}$/.test(g.daily || '') ? g.daily : null, practice: NAME_ID.test(g.practice || '') ? g.practice : null, tuned: g.tuned == null ? null : num(g.tuned),
       ms: num(g.ms), hints: num(g.hints), mistakes: num(g.mistakes), checks: num(g.checks), stuck: Array.isArray(g.stuck) ? g.stuck.filter((t) => NAME_ID.test(t)).slice(-50) : [],
       solved: !!g.solved, revealed: !!g.revealed, created: num(g.created) || Date.now(), updated: num(g.updated) || Date.now(),

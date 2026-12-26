@@ -245,3 +245,8 @@
 .np-app .np-stars:not(:disabled) label:hover ~ label { color: var(--muted, #6b6b80); }
 .np-app .np-stars:disabled label { cursor: default; }
 .np-app .np-feel button:disabled { cursor: default; opacity: 1; }
+
+/* Holiday bonus puzzles (ui.js renderBonus) */
+.np-bonus { margin: 0.25rem 0 0.75rem; }
+.np-bonus-item { border-left: 3px solid var(--accent, currentColor); padding: 0.1rem 0 0.4rem 0.75rem; margin-bottom: 0.5rem; }
+.np-bonus-item .np-help { margin: 0 0 0.4rem; }

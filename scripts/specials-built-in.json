@@ -1,5 +1,5 @@
 {
-  "_about": "Special edition puzzles the team ships from the repository, for a day when the admin planner can no longer add one (it only plans from tomorrow on). They join the same story chain as the dailies (scripts/seo.mjs), so a story is never reused. Fields as in server/src/editions.js, plus an optional topic id within the theme. Once a date has come, never change or remove its entry: the published puzzle must stay as players saw it.",
+  "_about": "Special edition puzzles the team ships from the repository, for a day when the admin planner can no longer add one (it only plans from tomorrow on). They join the same story chain as the dailies (scripts/seo.mjs), so a story is never reused. Fields as in server/src/editions.js, plus an optional topic id within the theme. Once a date has come, never change or remove its entry: the published puzzle must stay as players saw it. Every edition is also a bonus puzzle in all the other games (web/js/holiday-bonus.js), with a story for its topic (engine/src/kit-story-words.js HOLIDAYS). Holiday dates: checked against published 2027 interfaith calendars (ADL, Toronto Metropolitan University); moon-sighted Islamic dates go on the earlier of the expected days, and a bonus stays up for two days.",
   "specials": [
     {
       "id": "se-2026-12-25-christmas",
@@ -8,6 +8,141 @@
       "note": "Merry Christmas! This bonus puzzle is our Christmas gift to all our players. Thank you for playing The Fantastical Logic Grid this year.",
       "theme": "holiday",
       "topic": "christmas",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2026-12-26-kwanzaa",
+      "date": "2026-12-26",
+      "title": "Kwanzaa bonus puzzle",
+      "note": "Happy Kwanzaa! Kwanzaa begins today: a week of family, community and culture, ending on New Year's Day. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "kwanzaa",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-02-06-lunar-new-year",
+      "date": "2027-02-06",
+      "title": "Lunar New Year bonus puzzle",
+      "note": "Happy Lunar New Year! Families across East and Southeast Asia and around the world welcome the new year today. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "lunar",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-03-09-eid-al-fitr",
+      "date": "2027-03-09",
+      "title": "Eid al-Fitr bonus puzzle",
+      "note": "Eid Mubarak! Eid al-Fitr marks the end of Ramadan, the month of fasting. Its date depends on the new moon, so where you live it may be today or tomorrow. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "eid",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-03-20-nowruz",
+      "date": "2027-03-20",
+      "title": "Nowruz bonus puzzle",
+      "note": "Happy Nowruz! The Persian new year begins at the spring equinox and is celebrated from Iran to Central Asia and around the world. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "nowruz",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-03-22-holi",
+      "date": "2027-03-22",
+      "title": "Holi bonus puzzle",
+      "note": "Happy Holi! The Hindu festival of colors welcomes spring and celebrates good winning over evil. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "holi",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-03-28-easter",
+      "date": "2027-03-28",
+      "title": "Easter bonus puzzle",
+      "note": "Happy Easter! Christians around the world celebrate Easter today. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "easter",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-04-14-vaisakhi",
+      "date": "2027-04-14",
+      "title": "Vaisakhi bonus puzzle",
+      "note": "Happy Vaisakhi! Sikhs celebrate the harvest and the founding of the Khalsa with processions and a free community meal for all. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "vaisakhi",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-04-21-passover",
+      "date": "2027-04-21",
+      "title": "Passover bonus puzzle",
+      "note": "Happy Passover! Passover begins at sundown tonight with the first seder, retelling the story of leaving slavery in Egypt. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "passover",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-05-16-eid-al-adha",
+      "date": "2027-05-16",
+      "title": "Eid al-Adha bonus puzzle",
+      "note": "Eid Mubarak! Eid al-Adha, the festival of sacrifice, is a time of prayer, feasting and sharing with people in need. Its date depends on the new moon, so where you live it may be today or tomorrow. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "eidadha",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-05-20-vesak",
+      "date": "2027-05-20",
+      "title": "Vesak bonus puzzle",
+      "note": "Happy Vesak! On this full moon day, Buddhists honor the birth, enlightenment and passing of the Buddha. Some traditions and countries mark it on other days. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "vesak",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-10-01-rosh-hashanah",
+      "date": "2027-10-01",
+      "title": "Rosh Hashanah bonus puzzle",
+      "note": "L'shana tovah! Rosh Hashanah, the Jewish new year, begins at sundown tonight. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "roshhashanah",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-10-29-diwali",
+      "date": "2027-10-29",
+      "title": "Diwali bonus puzzle",
+      "note": "Happy Diwali! Hindus and Jains celebrate the festival of lights today, and Sikhs mark Bandi Chhor Divas. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "diwali",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-12-24-hanukkah",
+      "date": "2027-12-24",
+      "title": "Hanukkah bonus puzzle",
+      "note": "Happy Hanukkah! The first candle is lit at sundown tonight, beginning eight nights of the festival of lights. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "hanukkah",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-12-25-christmas",
+      "date": "2027-12-25",
+      "title": "Christmas Day bonus puzzle",
+      "note": "Merry Christmas! This bonus puzzle is our Christmas gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "christmas",
+      "difficulty": "medium"
+    },
+    {
+      "id": "se-2027-12-26-kwanzaa",
+      "date": "2027-12-26",
+      "title": "Kwanzaa bonus puzzle",
+      "note": "Happy Kwanzaa! Kwanzaa begins today: a week of family, community and culture, ending on New Year's Day. This bonus puzzle is our gift to all our players, in every game.",
+      "theme": "holiday",
+      "topic": "kwanzaa",
       "difficulty": "medium"
     }
   ]

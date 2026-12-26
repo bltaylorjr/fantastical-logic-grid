@@ -14,7 +14,7 @@
 //   -> { id, title, intro, ending, theme, beats: [early, middle, late] }
 import { THEMES, THEME_GROUPS } from './themes.js';
 import { makeRng } from './rng.js';
-import { GAMES, DEFAULT, THEMES as WORDS } from './kit-story-words.js';
+import { GAMES, DEFAULT, THEMES as WORDS, HOLIDAYS } from './kit-story-words.js';
 
 export const KIT_THEME_IDS = THEMES.map((t) => t.id);
 // For setup screens: every theme with its name and group.
@@ -25,10 +25,17 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g
 const list = (own, key) => (own && Array.isArray(own[key]) && own[key].length ? own[key] : DEFAULT[key]);
 const beatList = (own, stage) => (own?.beats?.[stage]?.length ? own.beats[stage] : DEFAULT.beats[stage]);
 
-// A theme option as given to generate: a known id, 'surprise', or null (classic).
+// Holiday bonus puzzles ask for 'holiday/<topic>' (kit-story-words.js HOLIDAYS).
+export const KIT_HOLIDAY_IDS = Object.keys(HOLIDAYS);
+const holidayOf = (theme) => (typeof theme === 'string' && theme.startsWith('holiday/') && HOLIDAYS[theme.slice(8)] ? theme.slice(8) : null);
+
+// A theme option as given to generate: a known id, 'holiday/<topic>',
+// 'surprise', or null (classic).
 export function themeChoice(theme) {
   if (theme == null || theme === '' || theme === false) return null;
   if (theme === 'surprise' || typeof theme !== 'string') return 'surprise';
+  if (holidayOf(theme)) return theme;
+  if (theme.startsWith('holiday/')) return 'holiday'; // a holiday without its own words yet
   return KIT_THEME_IDS.includes(theme) ? theme : 'surprise';
 }
 
@@ -38,9 +45,9 @@ function fillWith(vars) {
 
 // Three story moments for a puzzle. They use only theme words and the cast,
 // never anything from the solution.
-function beatsFor(game, seed, themeId, vars) {
-  const own = themeId ? WORDS[themeId] : null;
-  const r = makeRng(`${seed}:beats:${themeId || 'classic'}`);
+function beatsFor(game, seed, themeId, vars, holiday = null) {
+  const own = holiday ? HOLIDAYS[holiday] : themeId ? WORDS[themeId] : null;
+  const r = makeRng(`${seed}:beats:${holiday ? `holiday/${holiday}` : themeId || 'classic'}`);
   const fill = fillWith(vars);
   return ['early', 'middle', 'late'].map((stage) => fill(r.pick(beatList(own, stage))));
 }
@@ -58,11 +65,13 @@ export function kitThemeStory(game, seed, { theme = null, used = [], classic = n
   let pick = null;
   for (let i = 0; i < 40 && !pick; i++) {
     const r = makeRng(`${seed}:theme-story:${choice}:${i}`);
-    const themeId = choice === 'surprise' ? r.pick(KIT_THEME_IDS) : choice;
-    const t = THEMES.find((x) => x.id === themeId);
-    const own = WORDS[themeId];
+    // A holiday bonus: the Holiday theme with that holiday's own words and cast.
+    const holiday = holidayOf(choice);
+    const themeId = holiday ? 'holiday' : choice === 'surprise' ? r.pick(KIT_THEME_IDS) : choice;
+    const t = holiday ? HOLIDAYS[holiday] : THEMES.find((x) => x.id === themeId);
+    const own = holiday ? HOLIDAYS[holiday] : WORDS[themeId];
     const place = r.pick(list(own, 'places')), thing = r.pick(list(own, 'things'));
-    const id = slug(`${game}-${themeId}-${place}-${thing}`);
+    const id = slug(`${game}-${themeId}-${holiday ? `${holiday}-` : ''}${place}-${thing}`);
     // Shuffled, never in steps (Bobby, 2026-12-08): the next story keeps
     // away from the place and the thing of the story just before it.
     const near = last && (last.startsWith(`${slug(`${game}-${themeId}-${place}`)}-`) || (last.startsWith(`${slug(`${game}-${themeId}`)}-`) && last.endsWith(`-${slug(thing)}`)));
@@ -76,7 +85,7 @@ export function kitThemeStory(game, seed, { theme = null, used = [], classic = n
       intro: `${fill(r.pick(list(own, 'intros')))} ${g.task}`,
       ending: `${fill(g.done)} ${fill(r.pick(list(own, 'endings')))}`,
       theme: themeId,
-      beats: beatsFor(game, seed, themeId, vars),
+      beats: beatsFor(game, seed, themeId, vars, holiday),
     };
   }
   return pick;

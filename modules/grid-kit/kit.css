@@ -304,3 +304,8 @@
 .gk-app .gk-stars:not(:disabled) label:hover ~ label { color: var(--muted, #6b6b80); }
 .gk-app .gk-stars:disabled label { cursor: default; }
 .gk-app .gk-feel button:disabled { cursor: default; opacity: 1; }
+
+/* Holiday bonus puzzles (kit.js renderBonus) */
+.gk-bonus { margin: 0.25rem 0 0.75rem; }
+.gk-bonus-item { border-left: 3px solid var(--accent, currentColor); padding: 0.1rem 0 0.4rem 0.75rem; margin-bottom: 0.5rem; }
+.gk-bonus-item .gk-help { margin: 0 0 0.4rem; }
