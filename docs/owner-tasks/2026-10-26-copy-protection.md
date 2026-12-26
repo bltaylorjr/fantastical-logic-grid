@@ -37,8 +37,11 @@ Not needed for protection (copyright is automatic), but in the US you must
 register before you can sue, and registering early allows statutory damages.
 
 1. Check the current fee at https://www.copyright.gov/about/fees.html
-2. Apply online at https://www.copyright.gov/registration/ (a "Single
-   Application" fits one author who owns the whole work).
+2. Apply online at https://www.copyright.gov/registration/ with the Standard
+   Application. The cheaper Single Application is not for websites, collective
+   works or anything that includes other people's material.
+3. Say which parts were made with AI and leave them out of the claim:
+   https://www.copyright.gov/ai/ai_policy_guidance.pdf
 
 ## 5. Optional, COSTS MONEY: register the trademark (about $350 per class)
 

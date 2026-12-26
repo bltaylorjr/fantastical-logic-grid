@@ -14,7 +14,7 @@ const SITE = `http://localhost:${PORT}`;
 (async () => {
   const server = spawn('node', [path.join(__dirname, 'serve.mjs'), path.join(__dirname, '..', 'dist', 'site'), String(PORT)], { stdio: 'ignore' });
   // Another site that frames the game, as a clickjacking page would.
-  const evil = http.createServer((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(`<!doctype html><iframe id="f" src="${SITE}/" width="800" height="600"></iframe>`); }).listen(EVIL);
+  const evil = http.createServer((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(`<!doctype html><iframe id="f" src="${SITE}${req.url}" width="800" height="600"></iframe>`); }).listen(EVIL);
   await require('./wait-port.cjs')(PORT);
   const browser = await chromium.launch();
   try {
@@ -69,13 +69,16 @@ const SITE = `http://localhost:${PORT}`;
     }
 
     // Framed by another site: the game hides itself.
-    const framed = await ctx.newPage();
-    await framed.goto(`http://127.0.0.1:${EVIL}/`);
-    await framed.waitForTimeout(1500);
-    const frame = framed.frames().find((f) => f.url().startsWith(SITE));
-    const hidden = frame ? await frame.evaluate(() => document.documentElement.hidden).catch(() => false) : false;
-    // Either the game took over the whole tab or it stayed hidden in the frame.
-    assert(framed.url().startsWith(SITE) || hidden, 'the game will not run inside another site\'s frame');
+    for (const p of ['/', '/how-to-play/', '/daily/', '/printables/', '/terms/']) {
+      const framed = await ctx.newPage();
+      await framed.goto(`http://127.0.0.1:${EVIL}${p}`);
+      await framed.waitForTimeout(1500);
+      const frame = framed.frames().find((f) => f.url().startsWith(SITE));
+      const hidden = frame ? await frame.evaluate(() => document.documentElement.hidden).catch(() => false) : false;
+      // Either the page took over the whole tab or it stayed hidden in the frame.
+      assert(framed.url().startsWith(SITE) || hidden, `${p} will not run inside another site's frame`);
+      await framed.close();
+    }
 
     const txt = await (await fetch(`${SITE}/.well-known/security.txt`)).text();
     const exp = new Date((txt.match(/^Expires: (.+)$/m) || [])[1]);
