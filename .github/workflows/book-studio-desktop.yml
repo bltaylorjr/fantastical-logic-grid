@@ -27,6 +27,8 @@ jobs:
   windows:
     runs-on: windows-latest
     timeout-minutes: 45
+    outputs:
+      publish: ${{ steps.v.outputs.publish }}
     defaults:
       run:
         shell: bash
@@ -102,3 +104,14 @@ jobs:
           name: book-studio-windows-installer
           path: desktop-book-studio/src-tauri/target/release/bundle/nsis/*_x64-setup.exe
           retention-days: 14
+
+  # Private source (docs/PRIVATE-REPO.md): copy the new version to the public
+  # repository, where the download links and the updater can reach it.
+  public-copy:
+    needs: windows
+    if: vars.FLG_SITE_REPO != '' && needs.windows.outputs.publish == 'true'
+    uses: ./.github/workflows/public-copies.yml
+    with:
+      release: book-studio-desktop
+    secrets:
+      SITE_REPO_TOKEN: ${{ secrets.SITE_REPO_TOKEN }}

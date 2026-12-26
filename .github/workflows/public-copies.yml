@@ -1,0 +1,90 @@
+# Copies what people outside must be able to open from this repository to the
+# public one named in the variable FLG_SITE_REPO, once the source is private
+# (docs/PRIVATE-REPO.md). Without that variable nothing here runs.
+#   Pictures: the marketing pictures and videos (media/marketing, media/promo,
+#     the free sample pack, seo/media) go to its "media" branch. Facebook, Instagram, Pinterest and the others
+#     fetch them by address, without signing in. One fresh commit each time.
+#   Releases: the Windows admin app, Book Studio for Windows and the newest
+#     game version with its Android app (scripts/mirror-release.sh).
+# admin-desktop.yml, book-studio-desktop.yml and mobile.yml call this after they
+# publish. Run workflow copies everything: do it once on the day of the switch.
+# The game-site zips (web-portal) stay private: only the owner downloads them.
+name: Copy downloads and pictures to the public repository
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      release:
+        description: The release tag to copy
+        type: string
+        required: true
+    secrets:
+      SITE_REPO_TOKEN:
+        required: false
+  push:
+    branches: [main]
+    paths: ['media/marketing/**', 'media/promo/**', 'media/sample-pack/**', 'seo/media/**']
+permissions:
+  contents: read
+jobs:
+  pictures:
+    if: vars.FLG_SITE_REPO != '' && inputs.release == ''
+    runs-on: ${{ fromJSON(vars.FLG_RUNNER || '"ubuntu-latest"') }}
+    timeout-minutes: 20
+    concurrency:
+      group: public-copies-pictures
+    steps:
+      - if: runner.environment == 'self-hosted'
+        name: Start from an empty folder (our build server keeps the last job's files)
+        run: sudo find "$GITHUB_WORKSPACE" -mindepth 1 -delete || true
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            media/marketing
+            media/promo
+            media/sample-pack
+            seo/media
+      - name: Push the pictures and videos to the media branch
+        env:
+          SITE_REPO: ${{ vars.FLG_SITE_REPO }}
+          SITE_REPO_TOKEN: ${{ secrets.SITE_REPO_TOKEN }}
+        run: |
+          [ -n "$SITE_REPO_TOKEN" ] || { echo "::error::Add the SITE_REPO_TOKEN secret (docs/PRIVATE-REPO.md)."; exit 1; }
+          out=$(mktemp -d)
+          # Finished pictures, videos, captions and PDFs only; never the tools or data that make them.
+          # The same folders are named in server/src/site-repo.js and scripts/marketing-post.py.
+          for d in media/marketing media/promo media/sample-pack media/sample-pack/oer seo/media; do
+            mkdir -p "$out/$d"
+            find "$d" -maxdepth 1 -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.mp4' -o -name '*.srt' -o -name '*.pdf' \) -exec cp {} "$out/$d/" \;
+          done
+          cd "$out"
+          [ -n "$(find . -type f)" ] || { echo "::error::Found no pictures to copy."; exit 1; }
+          git init -q -b media
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -qm "Pictures $(date -u +%F)"
+          git push -qf "https://x-access-token:${SITE_REPO_TOKEN}@github.com/${SITE_REPO}.git" media
+          echo "Published to https://github.com/${SITE_REPO}/tree/media"
+
+  releases:
+    if: vars.FLG_SITE_REPO != '' && (inputs.release != '' || github.event_name == 'workflow_dispatch')
+    runs-on: ${{ fromJSON(vars.FLG_RUNNER || '"ubuntu-latest"') }}
+    timeout-minutes: 20
+    concurrency:
+      group: public-copies-release-${{ inputs.release || 'all' }}
+    steps:
+      - if: runner.environment == 'self-hosted'
+        name: Start from an empty folder (our build server keeps the last job's files)
+        run: sudo find "$GITHUB_WORKSPACE" -mindepth 1 -delete || true
+      - uses: actions/checkout@v7
+      - name: Copy the releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_REPO: ${{ vars.FLG_SITE_REPO }}
+          SITE_REPO_TOKEN: ${{ secrets.SITE_REPO_TOKEN }}
+          RELEASE: ${{ inputs.release }}
+        run: |
+          if [ -n "$RELEASE" ]; then tags=$RELEASE
+          else tags="v$(node -p "require('./package.json').version") admin-desktop book-studio-desktop"; fi
+          for tag in $tags; do bash scripts/mirror-release.sh "$tag"; done

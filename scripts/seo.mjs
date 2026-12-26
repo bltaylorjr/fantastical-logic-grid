@@ -33,6 +33,11 @@ const PAGE_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsaf
 // fantastical/ and NINETIMESNINE at ninetimesnine/.
 export const GAME = 'fantastical/';
 
+// How to report a security problem: GitHub's private report form while the
+// repository is public, our own copy of SECURITY.md once it is not (FLG_SITE_REPO).
+const securityLink = (up) => (process.env.FLG_SITE_REPO
+  ? `<a href="${up}security-policy.txt">the security page</a>`
+  : '<a href="https://github.com/bltaylorjr/fantastical-logic-grid/security/advisories/new" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" target="_blank">the security page</a>');
 export const INDEXNOW_KEY = process.env.FLG_INDEXNOW_KEY || 'fae88a004ad87116c0e93df007b2de7e';
 // The game's social pages (web/js/social.js): the links set in the admin
 // dashboard (Settings and switches > Social links), read at build time.
@@ -936,7 +941,7 @@ ${bookStore ? `<li><a class="btn link-btn" href="${up}christmas-puzzle-book/">Th
     title: `Privacy | ${name}`,
     description: `What ${name} keeps, what it sends, and what it never does: no ads, no tracking cookies, no selling data.`,
     crumbs: [['privacy/', 'Privacy']],
-    body: () => `<h1>Privacy</h1>
+    body: (up) => `<h1>Privacy</h1>
 <p class="lede">${name} is free, has no ads and does not track you. You can play without an account. This page says what the game keeps and sends, in plain words.</p>
 <h2>On your device</h2>
 <p>Your puzzles, notes, settings, stats and badges are saved in your browser or the app on your device. They stay there unless you sign in to sync them.</p>
@@ -976,7 +981,7 @@ ${bookStore ? `<li><a class="btn link-btn" href="${up}christmas-puzzle-book/">Th
 <h2>Children</h2>
 <p>Guests can play one new puzzle a day, the daily puzzle and their saved puzzles with no account and no personal details. Unlimited puzzles, races against other players and the scoreboard need a free account. An account needs an email address, so for a younger child a parent or teacher should make it, or simply play without one.</p>
 <h2>Questions</h2>
-<p>${contactLink()}. To report a security problem, see <a href="https://github.com/bltaylorjr/fantastical-logic-grid/security/advisories/new" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" target="_blank">the security page</a>.</p>
+<p>${contactLink()}. To report a security problem, see ${securityLink(up)}.</p>
 <p class="meta">Last changed: 14 December 2026.</p>`,
   });
 

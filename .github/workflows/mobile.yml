@@ -30,6 +30,9 @@ jobs:
   android:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      released: ${{ steps.release.outputs.released }}
     steps:
       # The default ref: for a workflow_run that is the latest main, never code from the triggering run.
       - if: runner.environment == 'self-hosted'
@@ -87,6 +90,7 @@ jobs:
             ${{ runner.temp }}/*.apk
             ${{ runner.temp }}/*.aab
       - name: Add the APK and the Play bundle (AAB) to the release
+        id: release
         if: github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.attach_to_release)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -95,4 +99,15 @@ jobs:
           if [ -z "$KEYSTORE_B64" ]; then echo "::warning::Not adding a debug APK to the release."; exit 0; fi
           # The .aab is the file Google Play takes; phones install the .apk.
           gh release upload "v${{ steps.v.outputs.version }}" "$RUNNER_TEMP/The-Fantastical-Logic-Grid-${{ steps.v.outputs.version }}.apk" "$RUNNER_TEMP/The-Fantastical-Logic-Grid-${{ steps.v.outputs.version }}.aab" --clobber --repo "$GITHUB_REPOSITORY"
+          echo "released=true" >> "$GITHUB_OUTPUT"
 
+  # Private source (docs/PRIVATE-REPO.md): add the Android app to the public
+  # copy of the release, where players download it.
+  public-copy:
+    needs: android
+    if: vars.FLG_SITE_REPO != '' && needs.android.outputs.released == 'true'
+    uses: ./.github/workflows/public-copies.yml
+    with:
+      release: v${{ needs.android.outputs.version }}
+    secrets:
+      SITE_REPO_TOKEN: ${{ secrets.SITE_REPO_TOKEN }}

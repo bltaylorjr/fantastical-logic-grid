@@ -204,8 +204,26 @@ def worker(path, body=None):
                    headers={'Authorization': f'Bearer {TOKEN}'})
 
 
+SOURCE_REPO = 'bltaylorjr/fantastical-logic-grid'
+
+
+def public_media(url):
+    """Once the source is private (docs/PRIVATE-REPO.md), the sites can only
+    fetch the copies in the public repository FLG_SITE_REPO, whose "media"
+    branch holds these folders' finished files (public-copies.yml)."""
+    site = env('FLG_SITE_REPO')
+    m = re.match(rf'^https://(?:github\.com/{SOURCE_REPO}/raw|raw\.githubusercontent\.com/{SOURCE_REPO})/main/(.+)$', url)
+    if not site or not m:
+        return url
+    if not re.match(r'^(media/(marketing|promo|sample-pack|sample-pack/oer)|seo/media)/[^/]+\.(png|jpe?g|mp4|srt|pdf)$', m[1]):
+        print(f'::warning::{m[1]} is not copied to the public repository, so the sites cannot fetch it. Move it to media/marketing.')
+        return url
+    return f'https://raw.githubusercontent.com/{site}/media/{m[1]}'
+
+
 def raw_url(url):
     """github.com/<owner>/<repo>/raw/<branch>/<path> redirects; the sites want the final address."""
+    url = public_media(url)
     m = re.match(r'^https://github\.com/([^/]+)/([^/]+)/raw/([^/]+)/(.+)$', url)
     return f'https://raw.githubusercontent.com/{m[1]}/{m[2]}/{m[3]}/{m[4]}' if m else url
 
@@ -768,7 +786,7 @@ def email(subject, parts):
 
 def post_message():
     text = os.environ.get('MESSAGE', '').replace('\\n', '\n').strip()
-    image = os.environ.get('IMAGE_URL', '').strip()
+    image = public_media(env('IMAGE_URL'))
     if not text or not has_keys('facebook'):
         print('::error::Nothing to post: MESSAGE is empty or the Facebook keys are not saved.')
         return 1
@@ -776,7 +794,7 @@ def post_message():
         print('::error::IMAGE_URL must be an https:// link.')
         return 1
     page, token = page_key()
-    video = os.environ.get('VIDEO_URL', '').strip()
+    video = public_media(env('VIDEO_URL'))
     if video:
         if not video.startswith('https://'):
             print('::error::VIDEO_URL must be an https:// link.')

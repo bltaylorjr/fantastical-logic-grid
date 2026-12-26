@@ -119,6 +119,7 @@ import { quality, alerts, summary, csv, CSV_KINDS } from './report.js';
 import { statusReport } from './status.js';
 import { qualityPuzzleRoutes } from './quality-puzzles.js';
 import { connectionStatus, checkGithubReport, saveGithubReport } from './connections.js';
+import { publicLinks, siteRepo } from './site-repo.js';
 import { withFixes, errorFile } from './errors.js';
 import { ratingRoutes } from './ratings.js';
 import { marketingRoutes } from './marketing.js';
@@ -1209,12 +1210,15 @@ const STUDIO_FILE = /^\/admin\/book-studio\/((?:vendor\/)?[\w-]+(?:\.[\w-]+)*\.(
 const STUDIO_CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const TYPES = { js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', html: 'text/html; charset=utf-8', webmanifest: 'application/manifest+json', json: 'application/json; charset=utf-8' };
 
+// The Windows apps' download links follow the public repository when there is one (site-repo.js).
+const fileBody = async (res, env, file) => (siteRepo(env) && /\.(html|js)$/.test(file) ? publicLinks(await res.text(), env) : res.body);
+
 async function appFile(env, url, file) {
   if (!env.ASSETS) return new Response('The admin app is not deployed with this Worker.', { status: 404 });
   const res = await env.ASSETS.fetch(new Request(new URL(`/${file}`, url.origin)));
   if (!res.ok) return new Response('Not found', { status: 404, headers: SECURITY_HEADERS });
   const voxUrl = file.endsWith('.html') ? (await voxLink(env))?.url : '';
-  return new Response(res.body, { headers: { ...SECURITY_HEADERS, 'Content-Security-Policy': adminCsp(env, voxUrl), 'Content-Type': TYPES[file.split('.').pop()], ...(voxUrl ? { 'Cache-Control': 'no-store' } : {}) } });
+  return new Response(await fileBody(res, env, file), { headers: { ...SECURITY_HEADERS, 'Content-Security-Policy': adminCsp(env, voxUrl), 'Content-Type': TYPES[file.split('.').pop()], ...(voxUrl ? { 'Cache-Control': 'no-store' } : {}) } });
 }
 
 // The Grid books and Player puzzles tabs show the website's Book maker in a frame.
@@ -1231,7 +1235,7 @@ async function studioFile(env, url, file) {
   if (!res.ok) return new Response('Not found', { status: 404, headers: SECURITY_HEADERS });
   // The page and its service worker are checked on every visit, so a new version reaches installed copies at once.
   const fresh = file === 'index.html' || file === 'sw.js' ? { 'Cache-Control': 'no-cache' } : {};
-  return new Response(res.body, { headers: { ...SECURITY_HEADERS, 'Content-Security-Policy': studioCsp(env), 'Content-Type': TYPES[file.split('.').pop()], ...fresh } });
+  return new Response(await fileBody(res, env, file), { headers: { ...SECURITY_HEADERS, 'Content-Security-Policy': studioCsp(env), 'Content-Type': TYPES[file.split('.').pop()], ...fresh } });
 }
 
 const LEGACY = /^\/admin\/(learn(\/.*)?|errors)$/;

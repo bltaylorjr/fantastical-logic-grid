@@ -11,6 +11,7 @@
 //   - setting checks: the dashboard's own switches.
 import { CONNECTIONS, allNames } from '../../admin/connections.js';
 import { getSettings } from './settings.js';
+import { publicLinks } from './site-repo.js';
 
 const CHECK_CACHE_MS = 10 * 60_000;
 const REFRESH_GAP_MS = 60_000;
@@ -31,9 +32,9 @@ async function fetchText(url, init = {}) {
   } finally { clearTimeout(t); }
 }
 
-async function httpCheck(c) {
+async function httpCheck(c, env) {
   try {
-    const r = await fetchText(c.url, { headers: { 'User-Agent': 'flg-api connections check' } });
+    const r = await fetchText(publicLinks(c.url, env), { headers: { 'User-Agent': 'flg-api connections check' } });
     if (r.status !== 200) return { ok: false, detail: `Answered ${r.status}` };
     if (c.contains && !r.text.includes(c.contains)) return { ok: false, detail: 'Answered, but not with the expected content' };
     return { ok: true };
@@ -55,13 +56,13 @@ async function dnsCheck(c) {
   }
 }
 
-async function outsideChecks(now, force) {
+async function outsideChecks(env, now, force) {
   const stale = !cache.results || now - cache.at > CHECK_CACHE_MS || (force && now - cache.at > REFRESH_GAP_MS);
   if (!stale) return cache;
   const jobs = [];
   for (const c of CONNECTIONS) {
     (c.checks || []).forEach((k, i) => {
-      if (k.type === 'http') jobs.push(httpCheck(k).then((r) => [`${c.id}#${i}`, r]));
+      if (k.type === 'http') jobs.push(httpCheck(k, env).then((r) => [`${c.id}#${i}`, r]));
       if (k.type === 'dns') jobs.push(dnsCheck(k).then((r) => [`${c.id}#${i}`, r]));
     });
   }
@@ -79,7 +80,7 @@ export async function githubReport(env) {
 // What the dashboard shows: { names: {"where:NAME": true|false|null}, checks:
 // {"id#i": {ok, detail}}, github: {reportedAt, unlisted}, checkedAt }.
 export async function connectionStatus(env, now = Date.now(), { force = false } = {}) {
-  const [gh, settings, outside] = await Promise.all([githubReport(env), getSettings(env, now), outsideChecks(now, force)]);
+  const [gh, settings, outside] = await Promise.all([githubReport(env), getSettings(env, now), outsideChecks(env, now, force)]);
   const secrets = new Set(gh?.secrets || []);
   const variables = new Set(gh?.variables || []);
   const names = {};

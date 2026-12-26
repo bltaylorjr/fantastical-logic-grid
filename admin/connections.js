@@ -210,7 +210,8 @@ export const CONNECTIONS = [
     names: [
       { name: 'FLG_RUNNER', where: 'github-variable', optional: true, value: '["self-hosted","flg"]', note: 'Runs Linux jobs on the Oracle build server.' },
       { name: 'OCI_API_KEY', where: 'github-secret', optional: true, note: 'Private key (.pem) of an Oracle API key for btay74@outlook.com (profile > Tokens and keys > API keys). Lets **Create Oracle build server** keep retrying until Oracle has free Arm capacity.' },
-      { name: 'FLG_SITE_REPO', where: 'github-variable', optional: true, value: 'bltaylorjr/thelogicgrid', note: 'Publishes the site and mirrors releases to the public repo.' },
+      { name: 'FLG_SITE_REPO', where: 'github-variable', optional: true, value: 'bltaylorjr/thelogicgrid', note: 'Publishes the site and copies the downloads and marketing pictures to the public repo.' },
+      { name: 'FLG_SITE_REPO', where: 'worker-secret', optional: true, note: 'The same value (it is not secret, but a deploy keeps only this type). Points this dashboard\'s Windows app downloads and marketing files at the public repo.' },
       { name: 'SITE_REPO_TOKEN', where: 'github-secret', optional: true, note: 'Fine-grained token with Contents: read and write on bltaylorjr/thelogicgrid only.' },
     ],
     steps: [
@@ -219,8 +220,9 @@ export const CONNECTIONS = [
       ...GH_SECRET_STEPS('SITE_REPO_TOKEN', 'the token'),
       'Set up the Oracle Cloud Always Free VM with `scripts/runner/oracle-cloud-init.sh` (steps in docs/PRIVATE-REPO.md).',
       `Add the variable \`FLG_RUNNER\` = \`["self-hosted","flg"]\` at ${REPO}/settings/variables/actions and watch a few runs pass.`,
-      'Add the variable `FLG_SITE_REPO` = `bltaylorjr/thelogicgrid`, run **Publish web version** and **Release desktop app**, then move the Pages custom domain to the public repo.',
-      'Only after a desktop release with the new update address has shipped: **Settings** > **General** > **Danger Zone** > **Change visibility** > **Private**.',
+      'Add the variable `FLG_SITE_REPO` = `bltaylorjr/thelogicgrid`, run **Publish web version**, then **Copy downloads and pictures to the public repository**, and move the Pages custom domain to the public repo.',
+      ...CF_SECRET_STEPS('FLG_SITE_REPO', '`bltaylorjr/thelogicgrid`'),
+      'Only after new versions of the game, the admin app and Book Studio for Windows with the new update address have shipped, and the rest of the list in docs/PRIVATE-REPO.md is done: **Settings** > **General** > **Danger Zone** > **Change visibility** > **Private**.',
     ],
     links: [{ label: 'GitHub variables', url: `${REPO}/settings/variables/actions` }, { label: 'Fine-grained tokens', url: 'https://github.com/settings/personal-access-tokens' }],
     checks: [{ type: 'http', url: 'https://github.com/bltaylorjr/thelogicgrid', label: 'The public site repo exists', optional: true }],

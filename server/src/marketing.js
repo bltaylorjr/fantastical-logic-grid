@@ -28,6 +28,7 @@ import { alert } from './alerts.js';
 import { json, readText, TooLarge } from './http.js';
 import { SEEDS } from './marketing-seed.js';
 import { getSettings, checkSetting, saveSetting } from './settings.js';
+import { publicLinks } from './site-repo.js';
 import { NETWORKS, DEFAULT_LINKS, BAD_LINKS } from '../../web/js/social.js';
 
 const DAY = 24 * 3600_000;
@@ -260,7 +261,7 @@ export async function overview(env, days, now = Date.now()) {
       const s = adStats.get(`${code}|${a.channel}|${a.content}`);
       return { ...a, media: JSON.parse(a.media || '[]'), link: trackedLink(site, a, code), stats: s ? Object.fromEntries(EVENTS.map((e) => [e, s[e]])) : blank() };
     }),
-    media: media.results,
+    media: media.results.map((m) => ({ ...m, url: publicLinks(m.url, env) })),
   };
 }
 

@@ -18,6 +18,8 @@ every change to the game and puts it on the GitHub release **web-portal**:
 https://github.com/bltaylorjr/fantastical-logic-grid/releases/tag/web-portal
 (file `the-fantastical-logic-grid-web-game.zip`). That release is a
 pre-release and never marked latest, so the desktop app's updater ignores it.
+Once the source is private (docs/PRIVATE-REPO.md) the zips stay private too:
+sign in to GitHub as the owner to download them.
 
 ## Uploading to itch.io
 
