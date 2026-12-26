@@ -17,6 +17,8 @@ import { join, dirname } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { gridTable, answerKey } from './worksheet.mjs';
+import { verifyWith } from '../engine/src/guard.js';
+import { SPEC as FLG_SPEC } from '../engine/src/flg-ops.js';
 import { writeGamePage, writeHubPages, contactLink, OWN_PAGES, howToPath } from './hub.mjs';
 import { writeGuides } from './game-guides.mjs';
 import { copyrightLine, trademarkLine, ALL_NAMES } from '../web/js/legal.js';
@@ -104,7 +106,25 @@ async function readDailyPlan(base) {
 // Like the daily plan: the Worker first, then the copy the live site
 // published, and with FLG_DAILY_PLAN_REQUIRED=1 no rebuild without one of them,
 // because a missing edition would change the stories of later days.
+// Editions shipped from the repository (scripts/specials-built-in.json), for a
+// day the planner can no longer add, join the list; a planned one with the
+// same id wins.
+const BUILT_IN_SPECIALS = JSON.parse(readFileSync(new URL('./specials-built-in.json', import.meta.url), 'utf8')).specials;
 async function readSpecials(base) {
+  const planned = await readPlannedSpecials(base);
+  const ids = new Set(planned.map((e) => e.id));
+  return [...planned, ...cleanSpecials(BUILT_IN_SPECIALS).filter((e) => !ids.has(e.id))]
+    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}
+// Only the known fields, checked, so nothing else from the network is kept or written.
+function cleanSpecials(rows) {
+  const str = (v, max) => String(v ?? '').slice(0, max);
+  const num = (v) => (Number.isInteger(v) && v >= 3 && v <= 8 ? v : null);
+  return rows.filter((r) => r && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && /^se-[\w-]{1,40}$/.test(r.id) && r.title)
+    .map((r) => ({ id: r.id, date: r.date, title: str(r.title, 80), note: str(r.note, 400), theme: r.theme ? str(r.theme, 40) : null, ...(r.topic ? { topic: str(r.topic, 40) } : {}), difficulty: r.difficulty ? str(r.difficulty, 20) : null, categories: num(r.categories), items: num(r.items) }))
+    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}
+async function readPlannedSpecials(base) {
   const get = async (u) => {
     const res = await fetch(u, { signal: AbortSignal.timeout(15000) });
     if (res.status === 404) return null;
@@ -119,12 +139,7 @@ async function readSpecials(base) {
     try {
       const rows = await get(u);
       if (!rows) { missing++; continue; }
-      // Only the known fields, checked, so nothing else from the network is kept or written.
-      const str = (v, max) => String(v ?? '').slice(0, max);
-      const num = (v) => (Number.isInteger(v) && v >= 3 && v <= 8 ? v : null);
-      return rows.filter((r) => r && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && /^se-[\w-]{1,40}$/.test(r.id) && r.title)
-        .map((r) => ({ id: r.id, date: r.date, title: str(r.title, 80), note: str(r.note, 400), theme: r.theme ? str(r.theme, 40) : null, difficulty: r.difficulty ? str(r.difficulty, 20) : null, categories: num(r.categories), items: num(r.items) }))
-        .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+      return cleanSpecials(rows);
     } catch (e) { console.warn(`Special editions: ${e.message}`); }
   }
   // Both answered "not found": no editions yet (before the first one is planned).
@@ -201,6 +216,103 @@ function checkVideos(data, where) {
   };
   visit(data);
   return data;
+}
+
+// The daily puzzle chain: every daily, weekly and special edition puzzle from
+// the first day to `aheadDays` after today, in order, so a story is never used
+// twice. buildSeo uses it for the site; reddit/scripts/bundle-cases.mjs uses it
+// so the Reddit app carries the same cases with no outside requests.
+export async function dailyChain({ base, today, generatePuzzle, houseDailyOptions, THEMES, TIERS, getTopics, aheadDays = DAILY_AHEAD_DAYS }) {
+  const plan = await readDailyPlan(base);
+  const used = new Set();
+  // Stories printed in the KDP mystery casebooks (media/casebook) stay in the books only.
+  const casebookIds = join(dirname(fileURLToPath(import.meta.url)), '..', 'media', 'casebook', 'story-ids.json');
+  if (existsSync(casebookIds)) for (const v of Object.values(JSON.parse(readFileSync(casebookIds, 'utf8')).volumes || {})) for (const id of v.storyIds || []) used.add(id);
+  const dailyStories = []; // [date, story id], in date order, for the printables below
+  const daily = new Map();
+  const allDays = new Map(); // every day in the chain, ahead days included (the Reddit app bundles these)
+  const allPast = new Map(); // every daily puzzle up to today, for the Hand-picked collection
+  const upcoming = [];
+  const earlyDays = new Map(); // tomorrow's puzzle, when it is already out
+  // Weekly and special edition puzzles join the chain on their day, before
+  // that day's daily puzzle, so every story stays new.
+  const specials = await readSpecials(base);
+  const weekly = new Map(); // Monday -> puzzle
+  const specialPuzzles = new Map(); // edition id -> { edition, puzzle }
+  const extraStories = []; // [date, story id] of weekly and special puzzles, for the printables below
+  // Already published: past and today's daily puzzles, past weeks' puzzles
+  // and special editions whose day has come.
+  const pastDays = [];
+  for (let d = DAILY_START; d <= today; d = addDays(d, 1)) pastDays.push(d);
+  // Tomorrow's too: a day already published early (as UTC builds did each
+  // evening) stays exactly as players saw it.
+  const tomorrow = addDays(today, 1);
+  const published = process.env.FLG_NO_PUBLISHED === '1' ? new Map() : await readPublished(base, [
+    ...pastDays.map((d) => `daily/puzzles/${d}.json`),
+    `daily/puzzles/${tomorrow}.json`,
+    ...pastDays.filter((d) => d >= WEEKLY_START && new Date(`${d}T00:00:00Z`).getUTCDay() === 1).map((d) => `weekly/puzzles/${d}.json`),
+    ...specials.filter((e) => e.date <= today).map((e) => `specials/${e.id}.json`),
+  ]);
+  if (published.size) console.log(`Kept ${published.size} already published puzzles as they are.`);
+  // Every published story is taken before any new puzzle is made: an edition
+  // added on its own day comes before that day's (already published) daily in
+  // the chain, and must not pick the daily's story.
+  for (const p of published.values()) used.add(p.story.id);
+  const kept = (path) => {
+    const p = published.get(path);
+    if (p) used.add(p.story.id);
+    return p;
+  };
+  const fresh = (opts, seed) => {
+    let p;
+    for (let n = 0; n < 20; n++) {
+      p = generatePuzzle({ ...opts, seed: `${seed}${n ? `-${n}` : ''}` });
+      if (!used.has(p.story.id)) break;
+    }
+    used.add(p.story.id);
+    return p;
+  };
+  for (let d = DAILY_START, i = 0; d <= addDays(today, aheadDays); d = addDays(d, 1), i++) {
+    if (d >= WEEKLY_START && new Date(`${d}T00:00:00Z`).getUTCDay() === 1) {
+      const p = kept(`weekly/puzzles/${d}.json`) || fresh({ difficulty: WEEKLY_TIER, theme: THEMES[(i + 3) % THEMES.length].id }, `weekly-${d}`);
+      weekly.set(d, p);
+      extraStories.push([d, p.story.id]);
+    }
+    for (const e of specials.filter((x) => x.date === d)) {
+      const theme = THEMES.some((t) => t.id === e.theme) ? e.theme : THEMES[(i + 5) % THEMES.length].id;
+      const difficulty = TIERS[e.difficulty] ? e.difficulty : 'hard';
+      const size = e.categories && e.items ? { categories: e.categories, items: e.items } : {};
+      const topic = e.topic && getTopics(theme).some((t) => t.id === e.topic) ? { topic: e.topic } : {};
+      let p = kept(`specials/${e.id}.json`);
+      if (!p) {
+        p = fresh({ difficulty, theme, ...topic, ...size }, `special-${e.id}`);
+        // A new special edition goes out to every player at once, so it is
+        // checked a second time (one answer, solvable without guessing, story
+        // and clues match the grid) and the build stops rather than ship a bad one.
+        const v = verifyWith(FLG_SPEC, p);
+        if (!v.ok) throw new Error(`Special edition ${e.id} failed its puzzle check: ${v.problems.join('; ')}`);
+      }
+      specialPuzzles.set(e.id, { edition: e, puzzle: p });
+      extraStories.push([d, p.story.id]);
+    }
+    const o = plan.get(d) || {};
+    const theme = THEMES.some((t) => t.id === o.theme) ? o.theme : THEMES[i % THEMES.length].id;
+    const difficulty = TIERS[o.difficulty] ? o.difficulty : DAILY_TIERS[new Date(`${d}T00:00:00Z`).getUTCDay()];
+    const size = o.categories && o.items ? { categories: o.categories, items: o.items } : {};
+    // The weekly improvement run's nudges, from their start date on; days
+    // planned by hand in the admin dashboard are built exactly as planned.
+    const house = plan.has(d) ? {} : houseDailyOptions(d, difficulty);
+    const seed = `daily-${d}${o.reroll ? `-r${o.reroll}` : ''}`;
+    const early = d === tomorrow && kept(`daily/puzzles/${d}.json`);
+    const p = (d <= today && kept(`daily/puzzles/${d}.json`)) || early || fresh({ difficulty, theme, ...size, ...house, ...(d >= NEUTRAL_FROM ? { neutral: true } : {}) }, seed);
+    if (early) earlyDays.set(d, p);
+    dailyStories.push([d, p.story.id]);
+    if (d <= today) allPast.set(d, p);
+    allDays.set(d, p);
+    if (d > today && d <= addDays(today, DAILY_AHEAD_DAYS)) upcoming.push(dailySummary(p, d, plan.has(d)));
+    else if (d > addDays(today, -DAILY_ARCHIVE_DAYS - 1)) daily.set(d, p);
+  }
+  return { plan, used, dailyStories, daily, allDays, allPast, upcoming, earlyDays, specials, weekly, specialPuzzles, extraStories };
 }
 
 export async function buildSeo({ root, site }) {
@@ -593,80 +705,7 @@ ${playBtn(up, `Play a ${t.name.toLowerCase()} puzzle`, false)}
   // Every day from the first one is rebuilt in order, so a story is never used
   // twice. Changes planned in the admin dashboard (a theme, difficulty or size,
   // or a new story) come from the Worker; past days are locked there.
-  const plan = await readDailyPlan(base);
-  const used = new Set();
-  // Stories printed in the KDP mystery casebooks (media/casebook) stay in the books only.
-  const casebookIds = join(dirname(fileURLToPath(import.meta.url)), '..', 'media', 'casebook', 'story-ids.json');
-  if (existsSync(casebookIds)) for (const v of Object.values(JSON.parse(readFileSync(casebookIds, 'utf8')).volumes || {})) for (const id of v.storyIds || []) used.add(id);
-  const dailyStories = []; // [date, story id], in date order, for the printables below
-  const daily = new Map();
-  const allPast = new Map(); // every daily puzzle up to today, for the Hand-picked collection
-  const upcoming = [];
-  const earlyDays = new Map(); // tomorrow's puzzle, when it is already out
-  // Weekly and special edition puzzles join the chain on their day, before
-  // that day's daily puzzle, so every story stays new.
-  const specials = await readSpecials(base);
-  const weekly = new Map(); // Monday -> puzzle
-  const specialPuzzles = new Map(); // edition id -> { edition, puzzle }
-  const extraStories = []; // [date, story id] of weekly and special puzzles, for the printables below
-  // Already published: past and today's daily puzzles, past weeks' puzzles
-  // and special editions whose day has come.
-  const pastDays = [];
-  for (let d = DAILY_START; d <= today; d = addDays(d, 1)) pastDays.push(d);
-  // Tomorrow's too: a day already published early (as UTC builds did each
-  // evening) stays exactly as players saw it.
-  const tomorrow = addDays(today, 1);
-  const published = process.env.FLG_NO_PUBLISHED === '1' ? new Map() : await readPublished(base, [
-    ...pastDays.map((d) => `daily/puzzles/${d}.json`),
-    `daily/puzzles/${tomorrow}.json`,
-    ...pastDays.filter((d) => d >= WEEKLY_START && new Date(`${d}T00:00:00Z`).getUTCDay() === 1).map((d) => `weekly/puzzles/${d}.json`),
-    ...specials.filter((e) => e.date <= today).map((e) => `specials/${e.id}.json`),
-  ]);
-  if (published.size) console.log(`Kept ${published.size} already published puzzles as they are.`);
-  const kept = (path) => {
-    const p = published.get(path);
-    if (p) used.add(p.story.id);
-    return p;
-  };
-  const fresh = (opts, seed) => {
-    let p;
-    for (let n = 0; n < 20; n++) {
-      p = generatePuzzle({ ...opts, seed: `${seed}${n ? `-${n}` : ''}` });
-      if (!used.has(p.story.id)) break;
-    }
-    used.add(p.story.id);
-    return p;
-  };
-  for (let d = DAILY_START, i = 0; d <= addDays(today, DAILY_AHEAD_DAYS); d = addDays(d, 1), i++) {
-    if (d >= WEEKLY_START && new Date(`${d}T00:00:00Z`).getUTCDay() === 1) {
-      const p = kept(`weekly/puzzles/${d}.json`) || fresh({ difficulty: WEEKLY_TIER, theme: THEMES[(i + 3) % THEMES.length].id }, `weekly-${d}`);
-      weekly.set(d, p);
-      extraStories.push([d, p.story.id]);
-    }
-    for (const e of specials.filter((x) => x.date === d)) {
-      const theme = THEMES.some((t) => t.id === e.theme) ? e.theme : THEMES[(i + 5) % THEMES.length].id;
-      const difficulty = TIERS[e.difficulty] ? e.difficulty : 'hard';
-      const size = e.categories && e.items ? { categories: e.categories, items: e.items } : {};
-      const p = kept(`specials/${e.id}.json`) || fresh({ difficulty, theme, ...size }, `special-${e.id}`);
-      specialPuzzles.set(e.id, { edition: e, puzzle: p });
-      extraStories.push([d, p.story.id]);
-    }
-    const o = plan.get(d) || {};
-    const theme = THEMES.some((t) => t.id === o.theme) ? o.theme : THEMES[i % THEMES.length].id;
-    const difficulty = TIERS[o.difficulty] ? o.difficulty : DAILY_TIERS[new Date(`${d}T00:00:00Z`).getUTCDay()];
-    const size = o.categories && o.items ? { categories: o.categories, items: o.items } : {};
-    // The weekly improvement run's nudges, from their start date on; days
-    // planned by hand in the admin dashboard are built exactly as planned.
-    const house = plan.has(d) ? {} : houseDailyOptions(d, difficulty);
-    const seed = `daily-${d}${o.reroll ? `-r${o.reroll}` : ''}`;
-    const early = d === tomorrow && kept(`daily/puzzles/${d}.json`);
-    const p = (d <= today && kept(`daily/puzzles/${d}.json`)) || early || fresh({ difficulty, theme, ...size, ...house, ...(d >= NEUTRAL_FROM ? { neutral: true } : {}) }, seed);
-    if (early) earlyDays.set(d, p);
-    dailyStories.push([d, p.story.id]);
-    if (d <= today) allPast.set(d, p);
-    if (d > today) upcoming.push(dailySummary(p, d, plan.has(d)));
-    else if (d > addDays(today, -DAILY_ARCHIVE_DAYS - 1)) daily.set(d, p);
-  }
+  const { plan, used, dailyStories, daily, allDays, allPast, upcoming, earlyDays, specials, weekly, specialPuzzles, extraStories } = await dailyChain({ base, today, generatePuzzle, houseDailyOptions, THEMES, TIERS, getTopics });
   // The game's Daily puzzle reads these: latest.json names today's puzzle and
   // puzzles/<date>.json holds each one in full (the pages show the answers anyway).
   mkdirSync(join(site, 'daily', 'puzzles'), { recursive: true });

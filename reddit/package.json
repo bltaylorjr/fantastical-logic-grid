@@ -4,9 +4,10 @@
   "type": "module",
   "description": "The Daily Case File as a Reddit app (Devvit Web). See README.md.",
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node scripts/bundle-cases.mjs && node build.mjs",
     "test": "node --test test/*.test.mjs",
-    "upload": "node build.mjs && devvit upload"
+    "upload": "npm run build && devvit upload",
+    "cases": "node scripts/bundle-cases.mjs"
   },
   "devDependencies": {
     "@devvit/web": "0.15.6",

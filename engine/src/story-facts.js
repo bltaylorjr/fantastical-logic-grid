@@ -60,7 +60,7 @@ export const STORY_FACTS = {
     { about: ['call'], text: 'Because Samoa and American Samoa sit on either side of the date line, people there can count down to the new year on back-to-back days.', source: NG_NY },
   ],
   'holiday/christmas': [
-    { about: ['decoration'], text: 'Decorated Christmas trees go back to Germany in the Middle Ages.', source: HIST_XMAS },
+    { about: ['decoration'], text: 'Decorated Christmas trees as we know them began in Germany in the 1500s.', source: HIST_XMAS },
     { about: ['decoration'], text: 'The very first Christmas tree lit with electric bulbs belonged to a business partner of the inventor Thomas Edison.', source: HIST_XMAS },
     { about: ['treat'], text: 'Germans are credited with the first candy-covered cookie houses, inspired in part by the fairy tale of Hansel and Gretel.', source: HIST_XMAS },
     { about: ['treat'], text: 'Leaving cookies and milk out for Santa caught on in America during the hard years of the Great Depression.', source: HIST_XMAS },

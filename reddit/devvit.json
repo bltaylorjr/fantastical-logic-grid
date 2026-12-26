@@ -13,16 +13,16 @@
     "entry": "index.cjs"
   },
   "permissions": {
-    "http": { "enable": true, "domains": ["thelogicgrid.com"] },
     "redis": true
   },
   "scheduler": {
     "tasks": {
-      "daily-case": { "endpoint": "/internal/scheduler/daily-case", "cron": "5 11 * * *" }
+      "daily-case": { "endpoint": "/internal/scheduler/daily-case", "cron": "5 11-23 * * *" }
     }
   },
   "triggers": {
-    "onAppInstall": "/internal/on-install"
+    "onAppInstall": "/internal/on-install",
+    "onAppUpgrade": "/internal/on-install"
   },
   "menu": {
     "items": [

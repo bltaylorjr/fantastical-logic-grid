@@ -55,13 +55,13 @@ Features
 - Moderator menu item "Post today's case" to post on demand
 
 Data and permissions
-The app reads the day's case from thelogicgrid.com (the only outside site it contacts). It stores the case, solve times and the Reddit usernames of players who finish, for the daily leaderboard, in the app's Reddit storage. It collects nothing else.
+The app makes no outside requests: its daily cases are packaged inside the app. It stores the case, solve times and the Reddit usernames of players who finish, for the daily leaderboard, in the app's Reddit storage. It collects nothing else.
 ```
 
-Why it fetches thelogicgrid.com (for Reddit's review, if asked):
+Fetch Domains (for Reddit's review, if asked):
 
 ```
-The app fetches one public JSON file a day, https://thelogicgrid.com/daily/puzzles/<date>.json, which is the day's puzzle published by our own website. It caches it in Redis and makes no other outside requests. thelogicgrid.com is owned and run by the app's developer.
+None. The app requests no fetch domains and makes no outside requests. Each version carries about 60 days of daily cases, built at upload time; a new version is uploaded each week.
 ```
 
 ## Pictures

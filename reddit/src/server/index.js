@@ -2,11 +2,14 @@
 // dist/server/index.cjs. Routes:
 //   GET  /api/case                  today's case for this post (no answers) and the board
 //   POST /api/solve { marks }       checks the marks, records the time
-//   POST /internal/scheduler/daily-case   each morning (devvit.json cron): posts the day's case
+//   POST /internal/scheduler/daily-case   each morning, then hourly until evening
+//                                 (devvit.json cron): posts the day's case if it is not up yet
 //   POST /internal/menu/post-today        moderator menu: post it now
-//   POST /internal/on-install             post the first case when installed
+//   POST /internal/on-install             installed or updated: post the day's case if it is not up yet
 import { createServer, context, getServerPort, reddit, redis } from '@devvit/web/server';
-import { loadCase, forPlayer, startClock, solve, leaderboard, postTitle, todayUtc, validDate } from './logic.js';
+import { loadCase, postCase, forPlayer, startClock, solve, leaderboard, postTitle, todayEastern, validDate } from './logic.js';
+// The cases bundled at upload time (scripts/bundle-cases.mjs); see logic.js.
+import bundle from './cases.json';
 
 // Devvit refuses replies without a Content-Length, so always send one.
 const json = (res, status, body) => {
@@ -22,35 +25,19 @@ const readBody = (req) => new Promise((resolve) => {
 
 async function postDate() {
   const d = context.postData?.date;
-  return validDate(d) ? d : todayUtc();
+  return validDate(d) ? d : todayEastern();
 }
 
-// The website publishes each UTC day's case just after midnight Eastern
-// (04:17 or 05:17 UTC), so before then "today" has no case yet: post the
-// newest one there is, yesterday's, rather than failing.
-const dayBefore = (d) => new Date(Date.parse(`${d}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
-
-async function postToday() {
-  let date = todayUtc();
-  let puzzle;
-  try {
-    puzzle = await loadCase(date, { redis, fetcher: fetch });
-  } catch (e) {
-    date = dayBefore(date);
-    puzzle = await loadCase(date, { redis, fetcher: fetch }).catch(() => { throw e; });
-  }
-  const done = await redis.get(`posted:${context.subredditName}:${date}`);
-  if (done) return { navigateTo: `https://www.reddit.com/comments/${done}` };
-  const post = await reddit.submitCustomPost({
+const postToday = () => postCase({
+  date: todayEastern(), subreddit: context.subredditName, redis, bundle,
+  submit: ({ date, puzzle }) => reddit.submitCustomPost({
     subredditName: context.subredditName,
     title: postTitle(date, puzzle),
     entry: 'default',
     postData: { date },
     textFallback: { text: `Today's logic grid case: ${puzzle.title}. Open the post to play, or play at https://thelogicgrid.com/daily/` },
-  });
-  await redis.set(`posted:${context.subredditName}:${date}`, post.id);
-  return { navigateTo: post.url };
-}
+  }),
+});
 
 const routes = {
   // The small launch card in the feed: what the case is and how it is going,
@@ -58,7 +45,7 @@ const routes = {
   'GET /api/summary': async () => {
     const date = await postDate();
     const user = context.userId || null;
-    const puzzle = await loadCase(date, { redis, fetcher: fetch });
+    const puzzle = await loadCase(date, { redis, bundle });
     const solved = user ? await redis.zScore(`board:${date}`, user) : null;
     const board = await leaderboard(date, user, { redis });
     return { date, title: puzzle.title, difficulty: puzzle.difficulty?.name || '', solvers: board.solvers, solvedIn: solved ?? null };
@@ -66,7 +53,7 @@ const routes = {
   'GET /api/case': async () => {
     const date = await postDate();
     const user = context.userId || null;
-    const puzzle = await loadCase(date, { redis, fetcher: fetch });
+    const puzzle = await loadCase(date, { redis, bundle });
     const started = user ? await startClock(date, user, { redis, now: Date.now() }) : null;
     const solved = user ? await redis.zScore(`board:${date}`, user) : null;
     return { date, puzzle: forPlayer(puzzle), started, solvedIn: solved ?? null, board: await leaderboard(date, user, { redis }), signedIn: !!user };
@@ -75,7 +62,7 @@ const routes = {
     const date = await postDate();
     const user = context.userId;
     if (!user) return { ok: false, why: 'Sign in to Reddit to go on the board.' };
-    const puzzle = await loadCase(date, { redis, fetcher: fetch });
+    const puzzle = await loadCase(date, { redis, bundle });
     const r = await solve(date, user, body.marks, { redis, puzzle, now: Date.now() });
     if (!r.ok) return r;
     const board = await leaderboard(date, user, { redis });
@@ -87,12 +74,15 @@ const routes = {
   'POST /internal/scheduler/daily-case': async () => { await postToday(); return {}; },
   // Show the moderator why it failed instead of a bare error.
   'POST /internal/menu/post-today': async () => {
-    try { return { showToast: 'Today\'s case is posted.', ...(await postToday()) }; }
+    try {
+      const r = await postToday();
+      if (!r.id) return { showToast: 'Today\'s case is being posted. Refresh in a minute.' };
+      return { showToast: 'Today\'s case is posted.', navigateTo: r.url || `https://www.reddit.com/comments/${r.id.replace(/^t3_/, '')}` };
+    }
     catch (e) { return { showToast: `Could not post: ${String(e.message || e)}` }; }
   },
-  // Never fail the install: until Reddit approves fetching thelogicgrid.com
-  // the first post cannot be made, and the morning task posts it later.
-  'POST /internal/on-install': async () => { await postToday().catch((e) => console.log(`First post skipped: ${e.message || e}`)); return {}; },
+  // Never fail the install: the hourly task posts the case later if this fails.
+  'POST /internal/on-install': async () => { await postToday().catch((e) => console.log(`Post after install or update skipped: ${e.message || e}`)); return {}; },
 };
 
 const server = createServer(async (req, res) => {

@@ -1,5 +1,5 @@
 // The daily puzzles of NINETIMESNINE, Cage Math, Sum Cross, Picture Grid,
-// More or Less, Skyline, Star Field, Loop Line and Island Bridges, made outside the browser exactly as each game makes them, for:
+// More or Less, Skyline, Star Field, Loop Line, Island Bridges and Crossword, made outside the browser exactly as each game makes them, for:
 //   - the answer key pages, <game>/daily/<date>/ (scripts/build.mjs), and
 //   - the daily puzzle posts (scripts/social-games.mjs, run each morning by
 //     .github/workflows/daily-puzzle-social.yml).
@@ -40,6 +40,8 @@ import { solveSkyline, countSkyline } from '../engine/src/skyline.js';
 import { solveStarField } from '../engine/src/star-field.js';
 import { solveLoopLine } from '../engine/src/loop-line.js';
 import { solveIslandBridges } from '../engine/src/island-bridges.js';
+import { OPS as CW } from '../engine/src/cw-ops.js';
+import { checkCrossword, isAnswer } from '../engine/src/crossword.js';
 import { KIT_LEVELS } from '../engine/src/kit-common.js';
 import { themeForDay } from '../modules/grid-kit/story.js';
 import { def as cmDef } from '../modules/cage-math/game.js';
@@ -50,6 +52,7 @@ import { def as skDef } from '../modules/skyline/game.js';
 import { def as sfDef } from '../modules/star-field/game.js';
 import { def as llDef } from '../modules/loop-line/game.js';
 import { def as ibDef } from '../modules/island-bridges/game.js';
+import { def as cwDef } from '../modules/crossword/game.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const longDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -231,6 +234,24 @@ function ibRules(p) {
   }
   return out;
 }
+// The Crossword: the grid spells every answer, every white square is in one
+// Across and one Down answer, black squares hold nothing, and every answer is a
+// real dictionary word.
+function cwRules(p) {
+  const N = p.size, s = p.solution, out = [];
+  if (s.some((v, i) => (p.blocks[i] ? v !== 0 : !(Number.isInteger(v) && v >= 1 && v <= 26)))) out.push('a square holds no letter or a black square holds one');
+  const inA = new Set(), inD = new Set();
+  for (const [list, seen, dir] of [[p.across, inA, 'Across'], [p.down, inD, 'Down']]) {
+    for (const e of list) {
+      e.cells.forEach((c) => seen.add(c));
+      if (e.cells.map((c) => String.fromCharCode(64 + s[c])).join('') !== e.answer) out.push(`${e.n} ${dir} does not spell ${e.answer}`);
+      else if (!isAnswer(e.answer)) out.push(`${e.n} ${dir} (${e.answer}) is not a dictionary answer`);
+      if (!String(e.clue || '').trim()) out.push(`${e.n} ${dir} has no clue`);
+    }
+  }
+  if (s.some((_, i) => !p.blocks[i] && !(inA.has(i) && inD.has(i)))) out.push('a white square is not in both an Across and a Down answer');
+  return out.slice(0, 5);
+}
 const sameAnswer = (a, b, pick = (x) => x) => a.length === b.length && a.every((x, i) => pick(x) === pick(b[i]));
 
 // ---------- the games ----------
@@ -375,6 +396,16 @@ export const DAILY_GAMES = [
     rules: ibRules,
     unique: (p) => proved(solveIslandBridges(p), p, (v) => (v === 1 || v === 2 ? v : 0)),
   }),
+  kitGame(cwDef, {
+    page: 'crossword/', ops: CW,
+    goal: 'Fill the grid with words that match the clues, Across and Down.',
+    hashtags: '#crossword #crosswordpuzzle #puzzleoftheday #wordgame #TheLogicGrid',
+    tags: ['crossword', 'puzzleoftheday'],
+    rules: cwRules,
+    title: (p) => cwDef.titleOf(p),
+    // Every square is in two answers, so the construction check stands in for a search.
+    unique: (p) => { const r = checkCrossword(p); return r.ok ? [] : r.failed.map((m) => `the construction check failed (${m})`); },
+  }),
 ];
 export const gameById = (id) => DAILY_GAMES.find((g) => g.id === id);
 
@@ -394,7 +425,7 @@ export function dailyPuzzle(g, date, config) {
   return g.ops.generate(g.options(date, gameConfig(g, config)));
 }
 // The puzzle's name: its story title, or the game's name with no story.
-export const titleOf = (g, p) => (g.id === 'pg' ? `${g.name}` : p.story?.title || g.name);
+export const titleOf = (g, p) => (g.id === 'pg' ? `${g.name}` : g.title ? g.title(p) : p.story?.title || g.name);
 
 export function checkDaily(g, p, date) {
   const problems = [];
@@ -469,10 +500,20 @@ ${earlier.length ? `<h2>Earlier daily ${esc(g.name)} puzzles</h2><ul class="arch
 `;
 }
 
+// One line about a game's daily puzzle for the daily puzzle email
+// (scripts/daily-email.py): no answers, only what the post shows.
+export const dailySummary = (g, p, date, base) => ({
+  game: g.id, name: g.name, date, title: titleOf(g, p),
+  level: g.level(p), size: g.size(p), goal: g.goal,
+  play: `${base}/${playPath(g)}`, answers: `${base}/${answerPath(g, date)}`,
+});
+
 // Writes <game>/daily/<date>/ for today and the 30 days before it, and
 // <game>/daily/ (today's page), for every game whose daily puzzle is on.
+// Also daily/games.json: today's list of them, read by the daily puzzle email.
 export async function writeDailyPages({ site, base, today = todayUtc(), config }) {
   let pages = 0;
+  const list = [];
   for (const g of DAILY_GAMES) {
     if (!dailyOn(g, config)) continue;
     const days = [...Array(DAILY_ARCHIVE_DAYS + 1)].map((_, i) => addDays(today, -i));
@@ -489,6 +530,9 @@ export async function writeDailyPages({ site, base, today = todayUtc(), config }
     const todayHtml = answerPage(g, made[0].p, today, base, { earlier: made.slice(1, 11).map((x) => [x.d, x.title]) }).replaceAll('href="../../../', 'href="../../');
     mkdirSync(join(site, g.page, 'daily'), { recursive: true });
     writeFileSync(join(site, g.page, 'daily', 'index.html'), todayHtml);
+    list.push(dailySummary(g, made[0].p, today, base));
   }
+  mkdirSync(join(site, 'daily'), { recursive: true });
+  writeFileSync(join(site, 'daily', 'games.json'), JSON.stringify({ date: today, games: list }, null, 1));
   return pages;
 }
