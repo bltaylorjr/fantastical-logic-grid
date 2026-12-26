@@ -1,6 +1,7 @@
 // Storyline builder: scene, cast, goal, and the ending revealed on solve.
 import { factFor } from './story-facts.js';
 import { cap, joinList } from './language.js';
+import { isNeutral } from './neutral.js';
 import { countWords, parseStoryId, PART_KINDS, partKey, checkStoryPart } from './story-parts.js';
 
 // The story-part helpers moved to story-parts.js; they are still exported here.
@@ -130,7 +131,9 @@ function finish(S, c) {
 // categories and its goal item), then vetted (vetStory). A storyline that
 // fails the vetting is set aside and another is tried, so a player only ever
 // reads a story that checks out against their grid.
-export function buildStory({ rng, scenario, goal, model, L, customTitle, usedStories = [], extraParts, storyPrefs, facts = true }) {
+// neutral: a storyline that mentions alcohol, gambling or pork (neutral.js)
+// counts as a problem, so another one is told.
+export function buildStory({ rng, scenario, goal, model, L, customTitle, usedStories = [], extraParts, storyPrefs, facts = true, neutral = false }) {
   const skipped = [];
   let best = null;
   for (let tries = 0; tries < 12; tries++) {
@@ -142,11 +145,20 @@ export function buildStory({ rng, scenario, goal, model, L, customTitle, usedSto
       throw err;
     }
     const problems = vetStory(story, { scenario, model, goal });
+    if (neutral && !isNeutral(storyWords(story, model))) problems.push('mentions alcohol, gambling or pork');
     if (!problems.length) return story;
     if (!best || problems.length < best.problems.length) best = { story, problems };
     skipped.push(story.id);
   }
   return best.story;
+}
+
+// The story's own words, without the cast's names (a character may be called
+// Brandy or Sherry).
+function storyWords(story, model) {
+  let text = [story.title, story.text, story.goalQuestion, story.ending, story.prize].filter(Boolean).join(' ');
+  for (const n of (model.cats && model.cats[0] && model.cats[0].labels) || []) text = text.split(n).join(' ');
+  return text;
 }
 
 // Title words that fit any event, because they describe what happened rather

@@ -502,7 +502,7 @@ export async function speakLines(settings, puzzle, lines, { volume = 1, onLine }
   for (let i = 0; i < lines.length; i++) {
     if (token !== speakToken) return false;
     if (onLine) onLine(i);
-    if (!(await say(settings, puzzle, lines[i].who, lines[i].text, volume, token))) break;
+    if (!(await say(settings, puzzle, lines[i].who, lines[i].text, volume, token, '', lines[i].translated))) break;
   }
   const finished = token === speakToken;
   if (finished) caption(null);
@@ -513,10 +513,12 @@ export async function speakLines(settings, puzzle, lines, { volume = 1, onLine }
 // Speaks one text with one voice. If a natural voice fails partway, the rest
 // is read by the next voice that works, so no words are skipped.
 // Resolves true when the whole text was spoken, false if stopped.
-async function say(settings, puzzle, who, text, volume, token, style = '') {
+// translated: the text is already in the player's language (the checked
+// clues, clue-lang.js), so it is not translated again.
+async function say(settings, puzzle, who, text, volume, token, style = '', translated = false) {
   caption(who, text);
   let clean = speechText(text);
-  if (!i18n.isEnglish()) {
+  if (!i18n.isEnglish() && !translated) {
     clean = speechText(await i18n.t(clean));
     if (token !== speakToken) return false;
   }

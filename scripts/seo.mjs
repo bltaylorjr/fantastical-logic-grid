@@ -26,6 +26,9 @@ import { educatorsBody, EDUCATORS_CSS, educatorFeedbackBody, FEEDBACK_CSS } from
 
 // Search pages are plain HTML: only the site's own files may load, inline
 // <style> is allowed, and no inline script ever runs (JSON-LD is data, not code).
+// Daily puzzles from this day on keep stories neutral (engine/src/neutral.js);
+// days already published stay exactly as they were.
+const NEUTRAL_FROM = '2026-12-27';
 const PAGE_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'";
 
 // The game's page. The site's front page (index.html) is The Logic Grid's
@@ -301,7 +304,7 @@ export async function dailyChain({ base, today, generatePuzzle, houseDailyOption
     const house = plan.has(d) ? {} : houseDailyOptions(d, difficulty);
     const seed = `daily-${d}${o.reroll ? `-r${o.reroll}` : ''}`;
     const early = d === tomorrow && kept(`daily/puzzles/${d}.json`);
-    const p = (d <= today && kept(`daily/puzzles/${d}.json`)) || early || fresh({ difficulty, theme, ...size, ...house }, seed);
+    const p = (d <= today && kept(`daily/puzzles/${d}.json`)) || early || fresh({ difficulty, theme, ...size, ...house, ...(d >= NEUTRAL_FROM ? { neutral: true } : {}) }, seed);
     if (early) earlyDays.set(d, p);
     dailyStories.push([d, p.story.id]);
     if (d <= today) allPast.set(d, p);
@@ -318,7 +321,10 @@ export async function buildSeo({ root, site }) {
   // counts to it; the Educators form also sends its requests there.
   const cloud = (process.env.FLG_CLOUD_URL || '').replace(/\/+$/, '');
   const cloudOrigin = (() => { try { return cloud ? new URL(cloud).origin : ''; } catch { return ''; } })();
-  const SITE_CSP = cloudOrigin ? PAGE_CSP.replace("default-src 'self';", `default-src 'self'; connect-src 'self' ${cloudOrigin};`) : PAGE_CSP;
+  // The language menu (js/site-lang.js) asks it for translations too. Without
+  // a cloud address (tests and offline builds) pages may reach localhost,
+  // where the tests run their stand-in servers.
+  const SITE_CSP = PAGE_CSP.replace("default-src 'self';", `default-src 'self'; connect-src 'self' ${cloudOrigin || 'http://localhost:* http://127.0.0.1:*'};`);
   const base = (process.env.FLG_SITE_URL || 'https://thelogicgrid.com').replace(/\/+$/, '');
   const url = (path) => `${base}/${path}`;
   // The same engine the site ships. In server mode (docs/PUZZLE-SERVER.md)
@@ -426,6 +432,7 @@ ${verification}
 <script type="module" src="${up}js/page-visit.js"></script>
 <script type="module" src="${up}js/site-report.js"></script>
 <script type="module" src="${up}js/site-nav.js"></script>
+<script type="module" src="${up}js/site-lang.js"></script>
 ${script ? `<script type="module" src="${script}"></script>` : ''}
 ${[breadcrumb, ...schema].map((s) => `<script type="application/ld+json">${json(checkVideos(s, path))}</script>`).join('\n')}
 </head>
@@ -437,6 +444,7 @@ ${app ? `<header class="top">
   <nav aria-label="Site">
     <ul>${APP_NAV.map(([p, n]) => `<li><a href="${up}${p}"${p === path ? ' aria-current="page"' : ''}>${n}</a></li>`).join('')}</ul>
   </nav>
+  <div data-lang-menu></div>
   <a class="btn" href="${up}">All games</a>
 </header>` : `<header class="top">
   <a class="back" href="${up}${GAME}" data-back><span aria-hidden="true">‹</span> Back</a>
@@ -444,6 +452,7 @@ ${app ? `<header class="top">
   <nav aria-label="Site">
     <ul>${NAV.map(([p, n]) => `<li><a href="${up}${p}"${p === path ? ' aria-current="page"' : ''}>${n}</a></li>`).join('')}</ul>
   </nav>
+  <div data-lang-menu></div>
   <a class="btn" href="${up}${GAME}?play=now" rel="nofollow" data-design-text="infoPlay">Play free</a>
 </header>`}
 ${crumbs.length ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${trail.map(([p, n], i) => i === trail.length - 1 ? `<li aria-current="page">${esc(n)}</li>` : `<li><a href="${up}${p}">${esc(n)}</a></li>`).join('')}</ol></nav>` : ''}

@@ -8,7 +8,7 @@ import { CLOUD_URL } from './cloud-config.js';
 import * as remote from './remote-config.js';
 import * as account from './account.js';
 import { esc } from './grid.js';
-import { buildPack, printPages } from './print.js';
+import { buildPack, printPages, checkedClues } from './print.js';
 
 const $ = (s) => document.querySelector(s);
 const DAY = 86400_000;
@@ -134,7 +134,7 @@ async function make({ pdf = false } = {}) {
     const keys = document.querySelector('input[name=pkkeys]:checked').value;
     const day = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
     const title = `Puzzle pack, ${day}`;
-    const html = buildPack(puzzles, { paper, keys, title, note: `${count} brand-new puzzle${count === 1 ? '' : 's'}, made for you.`, supportLine: deps.supportLine?.() });
+    const html = buildPack(await Promise.all(puzzles.map(checkedClues)), { paper, keys, title, note: `${count} brand-new puzzle${count === 1 ? '' : 's'}, made for you.`, supportLine: deps.supportLine?.() });
     st.textContent = '';
     $('#pack-intro').textContent = allowanceText(r);
     $('#dlg-pack').close();

@@ -167,6 +167,9 @@ export const DEFAULT_SETTINGS = {
   sfxPlay: true, sfxFinish: true, speechStory: true, speechPlay: false, speechFinish: true,
   readAloud: true, aiPictures: 'scene', voiceProvider: 'server', kokoroReady: false, portraitStyle: 'notionists', confetti: true, celebrations: ['confetti'], celebrateRandom: false, introOffered: false,
   learn: true, shareNoticeShown: false, language: 'en-US', languageOffered: false,
+  // Players come from many cultures and faiths: new puzzles leave out
+  // alcohol, gambling and pork unless this is turned off (engine/src/neutral.js).
+  neutralStories: true,
   // Calm mode (app.js calmOn): no clock, no races, softer sound, kinder hints.
   calm: false,
   // Accessibility: words on screen while voices speak (off unless the player

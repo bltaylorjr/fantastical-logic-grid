@@ -51,6 +51,8 @@ import * as puzzleMail from './puzzle-mail.js';
 import * as editions from './editions.js';
 import { onChange as onAccountChange } from './account.js';
 import * as i18n from './i18n.js';
+import * as clueView from './clue-view.js';
+import * as siteLang from './site-lang.js';
 import { CLOUD, CLOUD_URL } from './cloud-config.js';
 import * as tutorial from './tutorial.js';
 import * as license from './license.js';
@@ -703,7 +705,7 @@ async function buildPuzzle(options, generate, tuned = null) {
   let puzzle = null;
   // The engine skips used stories itself; the loop is a safety net.
   for (let i = 0; i < 4 && !puzzle; i++) {
-    const p = await generate({ ...tuned, ...options, usedStories: used });
+    const p = await generate({ ...tuned, ...options, usedStories: used, neutral: settings.neutralStories !== false });
     if (!usedSet.has(storyIdOf(p))) puzzle = p;
   }
   if (!puzzle) throw new Error('Every story we tried has already been used. Try another theme.');
@@ -1020,7 +1022,7 @@ async function renderSaved() {
   $('#saved-empty').textContent = done.length
     ? 'No puzzles in progress. Finished ones are under Completed puzzles below.'
     : signedIn() ? 'Your puzzles save automatically and sync to your account. Start one and it will appear here.' : 'Your puzzles save automatically on this device. Start one and it will appear here.';
-  const fmt = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  const fmt = new Intl.DateTimeFormat(i18n.locale(), { dateStyle: 'medium', timeStyle: 'short' });
   $('#saved-list').innerHTML = active.map((s) => savedItem(s, fmt)).join('');
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   $('#saved-summary').textContent = saves.length
@@ -1230,6 +1232,7 @@ function openGame(save, { fresh = false } = {}) {
   $('#clue-list').innerHTML = puzzle.clues.map((c) => `
     <li data-n="${+c.number}"${save.ticked.includes(c.number) ? ' class="used"' : ''}><span class="num" aria-hidden="true">${+c.number}</span>
     <label><input type="checkbox" data-n="${+c.number}"${save.ticked.includes(c.number) ? ' checked' : ''} aria-label="Clue ${+c.number}, used"><span><span class="txt">${esc(c.text)}</span><span class="from media">From ${esc(S.witness[c.number])}</span></span></label></li>`).join('');
+  clueView.showClues(puzzle, $('#clue-list'));
   renderMedia();
   $('#q-list').innerHTML = puzzle.questions.map((q) => `
     <li><label for="q-${+q.number}">${esc(q.text)}</label>
@@ -2190,7 +2193,7 @@ function badgeHtml(b) {
   // Badges still to earn that count toward a number show how far along the player is.
   const [have, need] = b.at === null && b.progress ? b.progress : [0, 0];
   const bar = need ? ` ${have} of ${need} so far.</small><progress max="${need}" value="${have}" aria-label="${esc(`${b.name}: ${have} of ${need}`)}"></progress>` : '</small>';
-  return `<li class="badge-item${b.at === null ? ' locked' : ''}"><span class="badge-mark" aria-hidden="true">${b.at === null ? '◇' : '◆'}</span><span><b>${esc(b.name)}</b><small>${esc(b.text)}${b.at ? ` Earned ${esc(new Date(b.at).toLocaleDateString())}.` : ''}${bar}</span>${b.at === null ? '<span class="sr-only">Not earned yet.</span>' : ''}</li>`;
+  return `<li class="badge-item${b.at === null ? ' locked' : ''}"><span class="badge-mark" aria-hidden="true">${b.at === null ? '◇' : '◆'}</span><span><b>${esc(b.name)}</b><small>${esc(b.text)}${b.at ? ` Earned ${esc(new Date(b.at).toLocaleDateString(i18n.locale()))}.` : ''}${bar}</span>${b.at === null ? '<span class="sr-only">Not earned yet.</span>' : ''}</li>`;
 }
 
 $('#share-result').onclick = async () => {
@@ -2608,7 +2611,7 @@ function specialBadgesHtml() {
   const have = specialBadges.earned();
   const next = specialBadges.goals();
   if (!have.length && !next.length) return '';
-  const item = (b, locked) => `<li class="badge-item special${locked ? ' locked' : ''}"><span class="badge-mark badge-emoji" aria-hidden="true">${esc(b.icon)}</span><span><b>${esc(b.name)}</b><small>${esc(b.description)}${b.at ? ` Earned ${esc(new Date(b.at).toLocaleDateString())}.` : ''}${locked && b.need ? ` ${b.have} of ${b.need} so far.` : ''}</small>${locked && b.need ? `<progress max="${b.need}" value="${b.have}" aria-label="${esc(`${b.name}: ${b.have} of ${b.need}`)}"></progress>` : ''}</span>${locked ? '<span class="sr-only">Not earned yet.</span>' : ''}</li>`;
+  const item = (b, locked) => `<li class="badge-item special${locked ? ' locked' : ''}"><span class="badge-mark badge-emoji" aria-hidden="true">${esc(b.icon)}</span><span><b>${esc(b.name)}</b><small>${esc(b.description)}${b.at ? ` Earned ${esc(new Date(b.at).toLocaleDateString(i18n.locale()))}.` : ''}${locked && b.need ? ` ${b.have} of ${b.need} so far.` : ''}</small>${locked && b.need ? `<progress max="${b.need}" value="${b.have}" aria-label="${esc(`${b.name}: ${b.have} of ${b.need}`)}"></progress>` : ''}</span>${locked ? '<span class="sr-only">Not earned yet.</span>' : ''}</li>`;
   return `<h3>Special badges${have.length ? ` <span class="muted">${have.length}</span>` : ''}</h3>
     <ul class="badges">${have.map((b) => item(b, false)).join('')}${next.map((b) => item(b, true)).join('')}</ul>`;
 }
@@ -2950,7 +2953,12 @@ $('#read-clues').addEventListener('click', async () => {
   if (!settings.sound) { status('Sound is off. Turn it on to hear the clues.'); return; }
   if (!placeOn('speech', 'play')) { status('Voices while solving are off in Settings, under Sound.'); return; }
   const game = S;
-  const lines = game.puzzle.clues.map((c) => ({ who: game.witness[c.number] || 'narrator', text: `Clue ${c.number}. ${c.text}` }));
+  // Clues the checked clue writer wrote (clue-view.js) are read as shown.
+  const lines = await Promise.all(game.puzzle.clues.map(async (c) => {
+    const shown = clueView.shownClue(c.number, c.text);
+    if (!shown.translated) return { who: game.witness[c.number] || 'narrator', text: `Clue ${c.number}. ${c.text}` };
+    return { who: game.witness[c.number] || 'narrator', text: `${await i18n.t(`Clue ${c.number}.`)} ${shown.text}`, translated: true };
+  }));
   b.setAttribute('aria-pressed', 'true');
   b.textContent = 'Stop reading the clues';
   voiceWaitNote();
@@ -3189,7 +3197,15 @@ function applyLanguage({ tapped = false } = {}) {
   const code = i18n.known(settings.language) ? settings.language : i18n.DEFAULT;
   i18n.setLanguage(code, { tapped });
   languageNote();
+  siteLang.refreshMenus();
 }
+// The language menu at the top (site-lang.js) saved a new choice.
+addEventListener('flg-language', (e) => {
+  settings.language = e.detail.code;
+  settings.languageOffered = true;
+  if ($('#language').options.length) $('#language').value = settings.language;
+  applyLanguage({ tapped: true });
+});
 function renderLangButton() {
   const btn = $('#lang-btn');
   btn.hidden = i18n.current() === i18n.DEFAULT;

@@ -1,6 +1,18 @@
 // Print layout: black-and-white safe puzzle pages, and the answer key on its own page.
 import { esc, puzzleIndex } from './grid.js';
-import { settle } from './i18n.js';
+import { settle, current, isEnglish, tAll } from './i18n.js';
+import { writeClues } from './clue-lang.js';
+import { hasPack } from './lang-packs.js';
+import { knownGender } from './gender.js';
+
+// In a starter language the clues print as the checked clue writer wrote them
+// (clue-lang.js), never reworded by the page translator; one that failed a
+// check prints in English.
+export async function checkedClues(puzzle) {
+  if (!hasPack(current()) || isEnglish()) return puzzle;
+  const out = await writeClues(puzzle, current(), { translate: tAll, genderOf: knownGender });
+  return { ...puzzle, clues: puzzle.clues.map((c, i) => ({ ...c, text: out[i].text, fixed: true })) };
+}
 
 // Page width in points, minus margins, for sizing grid cells.
 const PAGE_WIDTH_PT = { letter: 612 - 72, A4: 595 - 72 };
@@ -46,7 +58,7 @@ function puzzleParts(puzzle, options) {
 
   const story = `<h2>The story</h2>${puzzle.story.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}`;
   const grid = gridTable(puzzle, ix, state, cellPt);
-  const clues = `<h2>Clues</h2><ol>${puzzle.clues.map((c) => `<li>${esc(c.text)}</li>`).join('')}</ol>`;
+  const clues = `<h2>Clues</h2><ol>${puzzle.clues.map((c) => `<li${c.fixed ? ' translate="no"' : ''}>${esc(c.text)}</li>`).join('')}</ol>`;
   const myNotes = (options.myNotes || '').trim() ? `<h2>My notes</h2><p class="pnotes" translate="no">${esc(options.myNotes.trim())}</p>` : '';
   // One short line at the bottom of the puzzle, only once support asks are on (support.js).
   const supportLine = options.supportLine ? `<p class="psupport" translate="no">${esc(options.supportLine)}</p>` : '';
@@ -110,4 +122,4 @@ export async function printPages(html, { title, paper, pdf } = {}) {
   setTimeout(restore, 1000);
 }
 
-export const printPuzzle = (puzzle, options, { pdf } = {}) => printPages(buildPrint(puzzle, options), { title: puzzle.title, paper: options.paper, pdf });
+export const printPuzzle = async (puzzle, options, { pdf } = {}) => printPages(buildPrint(await checkedClues(puzzle), options), { title: puzzle.title, paper: options.paper, pdf });

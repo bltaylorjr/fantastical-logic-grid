@@ -17,6 +17,7 @@ import * as account from './account.js';
 import * as store from './store.js';
 import { feature, news } from './remote-config.js';
 import { esc } from './grid.js';
+import { locale } from './i18n.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const SEEN_NEWS = 'seenNews';
@@ -29,7 +30,7 @@ let lastFetch = 0;
 
 export const available = () => !!CLOUD_URL && feature('messages');
 
-const when = (ms) => new Date(ms).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+const when = (ms) => new Date(ms).toLocaleString(locale() || [], { dateStyle: 'medium', timeStyle: 'short' });
 const seenNews = () => new Set(store.getLocal(SEEN_NEWS) || []);
 const newNews = () => news().filter((n) => !seenNews().has(n.id));
 
@@ -129,7 +130,7 @@ function renderConversations() {
 }
 
 const TIERS = { basic: 'Basic', easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert', mensa: 'Quantum Physicist', theorist: 'Theoretical Physicist' };
-const day = (ms) => new Date(ms).toLocaleDateString([], { dateStyle: 'medium' });
+const day = (ms) => new Date(ms).toLocaleDateString(locale() || [], { dateStyle: 'medium' });
 
 function renderPuzzles() {
   const box = $('#msg-puzzles-box');

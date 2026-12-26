@@ -425,6 +425,12 @@ await applySiteDesign({ site, base: (process.env.FLG_SITE_URL || 'https://thelog
   const headers = join(site, '_headers');
   writeFileSync(headers, readFileSync(headers, 'utf8').replace('/\n  Cache-Control: no-cache\n', `/\n  Cache-Control: no-cache\n${pagesHere.map((p) => `/${p}\n  Cache-Control: no-cache\n/${p}index.html\n  Cache-Control: no-cache\n`).join('')}`));
 }
+// The front page in each starter language, for search engines (scripts/site-locales.mjs).
+{
+  const { writeLocalePages } = await import('./site-locales.mjs');
+  const built = await writeLocalePages({ site, base: (process.env.FLG_SITE_URL || 'https://thelogicgrid.com').replace(/\/+$/, ''), cloud: (process.env.FLG_CLOUD_URL || '').replace(/\/+$/, '') });
+  if (built.length) console.log(`Front page saved in ${built.length} languages: ${built.join(', ')}.`);
+}
 // Every other game's daily puzzle answer key, <game>/daily/<date>/ (today and
 // the 30 days before), linked from the daily puzzle posts (scripts/game-daily.mjs).
 {
