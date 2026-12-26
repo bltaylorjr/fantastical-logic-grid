@@ -3,6 +3,7 @@
 // Every name in every theme and topic is listed (scripts/test-gender.mjs
 // checks); names a player types in get a steady guess from how they end.
 const FEMALE = new Set(`
+  Amira Layla Yasmin Aisha Mariam Rania Zara Parisa Roya Shirin Devika Isha Neha Pooja Riya Harleen Jasleen Mehar Navleen Simran Miriam Naomi Shira Talia Yael Dilani Hiruni Ishara Malsha Sachini Adina Batya Orly Tamar
   Ariel Clio Gigi Gracie Hope Inga Iona Harbor Cypress
   Addie Adelaide Adele Agna Agnes Aiko Alba Alina Alma Amelia Amelie Anika
   Anouk Ansley Anya Aoife Aria Asha Aspen Aster Astrid Avery Ayana Beatrice
@@ -50,6 +51,7 @@ const FEMALE = new Set(`
   Coralie Marina Nerissa Ondine Delphina Serena Muriel Oceane
 `.trim().split(/\s+/));
 const MALE = new Set(`
+  Bilal Hamza Samir Zain Karim Yusuf Arash Navid Kian Kabir Rahul Sanjay Vikram Arjan Baldev Jaspal Manveer Ranjit Dov Kasun Nimal Ruwan Sunil Tharindu Asher Eitan Noam Yoni
   Archie Cliff Dag Eddy Ernest Fletcher Forrest Franco Grove Igor
   Aarav Abe Abner Akira Alder Alfie Alfredo Ambrose Amir Anders Ansel Anton
   Ari Arjun Asa Ash August Aurelio Avi Axel Ayo Bao Baraka Bastian Bastien
