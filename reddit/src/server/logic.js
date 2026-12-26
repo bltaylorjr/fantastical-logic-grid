@@ -39,6 +39,36 @@ export async function loadCase(date, { redis, bundle }) {
   return puzzle;
 }
 
+const dayBefore = (d) => new Date(Date.parse(`${d}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+
+// Posts the day's case, once: every later call (the hourly retries, an update,
+// the moderator menu) finds it posted and does nothing. If today's case is
+// somehow missing, the day before's is used rather than failing.
+// submit({ date, puzzle }) makes the Reddit post and returns { id, url }.
+export async function postCase({ date, subreddit, redis, bundle, submit }) {
+  let puzzle;
+  try {
+    puzzle = await loadCase(date, { redis, bundle });
+  } catch (e) {
+    date = dayBefore(date);
+    puzzle = await loadCase(date, { redis, bundle }).catch(() => { throw e; });
+  }
+  const key = `posted:${subreddit}:${date}`;
+  const done = await redis.get(key);
+  if (done) return { posted: false, id: done };
+  // Two calls at the same moment must not both post. The claim runs out by
+  // itself, so a call that died halfway does not block the next retry. Reading
+  // it back shows whose it is, whatever Redis answers when the key was taken.
+  const claim = `posting:${subreddit}:${date}`;
+  const mine = `${Date.now()}-${Math.random()}`;
+  await redis.set(claim, mine, { nx: true, expiration: new Date(Date.now() + 10 * 60_000) });
+  if ((await redis.get(claim)) !== mine) return { posted: false, id: null };
+  let post;
+  try { post = await submit({ date, puzzle }); } catch (e) { await redis.del(claim).catch(() => {}); throw e; }
+  await redis.set(key, post.id);
+  return { posted: true, id: post.id, url: post.url };
+}
+
 // marks: [{ a, b, mark: 'O' | 'X' }], at most one per pair of items.
 export function cleanMarks(marks) {
   if (!Array.isArray(marks) || marks.length > 2000) return null;

@@ -1,7 +1,8 @@
 # The Daily Case File on Reddit
 
 A Reddit app (Devvit Web) that posts the website's daily puzzle to the game's
-subreddit every morning (11:05 UTC, about 6 am Eastern) and lets people solve
+subreddit every morning (11:05 UTC, about 6 am Eastern; tried again every hour
+until evening if it is not up, never posted twice) and lets people solve
 it right in the post. Admin: **Editions > Reddit daily game**.
 
 - `src/server/index.js`: Devvit's server. Takes the day's case from the cases bundled
@@ -11,7 +12,7 @@ it right in the post. Admin: **Editions > Reddit daily game**.
 - `src/server/logic.js`: the parts that do not need Reddit (tested in
   `test/logic.test.mjs`).
 - `src/client/`: the post's page: story, clues and the grid (tap: X, then ●).
-- `devvit.json`: the post, the server, the daily cron, the install trigger, a
+- `devvit.json`: the post, the server, the hourly cron, the install and update triggers, a
   moderator menu item **Post today's case**. No fetch permission: the app
   makes no outside requests.
 - `scripts/bundle-cases.mjs`: run by `npm run build`. Writes
@@ -25,8 +26,8 @@ it right in the post. Admin: **Editions > Reddit daily game**.
 
 None. Reddit's HTTP fetch policy refuses personal domains, so instead of
 fetching `thelogicgrid.com` the app carries its cases. The **Reddit app**
-workflow uploads a fresh set on the 1st of every month (about 60 days ahead,
-so a missed month still leaves a month of cases). A change planned in the
+workflow uploads a fresh set every Sunday and installs it on r/TheLogicGrid
+(about 60 days ahead, so a failed week still leaves about 7 weeks of cases). A change planned in the
 admin dashboard for a day already bundled reaches Reddit with the next upload;
 a day already played on Reddit never changes.
 
@@ -38,7 +39,7 @@ npx devvit upload
 ```
 
 The **Reddit app** workflow (`.github/workflows/reddit-app.yml`, admin
-**Build now**) builds and tests it, and uploads it when the GitHub secret
+**Build now**) builds and tests it, then uploads and installs it when the GitHub secret
 `DEVVIT_AUTH_TOKEN` is set. The CLI reads that variable in place of
 `~/.devvit/token`: its value is the whole contents of that file after
 `npx devvit login` on any computer.
