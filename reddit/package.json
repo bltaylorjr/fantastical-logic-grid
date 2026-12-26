@@ -1,6 +1,7 @@
 {
   "name": "logic-grid-daily-reddit",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "The Daily Case File as a Reddit app (Devvit Web). See README.md.",
   "scripts": {

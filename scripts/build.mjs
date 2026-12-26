@@ -193,6 +193,7 @@ if (!process.env.FLG_NO_MINIFY) {
   // nothing.
   const OBFUSCATE = new Set(['engine/storylines.js', 'engine/more-stories.js', 'engine/topics.js', 'engine/story.js', 'engine/themes.js',
     'engine/language.js', 'engine/clues.js', 'engine/house-tuning.js', 'js/castbook.js',
+    'engine/lab-stories.js', 'engine/beats.js', 'engine/player-stories.js', 'engine/kit-story-words.js', 'engine/number-place-story.js', 'engine/crossword-themes.js',
     ...readdirSync(join(out, 'engine')).filter((n) => /^more-topics.*\.js$/.test(n)).map((n) => `engine/${n}`)].map((f) => join(out, f)));
   const { default: JavaScriptObfuscator } = await import('javascript-obfuscator');
   for (const p of own) {
