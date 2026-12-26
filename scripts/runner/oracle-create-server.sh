@@ -35,7 +35,15 @@ for v in VCN SN IMG; do [ -n "${!v}" ] && [ "${!v}" != null ] || { echo "Could n
 {
   echo '#!/bin/bash'
   printf 'export TUNNEL_TOKEN=%q PUZZLE_KEY=%q\n' "${FLG_TUNNEL_TOKEN:-}" "${FLG_PUZZLE_KEY:-}"
-  echo 'curl -fsSL https://raw.githubusercontent.com/bltaylorjr/fantastical-logic-grid/main/scripts/runner/oracle-cloud-init.sh -o /root/setup.sh && bash /root/setup.sh'
+  if [ -n "${FLG_SITE_REPO:-}" ]; then
+    # Private source (docs/PRIVATE-REPO.md): the new server cannot download the
+    # setup script, so it is sent along (compressed: Oracle allows about 32 KB).
+    echo "base64 -d <<'SETUP' | gunzip > /root/setup.sh && bash /root/setup.sh"
+    gzip -9c "$HERE/oracle-cloud-init.sh" | base64 -w 76
+    echo SETUP
+  else
+    echo 'curl -fsSL https://raw.githubusercontent.com/bltaylorjr/fantastical-logic-grid/main/scripts/runner/oracle-cloud-init.sh -o /root/setup.sh && bash /root/setup.sh'
+  fi
 } > /tmp/flg-init.sh
 chmod 600 /tmp/flg-init.sh
 

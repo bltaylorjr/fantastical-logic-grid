@@ -133,7 +133,8 @@ uses a secret, variable or binding that is not listed there.
 | --- | --- | --- |
 | `FLG_RUNNER` | GitHub repository variable | Value: `["self-hosted","flg"]` Runs Linux jobs on the Oracle build server. Optional. |
 | `OCI_API_KEY` | GitHub repository secret | Private key (.pem) of an Oracle API key for btay74@outlook.com (profile > Tokens and keys > API keys). Lets **Create Oracle build server** keep retrying until Oracle has free Arm capacity. Optional. |
-| `FLG_SITE_REPO` | GitHub repository variable | Value: `bltaylorjr/thelogicgrid` Publishes the site and mirrors releases to the public repo. Optional. |
+| `FLG_SITE_REPO` | GitHub repository variable | Value: `bltaylorjr/thelogicgrid` Publishes the site and copies the downloads and marketing pictures to the public repo. Optional. |
+| `FLG_SITE_REPO` | Cloudflare Worker secret | The same value (it is not secret, but a deploy keeps only this type). Points this dashboard's Windows app downloads and marketing files at the public repo. Optional. |
 | `SITE_REPO_TOKEN` | GitHub repository secret | Fine-grained token with Contents: read and write on bltaylorjr/thelogicgrid only. Optional. |
 
 **Steps:**
@@ -144,8 +145,11 @@ uses a secret, variable or binding that is not listed there.
 4. Name: `SITE_REPO_TOKEN`. Secret: the token. Click **Add secret**.
 5. Set up the Oracle Cloud Always Free VM with `scripts/runner/oracle-cloud-init.sh` (steps in docs/PRIVATE-REPO.md).
 6. Add the variable `FLG_RUNNER` = `["self-hosted","flg"]` at <https://github.com/bltaylorjr/fantastical-logic-grid/settings/variables/actions> and watch a few runs pass.
-7. Add the variable `FLG_SITE_REPO` = `bltaylorjr/thelogicgrid`, run **Publish web version** and **Release desktop app**, then move the Pages custom domain to the public repo.
-8. Only after a desktop release with the new update address has shipped: **Settings** > **General** > **Danger Zone** > **Change visibility** > **Private**.
+7. Add the variable `FLG_SITE_REPO` = `bltaylorjr/thelogicgrid`, run **Publish web version**, then **Copy downloads and pictures to the public repository**, and move the Pages custom domain to the public repo.
+8. Open <https://dash.cloudflare.com/?to=/:account/workers/services/view/flg-api/production/settings> (Cloudflare > **Workers & Pages** > **flg-api** > **Settings** > **Variables and Secrets**).
+9. Click **Add** (or **Edit** next to `FLG_SITE_REPO` if it is already there).
+10. Choose type **Secret**, enter the name `FLG_SITE_REPO`, paste `bltaylorjr/thelogicgrid` as the value, and click **Deploy**.
+11. Only after new versions of the game, the admin app and Book Studio for Windows with the new update address have shipped, and the rest of the list in docs/PRIVATE-REPO.md is done: **Settings** > **General** > **Danger Zone** > **Change visibility** > **Private**.
 
 **Links:** [GitHub variables](https://github.com/bltaylorjr/fantastical-logic-grid/settings/variables/actions) · [Fine-grained tokens](https://github.com/settings/personal-access-tokens) · [Full guide (docs/PRIVATE-REPO.md)](https://github.com/bltaylorjr/fantastical-logic-grid/blob/main/docs/PRIVATE-REPO.md)
 

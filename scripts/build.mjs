@@ -8,6 +8,7 @@ import { buildSeo } from './seo.mjs';
 import { applySiteDesign } from './site-design-build.mjs';
 import { OWN_PAGES } from './hub.mjs';
 import { legalNotice } from '../web/js/legal.js';
+import { finishPublicBuild } from './site-repo.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const web = join(root, 'web');
@@ -92,7 +93,7 @@ writeFileSync(cloudFile, cloud);
   writeFileSync(f, filled);
 }
 await speedUpFirstLoad(out);
-// Windows downloads come from the public site repository once the source is
+// Windows and Android downloads come from the public site repository once the source is
 // private (FLG_SITE_REPO, docs/PRIVATE-REPO.md); players cannot reach releases
 // in a private repository.
 if (process.env.FLG_SITE_REPO) {
@@ -433,6 +434,7 @@ await applySiteDesign({ site, base: (process.env.FLG_SITE_URL || 'https://thelog
   const n = await writeDailyPages({ site, base: (process.env.FLG_SITE_URL || 'https://thelogicgrid.com').replace(/\/+$/, ''), config });
   console.log(`Wrote ${n} daily answer key pages for the other games${config ? '' : ' (admin switches not reachable: defaults used)'}.`);
 }
+if (process.env.FLG_SITE_REPO) finishPublicBuild(join(root, 'dist'));
 console.log(`Built dist/site for web hosting (${seo.pages.length} pages in the sitemap).`);
 
 // The game page's first load (see MAINTENANCE.md, "Speed"):

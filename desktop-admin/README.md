@@ -43,7 +43,9 @@ page itself keeps.
   open in the normal browser; the archive viewer opens in its own window.
 - **Updates:** at start the app checks
   `releases/download/admin-desktop/latest.json` (signed with the same updater key
-  as the game) and asks "Update now / Later" before installing.
+  as the game) and asks "Update now / Later" before installing. If that address
+  stops answering (private source, docs/PRIVATE-REPO.md), it checks the copy in
+  the public repository `bltaylorjr/thelogicgrid`.
 - **Unsigned:** the installer has no paid code-signing certificate, so Windows
   SmartScreen may warn "Windows protected your PC". Click **More info**, then
   **Run anyway**.

@@ -71,6 +71,8 @@ jobs:
           MESSAGE: ${{ inputs.message }}
           IMAGE_URL: ${{ inputs.image }}
           VIDEO_URL: ${{ inputs.video }}
+          # Pictures come from the public repository once the source is private (docs/PRIVATE-REPO.md).
+          FLG_SITE_REPO: ${{ vars.FLG_SITE_REPO }}
           REMOVE: ${{ inputs.remove }}
           ONLY: ${{ inputs.only }}
           FLG_CLOUD_URL: ${{ vars.FLG_CLOUD_URL || 'https://flg-api.btay74.workers.dev' }}

@@ -15,7 +15,9 @@ books" under Admins) get past the sign-in screen.
 - **No app permissions:** the page cannot call any app command. Links that leave `/admin` open
   in the normal browser. Exports download as they do in Edge.
 - **Updates:** at start the app checks `releases/download/book-studio-desktop/latest.json`
-  (signed with the same updater key as the game) and asks "Update now / Later". A change to
+  (signed with the same updater key as the game) and asks "Update now / Later"; if that
+  address stops answering (private source, docs/PRIVATE-REPO.md), it checks the copy in the public
+  repository `bltaylorjr/thelogicgrid`. A change to
   Book Studio itself needs no new app version, since the app shows the live page.
 - **Unsigned:** Windows SmartScreen may warn "Windows protected your PC". Click **More info**,
   then **Run anyway**.
