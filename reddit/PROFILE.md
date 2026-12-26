@@ -61,7 +61,7 @@ The app makes no outside requests: its daily cases are packaged inside the app. 
 Fetch Domains (for Reddit's review, if asked):
 
 ```
-None. The app requests no fetch domains and makes no outside requests. Each version carries about 60 days of daily cases, built at upload time; a new version is uploaded each month.
+None. The app requests no fetch domains and makes no outside requests. Each version carries about 60 days of daily cases, built at upload time; a new version is uploaded each week.
 ```
 
 ## Pictures
